@@ -1,0 +1,67 @@
+syntax = "proto3";
+option csharp_namespace = "RegistrationApprovalEntity";
+import "google/protobuf/Empty.proto";
+import "CommonTypes.proto";
+import "CommonProtos.proto";
+import "InstitutionRegistration.proto";
+import "Institution.proto";
+import "Admin.proto";
+
+package InstitutionRegistrationApprovalService;
+
+service InstitutionRegistrationApprovalService{   
+
+  //Institution Registration Service
+  
+  //JWT Token
+  rpc GetJwt(Admin.entCredential) returns(CommonTypes.entStringData);
+
+  //Search
+  rpc GetInstitutionRegistrationSearchInitialData(google.protobuf.Empty) returns(CommonTypes.entDDLData);
+
+  rpc GetInstitutionRegistrationSearch(google.protobuf.Empty) returns(InstitutionRegistration.entInstitutionRegistrationSearchscreen); 
+
+  rpc SearchInstitutionRegistration(InstitutionRegistration.entInstitutionRegistrationSearchscreen) returns (InstitutionRegistration.entInstitutionRegistrationSearchResults);
+
+  rpc LoadInstitutionRegistrationWithAllChilds(CommonTypes.entLongData) returns (InstitutionRegistration.entInstitutionRegistration);
+
+
+  //Detail
+  rpc SaveInstitutionRegistration (InstitutionRegistration.entInstitutionRegistration) returns (InstitutionRegistration.entInstitutionRegistration); 
+  
+  //Document
+  rpc SaveInstitutionRegistrationDocument (InstitutionRegistration.entInstitutionRegistrationDocument) returns (InstitutionRegistration.entInstitutionRegistrationDocumentList);   
+
+   rpc ViewInstitutionRegistrationDocument (CommonTypes.entLongData) returns (CommonTypes.entByteData);   
+   rpc OpenInstitutionRegistrationDocument (CommonTypes.entLongData) returns (InstitutionRegistration.entInstitutionRegistrationDocument);   
+
+  
+
+  //Institution Registration Notes
+  rpc CreateNewInstitutionRegistrationNotes (CommonTypes.entLongStringData) returns (InstitutionRegistration.entInstitutionRegistrationNotes);
+
+  rpc SaveInstitutionRegistrationNotes (InstitutionRegistration.entInstitutionRegistrationNotes) returns (InstitutionRegistration.entInstitutionRegistration);  
+  
+  //Institution Registration Assigned Officer
+  rpc CreateInstitutionRegistrationAssignedOfficerHistory (InstitutionRegistration.entInstitutionRegistrationAssignedOfficerHistory) returns (InstitutionRegistration.entInstitutionRegistrationAssignedOfficerHistory);
+
+  rpc SaveInstitutionRegistrationAssignedOfficerManualAssign (InstitutionRegistration.entInstitutionRegistrationAssignedOfficerHistory) returns (InstitutionRegistration.entInstitutionRegistration); 
+
+  rpc SaveInstitutionRegistrationAssignedOfficerSelfAssign (InstitutionRegistration.entInstitutionRegistrationAssignedOfficerHistory) returns (InstitutionRegistration.entInstitutionRegistration);
+
+  //Institution Registration EmailHistory
+  rpc LoadInstitutionRegistrationEmailHistoryByEmailHistoryId(CommonTypes.entLongData)  returns (InstitutionRegistration.entInstitutionRegistrationEmailHistory);
+  
+  // ResentLinkForInstitutionregstrationPassword
+  rpc ResendLinkForInstitutionRegistrationPassword (CommonTypes.entLongData) returns (Institution.entInstitutionContacts);  
+
+  //InstitutionResendLink
+  rpc InstitutionResendLink (Institution.entInstitution) returns (Institution.entInstitution);  
+
+  
+  // DownloadInstitutionregistrationSearchResultData
+  rpc DownloadInstitutionregistrationSearchScreenResultData(InstitutionRegistration.entInstitutionRegistrationSearchscreen) returns (CommonTypes.entByteData);
+
+  
+}
+  

@@ -1,0 +1,81 @@
+﻿syntax = "proto3";
+option csharp_namespace = "PermitApplicationEntityService";
+import "google/protobuf/Empty.proto";
+import "Master.proto";
+import "CommonTypes.proto";
+import "Admin.proto";
+import "CommonProtos.proto";
+import "PermitApplication.proto";
+import "Permit.proto";
+import "Exemption.proto";
+import "ExemptionInternal.proto";
+package ExemptionApplicationService;
+
+service ExemptionApplicationService{
+   rpc GetExemptionApplicationInitialData (google.protobuf.Empty) returns (CommonTypes.entDDLData);
+   rpc CreateNewExemptionApplicationSearch (google.protobuf.Empty) returns (Exemption.entExemptionApplicationSearch);
+   rpc SearchExemptionApplication (Exemption.entExemptionApplicationSearch) returns (Exemption.entExemptionApplicationSearchResult);
+   rpc CreateNewPermitApplication (CommonProtos.entCreateApplicationBasedonQuestionaries) returns (PermitApplication.entPermitApplication);
+   rpc SaveExemptionApplicationBasedOnStepNumber (PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+
+   rpc CreateExemptionApplicationParentsDetailsInFiji (google.protobuf.Empty) returns (Exemption.entExemptionApplicationParentsDetailsInFiji);
+    rpc SaveExemptionApplicationParentsDetailsInFiji (Exemption.entExemptionApplicationParentsDetailsInFiji) returns (Exemption.entExemptionApplicationParentsDetailsInFijiList);	
+    rpc DeleteExemptionApplicationParentsDetailsInFiji (CommonTypes.entLongData) returns (Exemption.entExemptionApplicationParentsDetailsInFijiList);
+    rpc OpenExemptionApplicationParentsDetailsInFiji (CommonTypes.entLongData) returns (Exemption.entExemptionApplicationParentsDetailsInFiji);
+
+
+    rpc CreateExemptionApplicationGuardianDetailsInFiji (google.protobuf.Empty) returns (Exemption.entExemptionApplicationGuardianDetailsInFiji);
+    rpc SaveExemptionApplicationGuardianDetailsInFiji (Exemption.entExemptionApplicationGuardianDetailsInFiji) returns (Exemption.entExemptionApplicationGuardianDetailsInFiji);	
+    rpc DeleteExemptionApplicationGuardianDetailsInFiji (CommonTypes.entLongData) returns (Exemption.entExemptionApplicationGuardianDetailsInFijiList);
+    rpc OpenExemptionApplicationGuardianDetailsInFiji (CommonTypes.entLongData) returns (Exemption.entExemptionApplicationGuardianDetailsInFiji);
+    rpc LoadExemptionApplicationGuardianDetailsInFiji (PermitApplication.entPermitApplication) returns (Exemption.entExemptionApplicationGuardianDetailsInFijiList);
+
+	rpc SaveCharactorDeclarationWithComments(PermitApplication.entPermitApplication) returns(PermitApplication.entPermitApplication);
+	rpc SaveApplicationDeclarationWithComments(PermitApplication.entPermitApplication) returns(PermitApplication.entPermitApplication);	
+    rpc UploadDocumentusingReferenceType (Exemption.entExemptionApplicationDocuments) returns (Exemption.entExemptionApplicationDocuments);
+    		//Additional Info & Document
+	rpc SaveAdditionalInfoandDocument (PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+    rpc DeleteExemptionApplicationAdditonalInfoDocument (CommonTypes.entLongData) returns (Exemption.entExemptionApplicationDocuments);
+
+    //Submit ExemptionPermit
+    rpc SubmitPermitApplication(PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+    rpc OpenExemptionApplication (CommonTypes.entLongData) returns (PermitApplication.entPermitApplication);
+    rpc LoadCharactorDeclarationComments(PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+
+
+    rpc CreatePrimaryApplicantDependentDetails (google.protobuf.Empty) returns (Exemption.entExemptionApplicationPrimaryApplicantDependentsDetail);
+    rpc SavePrimaryApplicantDependentDetails (Exemption.entExemptionApplicationPrimaryApplicantDependentsDetail) returns (Exemption.entExemptionApplicationPrimaryApplicantDependentsDetail);	
+    rpc DeletePrimaryApplicantDependentDetails (CommonTypes.entLongData) returns (Exemption.entExemptionApplicationPrimaryApplicantDependentsDetailList);
+    rpc OpenPrimaryApplicantDependentDetails (CommonTypes.entLongData) returns (Exemption.entExemptionApplicationPrimaryApplicantDependentsDetail);
+    rpc LoadPrimaryApplicantDependentDetails (PermitApplication.entPermitApplication) returns (Exemption.entExemptionApplicationPrimaryApplicantDependentsDetailList);
+    rpc LoadDocumentBasedonReferenceType(PermitApplication.entPermitApplication) returns (Exemption.entExemptionApplicationDocumentsList);
+	rpc LoadExemptionDiclaimerDocumentList (PermitApplication.entPermitApplication)  returns (CommonTypes.entDDLData);
+   
+
+    rpc CreateNewExemptionApplicationPrimaryApplicantSpouseResidentialDetail (google.protobuf.Empty) returns (Exemption.entExemptionApplicationPrimaryApplicantSpouseResidentialDetail);
+	rpc SaveExemptionApplicationPrimaryApplicantSpouseResidentialDetail (Exemption.entExemptionApplicationPrimaryApplicantSpouseResidentialDetail) returns (Exemption.entExemptionApplicationPrimaryApplicantSpouseResidentialDetail);
+	rpc DeleteExemptionApplicationPrimaryApplicantSpouseResidentialDetail (CommonTypes.entLongData) returns (Exemption.entExemptionApplicationPrimaryApplicantSpouseResidentialDetailList);
+    rpc DeleteApplicationDocumentBasedOnParameter (Exemption.entExemptionDocumentDelete) returns (Exemption.entExemptionApplicationDocumentsList);
+    rpc LoadCharactorDeclarationBasedonReferenceType(PermitApplication.entPermitApplication) returns(Exemption.entExemptionApplicationCharactorDeclarationList);
+	rpc LoadApplicationDeclarationBasedonReferenceType(PermitApplication.entPermitApplication) returns(Exemption.entExemptionApplicationDeclarationList);
+    rpc LoadPrimaryApplicantGuardianDetails (PermitApplication.entPermitApplication) returns (Exemption.entExemptionApplicationGuardianDetailsInFijiList);
+	rpc DependentValidationForGuardian(CommonTypes.entLongData3) returns (Exemption.entExemptionApplicationPrimaryApplicantDetail);
+	rpc DependentValidationForEmployerlogin(CommonTypes.entLongData3) returns (Exemption.entExemptionApplicationPrimaryApplicantDetail);
+    rpc PrintExemptionApplication(CommonTypes.entLongData) returns (CommonTypes.entByteData);
+
+
+    //Exemption
+	rpc LoadExemptionInitialData(google.protobuf.Empty) returns(CommonTypes.entDDLData);
+	rpc CreateNewExemptionSearch(google.protobuf.Empty) returns(ExemptionInternal.entExemptionSearch);
+	rpc SearchExemption(ExemptionInternal.entExemptionSearch) returns(ExemptionInternal.entExemptionSearchResult);
+    rpc CreateExemptionFamilyLineageForPrincipalCitizenFamilyMember (google.protobuf.Empty) returns (Exemption.entExemptionFamilyLineageForPrincipalCitizenFamilyMember);
+    rpc createExemptionApplicationPrimaryApplicantOtherPassports (google.protobuf.Empty) returns (Exemption.entExemptionApplicationPrimaryApplicantOtherPassports);
+    rpc DeleteExemptionFamilyLineageForPrincipalCitizenFamilyMember (CommonTypes.entLongData) returns (Exemption.entExemptionFamilyLineageForPrincipalCitizenFamilyMemberList);
+    rpc DeleteExemptionApplicationPrimaryApplicantOtherPassports (CommonTypes.entLongData) returns (Exemption.entExemptionApplicationPrimaryApplicantOtherPassportsList);
+     
+    rpc DeleteApplicationAdditonalInfoDocument(CommonTypes.entLongData) returns(Exemption.entExemptionApplicationDocuments);
+
+    	rpc PrintExemptionLetterForExemption (CommonTypes.entLongData) returns(CommonTypes.entByteData);
+    rpc PrintRejectionExemption (CommonTypes.entLongData) returns(CommonTypes.entByteData);
+
+}

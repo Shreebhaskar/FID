@@ -1,0 +1,54 @@
+﻿syntax = "proto3";
+option csharp_namespace = "PermitApplicationEntityService";
+import "google/protobuf/Empty.proto";
+import "Master.proto";
+import "CommonTypes.proto";
+import "Admin.proto";
+import "CommonProtos.proto";
+import "PermitApplication.proto";
+import "Permit.proto";
+import "Exemption.proto";
+package ExemptionApprovalService;
+
+service ExemptionApprovalService{
+   rpc GetExemptionApplicationInitialData (google.protobuf.Empty) returns (CommonTypes.entDDLData);
+   rpc CreateNewExemptionApplicationSearch (google.protobuf.Empty) returns (Exemption.entExemptionApplicationSearch);
+   rpc SearchExemptionApplication (Exemption.entExemptionApplicationSearch) returns (Exemption.entExemptionApplicationSearchResult);
+   rpc CreateNewPermitApplication (CommonProtos.entCreateApplicationBasedonQuestionaries) returns (PermitApplication.entPermitApplication);
+   rpc SaveExemptionApplicationBasedOnStepNumber (PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+   rpc OpenExemptionApplication(CommonTypes.entLongData) returns (PermitApplication.entPermitApplication);
+  
+    //internal
+    rpc LoadExemptionApplicationPrimaryApplicantDetails(PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+	rpc LoadExemptionApplicationPrimaryApplicantDocuments(PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+	rpc LoadPermitApplicationFijiCitizenFamilyMemberParentDocuments(PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+	rpc LoadExemptionApplicationDependentDetails(PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+	rpc LoadExemptionApplicationGuardianDetails(PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+	rpc LoadExemptionApplicationEmploymentDetails(PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+	rpc LoadExemptionApplicationExemptedPersonDetails(PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+	rpc LoadExemptionApplicationAuthorizedPersonDetails(PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+	rpc LoadExemptionApplicationAssistingPersonDetails(PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+	rpc LoadExemptionApplicationImediadteFamilyMemberDetails(PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+    rpc LoadPermitApplicationFijiCitizenFamilyMemberParentDetails(PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+   // rpc LoadexemptionApplicationRecommendationDetails(PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+    rpc OpenExemptionApplicationDocumentsDetail (CommonTypes.entLongData) returns (Exemption.entExemptionApplicationDocumentDetail);
+    rpc SaveExemptionApplicationDocumentsDetail (Exemption.entExemptionApplicationDocumentDetail) returns (Exemption.entExemptionApplicationDocumentDetailList);
+    rpc DownloadExemptionApplicationSearch(Exemption.entExemptionApplicationSearch) returns (CommonTypes.entByteData);
+    rpc OpenExemptionApplicationPrimaryApplicantDependentsDetail (CommonTypes.entLongData) returns (Exemption.entExemptionApplicationPrimaryApplicantDependentsDetail);
+    rpc SaveExemptionApplicationPrimaryApplicantDependentsDetail (Exemption.entExemptionApplicationPrimaryApplicantDependentsDetail) returns (Exemption.entExemptionApplicationPrimaryApplicantDependentsDetailList);
+	rpc PrintExemptionLetterForExemption (CommonTypes.entLongData) returns(CommonTypes.entByteData);
+    rpc PrintRejectionExemption (CommonTypes.entLongData) returns(CommonTypes.entByteData);
+    rpc LoadExemptionApplicationRecommendationDetails(PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+    rpc SaveExemptionApplicationRecommendation(PermitApplication.entPermitApplicationRecommendation) returns (PermitApplication.entPermitApplication);
+    rpc LoadNextActionAndOfficerByRecommendationValue (CommonTypes.entStringData) returns (CommonTypes.entPassingParam);
+    rpc CreateNewExemptionPermitApplicationRecommendationOnhold (google.protobuf.Empty) returns (PermitApplication.entPermitApplicationRecommendationOnhold);
+    rpc CheckWhetherLoggedinUserisHigherOfficerforExemption (CommonTypes.entLongData) returns (PermitApplication.entPermitApplicationAssignedOfficerHistory); 
+    rpc SaveExemptionApplicationHigherOfficerManualAssign (PermitApplication.entPermitApplicationAssignedOfficerHistory) returns (PermitApplication.entPermitApplication);
+    rpc SaveExemptionApplicationAssignedOfficerSelfAssign (PermitApplication.entPermitApplicationAssignedOfficerHistory) returns (PermitApplication.entPermitApplication);
+    rpc SaveExemptionApplicationPrimaryApplicantDetail(Exemption.entExemptionApplicationPrimaryApplicantDetail) returns (Exemption.entExemptionApplicationPrimaryApplicantDetail);
+     rpc SaveExemptionRecommendationCustomerResponseDocumentDetail(PermitApplication.entPermitApplicationRecommendationCustomerResponseDocumentDetail) returns (PermitApplication.entPermitApplicationRecommendationCustomerResponseDocumentDetailList);
+    rpc OpenExemptionRecommendationCustomerResponseDocumentDetail(CommonTypes.entLongData) returns (PermitApplication.entPermitApplicationRecommendationCustomerResponseDocumentDetail);
+    rpc CancelExemptionExistingPermitApplication(PermitApplication.entPermitApplication) returns (Exemption.entExemptionExistingPermitApplication);
+	rpc AlertPopupForExemptionInternalOfficer(PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+
+}

@@ -1,0 +1,30 @@
+﻿syntax = "proto3";
+option csharp_namespace = "InstitutionEntityService";
+import "google/protobuf/Empty.proto";
+import "Master.proto";
+import "CommonTypes.proto";
+import "Admin.proto";
+import "Institution.proto";
+
+package InstitutionContactService;
+
+service InstitutionContactService{
+
+//Institution Contatct
+	rpc GetInstitutionContactInitialData (google.protobuf.Empty) returns(CommonTypes.entDDLData);
+	rpc CreateNewInstitutionContactSearch (google.protobuf.Empty) returns(Institution.entInstitutionContactsSearch);
+	rpc SearchInstitutionContact (Institution.entInstitutionContactsSearch) returns(Institution.entInstitutionContactsSearchResult);
+	rpc CreateNewInstitutionContact (google.protobuf.Empty) returns(Institution.entInstitutionContacts);
+	rpc SaveInstitutionContact (Institution.entInstitutionContacts) returns(Institution.entInstitutionContacts);
+	rpc SaveInstitutionContactProfile (Institution.entInstitutionContacts) returns(Institution.entInstitutionContacts);
+	rpc OpenInstitutionContact (CommonTypes.entLongData) returns(Institution.entInstitutionContacts);
+	rpc DeleteInstitutionContact (CommonTypes.entLongData) returns(Institution.entInstitutionContacts);
+	rpc ChangeInstitutionContactPassword (Institution.entInstitutionContacts) returns(Institution.entInstitutionContacts);
+	rpc SendOTPToContactNo (Institution.entInstitutionContacts) returns(Institution.entInstitutionContacts);
+	rpc VerifyOTPforContactNO (Institution.entInstitutionContacts) returns(Institution.entInstitutionContacts);
+
+
+	rpc CreateStudyPermitStatus (CommonTypes.entStringData) returns(Institution.entStudentPermitStatus);
+	rpc SaveStudyPermitStatus (Institution.entStudentPermitStatus) returns(Institution.entStudentPermitStatus);
+	rpc OpenStudyPermitStatus (CommonTypes.entLongData) returns(Institution.entStudentPermitStatus);
+}

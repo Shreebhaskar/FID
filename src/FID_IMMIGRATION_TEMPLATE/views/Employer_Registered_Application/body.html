@@ -1,0 +1,136 @@
+<div class="container">
+    <div class="lg-title">
+        Basic Information
+    </div>
+    <div class="text-gray-border-bottom"></div>
+
+    <div style="padding-top: 10px;">
+        <table class="w100">
+            <tr>
+                <td class="label-h w40">Name of Organization </td>
+                <td>{{data.idoBase.organization_name}}</td>
+            </tr>
+            <tr>
+                <td class="label-h w40">Nature of the Organization</td>
+                <td>{{data.idoBase.organization_type_description}}</td>
+            </tr>
+            <tr>
+                <td class="label-h w40">Industry</td>
+                <td>{{data.idoBase.industry_type_description}}</td>
+            </tr>
+            <tr>
+                <td class="label-h w40">Contact Number</td>
+                <td>{{data.idoBase.contact_number}}</td>
+            </tr>
+            <tr>
+                <td class="label-h w40">Contact Email</td>
+                <td>{{data.idoBase.email_id}}</td>
+            </tr>
+            <tr>
+                <td class="label-h w40">Address</td>
+                <td>{{data.ientAddress.PostBoxNoLocation}}, {{data.ientAddress.Address}} <br>
+                    {{data.ientAddress.TikinaDescription}}, {{data.ientAddress.CityVillageDescription}} <br>
+                    {{data.ientAddress.ProvinceDescription}}, {{data.ientAddress.IslandDescription}}
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div class="lg-title" style="padding-top: 10px;">
+        Contact Person Information
+    </div>
+    <div class="text-gray-border-bottom"></div>
+
+    <div style="padding-top: 10px;">
+        <table class="w100">
+            <tr>
+                <td class="label-h w40">First Name</td>
+                <td>{{data.ibusEmployerRegistrationPrimaryContact.idoBase.contact_first_name}}</td>
+            </tr>
+            <tr>
+                <td class="label-h w40">Sur Name</td>
+                <td>{{data.ibusEmployerRegistrationPrimaryContact.idoBase.contact_sur_name}}</td>
+            </tr>
+            <tr>
+                <td class="label-h w40">Contact Number</td>
+                <td>{{data.ibusEmployerRegistrationPrimaryContact.idoBase.contact_phone_number}}</td>
+            </tr>
+            <tr>
+                <td class="label-h w40">Contact Email</td>
+                <td>{{data.ibusEmployerRegistrationPrimaryContact.idoBase.contact_mail_id}}</td>
+            </tr>
+            <tr>
+                <td class="label-h w40">Designation</td>
+                <td>{{data.ibusEmployerRegistrationPrimaryContact.idoBase.contact_designation}}</td>
+            </tr>
+            <tr>
+                <td class="label-h w40">Address</td>
+                <td>{{data.ibusEmployerRegistrationPrimaryContact.ientAddress.PostBoxNoLocation}},
+                    {{data.ibusEmployerRegistrationPrimaryContact.ientAddress.Address}} <br>
+                    {{data.ibusEmployerRegistrationPrimaryContact.ientAddress.TikinaDescription}},
+                    {{data.ibusEmployerRegistrationPrimaryContact.ientAddress.CityVillageDescription}} <br>
+                    {{data.ibusEmployerRegistrationPrimaryContact.ientAddress.ProvinceDescription}},
+                    {{data.ibusEmployerRegistrationPrimaryContact.ientAddress.IslandDescription}}
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div class="lg-title" style="padding-top: 15px;">
+        Documents Uploaded
+    </div>
+    <div class="text-gray-border-bottom"></div>
+    <div class="table-reponsive" style="padding-top: 10px;">
+        <div class="w100">
+            <table class="report-table">
+                <tr>
+                    <th>Document Name</th>
+                    <th>Uploaded File Name</th>
+                    <th>Document Number</th>
+                    <th>Expiry Date</th>
+                </tr>
+                {% if data.idoBase.has_foreign_shareholder != "" %}
+                {% for tableData in data.ilstbusEmployerRegistrationDocument %}
+                {% if tableData.idoBase.isforForigner == false %}
+                <tr>
+                    <td>{{tableData.idoBase.document_type_description}}</td>
+                    <td>{{tableData.ientDocumentFile.DocumentFileName}}</td>
+                    {% if tableData.idoBase.document_ref_no != "" %}
+                    <td>{{tableData.idoBase.document_ref_no}}</td>
+                    {% else %}
+                    <td class="text-center">NA</td>
+                    {% endif %}
+                    {% if tableData.idoBase.expiry_date != "" %}
+                    <td>{{tableData.idoBase.expiry_date}}</td>
+                    {% else %}
+                    <td class="text-center">NA</td>
+                    {% endif %}
+                </tr>
+                {% endif %}
+                {% endfor %}
+                {% endif %}
+                {% if data.idoBase.has_foreign_shareholder == "Y" %}
+                <div>
+                    <img src="assets/checked.png" alt="">
+                </div>
+                {% for tableData in data.ilstbusEmployerRegistrationDocument %}
+                {% if tableData.idoBase.isforForigner == true %}
+                <tr>
+                    <td>{{tableData.idoBase.document_type_description}}</td>
+                    <td>{{tableData.ientDocumentFile.DocumentFileName}}</td>
+                    {% if tableData.idoBase.document_ref_no != "" %}
+                    <td>{{tableData.idoBase.document_ref_no}}</td>
+                    {% else %}
+                    <td class="text-center">NA</td>
+                    {% endif %}
+                    {% if tableData.idoBase.expiry_date != "" %}
+                    <td>{{tableData.idoBase.expiry_date}}</td>
+                    {% else %}
+                    <td class="text-center">NA</td>
+                    {% endif %}
+                </tr>
+                {% endif %}
+                {% endfor %}
+                {% endif %}
+            </table>
+        </div>
+    </div>
+</div>

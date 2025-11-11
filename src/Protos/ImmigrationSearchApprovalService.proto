@@ -1,0 +1,44 @@
+﻿syntax = "proto3";
+option csharp_namespace = "ImmigrationSearchEntityService";
+import "google/protobuf/Empty.proto";
+import "CommonTypes.proto";
+import "Admin.proto";
+import "PermitApplication.proto";
+import "CommonProtos.proto";
+import "ImmigrationSearch.proto";
+
+package ImmigrationSearchApprovalService;
+
+service ImmigrationSearchApprovalService{
+    rpc GetImmigrationSearchInitialData (google.protobuf.Empty) returns (CommonTypes.entDDLData);
+    rpc CreateImmigrationSearch (google.protobuf.Empty) returns (ImmigrationSearch.entImmigrationStatusApplicationSearch);
+    rpc SearchImmigrationSearchApplication (ImmigrationSearch.entImmigrationStatusApplicationSearch) returns (ImmigrationSearch.entImmigrationStatusApplicationSearchResult);
+
+    rpc CreateNewPermitApplication (CommonProtos.entCreateApplicationBasedonQuestionaries) returns (PermitApplication.entPermitApplication);
+    rpc SavePermitApplicationBasedOnStepNumber (PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+    rpc OpenPermitApplication (CommonTypes.entLongData) returns (PermitApplication.entPermitApplication);
+    rpc PrintImmigrationSearchApplication(CommonTypes.entLongData) returns (CommonTypes.entByteData);
+    rpc PrintImmigrationSearchApprovalLetter(CommonTypes.entLongData) returns(CommonTypes.entByteData);
+    rpc PrintImmigrationSearchRejectionLetter(CommonTypes.entLongData) returns(CommonTypes.entByteData);
+
+
+
+    rpc OpenImmigrationSearchApplicationDocumentsDetail (CommonTypes.entLongData) returns (ImmigrationSearch.entImmigrationSearchApplicationDocumentDetail);
+    rpc SaveImmigrationSearchApplicationDocumentsDetail (ImmigrationSearch.entImmigrationSearchApplicationDocumentDetail) returns (ImmigrationSearch.entImmigrationSearchApplicationDocumentDetaillist);
+    rpc LoadImmigrationSearchApplicantDocuments(PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+    rpc DownloadImmigrationSearchApplicationSearch(ImmigrationSearch.entImmigrationStatusApplicationSearch) returns (CommonTypes.entByteData);
+    rpc SaveImmigrationSearchApplicationPrimaryApplicantDetail(ImmigrationSearch.entImmigrationSearchApplicationPrimaryApplicantDetail) returns (ImmigrationSearch.entImmigrationSearchApplicationPrimaryApplicantDetail);
+
+
+    rpc LoadImmigrationSearchApplicationRecommendationDetails(PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+    rpc SaveImmigrationSearchApplicationRecommendation(PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+    rpc LoadImmigrationSearchNextActionAndOfficerByRecommendationValue (CommonTypes.entStringData) returns (CommonTypes.entPassingParam);
+    rpc CreateImmigrationSearchPermitApplicationRecommendationOnhold (google.protobuf.Empty) returns (PermitApplication.entPermitApplicationRecommendationOnhold);
+    rpc CheckWhetherLoggedinUserisHigherOfficerforImmigrationSearch (CommonTypes.entLongData) returns (PermitApplication.entPermitApplicationAssignedOfficerHistory); 
+    rpc SaveImmigrationSearchApplicationHigherOfficerManualAssign (PermitApplication.entPermitApplicationAssignedOfficerHistory) returns (PermitApplication.entPermitApplication);
+    rpc SaveImmigrationSearchApplicationAssignedOfficerSelfAssign (PermitApplication.entPermitApplicationAssignedOfficerHistory) returns (PermitApplication.entPermitApplication);
+
+
+   rpc SaveImmigrationSearchRecommendationCustomerResponseDocumentDetail(PermitApplication.entPermitApplicationRecommendationCustomerResponseDocumentDetail) returns (PermitApplication.entPermitApplicationRecommendationCustomerResponseDocumentDetailList);
+   rpc OpenImmigrationSearchRecommendationCustomerResponseDocumentDetail(CommonTypes.entLongData) returns (PermitApplication.entPermitApplicationRecommendationCustomerResponseDocumentDetail);
+}

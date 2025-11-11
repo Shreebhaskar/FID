@@ -1,0 +1,43 @@
+syntax = "proto3";
+option csharp_namespace = "IBMSPermitEntity";
+import "CommonTypes.proto";
+import "IBMSIntegration.proto";
+
+package IBMSPermit;
+
+
+message Test
+{
+	string request = 1;
+	string response = 2;
+}
+
+
+
+
+
+message entCreatePermitApplication
+{
+	IBMSIntegration.entCreatePermitApplicationRequest  ientCreatePermitInput =1;
+	int64 permit_application_id = 2;
+	int64 permit_id = 3;
+}
+message entCreateOrUpdatePermit
+{
+	IBMSIntegration.entCreateOrUpdatePermitResponse  ientUpdatePermit =1;
+	int64 permit_application_id = 2;
+	int64 permit_id = 3;
+}
+
+message entIBMSPermitDataList
+{
+	repeated entCreatePermitApplication ilstentPermitApplicationData =1;
+	repeated entCreateOrUpdatePermit ilstentPermitData = 2;
+}
+message entIBMSPermitResponseData
+{
+	int32 pId = 1;
+	string IBMSPermitRefNo =2;
+	string data = 3;
+	string ref_type =4;
+}

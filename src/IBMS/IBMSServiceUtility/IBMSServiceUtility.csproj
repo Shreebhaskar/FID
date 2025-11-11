@@ -1,0 +1,46 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\IBMSIntegrationEntityService\IBMSIntegrationEntityService.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="Galaxy.APIUtility">
+      <HintPath>..\..\..\..\..\Platform\Galaxy.APIUtility.dll</HintPath>
+    </Reference>
+    <Reference Include="Galaxy.BaseModules">
+      <HintPath>..\..\..\..\..\Platform\Galaxy.BaseModules.dll</HintPath>
+    </Reference>
+    <Reference Include="Galaxy.BaseObjectLogics">
+      <HintPath>..\..\..\..\..\Platform\Galaxy.BaseObjectLogics.dll</HintPath>
+    </Reference>
+    <Reference Include="Galaxy.BaseObjects">
+      <HintPath>..\..\..\..\..\Platform\Galaxy.BaseObjects.dll</HintPath>
+    </Reference>
+    <Reference Include="Galaxy.BaseServices">
+      <HintPath>..\..\..\..\..\Platform\Galaxy.BaseServices.dll</HintPath>
+    </Reference>
+    <Reference Include="Galaxy.Common">
+      <HintPath>..\..\..\..\..\Platform\Galaxy.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="Galaxy.DBUtility">
+      <HintPath>..\..\..\..\..\Platform\Galaxy.DBUtility.dll</HintPath>
+    </Reference>
+    <Reference Include="Galaxy.SecurityServices">
+      <HintPath>..\..\..\..\..\Platform\Galaxy.SecurityServices.dll</HintPath>
+    </Reference>
+    <Reference Include="Galaxy.UserSession">
+      <HintPath>..\..\..\..\..\Platform\Galaxy.UserSession.dll</HintPath>
+    </Reference>
+    <Reference Include="Galaxy.Utility">
+      <HintPath>..\..\..\..\..\Platform\Galaxy.Utility.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+</Project>

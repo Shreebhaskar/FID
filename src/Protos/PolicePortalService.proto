@@ -1,0 +1,33 @@
+syntax = "proto3";
+option csharp_namespace = "PolicePortal.Entity";
+import "google/protobuf/Empty.proto";
+import "CommonTypes.proto";
+import "Admin.proto";
+import "PolicePortal.proto";
+
+package PolicePortalService;
+
+service PolicePortalService{    
+
+  //JWT Token
+  rpc GetJwt(Admin.entCredential) returns(CommonTypes.entStringData);
+
+  //Search Police Portal
+  rpc GetPolicePortalInitialData(google.protobuf.Empty) returns(CommonTypes.entDDLData);
+  rpc CreateNewPolicePortalSearch(google.protobuf.Empty) returns(PolicePortal.entPolicePortalSearch);
+  rpc SearchPolicePortal(PolicePortal.entPolicePortalSearch) returns(PolicePortal.entPolicePortalSearchResult);
+  rpc DownloadPolicePortalSearchResultData(PolicePortal.entPolicePortalSearch) returns(CommonTypes.entByteData);
+
+  //Upload Police Report
+  rpc CreatePoliceReport(google.protobuf.Empty) returns(PolicePortal.entPolicePortalUploadDocument);  
+  rpc UploadPoliceReport(PolicePortal.entPolicePortalUploadDocument) returns(PolicePortal.entPolicePortalUploadDocument);
+  rpc OpenPoliceReport(CommonTypes.entLongData) returns(PolicePortal.entPolicePortalUploadDocument);
+  rpc ViewPoliceReport (CommonTypes.entLongData) returns (CommonTypes.entByteData);
+  rpc DeletePoliceReport(CommonTypes.entLongData) returns(PolicePortal.entPolicePortalUploadDocument);
+   rpc AuthenticatePolicePortalUserwithCaptcha(Admin.entCredential) returns(Admin.entUser);
+
+
+
+
+}
+  

@@ -1,0 +1,814 @@
+syntax = "proto3";
+option csharp_namespace = "ApplicationEntity";
+import "CommonTypes.proto";
+import "Master.proto";
+package CitizenshipApplication;
+
+
+
+message entCitizenshipApplicationSearch
+{
+     string permit_application_no = 1 ;
+    string applied_by_value = 2 ;
+    string applied_by_ref_no = 3 ;
+    int64 applied_for_employer_id = 4 ;
+    string application_type_value = 5 ;
+    string permit_type_value = 6 ;
+    string permit_category_value = 7 ;
+    string payment_date_from = 8;
+    string payment_date_to = 9;
+    string payment_receipt_no = 10;
+    string payment_amount_from = 11;
+    string payment_amount_to = 12;
+    string payment_status_value = 13;
+    string status_value = 14;
+    int32 completed_tat_in_days_from = 15;
+    int32 completed_tat_in_days_to = 16;
+    string applicant_name = 17;
+    string isortcolumn = 18;
+    bool isortorder = 19;
+    int64 TotalCount = 20;
+    int32 PageSize = 21;
+    int32 PageNumber = 22;
+    string start_date_from = 23;
+    string start_date_to = 24;
+    string end_date_from = 25;
+    string end_date_to = 26;
+    string permit_number = 27;
+    string passport_number = 28;
+    string application_category_value =29;
+    string approved_date_from=30;
+    string approved_date_to=31;
+    string registration_ref_no =32;
+    int64 applied_by_source_id=33;
+    string assigned_date_from = 34;
+    string payment_status=35;
+    string entry_type_value =36;
+    string assigned_date_to =37;
+    string assigned_to=38;
+    string permit_status_value =40;
+    string recommended_for_value=41;
+    string ibms_permit_ref_no=42;
+}
+
+message entCitizenshipApplicationSearchResult { 
+        repeated entCitizenshipApplicationSearchResultset plstentCitizenshipApplicationSearchResultset=1;
+        int64 TotalCount =2;
+        int32 PageSize =3;
+        int32 PageNumber =4;    
+}
+
+message entCitizenshipApplicationSearchResultset{
+   int64 permit_application_id = 1 ;
+    string permit_application_no = 2 ;
+    string applicant_name = 3 ;
+    string application_type_description = 4 ;
+    string permit_type_description = 5 ;
+    string permit_category_description = 6 ;
+    string status_description = 7 ;
+    string payment_status_description = 8 ;
+    string payment_date = 9;
+    string payment_receipt_no = 10;
+    string payment_amount = 11;
+    int32 completed_tat_in_days = 12;
+    int32 total_tat_in_days = 13;
+    string application_type = 14;
+    string tat = 15;
+    string applied_date = 16;
+    string passport_number = 17;
+    string permit_number = 18;
+    string end_date = 19;
+    string start_date = 20;
+    string application_category_description = 21;
+    int64 payment_receipt_id=22;
+    string payment_receipt_date=23;
+    int64 offline_payment_transaction_id=24;
+    string total_tat=25;
+    string completed_tat=26;
+    string assigned_to_full_name = 27;
+    int64 work_flow_id = 28 ;   
+    string status_value=30;
+    string is_payment_btn_show = 31;
+    string permit_category_value =32;  
+    string assigned_to = 33;
+    string entry_type_description =34;
+    string entry_type_value =35;
+    string assigned_date=36;
+    string permit_status_value =37;
+    string permit_status_description =38; 
+    string ibms_permit_ref_no=39;
+    string citizenship_age_type_value=40;
+    string citizenship_age_type_description=41;
+} 
+
+
+
+message entCitizenshipApplicationFees { 
+        int64 citizenship_application_fees_id = 1 ;
+        int64 citizenship_application_id = 2 ;
+        int64 permit_master_fees_detail_id = 3 ;
+        string fee_amount = 4 ;
+        string tax_percentage = 5 ;
+        string tax_amount = 6 ;
+        string total_fee = 7 ;
+        string Fee_Type=8;
+        string Mandatory=9;
+        CommonTypes.entIEMessage Msg=95;
+        string idoObjState=96;
+        int64 update_seq=97;
+}
+message entCitizenshipApplication { 
+        int64 citizenship_application_id = 1 ;
+        int64 permit_application_id = 2 ;
+        string currently_outside_of_fiji = 3 ;
+        string indented_arraival_date = 4 ;
+        string is_including_dependent = 5 ;
+        string applying_period = 6 ;
+        string industry_type_questioner = 7 ;
+        string skill_set_type_value = 8 ;
+        string old_value = 9 ;
+        int32 citizenship_age_type_id = 10 ;
+        string citizenship_age_type_value=15;
+        entCitizenshipApplicationPrimaryApplicantDetail pentCitizenshipApplicationPrimaryApplicantDetail=11;
+        repeated entCitizenshipApplicationDocuments plstentCitizenshipApplicationDocuments =12;
+        entCitizenshipApplicationDocuments pentCitizenshipApplicationRequiredInfoDocuments=13;
+        entCitizenshipApplicationDocuments pentCitizenshipApplicationDocuments=14;
+        string citizenship_age_type_description=16;
+         int32 permit_subtype_id = 17 ;
+        string permit_subtype_value=18;
+        string permit_subtype_description =19;
+        repeated entCitizenshipApplicationFees plstentCitizenshipApplicationFees=20;
+        string comments=21;
+        string is_additional_info_include =22;
+         CommonTypes.entIEMessage Msg=95;
+        string idoObjState=96;
+        int64 update_seq=97;
+}
+
+message entCitizenshipApplicationDocumentsList{
+    repeated entCitizenshipApplicationDocuments plstentCitizenshipApplicationDocuments=1;
+}
+
+message entCitizenshipApplicationDocuments { 
+        int64 citizenship_application_document_id = 1 ;
+        int64 citizenship_application_id = 2 ;
+        int32 document_for_id = 3 ;
+        string document_for_value = 4 ;
+        int64 document_for_source_id = 5 ;
+        int32 document_type_id = 6 ;
+        string document_type_value = 7 ;
+        string is_mandatory = 8 ;
+        int64 permit_master_document_id = 9 ;
+        repeated entCitizenshipApplicationDocumentDetail plstentCitizenshipApplicationDocumentDetail=10;
+        CommonTypes.entDDLClass ientDDLClass =11;
+        string document_for_description=12;
+        string document_type_description =13;
+        CommonTypes.entIEMessage Msg=95;
+        string idoObjState=96;
+        int64 update_seq=97;
+        string is_uploaded_from_pcc = 18;
+        int64 police_portal_document_id = 19;
+}
+
+message entCitizenshipApplicationDocumentDetailList{
+    repeated entCitizenshipApplicationDocumentDetail plstentCitizenshipApplicationDocumentDetail=1; 
+}
+
+message entCitizenshipApplicationDocumentDetail { 
+        int64 citizenship_application_document_detail_id = 1 ;
+        int64 citizenship_application_document_id = 2 ;
+        int64 document_file_id = 3 ;
+        string dms_ref_no = 4 ;
+        string document_ref_no = 5 ;
+        string expiry_date = 6 ;
+        string document_date = 7 ;
+        string issued_date = 8 ;
+        int32 document_status_id = 9 ;
+        string document_status_value = 10 ;
+        string comments = 11 ;
+        repeated entCitizenshipApplicationDocumentDetailRejectionReason pstentCitizenshipApplicationDocumentDetailRejectionReason=12;
+        Master.entDocumentFile pentDocumentFile =13;
+        string document_status_description=14;
+        string changed_by_full_name=15;
+        string str_expiry_comment=16;
+        string changed_by=17;
+         CommonTypes.entIEMessage Msg=95;
+        string idoObjState=96;
+        int64 update_seq=97;
+}
+message entCitizenshipApplicationDocumentDetailRejectionReason { 
+        int64 citizenship_application_document_detail_rejection_reason_id = 1 ;
+        int64 citizenship_application_document_detail_id = 2 ;
+        int32 reason_id = 3 ;
+        string reason_value = 4 ;
+        string is_checked = 5 ;
+        string reason_description=6;
+        string other_reason =7;
+         CommonTypes.entIEMessage Msg=95;
+        string idoObjState=96;
+        int64 update_seq=97;
+}
+message entCitizenshipApplicationPrimaryApplicantDetail { 
+        int64 citizenship_application_primary_applicant_detail_id = 1 ;
+        int64 citizenship_application_id = 2 ;
+        int32 preferred_title_id = 3 ;
+        string preferred_title_value = 4 ;
+        string other_preferred_title = 5 ;
+        string other_title = 6 ;
+        string surname = 7 ;
+        string given_names = 8 ;
+        string email_id = 9 ;
+        string mobile_no = 10 ;
+        string is_any_other_name = 11 ;
+        string other_given_names = 12 ;
+        string other_surname = 13 ;
+        int32 gender_id = 14 ;
+        string gender_value = 15 ;
+        string date_of_birth = 16 ;
+        int32 nationality_id = 17 ;
+        string nationality_value = 18 ;
+        string other_nationality = 19 ;
+        string passport_number = 20 ;
+        int32 country_of_passport_id = 21 ;
+        string country_of_passport_value = 22 ;
+        string other_country = 23 ;
+        string date_of_issue = 24 ;
+        string date_of_expiry = 25 ;
+        string place_of_issue = 26 ;
+        string is_any_other_passport = 27 ;
+        string is_any_previous_passports = 28 ;
+        int64 current_residential_address_id = 29 ;
+        int64 current_postal_address_id = 30 ;
+        int32 marital_status_id = 31 ;
+        string marital_status_value = 32 ;
+        string existing_date_of_entry = 33 ;
+        string existing_port_of_entry = 34 ;
+        int32 type_of_existing_permit_id = 35 ;
+        string type_of_existing_permit_value = 36 ;
+        string existing_permit_expiry_date = 37 ;
+        string is_previous_visit_to_fiji = 38 ;
+        string is_any_criminal_offence = 39 ;
+        int64 intended_fiji_residential_address_id = 40 ;
+        int64 intended_fiji_postal_address_id = 41 ;
+        string is_family_member_included_in_application = 42 ;
+        string is_other_current_passport_details_included = 43 ;
+        string is_other_previous_passport_details_included = 44 ;
+        string is_any_contant_person_in_fiji = 45 ;
+        string is_committed_in_any_criminal_offence = 46 ;
+        string is_someone_helped_to_complete_application = 47 ;
+        string old_value = 48 ;
+        string is_same_as_residential_address = 55 ;
+        string is_same_as_intended_address = 56 ;
+        int32 country_of_citizenship_id = 57 ;
+        string country_of_citizenship_value = 58 ;
+        string occupation = 59 ;
+        string is_your_parents_holding_fiji_citizenship = 60 ;
+        string are_you_staying_in_fiji_with_parents = 61 ;
+        string is_anyone_assist_you_to_complete_this_application = 62 ;
+        string is_parent_holds_fiji_citizen_during_child_birth = 63 ;
+        string is_parent_holds_other_country_citizen_during_child_birth = 64 ;
+        string is_foreign_applicant_is_adopted_by_fiji_ctizen = 65 ;
+        string is_foreign_applicant_is_legally_adopted_by_fiji_ctizen = 66 ;
+        string are_you_in_fiji_now = 68 ;
+         Master.entAddress ientResidentialAddress =69;
+        Master.entAddress ientPostalAddress =70;
+         Master.entAddress ientIntendedResidentialAddress =71;
+        Master.entAddress ientIntendedPostalAddress =72;
+        entCitizenshipApplicationPrimaryApplicantOtherCurrentPassport pentCitizenshipApplicationPrimaryApplicantOtherCurrentPassport=73;
+        entCitizenshipApplicationPrimaryApplicantOtherPreviousPassport pentCitizenshipApplicationPrimaryApplicantOtherPreviousPassport=74;
+        entCitizenshipApplicationPrimaryApplicantParentsHoldingFijiCitizenshipDetails pentCitizenshipApplicationPrimaryApplicantParentsHoldingFijiCitizenshipDetails=75;
+        entCitizenshipApplicationPrimaryApplicantParentsBecomingFijiCitizenDetails pentCitizenshipApplicationPrimaryApplicantParentsBecomingFijiCitizenDetails=76;
+        repeated entCitizenshipApplicationPrimaryApplicantGuardianDetailsInFiji plstentCitizenshipApplicationPrimaryApplicantGuardianDetailsInFiji=77;
+        repeated entCitizenshipApplicationDeclaration plstentCitizenshipApplicationDeclaration=78;
+        repeated entCitizenshipApplicationCharactorDeclaration pstentCitizenshipApplicationCharactorDeclaration=79;
+        entCitizenshipApplicationCharactorDeclarationComments pentCitizenshipApplicationCharactorDeclarationComments=80;
+        entCitizenshipApplicationAssistingPersonDetail pentCitizenshipApplicationAssistingPersonDetail=81;
+        entCitizenshipApplicationAuthorizedRecipientsInformation pentCitizenshipApplicationAuthorizedRecipientsInformation=82;
+        entCitizenshipApplicationPrimaryApplicantLegalAdoptedDetail pentCitizenshipApplicationPrimaryApplicantLegalAdoptedDetail=83;
+        entCitizenshipApplicationPrimaryApplicantPreviousCitizenshipDetails pentCitizenshipApplicationPrimaryApplicantPreviousCitizenshipDetails=84;
+        repeated entCitizenshipApplicationPrimaryApplicantCriminalOffenceDetails plstentCitizenshipApplicationPrimaryApplicantCriminalOffenceDetails=85;
+        entCitizenshipApplicationPrimaryApplicantReferenceDetails pentCitizenshipApplicationPrimaryApplicantReferenceDetails=86;
+        entCitizenshipApplicationPrimaryApplicantMarriageAndEntryIntoFijiDetails pentCitizenshipApplicationPrimaryApplicantMarriageAndEntryIntoFijiDetails=87;
+        entCitizenshipApplicationPrimaryApplicantDetailsOfCitizenshipByNaturalization pentCitizenshipApplicationPrimaryApplicantDetailsOfCitizenshipByNaturalization=88;
+        repeated entCitizenshipApplicationPrimaryApplicantLanguageDetails plstentCitizenshipApplicationPrimaryApplicantLanguageDetails=89;
+        repeated entCitizenshipApplicationPrimaryApplicantPermitDetailsOfFiveYears plstentCitizenshipApplicationPrimaryApplicantPermitDetailsOfFiveYears=90;
+         CommonTypes.entIEMessage Msg=91;
+        string idoObjState=92;
+        int64 update_seq=93;
+        entCitizenshipApplicationFees pentCitizenshipApplicationFees=94;
+        string preferred_title_description =95;
+        string gender_description=96;
+        string nationality_description=97;
+        string country_of_passport_description=98;
+        string country_of_citizenship_description=99;
+        string marital_status_description =100;
+        string type_of_existing_permit_description=101;
+        string last_edited_by_full_name =102;
+        entCitizenshipApplicationPrimaryApplicantRenunciationDetails pentCitizenshipApplicationPrimaryApplicantRenunciationDetails=103;
+        entCitizenshipApplicantLoosePossessionOfCertificateDetails pentCitizenshipApplicantLoosePossessionOfCertificateDetails=104;
+        repeated entCitizenshipApplicationDocuments plstentCitizenshipApplicationDocuments =105;
+        string are_u_hoild_valid_permit=106;
+        int32 country_of_birth_id =107;
+        string country_of_birth_value =108;
+        string place_of_birth =109;
+        string country_of_birth_description =110;
+        string telephone_no=111;
+        entCitizenshipApplicationPrimaryApplicantGuardianDetailsInFiji pentCitizenshipApplicationPrimaryApplicantGuardianDetailsInFiji=112;
+        entCitizenshipApplicationPrimaryCitizenshipCollectionDetails pentCitizenshipApplicationPrimaryCitizenshipCollectionDetails=113;
+        string have_previous_entry_fiji =114;
+        entCitizenshipApplicationPrimaryApplicantCitizenshipbyRegistration pentCitizenshipApplicationPrimaryApplicantCitizenshipbyRegistration=115;
+        int32 name_of_country_id =116;
+        string name_of_country_value=117;
+        string name_of_country_description =118;
+
+}
+message entCitizenshipApplicationPrimaryApplicantOtherCurrentPassport { 
+        int64 citizenship_application_primary_applicant_other_current_passport_id = 1 ;
+        int64 citizenship_application_primary_applicant_detail_id = 2 ;
+        string passport_number = 3 ;
+        int32 country_of_passport_id = 4 ;
+        string country_of_passport_value = 5 ;
+        string other_country = 6 ;
+        string date_of_issue = 7 ;
+        string date_of_expiry = 8 ;
+        string place_of_issue = 9 ;
+        string old_value = 10 ;
+        int64 citizenship_application_id = 11 ;
+        string country_of_passport_description=12;
+         CommonTypes.entIEMessage Msg=95;
+        string idoObjState=96;
+        int64 update_seq=97;
+}
+message entCitizenshipApplicationPrimaryApplicantOtherPreviousPassport { 
+        int64 citizenship_application_primary_applicant_other_previous_passport_id = 1 ;
+        int64 citizenship_application_primary_applicant_detail_id = 2 ;
+        string passport_number = 3 ;
+        int32 country_of_passport_id = 4 ;
+        string country_of_passport_value = 5 ;
+        string other_country = 6 ;
+        string date_of_issue = 7 ;
+        string date_of_expiry = 8 ;
+        string place_of_issue = 9 ;
+        string old_value = 10 ;
+        int64 citizenship_application_id = 11 ;
+        string country_of_passport_description=12;
+         CommonTypes.entIEMessage Msg=95;
+        string idoObjState=96;
+        int64 update_seq=97;
+}
+message entCitizenshipApplicationPrimaryApplicantParentsHoldingFijiCitizenshipDetails { 
+        int64 citizenship_application_primary_applicant_parents_holding_fiji_citizenship_details_id = 1 ;
+        int64 citizenship_application_primary_applicant_detail_id = 2 ;
+        int32 relationship_of_fiji_citizenship_id = 3 ;
+        string relationship_of_fiji_citizenship_value = 4 ;
+        int32 relationship_of_fiji_citizenship_proof_type_id = 5 ;
+        string relationship_of_fiji_citizenship_proof_type_value = 6 ;
+        string relationship_of_fiji_citizenship_proof_no = 7 ;
+        int32 preferred_title_id = 8 ;
+        string preferred_title_value = 9 ;
+        string other_preferred_title = 10 ;
+        string other_title = 11 ;
+        string surname = 12 ;
+        string given_names = 13 ;
+        string email_id = 14 ;
+        string mobile_no = 15 ;
+        string is_any_other_name = 16 ;
+        string other_given_names = 17 ;
+        string other_surname = 18 ;
+        int32 gender_id = 19 ;
+        string gender_value = 20 ;
+        string date_of_birth = 21 ;
+        int32 nationality_id = 22 ;
+        string nationality_value = 23 ;
+        string other_nationality = 24 ;
+        string passport_number = 25 ;
+        int32 country_of_passport_id = 26 ;
+        string country_of_passport_value = 27 ;
+        string other_country = 28 ;
+        string date_of_issue = 29 ;
+        string date_of_expiry = 30 ;
+        string place_of_issue = 31 ;
+        string is_any_other_passport = 32 ;
+        string is_any_previous_passports = 33 ;
+        int64 current_residential_address_id = 34 ;
+        int64 current_postal_address_id = 35 ;
+        int32 marital_status_id = 36 ;
+        string marital_status_value = 37 ;
+        string existing_date_of_entry = 38 ;
+        string existing_port_of_entry = 39 ;
+        int32 type_of_existing_permit_id = 40 ;
+        string type_of_existing_permit_value = 41 ;
+        string existing_permit_expiry_date = 42 ;
+        int32 country_of_birth_id = 43 ;
+        string country_of_birth_value = 44 ;
+        string is_parent_citizen_of_other_country_apart_from_fiji = 45 ;
+        int32 other_country_of_citizenship_id = 46 ;
+        string other_country_of_citizenship_value = 47 ;
+        int32 country_of_citizenship_id = 48 ;
+        string country_of_citizenship_value = 49 ;
+         Master.entAddress ientResidentialAddress =50;
+        Master.entAddress ientPostalAddress =51;
+        string preferred_title_description =52;
+        string gender_description=53;
+        string nationality_description=54;
+        string country_of_passport_description=55;
+        string country_of_citizenship_description=56;
+        string marital_status_description =57;
+        string type_of_existing_permit_description=58;
+        string last_edited_by_full_name =59;
+        string relationship_of_fiji_citizenship_description =60;
+        string relationship_of_fiji_citizenship_proof_type_description =61;
+        string have_entered_fiji_previous=62;
+        string date_of_entry=63;
+        int32 type_of_entered_into_fiji_permit_id=64;
+        string type_of_entered_into_fiji_permit_value=65;
+        string date_of_permit_issued=66;
+        string type_of_entered_into_fiji_permit_description =67;
+        string place_of_birth =68;
+        string birth_regisration_number=69;
+        string citizen_certificate_number =70;
+        string other_country_of_citizenship_description =71;
+        string country_of_birth_description =72;
+         CommonTypes.entIEMessage Msg=95;
+        string idoObjState=96;
+        int64 update_seq=97;
+}
+message entCitizenshipApplicationPrimaryApplicantParentsBecomingFijiCitizenDetails { 
+        int64 citizenship_application_primary_applicant_parents_becoming_fiji_citizen_detail_id = 1 ;
+        int64 citizenship_application_primary_applicant_detail_id = 2 ;
+        string citizen_no = 3 ;
+        string date_of_citizen = 4 ;
+         CommonTypes.entIEMessage Msg=95;
+        string idoObjState=96;
+        int64 update_seq=97;
+}
+message entCitizenshipApplicationPrimaryApplicantGuardianDetailsInFijilist{
+     repeated entCitizenshipApplicationPrimaryApplicantGuardianDetailsInFiji plstentCitizenshipApplicationPrimaryApplicantGuardianDetailsInFiji=1;
+     CommonTypes.entIEMessage Msg=2;
+}
+
+
+message entCitizenshipApplicationPrimaryApplicantGuardianDetailsInFiji { 
+        int64 citizenship_application_primary_applicant_guardian_details_in_fiji_id = 1 ;
+        int64 citizenship_application_primary_applicant_detail_id = 2 ;
+        string full_name = 3 ;
+        string date_of_birth = 4 ;
+        string contact_no = 5 ;
+        int64 residential_address_id = 6 ;
+        string email_id = 7 ;
+        string relationship_to_guardian = 8 ;
+        Master.entAddress ientResidentialAddress =9;
+        repeated entCitizenshipApplicationDocuments plstentCitizenshipGuardianDocuments=10;  
+         CommonTypes.entIEMessage Msg=95;
+        string idoObjState=96;
+        int64 update_seq=97;
+}
+
+
+message entCitizenshipApplicationDeclarationList{
+    repeated entCitizenshipApplicationDeclaration lstentCitizenshipApplicationDeclaration=1;
+}
+
+
+message entCitizenshipApplicationDeclaration { 
+        int64 citizenship_application_declaration_id = 1 ;
+        int64 citizenship_application_primary_applicant_detail_id = 2 ;
+        int64 permit_master_application_declaration_id = 3 ;
+        string declaration = 4 ;
+        string is_mandatory = 5 ;
+        string is_checked = 6 ;
+        string declaration_for_value = 13 ;
+        int64 reference_id = 14 ;
+        int32 declaration_for_id = 15 ;
+        string is_application_declaration = 16 ;
+        string is_document_required = 17 ;
+         CommonTypes.entIEMessage Msg=95;
+        string idoObjState=96;
+        int64 update_seq=97;
+}
+
+message entCitizenshipApplicationCharactorDeclarationlist{
+    repeated entCitizenshipApplicationCharactorDeclaration lstentCitizenshipApplicationCharactorDeclaration=1;
+}
+
+message entCitizenshipApplicationCharactorDeclaration { 
+        int64 citizenship_application_charactor_declaration_id = 1 ;
+        int64 declaration_source_id = 2 ;
+        int64 permit_master_character_declaration_id = 3 ;
+        string declaration = 4 ;
+        string is_mandatory = 5 ;
+        string is_checked = 6 ;
+        int32 declaration_for_id = 7 ;
+        string declaration_for_value = 8 ;
+        int32 declaration_type_id = 9 ;
+        string declaration_type_value = 10 ;
+        string declaration_for_description=11;
+        string declaration_type_description =12;
+        int64 reference_id = 17 ;
+         CommonTypes.entIEMessage Msg=95;
+        string idoObjState=96;
+        int64 update_seq=97;
+}
+message entCitizenshipApplicationCharactorDeclarationComments { 
+        int64 citizenship_application_charactor_declaration_comments_id = 1 ;
+        int64 citizenship_application_primary_applicant_detail_id = 2 ;
+        string comments = 3 ;
+        int64 reference_id = 10 ;
+        int64 declaration_source_id = 11 ;
+         CommonTypes.entIEMessage Msg=95;
+        string idoObjState=96;
+        int64 update_seq=97;
+}
+message entCitizenshipApplicationAssistingPersonDetail { 
+        int64 citizenship_application_assisting_person_detail_id = 1 ;
+        int64 citizenship_application_primary_applicant_detail_id = 2 ;
+        int32 type_of_assisting_id = 3 ;
+        string type_of_assisting_value = 4 ;
+        string registered_bussiness_name = 5 ;
+        string full_name = 6 ;
+        string email_id = 7 ;
+        string contact_number = 8 ;
+        int64 bussiness_address_id = 9 ;
+        Master.entAddress ientbussinessAddress =10;
+        string type_of_assisting_description=11;
+        repeated entCitizenshipApplicationDocuments plstbusentCitizenshipAssistingPersonDocuments=12;   
+         CommonTypes.entIEMessage Msg=95;
+        string idoObjState=96;
+        int64 update_seq=97;
+}
+message entCitizenshipApplicationAuthorizedRecipientsInformation { 
+        int64 citizenship_application_authorized_recipients_information_id = 1 ;
+        int64 citizenship_application_primary_applicant_detail_id = 2 ;
+        string is_application_authorzed_by_myself = 3 ;
+        string surname = 4 ;
+        string given_names = 5 ;
+        string organisation_name = 6 ;
+        int64 business_or_residential_address_id = 7 ;
+        int64 address_of_correspondence_id = 8 ;
+        string email_id = 9 ;
+        string contact_number = 10 ;
+        string consent_from_authorized_person = 11 ;
+        Master.entAddress ientbussinessAddress =12;
+        Master.entAddress ientBusinessorResidentialAddress =13;
+        string is_same_as_business_residential_address_fiji =14;
+        string telephone_no =15;
+         CommonTypes.entIEMessage Msg=95;
+        string idoObjState=96;
+        int64 update_seq=97;
+}
+message entCitizenshipApplicationPrimaryApplicantLegalAdoptedDetail { 
+        int64 citizenship_application_primary_applicant_legal_adopted_detail_id = 1 ;
+        int64 citizenship_application_primary_applicant_detail_id = 2 ;
+        string date_of_legal_adoption = 3 ;
+        string court_order_no = 4 ;
+        string name_of_court = 5 ;
+        string name_of_person_is_favous = 6 ;
+         CommonTypes.entIEMessage Msg=95;
+        string idoObjState=96;
+        int64 update_seq=97;
+}
+message entCitizenshipApplicationPrimaryApplicantPreviousCitizenshipDetails { 
+        int64 citizenship_primary_applicant_legal_adopted_detail = 1 ;
+        int64 citizenship_application_primary_applicant_detail_id = 2 ;
+        int32 name_of_current_country_of_citizeship_id = 3 ;
+        string name_of_current_country_of_citizeship_value = 4 ;
+        string date_of_citizenship_status_obtained = 5 ;
+        int32 former_citizenship_type_id = 6 ;
+        string former_citizenship_type_value = 7 ;
+        string date_of_citizenship_obtained = 8 ;
+        int32 proof_of_former_citizenship_id = 9 ;
+        string proof_of_former_citizenship_value = 10 ;
+        string is_any_criminal_offence = 11 ;
+        string name_of_current_country_of_citizeship_description=12;
+        string former_citizenship_type_description=13;
+        string proof_of_former_citizenship_description =14;
+         CommonTypes.entIEMessage Msg=95;
+        string idoObjState=96;
+        int64 update_seq=97;
+}
+
+message entCitizenshipApplicationPrimaryApplicantCriminalOffenceDetailslist{
+    repeated entCitizenshipApplicationPrimaryApplicantCriminalOffenceDetails plstentCitizenshipApplicationPrimaryApplicantCriminalOffenceDetails=1;
+    CommonTypes.entIEMessage Msg=2;
+}
+
+message entCitizenshipApplicationPrimaryApplicantCriminalOffenceDetails { 
+        int64 citizenship_application_primary_applicant_criminal_offence_details_id = 1 ;
+        int64 citizenship_application_primary_applicant_detail_id = 2 ;
+        string date = 3 ;
+        string offence = 4 ;
+        string sentence = 5 ;
+         CommonTypes.entIEMessage Msg=95;
+        string idoObjState=96;
+        int64 update_seq=97;
+}
+message entCitizenshipApplicationPrimaryApplicantReferenceDetails { 
+        int64 citizenship_application_primary_applicant_reference_details_id = 1 ;
+        int64 citizenship_application_primary_applicant_detail_id = 2 ;
+        int32 preferred_title_id = 3 ;
+        string preferred_title_value = 4 ;
+        string other_preferred_title = 5 ;
+        string other_title = 6 ;
+        string surname = 7 ;
+        string given_name = 8 ;
+        string contact_no = 9 ;
+        string email_id = 10 ;
+        string no_of_years = 11 ;
+        string preferred_title_description =12;
+        string are_you_a_commonwealth_citizen = 14 ;
+        repeated entCitizenshipApplicationDocuments plstentCitizenshipReferenceDetailsDocuments=20;   
+         CommonTypes.entIEMessage Msg=95;
+        string idoObjState=96;
+        int64 update_seq=97;
+}
+message entCitizenshipApplicationPrimaryApplicantMarriageAndEntryIntoFijiDetails { 
+        int64 citizenship_application_primary_applicant_marriage_and_entry_into_fiji_details_id = 1 ;
+        int64 citizenship_application_primary_applicant_detail_id = 2 ;
+        string date_of_entry_into_fiji = 3 ;
+        int32 type_of_permit_id = 4 ;
+        string type_of_permit_value = 5 ;
+        string date_of_marriage = 6 ;
+        string place_of_marriage = 7 ;
+        string type_of_permit_description=8;
+         CommonTypes.entIEMessage Msg=95;
+        string idoObjState=96;
+        int64 update_seq=97;
+}
+message entCitizenshipApplicationPrimaryApplicantDetailsOfCitizenshipByNaturalization { 
+        int64 citizenship_application_primary_applicant_details_of_citizenship_by_naturalization_id = 1 ;
+        int64 citizenship_application_primary_applicant_detail_id = 2 ;
+        string date_of_entry_into_fiji = 3 ;
+        int32 type_of_permit_id = 4 ;
+        string type_of_permit_value = 5 ;
+        string permit_issued_date = 6 ;
+        string empoyer_or_organization_name = 7 ;
+        string is_any_change_in_permit_or_employer = 8 ;
+        string changed_details = 9 ;
+        string are_you_intend_to_continue_to_live_in_fiji = 10 ;
+        string summary_of_responsibility_of_fijian = 11 ;
+        string type_of_permit_description=12;
+         CommonTypes.entIEMessage Msg=95;
+        string idoObjState=96;
+        int64 update_seq=97;
+}
+message entCitizenshipApplicationPrimaryApplicantLanguageDetailslist{
+    repeated entCitizenshipApplicationPrimaryApplicantLanguageDetails plstentCitizenshipApplicationPrimaryApplicantLanguageDetails=1;
+    CommonTypes.entIEMessage Msg=2;
+}
+
+message entCitizenshipApplicationPrimaryApplicantLanguageDetails { 
+        int64 citizenship_application_primary_applicant_language_details_id = 1 ;
+        int64 citizenship_application_primary_applicant_detail_id = 2 ;
+        string language_name = 3 ;
+        int32 language_type_id = 4 ;
+        string language_type_value = 5 ;
+        string language_type_description=6;
+         CommonTypes.entIEMessage Msg=95;
+        string idoObjState=96;
+        int64 update_seq=97;
+}
+
+message entCitizenshipApplicationPrimaryApplicantPermitDetailsOfFiveYearsList{
+    repeated entCitizenshipApplicationPrimaryApplicantPermitDetailsOfFiveYears plstentCitizenshipApplicationPrimaryApplicantPermitDetailsOfFiveYears=1;
+    CommonTypes.entIEMessage Msg=2;
+}
+
+message entCitizenshipApplicationPrimaryApplicantPermitDetailsOfFiveYears { 
+        int64 citizenship_application_primary_applicant_permit_details_of_five_years_id = 1 ;
+        int64 citizenship_application_primary_applicant_detail_id = 2 ;
+        string from_date = 3 ;
+        string to_date = 4 ;
+        int32 permit_type_id = 5 ;
+        string permit_type_value = 6 ;
+        string permit_no = 7 ;
+        int64 address_id = 8 ;
+        string permit_type_description=9;
+        Master.entAddress ientResidentialAddress =10;
+         CommonTypes.entIEMessage Msg=95;
+        string idoObjState=96;
+        int64 update_seq=97;
+}
+
+
+
+message entCitizenshipDocumentDelete{
+    int64 docment_detail_id = 1 ;
+    int64 Study_permit_application_id = 2 ;
+    int64 source_id = 3 ;
+    string source_value = 4 ;
+    string date_of_birth = 5 ;
+    int64 permit_application_id =6;
+}
+
+message entCitizenshipApplicationPrimaryApplicantRenunciationDetails { 
+        int64 citizenship_application_primary_applicant_renunciation_details_id = 1 ;
+        int64 citizenship_application_primary_applicant_detail_id = 2 ;
+        string reason_of_renunciation_of_fiji_citizenship_status = 3 ;
+        int32 new_country_of_citizenship_id = 4 ;
+        string new_country_of_citizenship_value = 5 ;
+        string details_of_new_country_passport_details = 6 ;
+        string passport_no = 7 ;
+        string issued_date = 8 ;
+        string expiry_date = 9 ;
+        string place_of_issue = 10 ;
+        string new_country_of_citizenship_description=11;
+        CommonTypes.entIEMessage Msg=95;
+        string idoObjState=96;
+        int64 update_seq=97;
+}
+message entCitizenshipApplicantLoosePossessionOfCertificateDetails { 
+        int64 citizenship_applicant_loose_possession_of_certificate_details_id = 1 ;
+        int64 citizenship_application_primary_applicant_detail_id = 2 ;
+        string citizenship_certificate_no = 3 ;
+        int32 type_of_certificate_loose_id = 4 ;
+        string type_of_certificate_loose_value = 5 ;
+        string other_type_of_certificate_loose = 6 ;
+        string comments = 7 ;
+        string type_of_certificate_loose_description=8;
+        CommonTypes.entIEMessage Msg=95;
+        string idoObjState=96;
+        int64 update_seq=97;
+}
+
+
+message entCitizenshipApplicationPrimaryCitizenshipCollectionDetails { 
+        int64 citizenship_application_primary_citizenship_collection_details_id = 1 ;
+        int64 citizenship_application_primary_applicant_detail_id = 2 ;
+        int32 citizenship_collection_details_id = 3 ;
+        string citizenship_collection_details_value = 4 ;
+        string full_name = 5 ;
+        string contact_no = 6 ;
+        string email_id = 7 ;
+        string name_of_any_forms_of_identification = 8 ;
+        string identification_no = 9 ;
+        repeated entCitizenshipApplicationDocuments plstentCitizenshipGuardianDocuments=10;  
+        string citizenship_collection_details_description=11;
+        CommonTypes.entIEMessage Msg=95;
+        string idoObjState=96;
+        int64 update_seq=97;
+}
+
+
+message entCitizenship { 
+        int64 citizenship_id = 1 ;
+        int64 permit_application_id = 2 ;
+        string passport_no = 3 ;
+        int32 natioanlity_id = 4 ;
+        string nationality_value = 5 ;
+        string issued_date = 6 ;
+        string valid_from_date = 7 ;
+        string valid_to_date = 8 ;
+        int32 permit_category_id = 9 ;
+        string permit_category_value = 10 ;
+        int32 permit_type_id = 11 ;
+        string permit_type_value = 12 ;
+        int32 permit_status_id = 13 ;
+        string permit_status_value = 14 ;
+        string ibms_permit_ref_no = 21 ;
+        string is_status_updated = 22 ;
+        string passport_expiry_date = 23 ;
+        string first_name = 24 ;
+        string last_name = 25 ;
+        string date_of_birth = 26 ;
+        int32 gender_id = 27 ;
+        string gender_value = 28 ;
+        int32 application_type_id = 29 ;
+        string application_type_value = 30 ;
+        string permit_category = 31 ;
+        string location_code = 32 ;
+        int32 applicant_type_id = 33 ;
+        string applicant_type_value = 34 ;
+        string permit_number = 35 ;
+        int64 source_primary_id = 36 ;
+        string organization = 37 ;
+        string employed_as = 38 ;
+        string is_remark_to_be_in_letter = 39 ;
+        string letter_remarks = 40 ;
+        string approved_from_date = 41 ;
+        string approved_to_date = 42 ;
+        string natioanlity_description =43;
+        string permit_type_description =44;
+        string permit_category_description =45;
+        string permit_status_description=46;
+        string gender_description =47;
+        string application_type_description =48;
+        string applicant_type_description=49;
+        CommonTypes.entIEMessage Msg=95;
+        string idoObjState=96;
+        int64 update_seq=97;
+}
+
+
+
+message entCitizenshipApplicationPrimaryApplicantCitizenshipbyRegistration { 
+        int64 citizenship_application_primary_applicant_citizenship_by_registration_id = 1 ;
+        int64 citizenship_application_primary_applicant_detail_id = 2 ;
+        int32 type_of_entered_into_fiji_permit_id = 3 ;
+        string type_of_entered_into_fiji_permit_value = 4 ;
+        string date_of_entry_into_fiji = 5 ;
+        string date_of_citizenship_or_exemption_issued = 6 ;
+        string type_of_entered_into_fiji_permit_description = 7 ;
+        CommonTypes.entIEMessage Msg=95;
+        string idoObjState=96;
+        int64 update_seq=97;
+}

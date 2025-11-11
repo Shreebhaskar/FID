@@ -1,0 +1,73 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+	  <EnableUnsafeBinaryFormatterSerialization>true</EnableUnsafeBinaryFormatterSerialization>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    <PackageReference Include="RestSharp" Version="106.11.7" />
+    <PackageReference Include="RestSharp.Serializers.NewtonsoftJson" Version="106.11.7" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\AdminUtility\AdminUtility.csproj" />
+    <ProjectReference Include="..\..\Application\ApplicationUtility\ApplicationUtility.csproj" />
+    <ProjectReference Include="..\..\Application\EntityService\EmployerAgentContactEntityService\EmployerAgentContactEntityService.csproj" />
+    <ProjectReference Include="..\..\DMSRestAPIIntegration\DMSRestAPIIntegration.csproj" />
+    <ProjectReference Include="..\..\IBMS\IBMSServiceUtility\IBMSServiceUtility.csproj" />
+    <ProjectReference Include="..\..\InternalPortal\InternalServiceLogics\InternalServiceLogics.csproj" />
+    <ProjectReference Include="..\..\PaymentInterface\PaymentInterface.BusinessLogics\PaymentInterface.BusinessLogics.csproj" />
+    <ProjectReference Include="..\ExternalBusinessObjects\ExternalBusinessObjects.csproj" />
+    <ProjectReference Include="..\ExternalEntity\ExternalEntity.csproj" />
+    <ProjectReference Include="..\ExternalServiceLogics\ExternalServiceLogics.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="Galaxy.BaseModules">
+      <HintPath>..\..\..\..\..\Platform\Galaxy.BaseModules.dll</HintPath>
+    </Reference>
+    <Reference Include="Galaxy.BaseObjectLogics">
+      <HintPath>..\..\..\..\..\Platform\Galaxy.BaseObjectLogics.dll</HintPath>
+    </Reference>
+    <Reference Include="Galaxy.BaseServices">
+      <HintPath>..\..\..\..\..\Platform\Galaxy.BaseServices.dll</HintPath>
+    </Reference>
+    <Reference Include="Galaxy.Common">
+      <HintPath>..\..\..\..\..\Platform\Galaxy.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="Galaxy.BaseObjects">
+      <HintPath>..\..\..\..\..\Platform\Galaxy.BaseObjects.dll</HintPath>
+    </Reference>
+    <Reference Include="Galaxy.DBUtility">
+      <HintPath>..\..\..\..\..\Platform\Galaxy.DBUtility.dll</HintPath>
+    </Reference>
+    <Reference Include="Galaxy.SecurityServices">
+      <HintPath>..\..\..\..\..\Platform\Galaxy.SecurityServices.dll</HintPath>
+    </Reference>
+    <Reference Include="Galaxy.Workflow.Runtime">
+      <HintPath>..\..\..\..\..\Dependencies\ITGAdmin\ITGAdmin\Service\Galaxy.Workflow.Runtime.dll</HintPath>
+    </Reference>
+    <Reference Include="Galaxy.Workflow.Template">
+      <HintPath>..\..\..\..\..\Dependencies\ITGAdmin\ITGAdmin\Service\Galaxy.Workflow.Template.dll</HintPath>
+    </Reference>
+    <Reference Include="ITGAdminServiceContract">
+      <HintPath>..\..\..\..\..\Dependencies\ITGAdmin\ITGAdmin\Service\ITGAdminServiceContract.dll</HintPath>
+    </Reference>
+    <Reference Include="ITGCommonServiceContract">
+      <HintPath>..\..\..\..\..\Dependencies\ITGAdmin\ITGAdmin\Service\ITGCommonServiceContract.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <EditorConfigFiles Remove="D:\GitHub\FID\FID_Application\SourceCode\Work\Code\ExternalPortal\ExternalBusinessLogics\Permit Application\Work Permit Application\.editorconfig" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="D:\GitHub\FID\FID_Application\SourceCode\Work\Code\ExternalPortal\ExternalBusinessLogics\Permit Application\Work Permit Application\.editorconfig" />
+  </ItemGroup>
+
+</Project>

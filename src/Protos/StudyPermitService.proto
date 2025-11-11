@@ -1,0 +1,89 @@
+syntax = "proto3";
+option csharp_namespace = "PermitApplicationEntityService";
+import "google/protobuf/Empty.proto";
+import "Master.proto";
+import "CommonTypes.proto";
+import "CommonProtos.proto";
+import "PermitApplication.proto";
+import "StudyPermit.proto";
+import "Admin.proto";
+
+package StudyPermitApplicationService;
+
+service StudyPermitApplicationService{
+
+    rpc GetStudyPermitApplicationInitialData (google.protobuf.Empty) returns (CommonTypes.entDDLData);
+    rpc CreateNewStudyPermitApplicationSearch (google.protobuf.Empty) returns (StudyPermit.entStudyPermitApplicationSearch);
+    rpc SearchStudyPermitApplication (StudyPermit.entStudyPermitApplicationSearch) returns (StudyPermit.entStudyPermitApplicationSearchResult);
+
+
+
+    rpc CreateNewPermitApplication (CommonProtos.entCreateApplicationBasedonQuestionaries) returns (PermitApplication.entPermitApplication);
+    rpc SavePermitApplicationBasedOnStepNumber (PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+    rpc OpenPermitApplication (CommonTypes.entLongData) returns (PermitApplication.entPermitApplication);
+
+
+    rpc CreatePrimaryApplicantPreviousVisitToFijiDetails (google.protobuf.Empty) returns (StudyPermit.entStudyPermitApplicationPrimaryApplicantPreviousVisitToFiji);
+    rpc SavePrimaryApplicantPreviousVisitToFijiDetails (StudyPermit.entStudyPermitApplicationPrimaryApplicantPreviousVisitToFiji) returns (StudyPermit.entStudyPermitApplicationPrimaryApplicantPreviousVisitToFijiList);	
+    rpc DeletePrimaryApplicantPreviousVisitToFijiDetails (CommonTypes.entLongData) returns (StudyPermit.entStudyPermitApplicationPrimaryApplicantPreviousVisitToFijiList);
+    rpc OpenPrimaryApplicantPreviousVisitToFijiDetails (CommonTypes.entLongData) returns (StudyPermit.entStudyPermitApplicationPrimaryApplicantPreviousVisitToFiji);
+
+    rpc CreatePrimaryApplicantResidentialAddressOfDecade (google.protobuf.Empty) returns (StudyPermit.entStudyPermitApplicationPrimaryApplicantResidentialAddressOfDecade);
+    rpc SavePrimaryApplicantResidentialAddressOfDecade (StudyPermit.entStudyPermitApplicationPrimaryApplicantResidentialAddressOfDecade) returns (StudyPermit.entStudyPermitApplicationPrimaryApplicantResidentialAddressOfDecadelist);	
+    rpc DeletePrimaryApplicantResidentialAddressOfDecade (CommonTypes.entLongData) returns (StudyPermit.entStudyPermitApplicationPrimaryApplicantResidentialAddressOfDecadelist);
+    rpc OpenPrimaryApplicantResidentialAddressOfDecade (CommonTypes.entLongData) returns (StudyPermit.entStudyPermitApplicationPrimaryApplicantResidentialAddressOfDecade);
+
+    rpc CreatePrimaryApplicantContactDetailInFiji (google.protobuf.Empty) returns (StudyPermit.entStudyPermitApplicationPrimaryApplicantContactDetailInFiji);
+    rpc SavePrimaryApplicantContactDetailInFiji (StudyPermit.entStudyPermitApplicationPrimaryApplicantContactDetailInFiji) returns (StudyPermit.entStudyPermitApplicationPrimaryApplicantContactDetailInFijiList);	
+    rpc DeletePrimaryApplicantContactDetailInFiji (CommonTypes.entLongData) returns (StudyPermit.entStudyPermitApplicationPrimaryApplicantContactDetailInFijiList);
+    rpc OpenPrimaryApplicantContactDetailInFiji (CommonTypes.entLongData) returns (StudyPermit.entStudyPermitApplicationPrimaryApplicantContactDetailInFiji);
+
+    rpc CreatePrimaryApplicantDetailsToCompleteApplication (google.protobuf.Empty) returns (StudyPermit.entStudyPermitApplicationPrimaryApplicantDetailsToCompleteApplication);
+    rpc SavePrimaryApplicantDetailsToCompleteApplication (StudyPermit.entStudyPermitApplicationPrimaryApplicantDetailsToCompleteApplication) returns (StudyPermit.entStudyPermitApplicationPrimaryApplicantDetailsToCompleteApplicationList);	
+    rpc DeletePrimaryApplicantDetailsToCompleteApplication (CommonTypes.entLongData) returns (StudyPermit.entStudyPermitApplicationPrimaryApplicantDetailsToCompleteApplicationList);
+    rpc OpenPrimaryApplicantDetailsToCompleteApplication (CommonTypes.entLongData) returns (StudyPermit.entStudyPermitApplicationPrimaryApplicantDetailsToCompleteApplication);
+
+    rpc CreatePrimaryApplicantDependentDetails (google.protobuf.Empty) returns (StudyPermit.entStudyPermitApplicationPrimaryApplicantDependentDetails);
+    rpc SavePrimaryApplicantDependentDetails (StudyPermit.entStudyPermitApplicationPrimaryApplicantDependentDetails) returns (StudyPermit.entStudyPermitApplicationPrimaryApplicantDependentDetailsList);	
+    rpc DeletePrimaryApplicantDependentDetails (CommonTypes.entLongData) returns (StudyPermit.entStudyPermitApplicationPrimaryApplicantDependentDetailsList);
+    rpc OpenPrimaryApplicantDependentDetails (CommonTypes.entLongData) returns (StudyPermit.entStudyPermitApplicationPrimaryApplicantDependentDetails);
+    rpc LoadPrimaryApplicantDependentDetails (CommonTypes.entLongData) returns (StudyPermit.entStudyPermitApplicationPrimaryApplicantDependentDetailsList);
+
+
+    rpc CreatePrimaryApplicantCriminalOffenceDetails (google.protobuf.Empty) returns (StudyPermit.entStudyPermitApplicationPrimaryApplicantCriminalOffenceDetails);
+    rpc SavePrimaryApplicantCriminalOffenceDetails (StudyPermit.entStudyPermitApplicationPrimaryApplicantCriminalOffenceDetails) returns (StudyPermit.entStudyPermitApplicationPrimaryApplicantCriminalOffenceDetailsList);	
+    rpc DeletePrimaryApplicantCriminalOffenceDetails (CommonTypes.entLongData) returns (StudyPermit.entStudyPermitApplicationPrimaryApplicantCriminalOffenceDetailsList);
+    rpc OpenPrimaryApplicantCriminalOffenceDetails (CommonTypes.entLongData) returns (StudyPermit.entStudyPermitApplicationPrimaryApplicantCriminalOffenceDetails);
+
+
+    rpc LoadCharactorDeclarationBasedonReferenceType(PermitApplication.entPermitApplication) returns (StudyPermit.entStudyPermitApplicationCharactorDeclarationList);
+    rpc LoadCharactorDeclarationComments(PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+    rpc LoadDocumentBasedonReferenceType(PermitApplication.entPermitApplication) returns (StudyPermit.entStudyPermitApplicationDocumentsList);
+    rpc LoadTermsAndConditionsBasedonReferenceType(PermitApplication.entPermitApplication) returns (StudyPermit.entStudyPermitApplicationTermsAndConditionsList);
+    rpc LoadApplicationDeclarationBasedonReferenceType(PermitApplication.entPermitApplication) returns(StudyPermit.entStudyPermitApplicationDeclarationList);
+    rpc DeleteApplicationDocumentBasedOnParameter(StudyPermit.entStudyPermitDocumentDelete)  returns (StudyPermit.entStudyPermitApplicationDocumentsList);
+
+    rpc SaveCharactorDeclarationWithComments(PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);  
+    rpc UploadDocumentusingReferenceType (StudyPermit.entStudyPermitApplicationDocuments) returns (StudyPermit.entStudyPermitApplicationDocuments);
+	rpc SaveApplicationDeclaration(PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+    rpc SaveApplicationTermsAndConditions(PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+    rpc SubmitStudyPermitApplication(PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+    rpc PrintStudyPermitApplication(CommonTypes.entLongData) returns (CommonTypes.entByteData);
+
+    rpc LoadstudyPermitDiclaimerEligibilityList(PermitApplication.entPermitApplication) returns (CommonTypes.entDDLData);
+    rpc LoadstudyPermitDiclaimerDocumentList(PermitApplication.entPermitApplication) returns (CommonTypes.entDDLData);
+
+    rpc PrintCharacterDeclarationPDF(PermitApplication.entPermitApplication) returns (CommonTypes.entByteData);
+    rpc DeleteApplicationAdditonalInfoDocument(CommonTypes.entLongData) returns(StudyPermit.entStudyPermitApplicationDocuments);
+    rpc PrintPermitLetterForStudyPermit(CommonTypes.entLongData) returns(CommonTypes.entByteData);
+
+
+    rpc ApplyAppealApplication(PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+    rpc LoadAppealApplication(CommonTypes.entLongData) returns (PermitApplication.entPermitApplication);
+    rpc LoadRejectionReason(CommonTypes.entLongData) returns (CommonTypes.entListString);
+
+    rpc GetEmailIdfromMetadataBasedOnConfiguration(CommonTypes.entString2Int1) returns (CommonTypes.entStringData);
+
+}
+
+

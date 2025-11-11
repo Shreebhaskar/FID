@@ -1,0 +1,44 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="Protos\**" />
+    <EmbeddedResource Remove="Protos\**" />
+    <None Remove="Protos\**" />
+  </ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Google.Protobuf" Version="3.21.5" />
+		<PackageReference Include="Grpc.AspNetCore.Server" Version="2.49.0" />
+		<PackageReference Include="Grpc.Net.ClientFactory" Version="2.49.0" />
+		<PackageReference Include="Grpc.Tools" Version="2.49.0">
+			<PrivateAssets>all</PrivateAssets>
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+		</PackageReference>
+	</ItemGroup>
+
+	<ItemGroup>
+	  <ProjectReference Include="..\Application\ApplicationEntity\ApplicationEntity.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <Protobuf Include="..\Protos\ExemptionInternalService.proto" GrpcServices="Both">
+	    <Link>Protos\ExemptionInternalService.proto</Link>
+	  </Protobuf>
+	</ItemGroup>
+
+	<ItemGroup>
+	  <Reference Include="ITGAdminServiceContract">
+	    <HintPath>..\..\..\..\Dependencies\ITGAdmin\ITGAdmin\Service\ITGAdminServiceContract.dll</HintPath>
+	  </Reference>
+	  <Reference Include="ITGCommonServiceContract">
+	    <HintPath>..\..\..\..\Dependencies\ITGAdmin\ITGAdmin\Service\ITGCommonServiceContract.dll</HintPath>
+	  </Reference>
+	</ItemGroup>
+
+</Project>

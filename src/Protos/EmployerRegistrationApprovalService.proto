@@ -1,0 +1,67 @@
+syntax = "proto3";
+option csharp_namespace = "RegistrationApprovalEntity";
+import "google/protobuf/Empty.proto";
+import "CommonTypes.proto";
+import "CommonProtos.proto";
+import "EmployerRegistration.proto";
+import "Employer.proto";
+import "Admin.proto";
+
+package EmployerRegistrationApprovalService;
+
+service EmployerRegistrationApprovalService{   
+
+  //Employer Registration Service
+  
+  //JWT Token
+  rpc GetJwt(Admin.entCredential) returns(CommonTypes.entStringData);
+
+  //Search
+  rpc GetEmployerRegistrationSearchInitialData(google.protobuf.Empty) returns(CommonTypes.entDDLData);
+
+  rpc GetEmployerRegistrationSearch(google.protobuf.Empty) returns(EmployerRegistration.entEmployerRegistrationSearchscreen); 
+
+  rpc SearchEmployerRegistration(EmployerRegistration.entEmployerRegistrationSearchscreen) returns (EmployerRegistration.entEmployerRegistrationSearchResults);
+
+  rpc LoadEmployerRegistrationWithAllChilds(CommonTypes.entLongData) returns (EmployerRegistration.entEmployerRegistration);
+
+
+  //Detail
+  rpc SaveEmployerRegistration (EmployerRegistration.entEmployerRegistration) returns (EmployerRegistration.entEmployerRegistration); 
+  
+  //Document
+  rpc SaveEmployerRegistrationDocument (EmployerRegistration.entEmployerRegistrationDocument) returns (EmployerRegistration.entEmployerRegistrationDocumentList);   
+
+   rpc ViewEmployerRegistrationDocument (CommonTypes.entLongData) returns (CommonTypes.entByteData);   
+   rpc OpenEmployerRegistrationDocument (CommonTypes.entLongData) returns (EmployerRegistration.entEmployerRegistrationDocument);   
+
+  
+
+  //Employer Registration Notes
+  rpc CreateNewEmployerRegistrationNotes (CommonTypes.entLongStringData) returns (EmployerRegistration.entEmployerRegistrationNotes);
+
+  rpc SaveEmployerRegistrationNotes (EmployerRegistration.entEmployerRegistrationNotes) returns (EmployerRegistration.entEmployerRegistration);  
+  
+  //Employer Registration Assigned Officer
+  rpc CreateEmployerRegistrationAssignedOfficerHistory (EmployerRegistration.entEmployerRegistrationAssignedOfficerHistory) returns (EmployerRegistration.entEmployerRegistrationAssignedOfficerHistory);
+
+  rpc SaveEmployerRegistrationAssignedOfficerManualAssign (EmployerRegistration.entEmployerRegistrationAssignedOfficerHistory) returns (EmployerRegistration.entEmployerRegistration); 
+
+  rpc SaveEmployerRegistrationAssignedOfficerSelfAssign (EmployerRegistration.entEmployerRegistrationAssignedOfficerHistory) returns (EmployerRegistration.entEmployerRegistration);
+
+  //Employer Registration EmailHistory
+  rpc LoadEmployerRegistrationEmailHistoryByEmailHistoryId(CommonTypes.entLongData)  returns (EmployerRegistration.entEmployerRegistrationEmailHistory);
+  
+  // ResentLinkForEmployerregstrationPassword
+  rpc ResendLinkForEmployerRegistrationPassword (CommonTypes.entLongData) returns (Employer.entEmployerContacts);  
+
+  //EmployerResendLink
+  rpc EmployerResendLink (Employer.entEmployer) returns (Employer.entEmployer);  
+
+  
+  // DownloadEmployerregistrationSearchResultData
+  rpc DownloadEmployerregistrationSearchScreenResultData(EmployerRegistration.entEmployerRegistrationSearchscreen) returns (CommonTypes.entByteData);
+
+  
+}
+  

@@ -1,0 +1,86 @@
+﻿syntax = "proto3";
+import "google/protobuf/any.proto";
+option csharp_namespace = "CommonEntity";
+import "CommonTypes.proto";
+
+package CommonProtos;
+
+message entDownloadDocumentResult{
+        string document_size = 1 ;
+        string document_type = 2 ;
+        string document_file_name = 3 ;
+        string istrFileContent =4;
+}
+
+message entPasswordCreation{
+	string emailId = 1 ;
+        string newPassword = 2 ;
+        string confirmPassword = 3 ;
+        string mode_2fa =4;
+        string mobileNo_2fa =5;
+        bool enable_2FA =6;
+	repeated string encryption_token=7;
+}
+
+message entPortalLogin{
+	string refno = 1 ;
+        string emailid = 2 ;
+        string mobileno = 3 ;
+        string password =4;
+        repeated string token =5;
+        string captcha_response =6;
+}
+
+message entFIDCommonPassingParams
+{
+    int32 intData1=1;
+	int32 intData2=2;
+	int32 intData3=3;
+	string strData1=4;
+	string strData2=5;
+	string strData3=6;
+	string strData4=7;
+	string strData5=8;
+    string strData6 = 9;
+    string strData7 = 10;
+    string strData8 = 11;
+    string strData9 = 12;
+    string strData10 = 13;
+	int64 longData1=14;
+	int64 longData2=15;
+	int64 longData3=16;
+}
+
+
+message entCreateApplicationBasedonQuestionaries{
+	string application_type_questioner = 1 ;
+    string applicant_employed_with_organiaztion_questioner = 2 ;
+    string applying_period = 3 ;
+    string industry_type_questioner =4;
+    string applicant_type_questioner =5;
+int32 intData1=13;
+	int32 intData2=14;
+	int32 intData3=17;
+	string strData1=15;
+	string strData2=16;
+	string strData3=6;
+	string strData4=7;
+	string strData5=8;
+	int64 longData1=9;
+	int64 longData2=10;
+	int64 longData3=11;
+	CommonTypes.entIEMessage Msg=12;
+        string strData6=21;
+	string strData7=22;
+        string strData8=23;
+string strData9=24;
+string strData10=25;
+string strData11=26;
+string strData12=27;
+string strData13=28;
+
+
+
+}
+
+

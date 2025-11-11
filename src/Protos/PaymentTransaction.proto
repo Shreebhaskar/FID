@@ -1,0 +1,233 @@
+﻿syntax = "proto3";
+option csharp_namespace = "PaymentInterface.Entity";
+import "CommonTypes.proto";
+import "Master.proto";
+import "PaymentProvider.proto";
+
+package PaymentTransaction;
+
+message entImmigrationPaymentTransaction
+{
+	int64 payment_immigration_transaction_id =1;
+    int32 source_ref_id =2;
+    string source_ref_value =3;
+    int64 source_primary_key =4;
+    int32 provider_type_id =5;
+    string provider_type_value =6;
+    string payment_transaction_no =8;
+    int64 order_id =9;
+    int64 request_id =10;
+    string transaction_ref_no =11;
+    string payment_id =12;
+    string transaction_id =13;
+    string card_type =14;
+    string transaction_initiation_time =15;
+    string payer_mobile_no =16;
+    string transaction_amount =17;
+    string transaction_fees =18;
+    string provider_return_url =19;
+    string response_code =20;
+    string response_code_description =21;
+    string provider_request_data =22;
+    string provider_response_data =23;
+    string transaction_start_time =24;
+    string transaction_end_time =25;
+    int32 payment_response_code_id =26;
+    string payment_response_code_value =27;
+    int32 transaction_status_id =28;
+    string transaction_status_value =29;
+    string transaction_consent = 30;
+
+    PaymentProvider.entProviderMaster ientProviderMaster = 31;
+    repeated PaymentProvider.entProviderMaster ilstentWalletProviderMaster = 32;
+    repeated PaymentProvider.entProviderMaster ilstentBankProviderMaster = 33;
+    repeated PaymentProvider.entProviderMaster ilstentCardProviderMaster = 34;
+    string PaymentGatewayUrl = 35;
+    string narration =36;
+    string source_ref_no =37;
+    string receiptResponse =38;
+    string receiptURL = 39;
+
+    CommonTypes.entIEMessage Msg = 50;
+    string modified_by = 51;
+    string update_seq = 52;
+    string idoObjState = 53;
+}
+message entPaymentTransactionRequest
+{
+    string source_ref_value = 1;
+    int64 source_primary_key = 2;
+    string return_url = 3;
+    string PayAmount = 4;
+}
+message entImmigrationPaymentTransactionForPayment
+{
+	int64 payment_immigration_transaction_id =1;
+    string source_ref_value =2;
+    int64 source_primary_key =3;
+    string provider_type_value =4;
+    string payment_transaction_no =5;
+    int64 order_id =6;
+    int64 request_id =7;
+    string transaction_ref_no =8;
+    string payment_id =9;
+    string transaction_id =10;
+    string card_type =11;
+    string transaction_initiation_time =12;
+    string payer_mobile_no =13;
+    string transaction_amount =14;
+    string transaction_fees =15;
+    string provider_return_url =16;
+    string response_code =17;
+    string response_code_description =18;
+    string provider_request_data =19;
+    string provider_response_data =20;
+    string payment_response_code_value =21;
+    string transaction_status_value =22;
+    string transaction_consent = 23;
+
+    PaymentProvider.entProviderMaster ientProviderMaster = 24;
+    repeated PaymentProvider.entProviderMaster ilstentWalletProviderMaster = 25;
+    repeated PaymentProvider.entProviderMaster ilstentBankProviderMaster = 26;
+    repeated PaymentProvider.entProviderMaster ilstentCardProviderMaster = 27;
+
+
+    string provider_type_description=28;
+    string transaction_status_description=30;
+    string TotalPayableAmount=31;
+    
+    string otp=32;
+    string token=33;
+    string client_navigation_url=40;
+    string PaymentGatewayUrl=34;
+    string immi_return_url = 35;
+    entBSPRequestMessage ientBSPRequestMessage=36;
+    entBSPResponceMessage ientBSPResponceMessage=37;
+    string source_ref_no = 38;
+    string receiptResponse =39;
+    string receiptURL = 41;
+    string receiptRelativePath = 42;
+    string transaction_start_time =43;
+
+    string modified_by = 51;
+    string update_seq = 52;
+    string idoObjState = 53;
+}
+message entImmigrationPaymentTransactionForPaymentList
+{
+    repeated entImmigrationPaymentTransactionForPayment ilstentImmigrationPaymentTransactionForPayment = 1;
+    CommonTypes.entIEMessage Msg = 50;
+}
+
+message entBSPRequestMessage
+{ 
+        string nar_msgType = 1 ;
+        string nar_merTxnTime = 2 ;
+        string nar_merBankCode = 3 ;
+        string nar_orderNo = 4 ;
+        string nar_merId = 5 ;
+        string nar_txnCurrency = 6 ;
+        string nar_txnAmount = 7 ;
+        string nar_remitterEmail = 8 ;
+        string nar_remitterMobile = 9 ;
+        string nar_cardType = 10 ;
+        string nar_checkSum =  11;
+        string nar_paymentDesc = 12 ;
+        string nar_version = 13 ;
+        string nar_returnUrl = 14 ;
+        string nar_Secure = 15 ;
+        CommonTypes.entIEMessage Msg = 100;
+        string modified_by = 101;
+        string update_seq = 102;
+        string idoObjState = 103;
+}
+
+message entBSPResponceMessage
+{ 
+        string nar_msgType = 1 ;
+        string nar_narTxnId = 2 ;
+        string nar_narTxnTime = 3 ;
+        string nar_merTxnTime = 4 ;
+        string nar_orderNo = 5 ;
+        string nar_merId = 6 ;
+        string nar_txnCurrency = 7 ;
+        string nar_txnAmount = 8 ;
+        string nar_checkSum = 9 ;
+        string nar_remitterName = 10 ;
+        string nar_remitterBankId =  11;
+        string nar_debitAuthCode = 12 ;
+        string nar_debitAuthNo = 13 ;
+        string nar_cardType = 14 ;
+        string nar_cardNo = 15 ;
+        string nar_remarks =  16;
+        string nar_returnUrl = 17 ;
+        string nar_paymentId = 18 ;
+        CommonTypes.entIEMessage Msg = 100;
+        string modified_by = 101;
+        string update_seq = 102;
+        string idoObjState = 103;
+}
+
+
+enum eProviderType
+{
+    MPISA=0;
+    BSP=1;
+    MYCSH=2;
+    VISA=3;
+    MASTR=4;
+}
+enum ePaymentResponseStatus
+{
+    SUCSS=0;
+    FAILR=1;
+    INPRO=2;
+}
+
+message entImmigrationPaymentTransactionSearch
+{
+    string payment_transaction_no =1;
+    string source_ref_no =2;
+    string provider_type_value =3;
+    string transaction_start_time_from =4;
+    string transaction_start_time_to =5;
+
+    int32 TotalCount =50;
+    int32 PageSize=51;
+    int32 PageNumber=52;
+    string OrderByColumnName=53;
+    bool Ascending=54;  
+    string istrSortColumn=55;
+    bool istrSortOrder=56;
+
+}
+message entImmigrationPaymentTransactionSearchResultSet
+{
+    int64 payment_immigration_transaction_id =1;
+    string source =2;
+    string source_ref_no =3;
+    int64 source_primary_key =4;
+    string provider =5;
+    string provider_type_value =6;
+    string payment_transaction_no =7;
+    string transaction_start_time =8;
+    string transaction_initiation_time =9;
+    string transaction_amount =10;
+    string transaction_fees =11;
+    string total_amount =12;
+    string provider_request_data =13;
+    string payment_response_status =14;
+    string payment_response_code_value =15;
+    string transaction_status=16;
+
+
+    string PaymentGatewayUrl = 35;
+    entBSPRequestMessage ientBSPRequestMessage=36;
+}
+message entImmigrationPaymentTransactionSearchResult
+{
+    repeated entImmigrationPaymentTransactionSearchResultSet SearchResult = 1;
+    int64 TotalCount =2;
+    int32 PageSize =3;
+    int32 PageNumber =4;
+}

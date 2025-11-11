@@ -1,0 +1,24 @@
+.f12 {
+  font-size: 12px;
+}
+
+.center {
+  text-align: center;
+}
+
+.f16w {
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.pt-2 {
+  padding-top: 20px;
+}
+
+.float-left {
+  float: left;
+}
+
+.w-50 {
+  width: 50%;
+}

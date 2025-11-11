@@ -1,0 +1,26 @@
+﻿syntax = "proto3";
+option csharp_namespace = "AgentEntityService";
+import "google/protobuf/Empty.proto";
+import "Master.proto";
+import "CommonTypes.proto";
+import "Admin.proto";
+import "Agent.proto";
+import "PermitApplication.proto";
+
+package AgentAppealService;
+
+service AgentAppealService{
+
+//JWT Token
+  rpc GetJwt(Admin.entCredential) returns(CommonTypes.entStringData);
+
+  rpc GetInitialDataAppealApplication(google.protobuf.Empty) returns(CommonTypes.entDDLData);
+  rpc CreateNewAppealApplicationSearch(google.protobuf.Empty) returns(PermitApplication.entPermitApplicationSearch);
+  rpc SearchAppealApplication(PermitApplication.entPermitApplicationSearch) returns (PermitApplication.entPermitApplicationSearchResult);
+
+  rpc CreateNewAppealApplication(CommonTypes.entLongData) returns (PermitApplication.entPermitApplication);
+  rpc LoadAppealApplication(CommonTypes.entLongData) returns (PermitApplication.entPermitApplication);  
+  rpc ApplyAppealApplication(PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+  rpc SubmitAppealApplication(PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+
+}

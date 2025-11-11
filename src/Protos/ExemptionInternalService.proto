@@ -1,0 +1,28 @@
+﻿syntax = "proto3";
+option csharp_namespace = "ExemptionEntityService";
+import "google/protobuf/Empty.proto";
+import "CommonTypes.proto";
+import "ExemptionInternal.proto";
+
+package ExemptionService;
+
+service ExemptionService
+{
+	// Test
+	rpc Test(google.protobuf.Empty) returns (CommonTypes.entStringData);
+
+	// ExemptionInternal
+	rpc LoadExemptionInitialData(google.protobuf.Empty) returns(CommonTypes.entDDLData);
+	rpc CreateNewExemptionSearch(google.protobuf.Empty) returns(ExemptionInternal.entExemptionSearch);
+	rpc SearchExemption(ExemptionInternal.entExemptionSearch) returns(ExemptionInternal.entExemptionSearchResult);
+	rpc OpenExemption(CommonTypes.entLongData) returns(ExemptionInternal.entExemption);
+	rpc DownloadExemptionSearchResultAsExcel(ExemptionInternal.entExemptionSearch) returns(CommonTypes.entByteData);
+
+	
+	// ExemptionInternal Change Request
+	rpc CreateNewExemptionChangeRequest(CommonTypes.entLongData) returns(ExemptionInternal.entExemptionChangeRequest);
+	rpc SaveExemptionChangeRequest(ExemptionInternal.entExemptionChangeRequest) returns (ExemptionInternal.entExemptionChangeRequest);
+	rpc OpenExemptionChangeRequest(CommonTypes.entLongData) returns (ExemptionInternal.entExemptionChangeRequest);
+	rpc AlertPopupForExemptionStatusChanged(CommonTypes.entLongStringData) returns (CommonTypes.entStringData);
+
+}

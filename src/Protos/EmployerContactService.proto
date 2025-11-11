@@ -1,0 +1,27 @@
+﻿syntax = "proto3";
+option csharp_namespace = "EmployerEntityService";
+import "google/protobuf/Empty.proto";
+import "Master.proto";
+import "CommonTypes.proto";
+import "Admin.proto";
+import "Employer.proto";
+
+package EmployerContactService;
+
+service EmployerContactService{
+
+//Employer Contatct
+	rpc GetEmployerContactInitialData (google.protobuf.Empty) returns(CommonTypes.entDDLData);
+	rpc CreateNewEmployerContactSearch (google.protobuf.Empty) returns(Employer.entEmployerContactsSearch);
+	rpc SearchEmployerContact (Employer.entEmployerContactsSearch) returns(Employer.entEmployerContactsSearchResult);
+	rpc CreateNewEmployerContact (CommonTypes.entLongData) returns(Employer.entEmployerContacts);
+	rpc SaveEmployerContact (Employer.entEmployerContacts) returns(Employer.entEmployerContacts);
+	rpc SaveEmployerContactProfile (Employer.entEmployerContacts) returns(Employer.entEmployerContacts);
+	rpc OpenEmployerContact (CommonTypes.entLongData) returns(Employer.entEmployerContacts);
+	rpc DeleteEmployerContact (CommonTypes.entLongData) returns(Employer.entEmployerContacts);
+	rpc ChangeEmployerContactPassword (Employer.entEmployerContacts) returns(Employer.entEmployerContacts);
+	rpc SendOTPToContactNo (Employer.entEmployerContacts) returns(Employer.entEmployerContacts);
+	rpc VerifyOTPforContactNO (Employer.entEmployerContacts) returns(Employer.entEmployerContacts);
+	rpc OpenEmployer (CommonTypes.entLongData) returns(CommonTypes.entStringData);
+
+}

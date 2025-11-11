@@ -1,0 +1,59 @@
+syntax = "proto3";
+option csharp_namespace = "VisitorsVisaApprovalEntityService";
+import "google/protobuf/Empty.proto";
+import "VisitorsVisa.proto";
+import "CommonTypes.proto";
+import "CommonProtos.proto";
+import "PermitApplication.proto";
+
+package VisitorsVisaApprovalService;
+
+service VisitorsVisaApprovalService{
+
+
+	rpc GetVisitorVisaApplicationInitialData(google.protobuf.Empty) returns (CommonTypes.entDDLData);
+    rpc CreateNewVisitorVisaApplicationSearch (google.protobuf.Empty) returns (VisitorsVisa.entVisitorsVisaApplicationSearch);
+    rpc SearchVisitorVisaApplication(VisitorsVisa.entVisitorsVisaApplicationSearch) returns (VisitorsVisa.entVisitorsVisaApplicationSearchResult);
+
+    rpc OpenVisitorVisaApplication (CommonTypes.entLongData) returns (PermitApplication.entPermitApplication);
+    rpc LoadVisitorsVisaApplicationRecommendationDetails(PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+    rpc SaveVisitorsVisaApplicationRecommendation(PermitApplication.entPermitApplicationRecommendation) returns (PermitApplication.entPermitApplication);
+	rpc OpenVisitorsVisaApplicationDocumentsDetail(CommonTypes.entLongData) returns (VisitorsVisa.entVisitorsVisaApplicationDocumentDetail);
+    rpc SaveVisitorsVisaApplicationDocumentsDetail(VisitorsVisa.entVisitorsVisaApplicationDocumentDetail) returns (VisitorsVisa.entVisitorsVisaApplicationDocumentDetailList);
+	rpc LoadVisitorsVisaApplicantDocuments(PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+	rpc DownloadVisitorsVisaApplicationSearch(VisitorsVisa.entVisitorsVisaApplicationSearch) returns (CommonTypes.entByteData);
+	rpc LoadNextActionAndOfficerByRecommendationValue (CommonTypes.entStringData) returns (CommonTypes.entPassingParam);
+    rpc PrintPermitLetterForVisitorsVisa(CommonTypes.entLongData) returns(CommonTypes.entByteData);
+    rpc PrintRejectionVisitorsVisa(CommonTypes.entLongData) returns(CommonTypes.entByteData);
+
+
+    rpc OpenVisitorsVisaApplicationPrimaryApplicantDependentsDetail (CommonTypes.entLongData) returns (VisitorsVisa.entVisitorsVisaApplicationPrimaryApplicantDependentsDetail);
+	rpc SaveVisitorsVisaApplicationPrimaryApplicantDependentsDetail (VisitorsVisa.entVisitorsVisaApplicationPrimaryApplicantDependentsDetail) returns (PermitApplication.entPermitApplication);
+
+	rpc SaveVisitorsVisaApplicationPrimaryApplicantDetail(VisitorsVisa.entVisitorsVisaApplicationPrimaryApplicantDetail) returns (VisitorsVisa.entVisitorsVisaApplicationPrimaryApplicantDetail);
+    rpc CreateNewVisitorsPermitApplicationRecommendationOnhold (google.protobuf.Empty) returns (PermitApplication.entPermitApplicationRecommendationOnhold);
+    rpc CheckWhetherLoggedinUserisHigherOfficerforVisitorsVisa (CommonTypes.entLongData) returns (PermitApplication.entPermitApplicationAssignedOfficerHistory);
+    rpc SavePermitApplicationHigherOfficerManualAssign (PermitApplication.entPermitApplicationAssignedOfficerHistory) returns (PermitApplication.entPermitApplication);
+	rpc SavePermitApplicationAssignedOfficerSelfAssign (PermitApplication.entPermitApplicationAssignedOfficerHistory) returns (PermitApplication.entPermitApplication);
+
+
+
+    rpc CreateNewVisaSearch(google.protobuf.Empty) returns(VisitorsVisa.entVisaSearch);
+	rpc SearchVisa(VisitorsVisa.entVisaSearch) returns(VisitorsVisa.entVisaSearchResult);
+	rpc OpenVisa(CommonTypes.entLongData) returns(VisitorsVisa.entVisa);
+	rpc DownloadVisaSearchResultAsExcel(VisitorsVisa.entVisaSearch) returns(CommonTypes.entByteData);
+
+	
+	// Permit Change Request
+	rpc CreateNewVisaChangeRequest(CommonTypes.entLongData) returns(VisitorsVisa.entVisaChangeRequest);
+	rpc SaveVisaChangeRequest(VisitorsVisa.entVisaChangeRequest) returns (VisitorsVisa.entVisaChangeRequest);
+	rpc OpenVisaChangeRequest(CommonTypes.entLongData) returns (VisitorsVisa.entVisaChangeRequest);
+
+	rpc SaveVisitorsVisaApplicationRecommendationCustomerResponseDocumentDetail(PermitApplication.entPermitApplicationRecommendationCustomerResponseDocumentDetail) returns (PermitApplication.entPermitApplicationRecommendationCustomerResponseDocumentDetailList);
+	rpc OpenInvestorPermitApplicationRecommendationCustomerResponseDocumentDetail(CommonTypes.entLongData) returns (PermitApplication.entPermitApplicationRecommendationCustomerResponseDocumentDetail);
+
+	rpc PrintPermitLetterForVisitorsVisaChangeInDetails(CommonTypes.entLongData) returns (CommonTypes.entByteData);
+	rpc PrintRejectedLetterForVisitorsVisaChangeInDetails(CommonTypes.entLongData) returns (CommonTypes.entByteData);
+
+}
+

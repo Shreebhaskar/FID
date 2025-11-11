@@ -1,0 +1,275 @@
+﻿syntax = "proto3";
+option csharp_namespace = "ApplicationEntity";
+import "google/protobuf/Empty.proto";
+import "CommonTypes.proto";
+import "Master.proto";
+
+package Report;
+
+message entDetailForProviderTypeAndDateList
+{
+    repeated entDetailForProviderTypeAndDate ilstentDetailForProviderTypeAndDate=1;
+}
+
+message entDetailForProviderTypeAndDate
+{
+     string permit_application_no = 1;
+     string applicant_name = 2;
+     string employer_individual_name = 3;
+     string payment_transaction_no = 4;
+     string wallet_bank =5;
+     string provider =6;
+     string transaction_amount =7;
+     string transaction_fees =8;
+     string total_transaction_amount =9;
+     string transaction_initiation_time =10;
+     string start_date=11;
+     string end_date=12;
+
+}
+
+message entBasedOnProviderTypeAndDate
+{
+     string transaction_date = 1;
+     string Mpaisa = 2;
+     string Mpaisa_Charges = 3;
+     string Mpaisa_Total = 4;
+     string Master = 5;
+     string Master_Charges = 6;
+     string Master_Total = 7;
+     string Visa = 8;
+     string Visa_Charges = 9;
+     string Visa_Total = 10;
+     string BSPDebitCard = 11;
+     string BSPDebitCard_Charges = 12;
+     string BSPDebitCard_Total = 13;
+     string Total_with_charges = 14;
+     string start_date=15;
+     string end_date=16;
+    
+}
+message entBasedOnProviderType
+{
+     
+     string Mpaisa = 1;
+     string Mpaisa_Charges = 2;
+     string Mpaisa_Total = 3;
+     string Master = 4;
+     string Master_Charges = 5;
+     string Master_Total = 6;
+     string Visa = 7;
+     string Visa_Charges = 8;
+     string Visa_Total = 9;
+     string BSPDebitCard = 10;
+     string BSPDebitCard_Charges = 11;
+     string BSPDebitCard_Total = 12;
+     string Total_with_charges = 13;
+    
+}
+
+message entBasedOnBothProviderTypeAnddate
+{
+    repeated entBasedOnProviderTypeAndDate lstentBasedOnProviderTypeAndDate=1;
+    entBasedOnProviderType lentBasedOnProviderType=2;
+
+}
+
+message entOfficerTaskReportDocument
+{
+    int64 officer_task_report_document_id =1;
+    string report_date =2;
+    string file_name =3;
+    string relative_path = 4;
+    CommonTypes.entIEMessage Msg=12;
+    string idoObjState=13;
+    int64 update_seq=14;
+}
+message entOfficerTaskReportDocumentSearch
+{
+    int64 officer_task_report_document_id =1;
+    string report_date_from =2;
+    string report_date_to =3;
+    string file_name =4;
+
+    string isortcolumn =20;
+    bool isortorder =21;
+    int32 TotalCount =22;
+    int32 PageSize=23;
+    int32 PageNumber=24;
+    string OrderByColumnName=25;
+    bool Ascending=26;
+}
+
+message entOfficerTaskReportDocumentSearchResultSet
+{
+    int64 officer_task_report_document_id =1;
+    string report_date =2;
+    string file_name =3;
+}
+
+message entOfficerTaskReportDocumentSearchResult
+{
+    repeated entOfficerTaskReportDocumentSearchResultSet SearchResult = 1;
+    int64 TotalCount =2;
+    int32 PageSize =3;
+    int32 PageNumber =4;
+}
+// Not in Use
+
+message entOfficerTaskReportDataByWeekly
+{
+    int64 permit_application_id = 1;
+    string permit_application_no = 2;
+    string application_type_description = 3;
+    string permit_type_description = 4;
+    string permit_category_description = 5;
+    string employer_name = 6;
+    string applicant_name = 7;
+    string applied_date = 8;
+    string assigned_to = 9;
+    string assigned_date = 10;
+    string assigned_to_full_name = 11;
+    int32 no_of_days_from_applied_date = 12;
+    int32 no_of_days_from_assigned_date = 13;
+
+}
+message entListOfOfficerTaskReportDataByWeekly
+{
+    repeated entOfficerTaskReportDataByWeekly ilstentOfficerTaskReportDataByWeekly = 1;
+}
+
+//
+// ApplicationApprovedRejectedCountReport
+message entApplicationApprovedRejectedCountReportSearch
+{
+    string permit_application_no = 1;
+    string employer_or_individual_name = 2;
+    string applicant_passport_number = 3;
+    string application_status_value = 4;
+    string submitted_date_from = 5;
+    string submitted_date_to = 6;
+    string payment_date_from = 7;
+    string payment_date_to = 8;
+    string approved_or_rejected_date_from = 9;
+    string approved_or_rejected_date_to = 10;
+    int32 completed_tat_from = 11;
+    int32 completed_tat_to = 12;
+    string applicant_name = 13;
+    string file_format = 14;
+}
+message entApplicationApprovedRejectedCountReport
+{
+    int32 total_count = 1;
+    int32 total_approved_count = 2;
+    int32 total_rejected_count = 3;
+    int32 total_appeal_count = 4;
+    int32 average_tat_in_days = 5;
+    repeated entApplicationApprovedRejectedCountDetailReport plstentApplicationApprovedRejectedCountDetailReport = 6;
+    CommonTypes.entIEMessage Msg = 7; 
+}
+
+message entApplicationApprovedRejectedCountDetailReport
+{
+    int64 permit_application_id = 1;
+    string permit_application_no = 2;
+    string employer_or_individual_name = 3;
+    string applicant_passport_number = 4;
+    string application_status = 5;
+    string submitted_date = 6;
+    string payment_date = 7;
+    string approved_or_rejected_date = 8;
+    int32 completed_tat = 9;
+    int32 total_tat = 10;
+    string applicant_name = 11;
+}
+
+//summaryreport
+
+message entSummaryreportSearch
+{
+     string start_date=1;
+    string end_dtae=2;
+     string file_format = 3;
+     CommonTypes.entIEMessage Msg = 4;  
+}
+
+//SummaryDetail Report
+
+message entSummaryDetailReportSearch
+{
+    string start_date=1;
+    string end_date=2;
+    string file_format=3;
+    string provider_type=5;
+    CommonTypes.entIEMessage Msg = 4;  
+
+
+}
+
+// OfficerAssignedHistoryReport
+
+message entOfficerAssignedHistoryReport
+{
+    string user_full_name = 1;
+    string avg_tat_in_minutes = 2;
+    string avg_completed_tat_percentage = 3;
+    repeated entOfficerAssignedHistoryDetailReport plstentOfficerAssignedHistoryDetailReport = 4;
+    string avg_tat_in_words = 5;
+}
+
+message entOfficerAssignedHistoryReportSearch
+{
+    string assigned_to = 1;
+    string assigned_date_from = 2;
+    string assigned_date_to = 3;
+}
+
+message entOfficerAssignedHistoryDetailReport
+{
+    string permit_application_no = 1;
+    string employer_or_individual_name = 2;
+    string applicant_passport_number = 3;
+    string applicant_name = 4;
+    string application_status = 5;
+    string submitted_date = 6;
+    string step_name = 7;
+    string step_status = 8;
+    string assigned_date_time = 9;
+    string actual_tat_in_minutes = 10;
+    string completed_tat_percentage = 11;
+    string actual_tat_in_words = 12;
+}
+
+message entIndividualOfficerProcessingReport
+{
+    string officer_name=1;
+    string start_date=2;
+    string file_format=3;
+    string end_date=5;
+    int64 tat=6;
+    string application_type=7;  
+     int64 refusal_count=8;  
+    CommonTypes.entIEMessage Msg = 4;  
+
+
+}
+message entOfficerReportResponse{
+	bytes byteData=1;
+   
+	string content_type=3;
+	string file_name=4;
+     bool refusal_count=8;
+      CommonTypes.entIEMessage Msg = 5; 
+}
+
+message entAppealApplicationReport
+{
+   
+    string start_date=2;
+    string file_format=3;
+    string end_date=5;   
+    string application_type=7;  
+    CommonTypes.entIEMessage Msg = 4;  
+
+
+}

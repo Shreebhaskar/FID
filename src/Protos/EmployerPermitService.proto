@@ -1,0 +1,13 @@
+﻿syntax = "proto3";
+option csharp_namespace = "EmployerEntityService";
+import "google/protobuf/Empty.proto";
+import "Master.proto";
+import "CommonTypes.proto";
+import "Admin.proto";
+import "Employer.proto";
+
+package EmployerPermitService;
+
+service EmployerPermitService{
+
+}

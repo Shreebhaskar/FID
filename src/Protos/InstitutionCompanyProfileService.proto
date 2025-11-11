@@ -1,0 +1,28 @@
+﻿syntax = "proto3";
+option csharp_namespace = "InstitutionEntityService";
+import "google/protobuf/Empty.proto";
+import "Master.proto";
+import "CommonTypes.proto";
+import "Admin.proto";
+import "Institution.proto";
+
+package InstitutionCompanyProfileService;
+
+service InstitutionCompanyProfileService{
+
+//Institution
+	rpc GetInstitutionInitialData (google.protobuf.Empty) returns(CommonTypes.entDDLData);
+	rpc CreateNewInstitutionSearch (google.protobuf.Empty) returns(Institution.entInstitutionSearch);
+	rpc SearchInstitution (Institution.entInstitutionSearch) returns(Institution.entInstitutionSearchResult);
+	rpc SaveInstitution (Institution.entInstitution) returns(Institution.entInstitution);
+	rpc UploadInstitutionLogo (Institution.entInstitution) returns(Institution.entInstitution);
+	rpc SaveInstitutionAddress (Institution.entInstitution) returns(Institution.entInstitution);
+	rpc OpenInstitutionWithChilds (CommonTypes.entLongData) returns(Institution.entInstitution);
+	rpc LoadInstitutionWithChildsByRefNo (CommonTypes.entStringData) returns(Institution.entInstitution);	
+	rpc ViewInstitutionDocument (CommonTypes.entLongData) returns(CommonTypes.entByteData);
+
+    rpc UploadSingleDocument (Institution.entInstitutionDocuments) returns(Institution.entInstitutionDocuments);
+    rpc LoadInstitutionDocument (CommonTypes.entLongData) returns(Institution.entInstitutionDocuments);
+	
+
+}

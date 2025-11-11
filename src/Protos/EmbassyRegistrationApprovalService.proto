@@ -1,0 +1,67 @@
+syntax = "proto3";
+option csharp_namespace = "RegistrationApprovalEntity";
+import "google/protobuf/Empty.proto";
+import "CommonTypes.proto";
+import "CommonProtos.proto";
+import "EmbassyRegistration.proto";
+import "Embassy.proto";
+import "Admin.proto";
+
+package EmbassyRegistrationApprovalService;
+
+service EmbassyRegistrationApprovalService{   
+
+  //Embassy Registration Service
+  
+  //JWT Token
+  rpc GetJwt(Admin.entCredential) returns(CommonTypes.entStringData);
+
+  //Search
+  rpc GetEmbassyRegistrationSearchInitialData(google.protobuf.Empty) returns(CommonTypes.entDDLData);
+
+  rpc GetEmbassyRegistrationSearch(google.protobuf.Empty) returns(EmbassyRegistration.entEmbassyRegistrationSearchscreen); 
+
+  rpc SearchEmbassyRegistration(EmbassyRegistration.entEmbassyRegistrationSearchscreen) returns (EmbassyRegistration.entEmbassyRegistrationSearchResults);
+
+  rpc LoadEmbassyRegistrationWithAllChilds(CommonTypes.entLongData) returns (EmbassyRegistration.entEmbassyRegistration);
+
+
+  //Detail
+  rpc SaveEmbassyRegistration (EmbassyRegistration.entEmbassyRegistration) returns (EmbassyRegistration.entEmbassyRegistration); 
+  
+  //Document
+  rpc SaveEmbassyRegistrationDocument (EmbassyRegistration.entEmbassyRegistrationDocument) returns (EmbassyRegistration.entEmbassyRegistrationDocumentList);   
+
+   rpc ViewEmbassyRegistrationDocument (CommonTypes.entLongData) returns (CommonTypes.entByteData);   
+   rpc OpenEmbassyRegistrationDocument (CommonTypes.entLongData) returns (EmbassyRegistration.entEmbassyRegistrationDocument);   
+
+  
+
+  //Embassy Registration Notes
+  rpc CreateNewEmbassyRegistrationNotes (CommonTypes.entLongStringData) returns (EmbassyRegistration.entEmbassyRegistrationNotes);
+
+  rpc SaveEmbassyRegistrationNotes (EmbassyRegistration.entEmbassyRegistrationNotes) returns (EmbassyRegistration.entEmbassyRegistration);  
+  
+  //Embassy Registration Assigned Officer
+  rpc CreateEmbassyRegistrationAssignedOfficerHistory (EmbassyRegistration.entEmbassyRegistrationAssignedOfficerHistory) returns (EmbassyRegistration.entEmbassyRegistrationAssignedOfficerHistory);
+
+  rpc SaveEmbassyRegistrationAssignedOfficerManualAssign (EmbassyRegistration.entEmbassyRegistrationAssignedOfficerHistory) returns (EmbassyRegistration.entEmbassyRegistration); 
+
+  rpc SaveEmbassyRegistrationAssignedOfficerSelfAssign (EmbassyRegistration.entEmbassyRegistrationAssignedOfficerHistory) returns (EmbassyRegistration.entEmbassyRegistration);
+
+  //Embassy Registration EmailHistory
+  rpc LoadEmbassyRegistrationEmailHistoryByEmailHistoryId(CommonTypes.entLongData)  returns (EmbassyRegistration.entEmbassyRegistrationEmailHistory);
+  
+  // ResentLinkForEmbassyregstrationPassword
+  rpc ResendLinkForEmbassyRegistrationPassword (CommonTypes.entLongData) returns (Embassy.entEmbassyContacts);  
+
+  //EmbassyResendLink
+  rpc EmbassyResendLink (Embassy.entEmbassy) returns (Embassy.entEmbassy);  
+
+  
+  // DownloadEmbassyregistrationSearchResultData
+  rpc DownloadEmbassyregistrationSearchScreenResultData(EmbassyRegistration.entEmbassyRegistrationSearchscreen) returns (CommonTypes.entByteData);
+
+  
+}
+  

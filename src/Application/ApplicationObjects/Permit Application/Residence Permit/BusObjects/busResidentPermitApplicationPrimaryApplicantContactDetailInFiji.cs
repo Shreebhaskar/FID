@@ -1,0 +1,27 @@
+﻿using Galaxy.BaseObjects;
+using Master.Entity;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Runtime.Serialization;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace ApplicationObjects
+{
+
+    public partial class busResidentPermitApplicationPrimaryApplicantContactDetailInFiji : busBase
+    {
+        public busResidentPermitApplicationPrimaryApplicantContactDetailInFiji()
+        {
+            idoBase = new cdoResidentPermitApplicationPrimaryApplicantContactDetailInFiji();
+            ientResidentialAddress = new entAddress();
+        }
+
+        [DataMember]
+        public cdoResidentPermitApplicationPrimaryApplicantContactDetailInFiji idoBase { get; set; }
+        [DataMember]
+
+        public entAddress ientResidentialAddress { get; set; }
+    }
+}

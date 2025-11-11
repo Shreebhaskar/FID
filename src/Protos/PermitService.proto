@@ -1,0 +1,28 @@
+﻿syntax = "proto3";
+option csharp_namespace = "PermitEntityService";
+import "google/protobuf/Empty.proto";
+import "CommonTypes.proto";
+import "Permit.proto";
+
+package PermitService;
+
+service PermitService
+{
+	// Test
+	rpc Test(google.protobuf.Empty) returns (CommonTypes.entStringData);
+
+	// Permit
+	rpc LoadPermitInitialData(google.protobuf.Empty) returns(CommonTypes.entDDLData);
+	rpc CreateNewPermitSearch(google.protobuf.Empty) returns(Permit.entPermitSearch);
+	rpc SearchPermit(Permit.entPermitSearch) returns(Permit.entPermitSearchResult);
+	rpc OpenPermit(CommonTypes.entLongData) returns(Permit.entPermit);
+	rpc DownloadPermitSearchResultAsExcel(Permit.entPermitSearch) returns(CommonTypes.entByteData);
+
+	
+	// Permit Change Request
+	rpc CreateNewPermitChangeRequest(CommonTypes.entLongData) returns(Permit.entPermitChangeRequest);
+	rpc SavePermitChangeRequest(Permit.entPermitChangeRequest) returns (Permit.entPermitChangeRequest);
+	rpc OpenPermitChangeRequest(CommonTypes.entLongData) returns (Permit.entPermitChangeRequest);
+	rpc AlertPopupForPermitStatusChanged(CommonTypes.entString2Int1) returns (CommonTypes.entStringData);
+
+}

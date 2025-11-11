@@ -1,0 +1,40 @@
+﻿syntax = "proto3";
+option csharp_namespace = "ImmigrationSearchEntityService";
+import "google/protobuf/Empty.proto";
+import "CommonTypes.proto";
+import "Admin.proto";
+import "PermitApplication.proto";
+import "CommonProtos.proto";
+import "ImmigrationSearch.proto";
+
+package ImmigrationSearchExternalService;
+
+service ImmigrationSearchExternalService{
+    rpc GetImmigrationSearchInitialData (google.protobuf.Empty) returns (CommonTypes.entDDLData);
+    rpc CreateImmigrationSearch (google.protobuf.Empty) returns (ImmigrationSearch.entImmigrationStatusApplicationSearch);
+    rpc SearchImmigrationSearchApplication (ImmigrationSearch.entImmigrationStatusApplicationSearch) returns (ImmigrationSearch.entImmigrationStatusApplicationSearchResult);
+
+    rpc CreateNewPermitApplication (CommonProtos.entCreateApplicationBasedonQuestionaries) returns (PermitApplication.entPermitApplication);
+    rpc SavePermitApplicationBasedOnStepNumber (PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+    rpc OpenPermitApplication (CommonTypes.entLongData) returns (PermitApplication.entPermitApplication);
+    rpc SubmitImmigrationSearchApplication(PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+    rpc PrintImmigrationSearchApplication(CommonTypes.entLongData) returns (CommonTypes.entByteData);
+    rpc LoadImmigrationSearchDiclaimerDocumentList(PermitApplication.entPermitApplication) returns (CommonTypes.entDDLData);
+
+    rpc LoadDocumentBasedonReferenceType(PermitApplication.entPermitApplication) returns (ImmigrationSearch.entImmigrationSearchApplicationDocumentslist);
+
+    rpc LoadApplicationDeclarationBasedonReferenceType(PermitApplication.entPermitApplication) returns(ImmigrationSearch.entImmigrationSearchApplicationDeclarationlist);
+    rpc SaveApplicationDeclaration(PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+    rpc UploadDocumentusingReferenceType (ImmigrationSearch.entImmigrationSearchApplicationDocuments) returns (ImmigrationSearch.entImmigrationSearchApplicationDocuments);
+    rpc DeleteApplicationDocumentBasedOnParameter (ImmigrationSearch.entImmigrationSearchDocumentDelete) returns (ImmigrationSearch.entImmigrationSearchApplicationDocumentslist);
+    rpc DeleteApplicationAdditonalInfoDocument (CommonTypes.entLongData) returns (ImmigrationSearch.entImmigrationSearchApplicationDocuments);
+
+
+
+    rpc CreateProofofCitizenshipDetails (google.protobuf.Empty) returns (ImmigrationSearch.entImmigrationSearchApplicationProofOfCitizenshipDetails);
+    rpc SaveProofofCitizenshipDetails (ImmigrationSearch.entImmigrationSearchApplicationProofOfCitizenshipDetails) returns (ImmigrationSearch.entImmigrationSearchApplicationProofOfCitizenshipDetailsList);	
+    rpc DeleteProofofCitizenshipDetails (CommonTypes.entLongData) returns (ImmigrationSearch.entImmigrationSearchApplicationProofOfCitizenshipDetailsList);
+    rpc OpenProofofCitizenshipDetails (CommonTypes.entLongData) returns (ImmigrationSearch.entImmigrationSearchApplicationProofOfCitizenshipDetails);
+
+    rpc PrintImmigrationSearchApprovalLetter(CommonTypes.entLongData) returns(CommonTypes.entByteData);
+}

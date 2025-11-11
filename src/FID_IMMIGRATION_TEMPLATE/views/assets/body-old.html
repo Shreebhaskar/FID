@@ -1,0 +1,167 @@
+<div class="w100">
+    <div style="width:100px; float:left;">
+        <img class="logo" src="views/print-certificate/sit-logo.jpg" />
+    </div>
+    <div style="width:550px; float:left; padding-top:25px;" class="text-center">
+        <span class="header">SUGAR INDUSTRY TRIBUNAL</span><br>
+        <span class="sub-header">CERTIFICATE OF REGISTRATION</span>
+    </div>
+</div>
+<div class="border-bottom" style="margin-top:3px;"></div>
+
+<div class="content">
+
+    <div class="w100" style="margin-top:10px; margin-bottom:3px;">
+        <div style="width:58%; float:left;">
+            <table class="table-bordered">
+                <tbody>
+                    <tr>
+                        <td style="vertical-align:top; width:130px;" class="td-border-bottom">Grower Name</td>
+                        <td style="vertical-align:top;" class="td-border-bottom td-border-left">
+                            <b>
+                                {{data.Table[0].GROWER_NAME}}
+                            </b>
+                        </td>
+                    </tr>
+                    <tr>
+                        {% if data.Table[0].REFERENCE_TYPE_VALUE == 'EXTRE' %}
+                        <td style="vertical-align:top;">Executor/Trustee</td>
+                        <td style="vertical-align:top;" class="td-border-left">
+                            <b>{{data.Table[0].TRUSTEENAME}}</b>
+                        </td>
+                        {% elseif data.Table[0].REFERENCE_TYPE_VALUE == 'ESTAT' %}
+                        <td style="vertical-align:top;">Administrator</td>
+                        <td style="vertical-align:top;" class="td-border-left">
+                            <b>{{data.Table[0].TRUSTEENAME}}</b>
+                        </td>
+                        {% endif %}
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div style="width:41.8%; float:left;">
+            <table class="table-bordered">
+                <tbody>
+                    <tr>
+                        <td style="vertical-align:top;">Registration Number</td>
+                        <td style="vertical-align:top;" class="td-border-left">
+                            <b>
+                                {{data.Table[0].REGISTERNUMBER}}
+                            </b>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="border-bottom"></div>
+
+    <div style="margin-top:39px;">
+        <div class="w100">
+            <div style="width:50%; float:left; height:352px;" class="bb-1">
+                <div style="border-right:1px solid #333333; height:351px;">
+                    <table class="table-1">
+                        <tr>
+                            <td class="bold">Sector Name</td>
+                            <td>: {{data.Table[0].SECTORNAME}}</td>
+                        </tr>
+                        <tr>
+                            <td class="bold">Location</td>
+                            <td>: {{data.Table[0].LOCALITY}} </td>
+                        </tr>
+                        <tr>
+                            <td class="bold">Lease Area</td>
+                            <td>: {{data.Table[0].LEASEAREA}}</td>
+                        </tr>
+                        <tr>
+                            <td class="bold">Registered Area</td>
+                            <td>: {{data.Table[0].CONTRACTAREA}}</td>
+                        </tr>
+                        <tr>
+                            <td class="bold">Delivery Mode</td>
+                            <td>: {{data.Table[0].DELIVERYMODE}}</td>
+                        </tr>
+                        <tr>
+                            <td class="bold">FBA</td>
+                            <td>: {{data.Table[0].FBA}}</td>
+                        </tr>
+                        <tr>
+                            <td class="bold">Registered Date</td>
+                            <td>: {{data.Table[0].REGISTERDATE |
+                                date("d/m/Y")}}</td>
+                        </tr>
+                        <tr>
+                            <td class="bold">Gang No</td>
+                            <td>: {{data.Table[0].GANGNO}}</td>
+                        </tr>
+                        <tr>
+                            <td class="bold">Vantage Point</td>
+                            <td>: {{data.Table[0].VANTAGEPOINT}}</td>
+                        </tr>
+                        <tr>
+                            <td class="bold">Date Of Issue</td>
+                            <td>: {{data.Table[0].DATE_OF_ISSUE |
+                                date("d/m/Y")}}</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            <div style="width:50%; float:left; height:352px;" class="bb-1">
+                <div class="pad">
+                    <div style="height:310px;">
+                        <table class="table-2">
+                            <thead>
+                                <tr>
+                                    <th>Title Number </th>
+                                    <th>File Number</th>
+                                    <th>Lease Expiry Date</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for tdata in data.Table1 %}
+                                <tr>
+                                    <td>{{tdata.TITLE_NUMBER}}</td>
+                                    <td>{{tdata.FILE_NUMBER}}</td>
+                                    <td>{{tdata.LEASEDATE }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-center spi-1">Registrar<br>
+                            Sugar Industry Tribunal</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="w100" style="margin-top:80px;">
+        <div style="width:58%; float:left;" class="sp-f">
+            <div style="width:100%">
+                <p class="bold">IMPORTANT</p>
+                <p class="bold">This certificate is issued in accordance with Section 74 of the Sugar
+                    Industry Act 1984
+                </p>
+                <p>Unless proved to the contrary, the person named in this certificate is
+                    the registered grower of the farm to which the certificate relates, and
+                    this certificates shall be received in all Courts as evidence of this fact</p>
+                <p>When required to do so, this certificate must be produced to the<br>
+                    Registrar of the Sugar Industry Tribunal.</p>
+                <p class="bold" style="padding-top:18px;">
+                    IT IS A CRIMINAL OFFENCE TO DEFACE,
+                    <br>
+                    ALTER OR DESTROY THIS CERTIFICATE.
+                </p>
+                <p>The loss of this certificate must be reported to the Registrar, Sugar
+                    Industry Tribunal, PO Box 5123, Lautoka</p>
+            </div>
+        </div>
+        <div style="width:40%; float:left;" class="sp-f">
+            <div style="padding-top:20px;"></div>
+            <img class="w100" src="views/print-certificate/certificate.png">
+        </div>
+    </div>
+</div>

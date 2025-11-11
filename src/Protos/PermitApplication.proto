@@ -1,0 +1,1751 @@
+syntax = "proto3";
+option csharp_namespace = "ApplicationEntity";
+import "CommonTypes.proto";
+import "Admin.proto";
+import "Master.proto";
+import "InvestorPermit.proto";
+import "Payment.proto";
+package PermitApplication;
+import "VisitorsVisa.proto";
+import "StudyPermit.proto";
+import "ResidentPermit.proto";
+import "Exemption.proto";
+import "CitizenshipApplication.proto";
+import "PIUplift.proto";
+import "ImmigrationSearch.proto";
+
+
+message entWorkflowSearchForApplication
+{
+    string workflow_name=1;
+    string status_value=2;
+    string source_ref_value =3;
+    string source_ref_no =4;
+    string step_name =5;
+    string step_status_value =6;
+    string assigned_to =7;
+    string sourceName=8;
+    int32 TotalCount =50;
+    int32 PageSize=51;
+    int32 PageNumber=52;
+    string OrderByColumnName=53;
+    bool Ascending=54;  
+    string istrSortColumn=55;
+    bool istrSortOrder=56;
+}
+message entWorkflowSearchResultForApplication
+{
+    repeated entWorkflowSearchResultSetForApplication SearchResult = 1;
+    int64 TotalCount =2;
+    int32 PageSize =3;
+    int32 PageNumber =4;
+}
+message entWorkflowSearchResultSetForApplication
+{
+    int64 workflow_id =1;
+    int64 workflow_template_id =2;
+    string workflow_ref_no =3;
+    string workflow_name =4;
+    string source_name =5;
+    string source_ref_value =6;
+    string source_ref_no =7;
+    int64 source_primary_key =8;
+    int64 workflow_element_step_id =9;
+    string step_name =10;
+    string step_status_description =11;
+    int64 workflow_template_element_id =12;
+    string actual_tat_in_minutes =13;
+    string assigned_to =14;
+    string assigned_date_time =15;
+    //string source_name =16;
+    int32 sla_day =17;
+    int32 sla_hour =18;
+    int32 sla_min =19;
+    int32 escalation_level =20;
+    string remaining_tat_in_minutes =21;
+    string total_tat_in_minutes =22;
+    string completed_tat_in_minutes =23;
+    string tat_completed_percentage = 24;
+    string assigned_to_full_name = 25;
+    string workflow_status_description= 26;
+    string total_tat_in_words =27;
+    string completed_tat_in_words =28;
+    string remaining_tat_in_words = 29;
+    string expectedCompletionDateTime = 30;
+
+    string colorForTAT = 31;
+    string is_qualified_employer = 32;
+    string is_qualified_employer_color = 33;
+}
+
+// Common
+
+message entDocumentDelete{
+    int64 docment_detail_id = 1 ;
+    int64 work_permit_application_id = 2 ;
+    int64 source_id = 3 ;
+    string source_value = 4 ;
+    string date_of_birth = 5;
+}
+
+message entPreviousApplicationInput{
+	string passportNo=1;
+    string nationality=2;
+    string firstName =3;
+    string lastName=4;
+    string dateOfBirth =5;
+    string applicationcategory =6;
+}
+
+message entPermitApplicationList
+{
+        repeated entPermitApplication plstentPermitApplication = 1;
+        CommonTypes.entIEMessage Msg=2;
+}
+
+message entPermitApplication { 
+        int64 permit_application_id = 1 ;
+        string permit_application_no = 2 ;
+        int32 applied_by_id = 3 ;
+        string applied_by_value = 4 ;
+        int64 applied_by_source_id = 5 ;
+        int64 applied_for_employer_id = 38 ;
+        int64 agent_id = 6 ;
+        int64 individual_user_id = 7 ;
+        int32 application_type_id = 8 ;
+        string application_type_value = 9 ;
+        int32 permit_type_id = 10 ;
+        string permit_type_value = 11 ;
+        int64 previous_permit_id = 12 ;
+        int32 permit_category_id = 13 ;
+        string permit_category_value = 14 ;
+        int32 stage_id = 15 ;
+        string stage_value = 16 ;
+        int32 current_action_id = 17 ;
+        string current_action_value = 18 ;
+        int32 status_id = 19 ;
+        string status_value = 20 ;
+        string old_value = 21 ;
+        int64 reference_id = 22 ;
+        repeated entPermitApplicationRecommendation plstentPermitApplicationRecommendation =23;
+        entWorkPermitApplication pentWorkPermitApplication =24;
+        CommonTypes.entIEMessage Msg=25;
+        string idoObjState=26;
+        int64 update_seq=27;
+        string applied_by_description = 28;
+        string application_type_description = 29;
+        string permit_type_description = 30;
+        string permit_category_description = 31;
+        string stage_description = 32;
+        string current_action_description = 33;
+        string status_description = 34;
+        repeated entPermitApplicationAssignedOfficerHistory plstentPermitApplicationAssignedOfficerHistory =35;
+        repeated entPermitApplicationStatusHistory plstentPermitApplicationStatusHistory =36;
+        repeated entPermitApplicationEmailHistory plstentPermitApplicationEmailHistory =37;
+        string step_no = 39;
+        repeated entPermitApplicationChecklist plstentPermitApplicationChecklist =40;
+        InvestorPermit.entInvestorPermitApplication pentInvestorPermitApplication =41;
+        string submitted_date = 42;
+        string applied_date = 43;
+        entAppealApplicationRequiredInformation pentAppealApplicationRequiredInformation=44;
+        int32 application_category_id = 45;
+        string application_category_value = 46;
+        string application_category_description = 47;
+        int64 original_permit_application_id = 48;
+        
+        int64 permit_master_id = 54;
+        string Reference_Type= 55;
+        int32 recommendation_id = 56 ;
+        string recommendation_value = 57 ;
+        string recommendation_description = 58 ;
+        string bln_show_self_assign_btn = 59;
+        string bln_show_re_assign_btn = 60;
+        string bln_is_assigned_officer = 61;
+        string start_date = 62;
+        string end_date = 63;
+        string str_expiry_comment = 64;
+        string assigned_Date = 65;
+        string assigned_by_full_name = 66;
+        string permit_number = 67;
+        string success_percentage = 68;
+        string exisiting_permit_number=69;
+        string is_qualified_employer = 70;
+
+        Payment.entReceipt pentReceipt=71;
+
+        string total_tat=72;
+        string completed_tat=73;
+        string ibms_permit_ref_no=79;
+        string ibms_permit_data=80;
+ 
+        string bln_enable_edit =74;
+         string  ReferenceDOB = 75;
+
+        int64 total_application_count = 76;
+        int64 total_approved_count = 77;
+        int64 total_rejected_count = 78;
+
+        string approved_Percentage = 81;
+        string reject_Percentage =82;
+        string pending_Percentage =83;
+        VisitorsVisa.entVisitorsVisaApplication pentVisitorsVisaApplication =84;
+        int32 submitted_by_source_id = 85;
+        string submitted_by_source_value = 86;
+        int64 submitted_by_source_primary_key = 87;
+        int32 payment_by_source_id = 88;
+        string payment_by_source_value = 89;
+        int64 payment_by_source_primary_key = 90;
+        string submitted_by_source_description = 91;
+        string payment_by_source_description = 92;
+        string is_payment_btn_show = 93;
+        string approved_from_date = 94;
+        string approved_to_date = 95;
+        int32 external_status_id = 96;
+        string external_status_value = 97;
+        string external_status_description = 98;
+        StudyPermit.entStudyPermitApplication pentStudyPermitApplication =110;
+        string is_remark_to_be_in_letter = 99;
+        string letter_remarks = 100;
+        string rejected_application_number = 101;
+        ResidentPermit.entResidentPermitApplication pentResidentPermitApplication=102;
+        string internal_header_permit_type=103;
+        Payment.entOfflinePaymentTransaction pentOfflinePaymentTransaction=104;
+        string principal_applicant_permit_type_description=105;
+        string principal_applicant_application_number=106;
+        string principal_applicant_permit_number=107;
+        int32 principal_applicant_permit_type_id=108;
+        string principal_applicant_permit_type_value=109;
+
+        int64 applied_for_embassy_id = 111;
+        int64 applied_for_institution_id = 112;
+
+        //Approved on Condition
+        string is_approved_date_validate = 113;
+
+         
+        string applied_by_name=115;
+        string applied_by_ref_no=116;
+
+        string applied_for_employer_name=117;
+        string applied_for_employer_no=118;
+        int64  applied_by_agent_id=119;
+	    Exemption.entExemptionApplication pentExemptionApplication =120; 
+	    CitizenshipApplication.entCitizenshipApplication pentCitizenshipApplication =121;       
+    	PIUplift.entPiUpliftApplication pentPiUpliftApplication =122;       
+        ImmigrationSearch.entImmigrationSearchApplication pentImmigrationSearchApplication =123;   
+        entPermitApplicationRecommendation pentPermitApplicationRecommendation =124;
+        int64 work_flow_id = 125;
+        string did_you_overstay_with_existing_permit =126;
+        string is_pi_uplift_applied =127;
+        int32 external_previous_status_id=128;
+        string external_previous_status_value =129;
+        string external_previous_status_description =130;
+        string no_of_days_valid =131;
+}
+
+message entPermitApplicationSearch
+{
+    string permit_application_no = 1 ;
+    string applied_by_value = 2 ;
+    string applied_by_ref_no = 3 ;
+    int64 applied_for_employer_id = 4 ;
+    string application_type_value = 5 ;
+    string permit_type_value = 6 ;
+    string permit_category_value = 7 ;
+    string payment_date_from = 8;
+    string payment_date_to = 9;
+    string payment_receipt_no = 10;
+    string payment_amount_from = 11;
+    string payment_amount_to = 12;
+    string payment_status_value = 13;
+    string status_value = 14;
+    int32 completed_tat_in_days_from = 15;
+    int32 completed_tat_in_days_to = 16;
+    string applicant_name = 17;
+    string isortcolumn = 18;
+    bool isortorder = 19;
+    int64 TotalCount = 20;
+    int32 PageSize = 21;
+    int32 PageNumber = 22;
+    string start_date_from = 23;
+    string start_date_to = 24;
+    string end_date_from = 25;
+    string end_date_to = 26;
+    string permit_number = 27;
+    string passport_number = 28;
+    string application_category_value =29;
+    string approved_date_from=30;
+    string approved_date_to=31;
+    string registration_ref_no =32;
+    int64 applied_by_source_id=33;
+    string assigned_to = 34;
+    string payment_status=35;
+    string screen_menu_name=36;
+    string assigned_date_from=37;
+    string assigned_date_to=38;
+    string ibms_permit_ref_no=39;
+    string recommended_for_value = 40;
+    int64 applied_for_embassy_id=42;
+    int64 applied_for_institution_id=43;
+
+}
+
+
+message entExternalPermitApplicationSearch
+{
+    string permit_application_no = 1 ;
+    string applied_by_value = 2 ;
+    string applied_by_ref_no = 3 ;
+    int64 applied_for_employer_id = 4 ;
+    string application_type_value = 5 ;
+    string permit_type_value = 6 ;
+    string permit_category_value = 7 ;
+    string payment_date_from = 8;
+    string payment_date_to = 9;
+    string payment_receipt_no = 10;
+    string payment_amount_from = 11;
+    string payment_amount_to = 12;
+    string payment_status_value = 13;
+    string status_value = 14;
+    int32 completed_tat_in_days_from = 15;
+    int32 completed_tat_in_days_to = 16;
+    string applicant_name = 17;
+    string isortcolumn = 18;
+    bool isortorder = 19;
+    int64 TotalCount = 20;
+    int32 PageSize = 21;
+    int32 PageNumber = 22;
+    string start_date_from = 23;
+    string start_date_to = 24;
+    string end_date_from = 25;
+    string end_date_to = 26;
+    string permit_number = 27;
+    string passport_number = 28;
+    string application_category_value =29;
+    string approved_date_from=30;
+    string approved_date_to=31;
+    string registration_ref_no =32;
+    int64 applied_by_source_id=33;
+    string assigned_to = 34;
+    string payment_status=35;
+    string screen_menu_name=36;
+    string assigned_date_from=37;
+    string assigned_date_to=38;
+    string ibms_permit_ref_no=39;
+    string external_status_value=40;
+    string permit_status_value=41;
+    int64 applied_for_embassy_id=42;
+    int64 applied_for_institution_id=43;
+
+
+}
+
+
+message entPermitApplicationSearchResult { 
+        repeated entPermitApplicationSearchResultset plstentPermitApplicationSearchResultset=1;
+        int64 TotalCount =2;
+        int32 PageSize =3;
+        int32 PageNumber =4;    
+}
+
+message entPermitApplicationSearchResultset{
+    int64 permit_application_id = 1 ;
+    string permit_application_no = 2 ;
+    string applicant_name = 3 ;
+    string application_type_description = 4 ;
+    string permit_type_description = 5 ;
+    string permit_category_description = 6 ;
+    string status_description = 7 ;
+    string payment_status_description = 8 ;
+    string payment_date = 9;
+    string payment_receipt_no = 10;
+    string payment_amount = 11;
+    int32 completed_tat_in_days = 12;
+    int32 total_tat_in_days = 13;
+    string application_type = 14;
+    string tat = 15;
+    string applied_date = 16;
+    string passport_number = 17;
+    string permit_number = 18;
+    string end_date = 19;
+    string start_date = 20;
+    string application_category_description = 21;
+    int64 payment_receipt_id=22;
+    string payment_receipt_date=23;
+    int64 offline_payment_transaction_id=24;
+
+    string total_tat=25;
+    string completed_tat=26;
+    string permit_category_value = 27 ;
+
+    int64 work_flow_id = 28 ;
+    string assigned_to_full_name = 29;
+
+    string status_value=30;
+    string is_payment_btn_show = 31;
+    string assigned_date = 32;
+
+    string ibms_permit_ref_no=33;
+
+    string external_status_value=34;
+    string permit_status_description=36;
+
+    int32 completed_tat_minutes=37;
+    int32 total_tat_minutes=38;    
+    string color_code=39;   
+    
+    int64 permit_id = 40;
+} 
+message entPermitApplicationRecommendation { 
+        int64 permit_application_recommendation_id = 1 ;
+        int64 permit_application_id = 2 ;
+        string comments = 3 ;
+        int32 stage_id = 4 ;
+        string stage_value = 5 ;
+        int32 status_id = 6 ;
+        string status_value = 7 ;
+        int32 current_action_id = 8 ;
+        string current_action_value = 9 ;
+        string current_officer = 10 ;
+        int32 recommendation_id = 11 ;
+        string recommendation_value = 12 ;
+        int32 next_action_id = 13 ;
+        string next_action_value = 14 ;
+        string next_officer = 15 ;
+        string entered_by = 16 ;
+        string entered_date = 17 ;
+        int64 reference_id = 18 ;
+        CommonTypes.entIEMessage Msg=19;
+        string idoObjState=20;
+        int64 update_seq=21;
+        string stage_description = 22;
+        string status_description = 23;
+        string current_action_description = 24;
+        string recommendation_description = 25;
+        string next_action_description = 26;
+
+        repeated CommonTypes.entDDLClass plstRecommendation = 27;
+
+        int32 recommended_for_id = 29 ;
+        string recommended_for_value = 30 ;
+        string reason_for_onhold = 31 ;
+        repeated entPermitApplicationRecommendationOnhold plstentPermitApplicationRecommendationOnhold=32;
+        repeated entPermitApplicationRecommendationCheckList plstentPermitApplicationRecommendationCheckList=33;
+        entPermitApplicationRecommendationDocument pentPermitApplicationRecommendationDocument = 34;
+        repeated entPermitApplicationRecommendationRejectReason plstentPermitApplicationRecommendationRejectReason=35;
+        int32 checked_count = 36;
+        int32 unchecked_count = 37;
+        int32 tab_index = 38;
+        string start_date = 39;
+        string end_date = 40;
+        string till_date = 41;
+        int32 number_of_years = 42;
+        int32 number_of_months = 43;
+        int32 number_of_days = 44;
+        int32 parent_recommendation_id = 45 ;
+        string parent_recommendation_value = 46 ;
+        string parent_recommendation_description = 47;
+        string permit_validity_type_value = 48;
+        int32 permit_validity_type_id = 49;
+        string current_officer_full_name = 50 ;
+        string next_officer_full_name = 51 ;
+        string is_recommendation_completed = 52;
+        repeated entPermitApplicationRecommendationDocument plstentPermitApplicationRecommendationDocument = 53;
+        string approved_from_date = 54;
+        string approved_to_date = 55;
+        repeated entPermitApplicationRecommendationRemark plstentPermitApplicationRecommendationRemark = 56;
+        string is_payment_btn_show = 57;
+        string is_remark_to_be_in_letter = 58;
+        string cancel_comments = 59;
+        repeated entPermitApplicationRecommendationConditionalApprove plstentPermitApplicationRecommendationConditionalApprove = 60;
+        repeated entPermitApplicationRecommendationInterviewSchedule plstentPermitApplicationRecommendationInterviewSchedule=61;
+        entPermitApplicationRecommendationInterviewSchedule pentPermitApplicationRecommendationInterviewSchedule=62;
+        string controversial_list_banned_start_date=63;
+        string controversial_list_banned_end_date=64;
+        repeated ImmigrationSearch.entImmigrationSearchApplicantExemptionbyDesentQualify lstentImmigrationSearchApplicantExemptionbyDesentQualify=65;
+        ImmigrationSearch.entImmigrationSearchApplication pentImmigrationSearchApplication=67;
+        string visa_valid_duration=68;
+        string letter_remarks =69;
+}
+
+
+message entPermitApplicationRecommendationRemark { 
+        int64 permit_application_recommendation_remark_id = 1 ;
+        int64 permit_application_recommendation_id = 2 ;
+        int32 remark_id = 3 ;
+        string remark_value = 4 ;
+        string is_checked = 5 ;
+        string remark_description = 6 ;
+        string other_remarks = 7;
+        CommonTypes.entIEMessage Msg=8;
+        string idoObjState=9;
+        int64 update_seq=10;
+        string is_remarks_on_change_in_details =11;
+        int64 permit_change_request_id =12;
+}
+
+message entPermitApplicationRecommendationDocument { 
+        int64 permit_application_recommendation_document_id = 1 ;
+        int64 permit_application_recommendation_id = 2 ;
+        int64 document_file_id = 3 ;
+        string dms_ref_no = 4 ;
+        int64 reference_id = 5 ;
+        Master.entDocumentFile pentDocumentFile =6;
+}
+message entPermitApplicationRecommendationDocumentList
+{
+        repeated entPermitApplicationRecommendationDocument plstentPermitApplicationRecommendationDocument = 1;
+        CommonTypes.entIEMessage Msg=2;
+}
+message entPermitApplicationRecommendationCheckList { 
+        int64 permit_application_recommendation_check_list_id = 1 ;
+        int64 permit_application_recommendation_id = 2 ;
+        int32 check_list_id = 3 ;
+        string check_list_value = 4 ;
+        string is_checked = 5 ;
+        int64 reference_id = 6 ;
+        string check_list_description = 7 ;
+}
+message entPermitApplicationRecommendationOnhold { 
+        int64 permit_application_recommendation_onhold_id = 1 ;
+        int64 permit_application_recommendation_id = 2 ;
+        string reason_for_onhold = 3 ;
+        string is_responded = 4 ;
+        string onhold_date = 5 ;
+        string response_date = 6 ;
+
+        entPermitApplicationRecommendationCustomerResponse pentPermitApplicationRecommendationCustomerResponse = 7;
+        string onhold_response_till_date = 8;
+
+        CommonTypes.entIEMessage Msg=10;
+        string idoObjState=11;
+        int64 update_seq=12;
+        repeated entPermitApplicationRecommendationOnholdReason plstentPermitApplicationRecommendationOnholdReason = 13;
+}
+
+message entPermitApplicationRecommendationCustomerResponse { 
+        int64 permit_application_recommendation_customer_response_id = 1 ;
+        int64 permit_application_recommendation_onhold_id = 2 ;
+        string customer_response = 3 ;
+
+        entPermitApplicationRecommendationCustomerResponseDocument pentPermitApplicationRecommendationCustomerResponseDocument=4;
+
+        CommonTypes.entIEMessage Msg=5;
+        string idoObjState=6;
+        int64 update_seq=7;
+        int64 permit_application_recommendation_conditional_approve_id = 8;
+}
+message entPermitApplicationRecommendationConditionalApprove { 
+        int64 permit_application_recommendation_conditional_approve_id = 1 ;
+        int64 permit_application_recommendation_id = 2 ;
+        string reason_for_conditional_approve = 3 ;
+        string is_responded = 4 ;
+        string conditional_approve_date = 5 ;
+        string response_date = 6 ;
+        entPermitApplicationRecommendationCustomerResponse pentPermitApplicationRecommendationCustomerResponse = 7;
+        string conditional_approved_till_date = 8;
+        CommonTypes.entIEMessage Msg=10;
+        string idoObjState=11;
+        int64 update_seq=12;
+}
+
+
+message entPermitApplicationRecommendationInterviewSchedule{
+    int32 permit_application_recommendation_interview_schedule_id=1;
+    int64 permit_application_recommendation_id=2;
+    string customer_response=3;
+    string comments_for_interview_schedule=4;
+    string is_responded=5;
+    string interview_schedule_date=6;
+    string response_date=7;
+    string response_till_date=8;
+    CommonTypes.entIEMessage Msg=10;
+        string idoObjState=11;
+        int64 update_seq=12;
+        int64 interview_slot_id=13;
+        string interview_slot_value=14;
+        string interview_slot_description =15;
+        string is_reschedule=16;
+}
+
+message entPermitApplicationRecommendationCustomerResponseDocument { 
+        int64 permit_application_recommendation_customer_response_document_id = 1 ;
+        int64 permit_application_recommendation_customer_response_id = 2 ;
+        int32 document_type_id = 3 ;
+        string document_type_value = 4 ;
+        int64 permit_master_document_id = 5 ;
+
+        repeated entPermitApplicationRecommendationCustomerResponseDocumentDetail plstentPermitApplicationRecommendationCustomerResponseDocumentDetail=6;
+
+
+        string document_type_description = 7 ;
+
+        CommonTypes.entIEMessage Msg=10;
+        string idoObjState=11;
+        int64 update_seq=12;
+
+}
+message entPermitApplicationRecommendationCustomerResponseDocumentDetail { 
+        int64 permit_application_recommendation_customer_response_document_detail_id = 1 ;
+        int64 permit_application_recommendation_customer_response_document_id = 2 ;
+        int64 document_file_id = 3 ;
+        string dms_ref_no = 4 ;
+        string document_ref_no = 5 ;
+        string expiry_date = 6 ;
+        string document_date = 7 ;
+        string issued_date = 8 ;
+        int32 document_status_id = 9 ;
+        string document_status_value = 10 ;
+        string comment = 11 ;
+        Master.entDocumentFile pentDocumentFile=12;
+
+        string document_status_description = 13 ;
+        string changed_by_full_name = 14 ;
+        string changed_by = 15 ;
+        string created_date = 16 ;
+        string str_expiry_comment = 17 ;
+
+        CommonTypes.entIEMessage Msg=18;
+        string idoObjState=19;
+        int64 update_seq=20;
+        repeated entPermitApplicationRecommendationCustomerResponseDocumentDetailRejectionReason plstentPermitApplicationRecommendationCustomerResponseDocumentDetailRejectionReason = 21;
+
+}
+message entPermitApplicationRecommendationCustomerResponseDocumentDetailList
+{
+    repeated entPermitApplicationRecommendationCustomerResponseDocumentDetail plstentPermitApplicationRecommendationCustomerResponseDocumentDetail = 1;
+        CommonTypes.entIEMessage Msg=2;
+}
+message entPermitApplicationRecommendationOnholdReason { 
+        int64 permit_application_recommendation_onhold_reason_id = 1 ;
+        int64 permit_application_recommendation_onhold_id = 2 ;
+        int32 onhold_reason_id = 3 ;
+        string onhold_reason_value = 4 ;
+        string is_checked = 5 ;
+        string other_reason = 6;
+        string onhold_reason_description = 7;
+        int32 update_seq = 9 ;
+        string idoObjState = 10 ;
+        CommonTypes.entIEMessage Msg = 11 ;
+}
+message entPermitApplicationRecommendationCustomerResponseDocumentDetailRejectionReason { 
+        int64 permit_application_recommendation_customer_response_document_detail_rejection_reason_id = 1 ;
+        int64 permit_application_recommendation_customer_response_document_detail_id = 2 ;
+        int32 reason_id = 3 ;
+        string reason_value = 4 ;
+        string is_checked = 5 ;
+        string other_reason = 6;
+        string reason_description = 7;
+        int32 update_seq = 9 ;
+        string idoObjState = 10 ;
+        CommonTypes.entIEMessage Msg = 11 ;
+}
+
+
+message entPermitApplicationRecommendationRejectReason { 
+        int64 permit_application_recommendation_irejectd_reason_id = 1 ;
+        int64 permit_application_recommendation_id = 2 ;
+        int32 reason_id = 3 ;
+        string reason_value = 4 ;
+        string is_checked = 5 ;
+
+        string reason_description = 8 ;
+        string other_reason = 9;
+        string section_suffix_1 = 10;
+        string section_suffix_2 = 11;
+
+        CommonTypes.entIEMessage Msg=12;
+        string idoObjState=13;
+        int64 update_seq=14;
+}
+
+message entPermitApplicationAssignedOfficerHistory { 
+        int64 permit_application_assigned_officer_history_id = 1 ;
+        int64 permit_application_id = 2 ;
+        string assigned_by = 3 ;
+        string assigned_date = 4 ;
+        string assigned_to = 5 ;
+        int32 status_id = 6 ;
+        string status_value = 7 ;
+        string tat_in_hours = 8 ;
+        int64 reference_id = 9 ;
+        CommonTypes.entIEMessage Msg=10;
+        string idoObjState=11;
+        int64 update_seq=12;
+        string status_description = 13;
+        string assigned_by_full_name = 14;
+        string assigned_to_full_name = 15;
+        Admin.entUserList plstuserlist = 16;
+        string is_higher_officer = 17;
+        int32 worked_tat_in_days = 18;
+        int32 worked_tat_in_hours = 19;
+        int32 worked_tat_in_minutes = 20;
+}
+
+message entPermitApplicationAssignedOfficerHistoryList {
+    repeated entPermitApplicationAssignedOfficerHistory plstentPermitApplicationAssignedOfficerHistory = 1;
+    CommonTypes.entIEMessage Msg = 20 ;
+}
+
+message entPermitApplicationStatusHistory { 
+        int64 permit_application_status_history_id = 1 ;
+        int64 permit_application_id = 2 ;
+        int32 status_id = 3 ;
+        string status_value = 4 ;
+        string changed_by = 5 ;
+        string changed_date = 6 ;
+        string tat_in_hours = 7 ;
+        int64 reference_id = 8 ;
+        CommonTypes.entIEMessage Msg=9;
+        string idoObjState=10;
+        int64 update_seq=11;
+        string status_description = 12;
+        string changed_by_full_name = 13;
+        int32 worked_tat_in_days = 14;
+        int32 worked_tat_in_hours = 15;
+        int32 worked_tat_in_minutes = 16;
+}
+message entPermitApplicationEmailHistory { 
+        int64 permit_application_email_history_id = 1 ;
+        int64 permit_application_id = 2 ;
+        int64 email_tracking_id = 3 ;
+        int32 status_id = 4 ;
+        string status_value = 5 ;
+        int64 reference_id = 6 ;
+        CommonTypes.entIEMessage Msg=7;
+        string idoObjState=8;
+        int64 update_seq=9;
+        string status_description = 10;
+        Admin.entCommunicationTracking pentCommunicationTracking=12;
+}
+message entPermitApplicationChecklist { 
+        int64 permit_application_checklist_id = 1 ;
+        int64 permit_application_id = 2 ;
+        int32 checklist_for_id = 3 ;
+        string checklist_for_value = 4 ;
+        int64 checklist_for_source_id = 5 ;
+        int32 checklist_type_id = 6 ;
+        string checklist_type_value = 7 ;
+        string is_mandatory = 8 ;
+        string checked_time = 9 ;
+        string is_checked = 10 ;
+        CommonTypes.entIEMessage Msg=11;
+        string idoObjState=12;
+        int64 update_seq=13;
+        string checklist_type_description = 14;
+        string checklist_for_description = 15;
+}
+
+//Appeal Application
+message entAppealApplicationRequiredInformation	 { 
+        int64 appeal_application_required_information_id = 1 ;
+        int64 permit_application_id = 2 ;
+        string comments = 3 ;
+        string reason_for_rejection = 4 ;       
+        int64 reference_id = 18 ;
+        CommonTypes.entIEMessage Msg=19;
+        string idoObjState=20;
+        int64 update_seq=21;
+
+        repeated entWorkPermitApplicationDocuments plstentAppealApplicationRequiredDocuments=22;
+        repeated entPermitApplicationRecommendationRejectReason plstentPermitApplicationRecommendationRejectReason=23;
+        repeated InvestorPermit.entInvestorPermitApplicationDocuments plstentInvestorAppealApplicationRequiredDocuments=24;
+        repeated VisitorsVisa.entVisitorsVisaApplicationDocuments plstentVisitorsVisaApplicationDocuments=25;
+        repeated StudyPermit.entStudyPermitApplicationDocuments plstentStudyPermitApplicationDocuments=26;
+        repeated ResidentPermit.entResidentPermitApplicationDocuments plstentResidentPermitApplicationDocuments=27;
+}
+message entAppealApplicationRequiredDocuments { 
+        int64 appeal_application_required_document_id = 1 ;
+        int64 permit_application_id = 2 ;
+        int32 document_for_id = 3 ;
+        string document_for_value = 4 ;
+        int64 document_for_source_id = 5 ;
+        int32 document_type_id = 6 ;
+        string document_type_value = 7 ;
+        string is_mandatory = 8 ;
+        int64 document_file_id = 9 ;
+        string dms_ref_no = 10 ;
+        string document_ref_no = 11 ;
+        string expiry_date = 12 ;
+        string document_date = 13 ;
+        string issued_date = 14 ;
+        string old_value = 15 ;
+        int32 document_status_id = 16 ;
+        string document_status_value = 17 ;
+        int64 reference_id = 18 ;
+        int64 appeal_application_required_information_id = 19 ;
+        CommonTypes.entIEMessage Msg=49;
+        string idoObjState=50;
+        int64 update_seq=51;
+        string document_type_description = 22;
+        string document_status_description = 23;
+        Master.entDocumentFile pentDocumentFile =24;
+}
+
+
+// Work Permit Application
+
+message entWorkPermitApplicationAuthorisedRecipientDetail { 
+        int64 work_permit_application_authorised_recipient_detail_id = 1 ;
+        int64 work_permit_application_primary_applicant_detail_id = 2 ;
+        string is_communication_to_authorised_recipient = 3 ;
+        string surname = 4 ;
+        string given_names = 5 ;
+        string organization_name = 6 ;
+        int64 business_address_id = 7 ;
+        int64 address_of_correspondence_id = 8 ;
+        string email_id = 9 ;
+        string mobile_no = 10 ;
+        CommonTypes.entIEMessage Msg=11;
+        string idoObjState=12;
+        int64 update_seq=13;
+
+
+
+}
+message entWorkPermitApplicationDocumentDetailRejectionReason { 
+        int64 work_permit_application_document_detail_rejection_reason_id = 1 ;
+        int64 work_permit_application_document_detail_id = 2 ;
+        int32 reason_id = 3 ;
+        string reason_value = 4 ;
+        string is_checked = 5 ;
+        string other_reason = 6;
+        string reason_description = 7;
+        int32 update_seq = 9 ;
+        string idoObjState = 10 ;
+        CommonTypes.entIEMessage Msg = 11 ;
+}
+
+message entWorkPermitApplicationPrimaryApplicantDependentsDetail { 
+        int64 work_permit_application_primary_applicant_dependents_detail_id = 1 ;
+        int64 work_permit_application_primary_applicant_detail_id = 2 ;
+        string surname = 3 ;
+        string given_names = 4 ;
+        string date_of_birth = 5 ;
+        int32 country_of_birth_id = 6 ;
+        string country_of_birth_value = 7 ;
+        string other_country_of_birth = 8 ;
+        string passport_number = 9 ;
+        int32 country_of_passport_id = 10 ;
+        string country_of_passport_value = 11 ;
+        string other_country_of_passport = 12 ;
+        int32 gender_id = 13 ;
+        string gender_value = 14 ;
+        int32 relationship_id = 15 ;
+        string relationship_value = 16 ;
+        string old_value = 17 ;
+        CommonTypes.entIEMessage Msg=18;
+        string idoObjState=19;
+        int64 update_seq=20;
+        string country_of_birth_description = 21;
+        string country_of_passport_description = 22;
+        string gender_description = 23;
+        string relationship_description = 24;
+        repeated entWorkPermitApplicationDocuments plstentWorkPermitApplicationDocuments=25;
+        entWorkPermitApplicationDependentCharactorDeclarationComment ientWorkPermitApplicationDependentCharactorDeclarationComment = 74;
+        repeated entWorkPermitApplicationCharactorDeclaration plstentWorkPermitApplicationCharactorDeclaration = 77;
+        string last_edited_by_full_name = 78;
+
+        string date_of_issue = 79 ;
+        string date_of_expiry = 80 ;
+
+
+        string applied_date=81;
+
+        string is_qualified=82;
+
+}
+message entWorkPermitApplicationPrimaryApplicantDependentsDetailList{
+    repeated entWorkPermitApplicationPrimaryApplicantDependentsDetail plstentWorkPermitApplicationPrimaryApplicantDependentsDetail = 1;
+    CommonTypes.entIEMessage Msg=2;
+}
+message entWorkPermitApplicationPrimaryApplicantShareHoldingDetail { 
+        int64 work_permit_application_primary_applicant_share_holding_detail_id = 1 ;
+        int64 work_permit_application_primary_applicant_detail_id = 2 ;
+        string name_of_business = 3 ;
+        string share_holding_percentage = 4 ;
+        string monetary_value = 5 ;
+        string date_of_commensement_of_business = 6 ;
+        string old_value = 7 ;
+        CommonTypes.entIEMessage Msg=8;
+        string idoObjState=9;
+        int64 update_seq=10;
+}
+message entWorkPermitApplicationPrimaryApplicantCriminalOffenceDetail { 
+        int64 work_permit_application_primary_applicant_criminal_offence_detail_id = 1 ;
+        int64 work_permit_application_primary_applicant_detail_id = 2 ;
+        string date_of_criminal_offence = 3 ;
+        string offence = 4 ;
+        string sentence = 5 ;
+        string old_value = 6 ;
+        CommonTypes.entIEMessage Msg=7;
+        string idoObjState=8;
+        int64 update_seq=9;
+}
+message entWorkPermitApplicationPrimaryApplicantCriminalOffenceDetailList{
+    repeated entWorkPermitApplicationPrimaryApplicantCriminalOffenceDetail plstentWorkPermitApplicationPrimaryApplicantCriminalOffenceDetail = 1;
+    CommonTypes.entIEMessage Msg=2;
+}
+message entWorkPermitApplicationPrimaryApplicantPreviousVisitDetail { 
+        int64 work_permit_application_primary_applicant_previous_visit_detail_id = 1 ;
+        int64 work_permit_application_primary_applicant_detail_id = 2 ;
+        string from_date = 3 ;
+        string to_date = 4 ;
+        int32 type_of_permit_id = 5 ;
+        string type_of_permit_value = 6 ;
+        string old_value = 7 ;
+        CommonTypes.entIEMessage Msg=8;
+        string idoObjState=9;
+        int64 update_seq=10;
+        string type_of_permit_description = 11;
+}
+message entWorkPermitApplicationPrimaryApplicantPreviousVisitDetailList{
+    repeated entWorkPermitApplicationPrimaryApplicantPreviousVisitDetail plstentWorkPermitApplicationPrimaryApplicantPreviousVisitDetail = 1;
+    CommonTypes.entIEMessage Msg=2;
+}
+message entWorkPermitApplicationPrimaryApplicantOtherPassports { 
+        int64 work_permit_application_primary_applicant_other_passports_id = 1 ;
+        int64 work_permit_application_primary_applicant_detail_id = 2 ;
+        string passport_number = 3 ;
+        int32 country_of_passport_id = 4 ;
+        string country_of_passport_value = 5 ;
+        string other_country = 6 ;
+        string date_of_issue = 7 ;
+        string date_of_expiry = 8 ;
+        string place_of_issue = 9 ;
+        string old_value = 10 ;
+        CommonTypes.entIEMessage Msg=11;
+        string idoObjState=12;
+        int64 update_seq=13;
+        string country_of_passport_description = 14;
+}
+message entWorkPermitApplicationPrimaryApplicantDetail { 
+        int64 work_permit_application_primary_applicant_detail_id = 1 ;
+        int64 work_permit_application_id = 2 ;
+        int32 preferred_title_id = 3 ;
+        string preferred_title_value = 4 ;
+        string other_title = 6 ;
+        string surname = 7 ;
+        string given_names = 8 ;
+        string email_id = 9 ;
+        string mobile_no = 10 ;
+        string is_any_other_name = 11 ;
+        string other_given_names = 12 ;
+        string other_surname = 13 ;
+        int32 gender_id = 14 ;
+        string gender_value = 15 ;
+        string date_of_birth = 16 ;
+        int32 nationality_id = 17 ;
+        string nationality_value = 18 ;
+        string other_nationality = 19 ;
+        string passport_number = 20 ;
+        int32 country_of_passport_id = 21 ;
+        string country_of_passport_value = 22 ;
+        string other_country = 23 ;
+        string date_of_issue = 24 ;
+        string date_of_expiry = 25 ;
+        string place_of_issue = 26 ;
+        string is_any_other_passport = 27 ;
+        string is_any_previous_passports = 28 ;
+        int64 current_residential_address_id = 29 ;
+        int64 current_postal_address_id = 30 ;
+        int32 marital_status_id = 31 ;
+        string marital_status_value = 32 ;
+        string existing_date_of_entry = 33 ;
+        string existing_port_of_entry = 34 ;
+        int32 type_of_existing_permit_id = 35 ;
+        string type_of_existing_permit_value = 36 ;
+        string existing_permit_expiry_date = 37 ;
+        string is_previous_visit_to_fiji = 38 ;
+        string is_any_criminal_offence = 39 ;
+        int64 intended_fiji_residential_address_id = 40 ;
+        int64 intended_fiji_postal_address_id = 41 ;
+        string is_investor = 42 ;
+        string old_value = 43 ;
+        repeated entWorkPermitApplicationDocuments plstentWorkPermitApplicationDocuments=44;
+        entWorkPermitApplicationPrimaryApplicantPreviousPassports pentWorkPermitApplicationPrimaryApplicantPreviousPassports=45;
+        entWorkPermitApplicationPrimaryApplicantOtherPassports pentWorkPermitApplicationPrimaryApplicantOtherPassports=46;
+        repeated entWorkPermitApplicationPrimaryApplicantPreviousVisitDetail plstentWorkPermitApplicationPrimaryApplicantPreviousVisitDetail=47;
+        CommonTypes.entIEMessage Msg=48;
+        string idoObjState=49;
+        int64 update_seq=50;
+        repeated entWorkPermitApplicationPrimaryApplicantCriminalOffenceDetail plstentWorkPermitApplicationPrimaryApplicantCriminalOffenceDetail=51;
+        entWorkPermitApplicationPrimaryApplicantShareHoldingDetail pentWorkPermitApplicationPrimaryApplicantShareHoldingDetail =52;
+        repeated entWorkPermitApplicationPrimaryApplicantDependentsDetail plstentWorkPermitApplicationPrimaryApplicantDependentsDetail=53;
+        entWorkPermitApplicationAuthorisedRecipientDetail  pentWorkPermitApplicationAuthorisedRecipientDetail=54;
+        entWorkPermitApplicationEmployerDetail pentWorkPermitApplicationEmployerDetail=55;
+        entWorkPermitApplicationPrimaryApplicantPositionDetail pentWorkPermitApplicationPrimaryApplicantPositionDetail=56;
+        entWorkPermitApplicationEmployeeContractDetail pentWorkPermitApplicationEmployeeContractDetail=57;
+        entWorkPermitApplicationEmployeeDeclarationSummary pentWorkPermitApplicationEmployeeDeclarationSummary=58;       	
+        entWorkPermitApplicationPersonCurrentEmployement pentWorkPermitApplicationPersonCurrentEmployement=59;	
+        repeated entWorkPermitApplicationPersonPreviousEmployment plstentWorkPermitApplicationPersonPreviousEmployment =60;	
+        repeated entWorkPermitApplicationPersonEducationDetails plstentWorkPermitApplicationPersonEducationDetails=61;
+        string preferred_title_description = 63;
+        string gender_description = 64;
+        string nationality_description = 65;
+        string country_of_passport_description = 66;
+        string marital_status_description = 67;
+        string type_of_existing_permit_description = 68;
+        repeated entWorkPermitApplicationPrimaryApplicantSpouseResidentialDetail plstentWorkPermitApplicationPrimaryApplicantSpouseResidentialDetail = 69;
+        Master.entAddress pentResidentialAddress = 70;
+        Master.entAddress pentPostalAddress = 71;
+        Master.entAddress pentIntendedResidentialAddress = 72;
+        Master.entAddress pentIntendedPostalAddress = 73;
+        entWorkPermitApplicationPrimaryApplicantCharactorDeclarationComment ientWorkPermitApplicationPrimaryApplicantCharactorDeclarationComment = 74;
+        entWorkPermitApplicationDeclarationComment ientWorkPermitApplicationDeclarationComment = 75;
+        repeated entWorkPermitApplicationCharactorDeclaration PlstentWorkPermitApplicationCharactorDeclaration = 76;
+        repeated entWorkPermitApplicationDeclaration plstentWorkPermitApplicationDeclaration = 77;
+
+        repeated entPrimaryApplicantCotraversialList plstentPrimaryApplicantCotraversialList = 78;
+        repeated entPrimaryApplicantTravelHitory plstentPrimaryApplicantTravelHitory = 79;
+        repeated entPrimaryApplicantPIStatusList plstentPrimaryApplicantPIStatusList = 80;
+        repeated entPrimaryApplicantDPOList plstentPrimaryApplicantDPOList = 81;
+        entWorkPermitApplicationPrimaryApplicantDependentsDetail ientWorkPermitApplicationPrimaryApplicantDependentsDetail=82;
+        string is_same_as_residential_address = 83;
+        string is_same_as_intended_residential_address_fiji = 84;
+
+        entWorkPermitApplicationOverseasEmployerDetail pentWorkPermitApplicationOverseasEmployerDetail=85;
+
+        string existing_permit_number = 86 ;
+        string last_edited_by_full_name = 87;
+
+        repeated entWorkPermitApplicationPrimaryApplicantQualification plstentWorkPermitApplicationPrimaryApplicantQualification=88;
+        repeated entWorkPermitApplicationPrimaryApplicantExperience plstentWorkPermitApplicationPrimaryApplicantExperience=89;
+
+
+        repeated entWorkPermitApplicationPrimaryApplicantQualification plstentWorkPermitApplicationRequiredQualification=90;
+        repeated entWorkPermitApplicationPrimaryApplicantExperience plstentWorkPermitApplicationRequiredExperience=91;
+}
+message entWorkPermitApplicationPrimaryApplicantPreviousPassports { 
+        int64 work_permit_application_primary_applicant_previous_passports_id = 1 ;
+        int64 work_permit_application_primary_applicant_detail_id = 2 ;
+        string passport_number = 3 ;
+        int32 country_of_passport_id = 4 ;
+        string country_of_passport_value = 5 ;
+        string other_country = 6 ;
+        string date_of_issue = 7 ;
+        string date_of_expiry = 8 ;
+        string place_of_issue = 9 ;
+        string old_value = 10 ;
+        CommonTypes.entIEMessage Msg=11;
+        string idoObjState=12;
+        int64 update_seq=13;
+        string country_of_passport_description = 14;
+}
+message entWorkPermitApplicationEmployerDetail { 
+        int64 work_permit_application_employer_detail_id = 1 ;
+        int64 work_permit_application_primary_applicant_detail_id = 2 ;
+        string organization_name = 3 ;
+        int64 organization_address_id = 4 ;
+        int32 industry_type_id = 5 ;
+        string industry_type_value = 6 ;
+        string email_id = 7 ;
+        string mobile_no = 8 ;
+        string old_value = 9 ;
+        CommonTypes.entIEMessage Msg=10;
+        string idoObjState=11;
+        int64 update_seq=12;
+        entWorkPermitApplicationEmployerDeclarationSummary pentWorkPermitApplicationEmployerDeclarationSummary=13;
+        string industry_type_description = 14;
+        Master.entAddress pentAddress = 15;
+        int64 address_id = 16;
+        repeated entWorkPermitApplicationDocuments plstentWorkPermitApplicationDocuments=17;
+
+        repeated entEmployerPersonEmployedPositionDetail plstentLocalEmployerPersonEmployedPositionDetail=18;
+        repeated entEmployerPersonEmployedPositionDetail plstentExpatrateEmployerPersonEmployedPositionDetail=19;
+}
+
+message entEmployerPersonEmployedPositionDetail { 
+        int64 employer_person_employed_position_detail_id = 1 ;
+        int64 work_permit_application_employer_detail_id = 2 ;
+        string is_local = 3 ;
+        int64 number_of_employee = 4 ;
+        string position = 5 ;
+        
+        CommonTypes.entIEMessage Msg=10;
+        string idoObjState=11;
+        int64 update_seq=12;       
+}
+
+message entEmployerPersonEmployedPositionDetailList { 
+    repeated entEmployerPersonEmployedPositionDetail plstentEmployerPersonEmployedPositionDetailList=1;
+    CommonTypes.entIEMessage Msg=10;
+}
+
+message entWorkPermitApplicationOverseasEmployerDetail { 
+        int64 work_permit_application_overseas_employer_detail_id = 1 ;
+        int64 work_permit_application_primary_applicant_detail_id = 2 ;
+        string organization_name = 3 ;
+        int64 organization_address_id = 4 ;
+        string email_id = 7 ;
+        string mobile_no = 8 ;
+        CommonTypes.entIEMessage Msg=10;
+        string idoObjState=11;
+        int64 update_seq=12;
+        Master.entAddress pentAddress = 15;
+}
+
+
+message entWorkPermitApplicationPrimaryApplicantPositionDetail { 
+        int64 work_permit_application_primary_applicant_position_detail_id = 1 ;
+        int64 work_permit_application_primary_applicant_detail_id = 2 ;
+        string position_of_employee = 3 ;
+        string duties_of_employee = 4 ;
+        int32 number_of_local_employees = 5 ;
+        int32 number_of_expatriate_employees = 6 ;
+        string is_position_new = 7 ;
+        string details_of_previous_working_person = 8 ;
+        int32 experience_needed_for_position = 9 ;
+        string qualificaton_needed_for_position = 10 ;
+        string primary_applicant_qualification = 11 ;
+        string reason_why_position_cannot_filled_by_local = 12 ;
+        string reason_why_local_applicants_not_suitable = 13 ;
+        string training_plan_for_local_applicants = 14 ;
+        string old_value = 15 ;
+        CommonTypes.entIEMessage Msg=16;
+        string idoObjState=17;
+        int64 update_seq=18;
+        repeated entWorkPermitApplicationLocalPersonAndPositionDetail plstentWorkPermitApplicationLocalPersonAndPositionDetail=19;
+        repeated entWorkPermitApplicationPositionAdvertisementDetail plstentWorkPermitApplicationPositionAdvertisementDetail=20;
+
+        string position_name=21;
+
+        string last_edited_by_full_name = 22;
+}
+message entWorkPermitApplicationLocalPersonAndPositionDetail { 
+        int64 work_permit_application_local_person_detail_id = 1 ;
+        int64 work_permit_application_id = 2 ;
+        string name = 3 ;
+        string position = 4 ;
+        string old_value = 5 ;
+        CommonTypes.entIEMessage Msg=6;
+        string idoObjState=7;
+        int64 update_seq=8;
+        string email_id = 9;
+        string contact_no = 10;
+        string date_of_birth = 11;;
+        int64 proof_document_id =12;
+        entWorkPermitApplicationDocuments pentWorkPermitApplicationDocuments=13;
+}
+message entWorkPermitApplicationLocalPersonAndPositionDetailList{
+    repeated entWorkPermitApplicationLocalPersonAndPositionDetail plstentWorkPermitApplicationLocalPersonAndPositionDetail = 1;
+    CommonTypes.entIEMessage Msg=2;
+}
+message entWorkPermitApplicationPositionAdvertisementDetail { 
+        int64 work_permit_application_position_advertisement_detail_id = 1 ;
+        int64 work_permit_application_id = 2 ;
+        string newspaper_name = 3 ;
+        string issue_date = 4 ;
+        int32 number_of_applicants = 5 ;
+        string result = 6 ;
+        string old_value = 7 ;
+        CommonTypes.entIEMessage Msg=8;
+        string idoObjState=9;
+        int64 update_seq=10;
+}
+message entWorkPermitApplicationPositionAdvertisementDetailList{
+    repeated entWorkPermitApplicationPositionAdvertisementDetail plstentWorkPermitApplicationPositionAdvertisementDetail =1;
+    CommonTypes.entIEMessage Msg=2;
+}
+message entWorkPermitApplicationEmployeeContractDetail { 
+        int64 work_permit_application_employee_contract_detail_id = 1 ;
+        int64 work_permit_application_primary_applicant_detail_id = 2 ;
+        string job_title = 3 ;
+        int32 duration_of_contract = 4 ;
+        int32 duration_id = 5 ;
+        string duration_value = 6 ;
+        string remuneration_rate = 7 ;
+        int32 remuneration_id = 8 ;
+        string remuneration_value = 9 ;
+        string employment_start_date = 10 ;
+        string employment_end_date = 11 ;
+        string hours_of_work_from = 12 ;
+        string hours_of_work_to = 13 ;
+        string is_shift_hour_work = 14 ;
+        int32 shift_hour = 15 ;
+        int32 probationary_period = 16 ;
+        int32 allowance_id = 17 ;
+        string allowance_value = 18 ;
+        string place_of_work = 19 ;
+        string old_value = 20 ;
+        CommonTypes.entIEMessage Msg=21;
+        string idoObjState=22;
+        int64 update_seq=23;
+        string duration_description = 24;
+        string remuneration_description = 25;
+        string allowance_description = 26;
+        int32 probationary_period_id=27;
+        string probationary_period_value =28;
+        string probationary_period_description = 29;
+
+        repeated entWorkPermitApplicationEmployeeContractBenefitDetail plstentWorkPermitApplicationEmployeeContractBenefitDetail=30;
+
+        int32 remuneration_period_id=31;
+        string remuneration_period_value =32;
+        string rest_period =33;
+
+        string remuneration_period_description =34;
+}
+
+
+message entWorkPermitApplicationEmployeeContractBenefitDetail { 
+        int64 work_permit_application_employee_contract_benifit_detail_id = 1 ;
+        int64 work_permit_application_employee_contract_detail_id = 2 ;
+        int32 benefit_id = 3 ;
+        string benefit_value = 4 ;
+        string is_checked = 5 ;
+        string other_benefit = 6 ;
+        
+        CommonTypes.entIEMessage Msg=21;
+        string idoObjState=22;
+        int64 update_seq=23;
+        string benefit_description = 24;
+       
+}
+
+
+
+
+
+message entWorkPermitApplicationEmployeeDeclarationSummary { 
+        int64 work_permit_application_employee_declaration_summary_id = 1 ;
+        int64 work_permit_application_primary_applicant_detail_id = 2 ;
+        string signature = 3 ;
+        string date = 4 ;
+        string old_value = 5 ;
+        CommonTypes.entIEMessage Msg=6;
+        string idoObjState=7;
+        int64 update_seq=8;
+        repeated entWorkPermitApplicationEmployeeDeclaration plstentWorkPermitApplicationEmployeeDeclaration=9;
+        string name_of_adult_witness = 10;
+}
+message entWorkPermitApplicationEmployeeDeclaration { 
+        int64 work_permit_application_employee_declaration_id = 1 ;
+        int64 work_permit_application_employee_declaration_summary_id = 2 ;
+        int32 employee_declaration_id = 3 ;
+        string employee_declaration_value = 4 ;
+        string is_checked = 5 ;
+        string old_value = 6 ;
+        CommonTypes.entIEMessage Msg=7;
+        string idoObjState=8;
+        int64 update_seq=9;
+        string employee_declaration_description = 10;
+}
+message entWorkPermitApplicationEmployerDeclarationSummary { 
+        int64 work_permit_application_employer_declaration_summary_id = 1 ;
+        int64 work_permit_application_employer_detail_id = 2 ;
+        string signature = 3 ;
+        string date = 4 ;
+        string old_value = 5 ;
+        CommonTypes.entIEMessage Msg=6;
+        string idoObjState=7;
+        int64 update_seq=8;	
+        repeated entWorkPermitApplicationEmployerDeclaration plstentWorkPermitApplicationEmployerDeclaration=9;
+        string name_of_person = 10;
+        string position_in_organization = 11;
+}
+message entWorkPermitApplicationEmployerDeclaration { 
+        int64 work_permit_application_employer_declaration_id = 1 ;
+        int64 work_permit_application_employer_declaration_summary_id = 2 ;
+        int32 employer_declaration_id = 3 ;
+        string employer_declaration_value = 4 ;
+        string is_checked = 5 ;
+        string old_value = 6 ;
+        CommonTypes.entIEMessage Msg=7;
+        string idoObjState=8;
+        int64 update_seq=9;
+        string employer_declaration_description = 10;
+}
+message entWorkPermitApplicationPersonCurrentEmployement { 
+        int64 work_permit_application_person_current_employment_id = 1 ;
+        int64 work_permit_application_primary_applicant_detail_id = 2 ;
+        int32 current_employment_status_id = 3 ;
+        string current_employment_status_value = 4 ;
+        string business_or_organization_name = 5 ;
+        int64 business_or_organization_address_id = 6 ;
+        string position_held = 7 ;
+        string start_date_of_employment = 8 ;
+        string contact_person_name = 9 ;
+        string contact_person_position = 10 ;
+        string contact_person_email_id = 11 ;
+        string contact_person_phone_no = 12 ;
+        string old_value = 13 ;
+        CommonTypes.entIEMessage Msg=14;
+        string idoObjState=15;
+        int64 update_seq=16;
+        string current_employment_status_description = 17;
+        Master.entAddress pentAddress = 18;
+}
+message entWorkPermitApplicationPersonPreviousEmployment { 
+        int64 work_permit_application_person_previous_employment_id = 1 ;
+        int64 work_permit_application_primary_applicant_detail_id = 2 ;
+        string business_or_organization_name = 3 ;
+        string position_held = 4 ;
+        string start_date = 5 ;
+        string end_date = 6 ;
+        string old_value = 7 ;
+        CommonTypes.entIEMessage Msg=8;
+        string idoObjState=9;
+        int64 update_seq=10;
+}
+
+message entWorkPermitApplicationPersonPreviousEmploymentList{
+    repeated entWorkPermitApplicationPersonPreviousEmployment plstentWorkPermitApplicationPersonPreviousEmployment =1;
+    CommonTypes.entIEMessage Msg=2;
+}
+
+message entWorkPermitApplicationPersonEducationDetails { 
+        int64 work_permit_application_person_education_detail_id = 1 ;
+        int64 work_permit_application_primary_applicant_detail_id = 2 ;
+        string educational_institute_name = 3 ;
+        string qualification_attained = 4 ;
+        string attained_date = 5 ;
+        string old_value = 6 ;
+        CommonTypes.entIEMessage Msg=7;
+        string idoObjState=8;
+        int64 update_seq=9;
+}
+message entWorkPermitApplicationPersonEducationDetailsList{
+    repeated entWorkPermitApplicationPersonEducationDetails plstentWorkPermitApplicationPersonEducationDetails =1;
+    CommonTypes.entIEMessage Msg=2;
+}
+message entWorkPermitApplication { 
+        int64 work_permit_application_id = 1 ;
+        int64 permit_application_id = 2 ;
+        string currently_outside_of_fiji = 3 ;
+        string indented_arraival_date = 4 ;
+        string is_including_dependent = 5 ;
+        string old_value = 6 ;
+        int64 reference_id = 13 ;
+        entWorkPermitApplicationPrimaryApplicantDetail pentWorkPermitApplicationPrimaryApplicantDetail=14;
+        CommonTypes.entIEMessage Msg=15;
+        string idoObjState=16;
+        int64 update_seq=17;
+        repeated entWorkPermitApplicationQuestions lentWorkPermitApplicationQuestions = 18;
+        repeated entWorkPermitApplicationChecklist PlstentWorkPermitApplicationChecklist = 19;
+        repeated entWorkPermitApplicationFees PlstentWorkPermitApplicationFees = 20;
+
+        int32 application_type_questioner_id = 21;
+        int32 applicant_employed_with_organiaztion_questioner_id = 22;
+        int32 applying_period_id = 23;
+        int32 industry_type_questioner_id = 24;
+        int32 applicant_type_questioner_id = 25;
+
+        int32 applicant_industry_type_id  =26;
+        string applicant_industry_type_value =27;
+        int32 skill_set_type_id =28;       
+        string skill_set_type_value =29;       
+        int32 purpose_of_application_id =30;
+        string purpose_of_application_value =31;
+        string other_purpose =32;
+        string purpose_of_application_description =33;
+
+        string application_type_questioner_description =34;
+        string applicant_employed_with_organiaztion_questioner_description =35;
+        string applying_period_description =36;
+        string industry_type_questioner_description =37;
+        string applicant_type_questioner_description =38;
+
+        string application_type_questioner_value =39;
+        string applicant_employed_with_organiaztion_questioner_value =40;
+        string applying_period_value =41;
+        string industry_type_questioner_value =42;
+        string applicant_type_questioner_value =43;
+
+        string comments =44;
+
+        entWorkPermitApplicationDocuments pentWorkPermitApplicationDocuments=45;
+        int64 work_permit_application_group_id = 46;
+        entWorkPermitApplicationGroup pentWorkPermitApplicationGroup = 47;
+        string is_additional_info_include =48;
+        entWorkPermitApplicationDocuments pentPIUpliftDocuments=49;
+
+}
+message entWorkPermitApplicationDocuments { 
+        int64 work_permit_application_document_id = 1 ;
+        int64 work_permit_application_id = 2 ;
+        int32 document_for_id = 3 ;
+        string document_for_value = 4 ;
+        int64 document_for_source_id = 5 ;
+        int32 document_type_id = 6 ;
+        string document_type_value = 7 ;
+        string is_mandatory = 8 ;
+        int64 reference_id = 18 ;
+        CommonTypes.entIEMessage Msg=19;
+        string idoObjState=20;
+        int64 update_seq=21;
+        string document_type_description = 22;
+        repeated entWorkPermitApplicationDocumentsDetail PlstentWorkPermitApplicationDocumentsDetail =24;
+        int64 permit_master_document_id = 25 ;
+        int64 police_portal_document_id = 28;
+        string is_uploaded_from_pcc = 29 ;
+
+
+        CommonTypes.entDDLClass pentDDLData = 27;        
+}
+
+message entWorkPermitApplicationDocumentsDetail { 
+        int64 work_permit_application_document_detail_id = 1 ;
+        int64 work_permit_application_document_id = 2 ;
+        int64 document_file_id = 9 ;
+        string dms_ref_no = 10 ;
+        string document_ref_no = 11 ;
+        string expiry_date = 12 ;
+        string document_date = 13 ;
+        string issued_date = 14 ;
+        string old_value = 15 ;
+        int32 document_status_id = 16 ;
+        string document_status_value = 17 ;
+        int64 reference_id = 18 ;
+        CommonTypes.entIEMessage Msg=19;
+        string idoObjState=20;
+        int64 update_seq=21;
+        string document_status_description = 23;
+        Master.entDocumentFile pentDocumentFile =24;
+        string comments = 25;
+        string changed_by_full_name = 27;
+        string days_to_expire = 28;
+        string changed_by = 29 ;
+        string created_date = 30 ;
+        string str_expiry_comment = 31 ;
+        repeated entWorkPermitApplicationDocumentDetailRejectionReason plstentWorkPermitApplicationDocumentDetailRejectionReason = 32;
+}
+
+message entWorkPermitApplicationDocumentsDetailList{
+    repeated entWorkPermitApplicationDocumentsDetail plstentWorkPermitApplicationDocumentsDetail = 1;
+    CommonTypes.entIEMessage Msg=2;
+}
+
+message entWorkPermitApplicationPrimaryApplicantSpouseResidentialDetail { 
+        int64 work_permit_application_primary_applicant_spouse_residential_detail_id = 1 ;
+        int64 work_permit_application_primary_applicant_detail_id = 2 ;
+        string primary_applicant_from_date = 3 ;
+        string primary_applicant_to_date = 4 ;
+        int64 primary_applicant_address_id = 5 ;
+        string spouse_from_date = 6 ;
+        string spouse_to_date = 7 ;
+        int64 spouse_address_id = 8 ;
+        CommonTypes.entIEMessage Msg=9;
+        string idoObjState=10;
+        int64 update_seq=11;
+        Master.entAddress pentPrimaryApplicantAddress = 12;
+        Master.entAddress pentSpouseAddress = 13;
+}
+message entWorkPermitApplicationPrimaryApplicantSpouseResidentialDetailList{
+    repeated entWorkPermitApplicationPrimaryApplicantSpouseResidentialDetail plstentWorkPermitApplicationPrimaryApplicantSpouseResidentialDetail = 1;
+    CommonTypes.entIEMessage Msg=2;
+}
+message entWorkPermitApplicationQuestions { 
+        int64 work_permit_application_questions_id = 1 ;
+        int64 work_permit_application_id = 2 ;
+        int64 permit_master_questions_id = 3 ;
+        string questions = 4 ;
+        string answer = 5 ;
+        string is_mandatory = 6 ;
+        string comments = 7 ;
+        string old_value = 8 ;
+        CommonTypes.entIEMessage Msg=10;
+        string idoObjState=11;
+        int64 update_seq=12;
+}
+message entWorkPermitApplicationCharactorDeclaration { 
+        int64 work_permit_application_charactor_declaration_id = 1 ;
+        int64 work_permit_application_primary_applicant_detail_id = 2 ;
+        int64 permit_master_character_declaration_id = 3 ;
+        string declaration = 4 ;
+        string comments = 5 ;
+        string is_mandatory = 6 ;
+        string is_checked = 7 ;
+        string old_value = 8 ;
+        CommonTypes.entIEMessage Msg=9;
+        string idoObjState=10;
+        int64 update_seq=11;
+        int32 declaration_for_id = 12;
+        string declaration_for_value = 13;
+        int64 declaration_source_id = 14;
+}
+message entWorkPermitApplicationDeclaration { 
+        int64 work_permit_application_declaration_id = 1 ;
+        int64 work_permit_application_id = 2 ;
+        int64 permit_master_application_declaration_id = 3 ;
+        string declaration = 4 ;
+        string comments = 5 ;
+        string is_mandatory = 6 ;
+        string is_checked = 7 ;
+        string old_value = 8 ;
+        CommonTypes.entIEMessage Msg=10;
+        string idoObjState=11;
+        int64 update_seq=12;
+        string is_application_declaration = 13 ;
+        string is_document_required = 14 ;
+
+        entWorkPermitApplicationDocuments pentWorkPermitApplicationDocuments=15;        
+        string declaration_code = 16 ;
+        
+}
+message entWorkPermitApplicationChecklist { 
+        int64 work_permit_application_checklist_id = 1 ;
+        int64 work_permit_application_id = 2 ;
+        int64 permit_master_checklist_id = 3 ;
+        string checklist = 4 ;
+        string is_mandatory = 5 ;
+        string old_value = 6 ;
+        string checked_by = 7 ;
+        string check_date = 8 ;
+        int64 group_id = 9 ;
+        CommonTypes.entIEMessage Msg=10;
+        string idoObjState=11;
+        int64 update_seq=12;
+}
+message entWorkPermitApplicationFees { 
+        int64 work_permit_application_fees_id = 1 ;
+        int64 work_permit_application_id = 2 ;
+        int64 permit_master_fees_detail_id = 3 ;
+        string old_value = 4 ;
+        string fees_amount = 5 ;
+        string Fee_Type = 8;
+        string Mandatory = 9;
+        string tax_amount  =10;
+        string total_fee =11;
+        string tax_percentage =12;
+
+        CommonTypes.entIEMessage Msg=13;
+        string idoObjState=14;
+        int64 update_seq=15;
+}
+message entWorkPermitApplicationPrimaryApplicantCharactorDeclarationComment { 
+        int64 work_permit_application_primary_applicant_charactor_declaration_id = 1 ;
+        int64 work_permit_application_primary_applicant_detail_id = 2 ;
+        string comments = 3 ;
+       CommonTypes.entIEMessage Msg=10;
+        string idoObjState=11;
+        int64 update_seq=12;
+}
+message entWorkPermitApplicationDependentCharactorDeclarationComment { 
+        int64 work_permit_application_dependent_charactor_declaration_comment_id = 1 ;
+        int64 work_permit_application_primary_applicant_dependents_detail_id = 2 ;
+        string comments = 3 ;
+        CommonTypes.entIEMessage Msg=10;
+        string idoObjState=11;
+        int64 update_seq=12;
+}
+message entWorkPermitApplicationDeclarationComment { 
+        int64 work_permit_application_declaration_comment_id = 1 ;
+        int64 work_permit_application_primary_applicant_detail_id = 2 ;
+        string comments = 3 ;
+        string name_of_declaration_person =4;
+        string position_in_organization =5;
+        
+        CommonTypes.entIEMessage Msg=10;
+        string idoObjState=11;
+        int64 update_seq=12;
+}
+message entWorkPermitApplicationDocumentsList{
+     repeated entWorkPermitApplicationDocuments plstentWorkPermitApplicationDocuments=1;
+      CommonTypes.entIEMessage Msg=9;
+}
+
+message entWorkPermitApplicationQuestionsList{
+     repeated entWorkPermitApplicationQuestions plstentWorkPermitApplicationQuestions = 18;
+}
+
+message entWorkPermitApplicationChecklistList{
+      repeated entWorkPermitApplicationChecklist PlstentWorkPermitApplicationChecklist = 19;
+}
+
+message entWorkPermitApplicationFeesList{
+     repeated entWorkPermitApplicationFees PlstentWorkPermitApplicationFees = 20;
+}
+
+message entWorkPermitApplicationCharactorDeclarationList{
+     repeated entWorkPermitApplicationCharactorDeclaration PlstentWorkPermitApplicationCharactorDeclaration = 20;
+}
+
+message entWorkPermitApplicationDeclarationList{
+     repeated entWorkPermitApplicationDeclaration PlstentWorkPermitApplicationDeclaration = 20;
+}
+
+message entPrimaryApplicantCotraversialList{
+
+}
+
+message entPrimaryApplicantTravelHitory{
+
+}
+
+message entPrimaryApplicantPIStatusList{
+
+}
+
+message entPrimaryApplicantDPOList{
+
+}
+
+
+
+
+message entSearchPermitApplicationPayment
+{
+    string permit_application_no = 1;
+    string is_payment_verified =2;
+    string payment_from_Date =3;
+    string payment_to_Date = 4;
+    int64 permit_application_id =5;
+    string isortcolumn =9;
+    bool isortorder =10;
+    int32 TotalCount =11;
+    int32 PageSize=12;
+    int32 PageNumber=13;
+    string OrderByColumnName=14;
+    bool Ascending=15;
+
+}
+
+message entPermitApplicationPaymentSet
+{  
+     int64 permit_application_id =1;
+     string permit_application_no =2;
+     string applied_by_description =3;
+     string application_type_description =4;
+     string permit_type_description =5;
+     string permit_category_description =6;
+     string surname =7;
+     string given_names=8;
+     string passport_number =9;
+     string status_description=10;
+     string payment_date=11;
+     string payment_status =12;
+     string is_payment_verified =14;
+     string receipt_no =15;
+     int64 receipt_id=16;
+     string date_of_birth=17;
+     string application_fees_description =18;
+     string appication_fees =19;
+     string tax_percentage =20;
+     string issuance_fees_description =21;
+     string issuance_fees=22;
+     string total_amount =23;
+
+}
+
+message entPermitApplicationPaymentResultSet
+{
+    repeated entPermitApplicationPaymentSet plstentPermitApplicationPaymentSet=1;
+    int64 TotalCount =2;
+    int32 PageSize =3;
+    int32 PageNumber =4;
+}
+
+message entPermitApplicationPaymentDetails
+{  
+     int64 permit_application_id =1;
+     string permit_application_no =2;
+     string date_of_birth =3;
+     string passport_number =4;
+     string applicant_name =5;
+     string application_type_description =6;
+     string permit_type_description =7;
+     string permit_category_description=8;
+     string application_category_description =9;
+     string applied_date=10;
+     string status_description=11;
+     string application_fees_description =12;
+     string appication_fees =14;
+     string application_fees_tax =15;
+     string issuance_fees_description=16;
+     string issuance_fees=17;
+     string issuance_fees_tax=18;
+     string total_amount =23;
+     string payment_amount_in_words=24;
+     string receipt_no=25;
+     string receipt_date=26;
+     string payment_mode=27;
+     string payment_Response=28;
+     string cashier_name=29;
+     string tin_no=30;
+     int64 receipt_id =31;
+     string permit_app_no=32;
+     string cheque_no=33;
+     string organization_name=34;
+}
+
+
+message entWorkPermitApplicationPrimaryApplicantQualification { 
+        int64 work_permit_application_primary_applicant_qualification_id = 1 ;
+        int64 work_permit_application_primary_applicant_detail_id = 2 ;
+        int32 qualification_id = 3 ;
+        string qualification_value = 4 ;
+        string other_qualification = 5 ;
+        string area_of_specialization = 6 ;
+        string year_of_complition = 7 ;
+        string comment_box = 8 ;
+
+        CommonTypes.entIEMessage Msg=10;
+        string idoObjState=11;
+        int64 update_seq=12;
+
+        string qualification_description = 13 ;
+
+        int32 qualification_type_id = 14 ;
+        string qualification_type_value = 15 ;
+        string qualification_type_description = 16 ;
+}
+message entWorkPermitApplicationPrimaryApplicantExperience { 
+        int64 work_permit_application_primary_applicant_experience_id = 1 ;
+        int64 work_permit_application_primary_applicant_detail_id = 2 ;
+        int32 experience_id = 3 ;
+        string experience_value = 4 ;
+        string other_experience = 5 ;
+        string comment_box = 6 ;
+        string position = 7 ;
+
+
+        CommonTypes.entIEMessage Msg=10;
+        string idoObjState=11;
+        int64 update_seq=12;
+        string experience_description = 13 ;
+
+        int32 experience_type_id = 14 ;
+        string experience_type_value = 15 ;
+        string experience_type_description = 16 ;
+
+}
+
+message entWorkPermitApplicationPrimaryApplicantQualificationList{
+    repeated entWorkPermitApplicationPrimaryApplicantQualification plstentWorkPermitApplicationPrimaryApplicantQualification =1;
+    CommonTypes.entIEMessage Msg=2;
+}
+
+message entWorkPermitApplicationPrimaryApplicantExperienceList{
+    repeated entWorkPermitApplicationPrimaryApplicantExperience plstentWorkPermitApplicationPrimaryApplicantExperience =1;
+    CommonTypes.entIEMessage Msg=2;
+}
+
+
+
+message entWorkPermitApplicationGroup { 
+        int64 work_permit_application_group_id = 1 ;
+        string group_ref_no = 2 ;
+        string group_name = 3 ;
+        int32 status_id = 4 ;
+        string status_value = 5 ;
+        string status_description=6;
+        int64 reference_id = 7 ;
+        CommonTypes.entIEMessage Msg=8;
+        string idoObjState=9;
+        int64 update_seq=10;
+}
+message entDocumentDeleteForExemption{
+    int64 docment_detail_id = 1 ;
+    int64 exemption_application_id = 2 ;
+    int64 source_id = 3 ;
+    string source_value = 4 ;
+    string date_of_birth = 5;
+}
+
+
+message entCaptcha{
+    string captchaQuestion =1;
+    string answerText =2;
+    string captchaImage =3;
+}

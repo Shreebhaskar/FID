@@ -1,0 +1,433 @@
+﻿syntax = "proto3";
+option csharp_namespace = "ApplicationEntity";
+import "CommonTypes.proto";
+import "Agent.proto";
+import "Master.proto";
+
+package Embassy;
+
+message entEmbassy { 
+        int64 embassy_id = 1 ;
+        int64 embassy_registration_id = 2 ;
+        string organization_name = 3 ;
+        int32 organization_type_id = 4 ;
+        string organization_type_value = 5 ;
+        int32 industry_type_id = 6 ;
+        string industry_type_value = 7 ;
+        string email_id = 8 ;
+        string contact_number = 9 ;
+        int64 address_id = 10 ;
+        string has_foreign_shareholder = 11 ;
+        string website = 12 ;
+        int64 reference_id = 13 ;
+        string organization_type_description = 14 ;
+        string industry_type_description = 15 ;
+        repeated entEmbassyContacts plstentEmbassyContacts = 16;
+        repeated entEmbassyDocuments plstentEmbassyDocuments = 17;
+        repeated entEmbassyAgentLink plstentEmbassyAgentLink = 18;
+        entEmbassyLogo pentEmbassyLogo = 19;
+        string embassy_no =20;
+        string other_industry_type = 21;
+        int64 Folder_Id = 22;
+        CommonTypes.entIEMessage Msg=23;
+        string idoObjState=24;
+        int64 update_seq=25;
+        int64 total_application_count = 26;
+        int64 total_approved_count = 27;
+        int64 total_rejected_count = 28;
+        Master.entAddress pentAddress = 29;
+        string registration_date=30;
+
+        repeated Agent.entAgent plstentAgent = 31;
+        Master.entPhotoFile pentPhotoFile = 32; 
+        int32 status_id = 33 ;
+        string status_value = 34 ;
+        string status_description = 35;
+
+        repeated entEmbassyComments plstentEmbassyComments=36;
+        int64 photo_file_id = 37 ;
+        string is_qualified_embassy = 38;
+        string token =39;
+
+        string approved_Percentage = 40;
+        string reject_Percentage =41;
+         string pending_Percentage =42;
+
+        int32 embassy_type_id = 43 ;
+        string embassy_type_value = 44 ;
+        string embassy_type_description = 45 ;
+        string is_listed_embassy = 46 ;
+        string other_embassy_type = 47 ;
+
+}
+
+message entEmbassyList {
+    repeated entEmbassy plstentEmbassy = 1;
+    CommonTypes.entIEMessage Msg = 20 ;
+}
+
+message entEmbassySearch
+{
+    string embassy_no = 1 ;
+    string organization_name = 2 ;
+    string organization_type_value = 3 ;
+    string industry_type_value = 4 ;
+    string email_id = 5 ;
+    string contact_number = 6 ;
+    string isortcolumn = 7;
+    bool isortorder = 8;
+    int64 TotalCount = 9;
+    int32 PageSize = 10;
+    int32 PageNumber = 11;
+    int64 embassy_id = 12;
+    string status_value = 13;
+
+}
+
+message entEmbassySearchResult { 
+        repeated entEmbassySearchResultset plstentEmbassySearchResultset=1;
+        int64 TotalCount =2;
+        int32 PageSize =3;
+        int32 PageNumber =4;    
+}
+
+message entEmbassySearchResultset{
+    int64 embassy_id = 1 ;
+    string embassy_no = 2 ;
+    string organization_name = 3 ;
+    string organization_type_description = 4 ;
+    string industry_type_description = 5 ;
+    string email_id = 6 ;
+    string contact_number = 7 ;
+    int32 applied_application_count = 8 ;
+    string status_description = 9 ;
+    string status_value = 10 ;
+
+} 
+message entEmbassyLogo { 
+        int64 embassy_logo_id = 1 ;
+        int64 embassy_id = 2 ;
+        string logo = 3 ;
+        int64 reference_id = 4 ;
+
+        CommonTypes.entIEMessage Msg=49;
+        string idoObjState=50;
+        int64 update_seq=51;
+}
+message entEmbassyContacts { 
+        int64 embassy_contact_id = 1 ;
+        int64 embassy_id = 2 ;
+        string contact_first_name = 3 ;
+        string contact_sur_name = 4 ;
+        string contact_mail_id = 5 ;
+        string contact_phone_number = 6 ;
+        string contact_desingation = 7 ;
+        int64 address_id = 8 ;
+        int32 status_id = 9 ;
+        string status_value = 10 ;
+        int32 contact_type_id = 11 ;
+        string contact_type_value = 12 ;
+        string verified_email_id = 13 ;
+        string verified_mobile_no = 14 ;
+        string password = 15 ;
+        string password_last_changed_date = 16 ;
+        string change_password = 17 ;
+        int64 otp = 18 ;
+        string otp_sent_datetime = 19 ;
+        string otp_verified = 20 ;
+        string is_locked = 21 ;
+        int32 retry_password_count = 22 ;
+        string url_sent_datetime = 23 ;
+        string current_login_datetime = 24 ;
+        string last_login_datetime = 25 ;
+        string two_fa_enabled = 26 ;
+        int32 two_fa_mode_id = 27 ;
+        string two_fa_mode_value = 28 ;
+        string two_fa_email_id = 29 ;
+        string two_fa_mobile_no = 30 ;
+        string two_fa_passcode = 31 ;
+        string two_fa_verified_flag = 32 ;
+        string terms_condition_accepted = 33 ;
+        int64 reference_id = 34 ;
+        string status_description = 35 ;
+        string contact_type_description = 36 ;
+        string two_fa_mode_description = 37 ;
+        entEmbassyContactsSearchResult pentEmbassyContactsSearchResult = 38;
+        CommonTypes.entIEMessage Msg=49;
+        string idoObjState=50;
+        int64 update_seq=51;
+        Master.entAddress pentAddress = 52;
+        string effective_date = 53;
+	    repeated string encryption_token=54;
+        string new_password = 55;
+        string confirm_password = 56;
+        Master.entPhotoFile pentPhotoFile = 57; 
+        string end_date = 58;
+        int32 temp_otp=59;
+        string current_password=60;
+        int64 photo_file_id = 61 ;
+        string token =62;
+
+        repeated entEmbassyContactPermitType plstentEmbassyContactPermitType=63;
+}
+message entEmbassyContactsSearch
+{
+    string contact_first_name = 1 ;
+    string contact_sur_name = 2 ;
+    string contact_mail_id = 3 ;
+    string contact_phone_number = 4 ;
+    string effective_date_from = 5 ;
+    string effective_date_to = 6 ;
+    string status_value = 7 ;
+    string contact_type_value = 8;
+    string isortcolumn = 9;
+    bool isortorder = 10;
+    int64 TotalCount = 11;
+    int32 PageSize = 12;
+    int32 PageNumber = 13;
+    int64 embassy_id = 14;
+        string end_date_from = 15;
+        string end_date_to = 16;
+}
+
+message entEmbassyContactsSearchResult { 
+        repeated entEmbassyContactsSearchResultset plstentEmbassyContactsSearchResultset=1;
+        int64 TotalCount =2;
+        int32 PageSize =3;
+        int32 PageNumber =4;    
+}
+
+message entEmbassyContactsSearchResultset{
+    int64 embassy_contact_id = 1 ;
+    string contact_first_name = 2 ;
+    string contact_sur_name = 3 ;
+    string contact_mail_id = 4 ;
+    string contact_phone_number = 5 ;
+    string effective_date = 6 ;
+    string status_description = 7 ;
+    string contact_type_description = 8 ;
+        string end_date = 9;
+} 
+
+message entEmbassyDocuments { 
+        int64 embassy_document_id = 1 ;
+        int64 embassy_id = 2 ;
+        int32 document_type_id = 3 ;
+        string document_type_value = 4 ;
+        string is_mandatory = 5 ;
+        int64 document_file_id = 6 ;
+        string dms_ref_no = 7 ;
+        string document_ref_no = 8 ;
+        string expiry_date = 9 ;
+        string is_verified = 10 ;
+        string verified_by = 11 ;
+        string verified_date = 12 ;
+        int64 reference_id = 13 ;
+        string document_type_description = 14 ;
+        string verified_by_full_name = 15 ;
+        Master.entDocumentFile pentDocumentFile =16;
+        CommonTypes.entIEMessage Msg=49;
+        string idoObjState=50;
+        int64 update_seq=51;
+        bool isforForigner=52;
+        string uploaded_date = 18;
+        string str_expiry_comment=19;
+}
+message entEmbassyAgentLink { 
+        int64 embassy_agent_link_id = 1 ;
+        int64 embassy_id = 2 ;
+        int64 agent_id = 3 ;
+        string agent_ref_no = 4 ;
+        string linked_date = 5 ;
+        string linked_by = 6 ;
+        int32 status_id = 7 ;
+        string status_value = 8 ;
+        int64 reference_id = 9 ;
+        string status_description = 10 ;
+        string linked_by_full_name = 11 ;
+        entEmbassyAgentLinkSearchResult pentEmbassyAgentLinkSearchResult = 12;
+        CommonTypes.entIEMessage Msg=49;
+        string idoObjState=50;
+        int64 update_seq=51;
+        Agent.entAgent pentAgent = 13;
+        string start_date = 14 ;
+        string end_date = 15 ;
+}
+
+
+message entEmbassyAgentLinkSearch
+{
+    int64 embassy_id = 1;
+    string agent_no = 2 ;
+    string organization_name = 3;
+    string linked_date_from = 4 ;
+    string linked_date_to = 5 ;
+    string status_value = 6 ;
+    string email_id = 7 ;
+    string contact_number = 8 ;
+    string isortcolumn = 9;
+    bool isortorder = 10;
+    int64 TotalCount = 11;
+    int32 PageSize = 12;
+    int32 PageNumber = 13;
+    string contact_sur_name = 14;
+    string contact_first_name = 15;
+    string start_date_to = 16;
+    string end_date_from = 17;
+    string end_date_to = 18;
+    string start_date_from = 19;
+}
+
+message entEmbassyAgentLinkSearchResult { 
+        repeated entEmbassyAgentLinkSearchResultset plstentEmbassyAgentLinkSearchResultset=1;
+        int64 TotalCount =2;
+        int32 PageSize =3;
+        int32 PageNumber =4;    
+}
+message entEmbassyDocumentsHistory { 
+        int64 embassy_documents_history_id = 1 ;
+        int64 embassy_id = 2 ;
+        int32 document_type_id = 3 ;
+        string document_type_value = 4 ;
+        string is_mandatory = 5 ;
+        int64 document_file_id = 6 ;
+        string dms_ref_no = 7 ;
+        string document_ref_no = 8 ;
+        string expiry_date = 9 ;
+        string is_verified = 10 ;
+        string verified_by = 11 ;
+        string verified_date = 12 ;
+        int64 reference_id = 19 ;
+        string uploaded_date = 20 ;
+        string document_size = 21 ;
+        string document_type = 22 ;
+        string document_file_name = 23 ;
+}
+message entEmbassyAgentLinkSearchResultset{
+    int64 embassy_agent_link_id = 1 ;
+    string agent_no = 2 ;
+    string organization_name = 3 ;
+    string contact_number = 4 ;
+    string linked_date = 5 ;
+    string linked_by_full_name = 6 ;
+    string start_date = 7 ;
+    string end_date = 8 ;
+    string status_description = 9 ;
+    string email_id = 10 ;
+    int64 agent_id = 11 ;
+    
+
+} 
+message entEmbassyComments { 
+        int64 embassy_comments_id = 1 ;
+        int64 embassy_id = 2 ;
+        string comments = 3 ;
+        string entered_by = 4 ;
+        string entered_date = 5 ;
+        int64 reference_id = 6 ;
+        int32 update_seq = 7 ;
+        string idoObjState = 8 ;
+        CommonTypes.entIEMessage Msg = 9 ;
+        string entered_by_full_name = 10;
+}
+
+message entQualifiedEmbassy 
+{
+    int64 qualified_embassy_id = 1;
+    string embassy_name = 2;
+    int64 reference_id = 3;
+    string brn_number = 4;
+    string from_date = 5;
+    string to_date = 6;
+    int64 status_id = 7;
+    string status_value = 8;
+    CommonTypes.entIEMessage Msg = 9 ;
+    string status_description=10;
+    int32 update_seq = 11 ;
+    string idoObjState = 12 ;
+
+}
+
+message entQualifiedEmbassySearch
+{
+    int64 qualified_embassy_id = 1;
+    string embassy_name = 2;
+    int64 reference_id = 3;
+    string brn_number = 4;
+    string from_date = 5;
+    string to_date = 6;
+    int64 status_id = 7;
+    string status_value = 8;
+    string isortcolumn = 9;
+    bool isortorder = 10;
+    int64 TotalCount = 11;
+    int32 PageSize = 12;
+    int32 PageNumber = 13;
+}
+
+message entQualifiedEmbassySearchResultSet
+{
+    int64 qualified_embassy_id = 1;
+    string embassy_name = 2;
+    int64 reference_id = 3;
+    string brn_number = 4;
+    string from_date = 5;
+    string to_date = 6;
+    int64 status_id = 7;
+    string status_value = 8;
+    string status_description=9;
+}
+
+message entQualifiedEmbassySearchResult
+{
+    repeated entQualifiedEmbassySearchResultSet result =1;
+    int64 TotalCount =2;
+    int32 PageSize =3;
+    int32 PageNumber =4;  
+}
+
+message entEmbassyAgentSearch
+{
+     
+    int64 applied_by_source_id=1;
+    string embassy_name =2;
+    string BRN=3;
+    string isortcolumn = 9;
+    bool isortorder = 10;
+    int64 TotalCount = 11;
+    int32 PageSize = 12;
+    int32 PageNumber = 13;
+    int64 agent_id=14;
+}
+
+message entEmbassyAgentSearchResultset
+{
+    string Embassy_name =1;
+    string start_date =2;
+    string brn_number=7;
+    int64 total_approved=3;
+    int64 total_pending=4;
+    int64 total_applied=5;
+    int64 total_rejected=6;
+}
+
+message entEmbassyAgentSearchResult
+{
+    repeated entEmbassyAgentSearchResultset result=1;
+    int64 TotalCount =2;
+    int32 PageSize =3;
+    int32 PageNumber =4;
+}
+
+message entEmbassyContactPermitType{
+    int64  embassy_contact_permit_type_id = 1 ;
+    string embassy_contact_id = 2 ;
+    string contact_permit_type_id = 3 ;
+    string contact_permit_type_value = 4 ;
+    string is_checked = 5 ;
+    string contact_permit_type_description = 6 ;
+
+    CommonTypes.entIEMessage Msg=49;
+    string idoObjState=50;
+    int64 update_seq=51;
+} 

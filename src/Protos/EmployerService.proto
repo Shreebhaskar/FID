@@ -1,0 +1,14 @@
+syntax = "proto3";
+option csharp_namespace = "ApplicationEntity";
+import "google/protobuf/Empty.proto";
+import "CommonTypes.proto";
+import "CommonProtos.proto";
+import "Employer.proto";
+import "Agent.proto";
+
+package EmployerService;
+
+service EmployerService{	
+
+}
+  

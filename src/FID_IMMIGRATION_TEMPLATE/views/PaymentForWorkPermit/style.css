@@ -1,0 +1,96 @@
+/* Payment */
+@font-face {
+  font-family: "metropolis-bold";
+  src: url("../assets/metropolis-ttf/Metropolis-Bold.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "metropolis-light";
+  src: url("../assets/metropolis-ttf/Metropolis-Light.ttf") format("truetype");
+}
+
+body {
+  font-family: metropolis-bold, sans-serif;
+}
+
+.bb {
+  border: 1px solid #d8d7d7;
+}
+
+.container {
+  margin: 21px auto;
+  text-align: center;
+}
+
+.container-body {
+  text-align: center;
+  padding-top: 1px;
+}
+
+.main-content {
+  margin: 25px auto 0 auto;
+}
+
+.p {
+  padding: 5px;
+  font-size: 13px;
+  color: #50505021;
+}
+
+.w100 {
+  width: 100%;
+}
+
+.w70 {
+  width: 70%;
+}
+
+.heading {
+  font-size: 18px;
+  padding-top: 20px;
+  font-weight: 600;
+  color: #00103b;
+  margin: 25px auto;
+}
+
+.applicant-details {
+  margin-top: 13px;
+}
+
+.ad-content {
+  font-family: metropolis;
+  padding: 5px;
+  border-bottom: 0.5px solid #e4e4e4;
+}
+
+.one {
+  font-size: 16px;
+  font-weight: 500;
+  color: #00103b;
+}
+.two {
+  color: #212121;
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0.8px;
+}
+
+.status {
+  font-weight: bold;
+  letter-spacing: normal;
+}
+
+.ad-content-last-1,
+.ad-content-two-last {
+  font-family: metropolis;
+  font-size: 19px;
+  font-weight: bold;
+
+  color: #02348a9d;
+
+  padding: 5px;
+}
+
+.currency-f {
+  font-weight: normal;
+}

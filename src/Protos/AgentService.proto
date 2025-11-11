@@ -1,0 +1,15 @@
+syntax = "proto3";
+option csharp_namespace = "ApplicationEntity";
+import "google/protobuf/Empty.proto";
+import "Agent.proto";
+import "CommonTypes.proto";
+
+
+package AgentService;
+
+service AgentService{
+
+   
+
+}
+  

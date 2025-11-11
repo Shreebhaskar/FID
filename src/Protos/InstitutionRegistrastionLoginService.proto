@@ -1,0 +1,92 @@
+﻿syntax = "proto3";
+option csharp_namespace = "InstitutionEntityService";
+import "google/protobuf/Empty.proto";
+import "CommonTypes.proto";
+import "CommonProtos.proto";
+import "InstitutionRegistration.proto";
+import "Institution.proto";
+import "Admin.proto";
+
+package InstitutionRegistrastionLoginService;
+
+service InstitutionRegistrastionLoginService{
+	rpc GetInitialDataInstitutionRegistration(google.protobuf.Empty) returns(CommonTypes.entDDLData);
+
+rpc CreateNewInstitutionRegistrationApplication(google.protobuf.Empty) returns(InstitutionRegistration.entInstitutionRegistration);
+
+rpc SaveInstitutionRegistrationBasicInformation(InstitutionRegistration.entInstitutionRegistration) returns(InstitutionRegistration.entInstitutionRegistration);
+
+rpc SaveInstitutionRegistrationPrimaryContact(InstitutionRegistration.entInstitutionRegistrationContacts) returns(InstitutionRegistration.entInstitutionRegistration);
+
+rpc UploadSingleDocument(InstitutionRegistration.entInstitutionRegistrationDocument) returns(InstitutionRegistration.entInstitutionRegistrationDocument);
+
+rpc UploadMultipleDocument(InstitutionRegistration.entInstitutionListDocumentforMultipleUpload) returns(InstitutionRegistration.entInstitutionRegistration);
+
+rpc LoadInstitutionRegistrationApplicationforPreview(CommonTypes.entLongData) returns(InstitutionRegistration.entInstitutionRegistration);
+
+rpc PreviewInstitutionRegistrationDocument(CommonTypes.entLongData) returns(CommonTypes.entByteData);
+
+rpc PrintInstitutionRegistrationApplication(CommonTypes.entLongData) returns(CommonTypes.entByteData);
+
+rpc DownloadPreviewInstitutionRegistrationApplication(CommonTypes.entLongData) returns(CommonProtos.entDownloadDocumentResult);
+
+rpc SubmitInstitutionRegistrationApplication(InstitutionRegistration.entInstitutionRegistration) returns(InstitutionRegistration.entInstitutionRegistration);
+
+rpc ValidateInstitutionRegistrationpasswordLinkExpiredorNot(CommonTypes.entLongData) returns(CommonTypes.entStringData);
+
+rpc ValidateInstitutionRegistrationOTP(CommonTypes.entLongStringData) returns(Institution.entInstitutionContacts);
+
+rpc InstitutionPasswordCreation(Institution.entInstitutionContacts) returns(Institution.entInstitutionContacts);
+
+rpc ValidateInstitutionNoforLogin(CommonTypes.entStringData) returns(CommonTypes.entStringData);
+
+rpc ValidateInstitutionNoandMailforLogin(CommonTypes.entStringData3) returns(CommonTypes.entStringData);
+
+rpc ValidateInstitutionNoandMailPasswordforLogin(CommonProtos.entPortalLogin) returns(CommonTypes.entStringData);
+
+rpc ValidateInstitutionCaptchaandLogin(CommonTypes.entStringData3) returns(CommonTypes.entStringData);
+
+rpc ValidateInstitution2FAOTP(CommonTypes.entLongStringData) returns(Institution.entInstitution);
+
+rpc CheckInstitutionRegistrationStatusCheck(CommonTypes.entStringData) returns(CommonTypes.entStringData3);
+
+rpc AuthenticateInstitution(CommonTypes.entStringData) returns(Institution.entInstitutionContacts);
+
+rpc CheckIfInstitutionEmailAlreadyExists(CommonTypes.entStringData) returns(CommonTypes.entStringData);
+
+rpc CheckIfInstitutionMobileAlreadyExists(CommonTypes.entStringData) returns(CommonTypes.entStringData);
+
+rpc CheckIfInstitutionTinNumberAlreadyExists(CommonTypes.entStringData) returns(CommonTypes.entStringData);
+
+rpc CheckIfInstitutionBRNNumberAlreadyExists(CommonTypes.entStringData) returns(CommonTypes.entStringData);
+
+rpc CheckIfInstitutionPrimaryContactEmailAlreadyExists(CommonTypes.entStringData) returns(CommonTypes.entStringData);
+
+rpc CheckIfInstitutionPrimaryContactMobileAlreadyExists(CommonTypes.entStringData) returns(CommonTypes.entStringData);
+
+rpc LoadAllDocumentsForInstitutionRegistration(google.protobuf.Empty) returns(CommonTypes.entDDL);
+
+rpc ApplyForInstitutionRegistrationVerification(InstitutionRegistration.entInstitutionRegistration) returns(InstitutionRegistration.entInstitutionRegistration);
+
+rpc PrintAppliedInstitutionRegistrationApplication(CommonTypes.entLongData) returns(CommonTypes.entByteData);
+
+rpc AuthenticateInstitutionwithCaptcha(CommonProtos.entPortalLogin) returns(Institution.entInstitutionContacts);
+
+rpc SentOTPforInstitutionForgetPassword(CommonTypes.entStringData3) returns(CommonTypes.entLongData);
+
+rpc InstitutionForgetPasswordCreation(CommonTypes.entLongStringData) returns(Institution.entInstitutionContacts);
+
+rpc ValidateOTPforInstitutionForgetPassword(CommonTypes.entLongStringData) returns(Institution.entInstitutionContacts);
+
+rpc ResentOTPforInstitutionLogin(CommonTypes.entLongData) returns(CommonTypes.entLongData);
+
+rpc Resent2FACodeforInstitutionLogin(CommonTypes.entLongData) returns(CommonTypes.entLongData);
+
+  rpc ResendLinkForInstitutionRegistrationPassword (CommonTypes.entLongData) returns (Institution.entInstitutionContacts);  
+
+  rpc VerifyOTPForInstitutionLogin(CommonTypes.entStringData3 ) returns(Institution.entInstitutionContacts);
+
+  rpc ResentOTPforInstitutionContactLogin(CommonTypes.entStringData3 ) returns(CommonTypes.entLongData);
+
+  rpc SendMailForInstitutionForgetReferenceNUmber(CommonTypes.entStringData3) returns(CommonTypes.entStringData);
+}

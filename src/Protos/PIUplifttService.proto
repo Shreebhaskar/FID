@@ -1,0 +1,39 @@
+syntax = "proto3";
+option csharp_namespace = "PermitApplicationEntityService";
+import "google/protobuf/Empty.proto";
+import "CommonTypes.proto";
+import "PIUplift.proto";
+import "PermitApplication.proto";
+import "CitizenshipApplication.proto";
+import "CommonProtos.proto";
+import "Master.proto";
+import "Admin.proto";
+
+
+package PIUpliftService;
+
+service PIUpliftService{
+	rpc GetPIUpliftInitialData (google.protobuf.Empty) returns (CommonTypes.entDDLData);
+    rpc CreatePIUpliftApplicationSearch (google.protobuf.Empty) returns (PIUplift.entPIUpliftApplicationSearch);
+    rpc SearchPIUpliftApplication (PIUplift.entPIUpliftApplicationSearch) returns (PIUplift.entPIUpliftApplicationSearchResult);
+
+    rpc CreateNewPermitApplication (CommonProtos.entCreateApplicationBasedonQuestionaries) returns (PermitApplication.entPermitApplication);
+    rpc SavePermitApplicationBasedOnStepNumber (PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+    rpc OpenPermitApplication (CommonTypes.entLongData) returns (PermitApplication.entPermitApplication);
+    rpc SubmitPIUpliftApplication(PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+    rpc PrintPIUpliftApplication(CommonTypes.entLongData) returns (CommonTypes.entByteData);
+    rpc LoadPIUpliftDiclaimerDocumentList(PermitApplication.entPermitApplication) returns (CommonTypes.entDDLData);
+
+    rpc LoadDocumentBasedonReferenceType(PermitApplication.entPermitApplication) returns (PIUplift.entPiUpliftApplicationDocumentsList);
+
+    rpc LoadApplicationDeclarationBasedonReferenceType(PermitApplication.entPermitApplication) returns(PIUplift.entPiUpliftApplicationDeclarationList);
+    rpc SaveApplicationDeclaration(PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+    rpc UploadDocumentusingReferenceType (PIUplift.entPiUpliftApplicationDocuments) returns (PIUplift.entPiUpliftApplicationDocuments);
+    rpc DeleteApplicationDocumentBasedOnParameter (CitizenshipApplication.entCitizenshipDocumentDelete) returns (PIUplift.entPiUpliftApplicationDocumentsList);
+    rpc DeleteApplicationAdditonalInfoDocument (CommonTypes.entLongData) returns (PIUplift.entPiUpliftApplicationDocuments);
+
+    rpc PrintPIUpliftApprovalLetter(CommonTypes.entLongData) returns(CommonTypes.entByteData);
+    rpc PrintPIUpliftRejectionLetter(CommonTypes.entLongData) returns(CommonTypes.entByteData);
+    rpc checktheApplicantIsFromRegionalCountry(CommonTypes.entStringData) returns(CommonTypes.entStringData);
+}
+  

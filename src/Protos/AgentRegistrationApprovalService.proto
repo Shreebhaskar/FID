@@ -1,0 +1,55 @@
+syntax = "proto3";
+option csharp_namespace = "RegistrationApprovalEntity";
+import "google/protobuf/Empty.proto";
+import "CommonTypes.proto";
+import "AgentRegistration.proto";
+import "CommonProtos.proto";
+import "Agent.proto";
+import "Employer.proto";
+
+package AgentRegistrationApprovalService;
+
+service AgentRegistrationApprovalService{
+
+  //Agent Registration Service
+  //Search
+  rpc GetAgentRegistrationSearchInitialData(google.protobuf.Empty) returns(CommonTypes.entDDLData);
+
+  rpc GetAgentRegistrationSearch(google.protobuf.Empty) returns(AgentRegistration.entAgentRegistrationSearchscreen); 
+
+  rpc SearchAgentRegistration(AgentRegistration.entAgentRegistrationSearchscreen) returns (AgentRegistration.entAgentRegistrationSearchResults);
+
+  rpc LoadAgentRegistrationWithAllChilds(CommonTypes.entLongData) returns (AgentRegistration.entAgentRegistration);
+
+
+  //Detail
+  rpc SaveAgentRegistration (AgentRegistration.entAgentRegistration) returns (AgentRegistration.entAgentRegistration); 
+  
+  //Document
+  rpc SaveAgentRegistrationDocument (AgentRegistration.entAgentRegistrationDocument) returns (AgentRegistration.entAgentRegistrationDocumentList); 
+  rpc ViewAgentRegistrationDocument (CommonTypes.entLongData) returns (CommonTypes.entByteData);  
+  rpc OpenAgentRegistrationDocument (CommonTypes.entLongData) returns (AgentRegistration.entAgentRegistrationDocument);  
+
+  //Agent Registration Notes
+  rpc CreateNewAgentRegistrationNotes (CommonTypes.entLongStringData) returns (AgentRegistration.entAgentRegistrationNotes);
+
+  rpc SaveAgentRegistrationNotes (AgentRegistration.entAgentRegistrationNotes) returns (AgentRegistration.entAgentRegistration);  
+  
+  //Agent Registration Assigned Officer
+  rpc CreateAgentRegistrationAssignedOfficerHistory (AgentRegistration.entAgentRegistrationAssignedOfficerHistory) returns (AgentRegistration.entAgentRegistrationAssignedOfficerHistory);
+
+  rpc SaveAgentRegistrationAssignedOfficerManualAssign (AgentRegistration.entAgentRegistrationAssignedOfficerHistory) returns (AgentRegistration.entAgentRegistration); 
+
+  rpc SaveAgentRegistrationAssignedOfficerSelfAssign (AgentRegistration.entAgentRegistrationAssignedOfficerHistory) returns (AgentRegistration.entAgentRegistration);
+
+  //Agent Registration EmailHistory
+  rpc LoadAgentRegistrationEmailHistoryByEmailHistoryId(CommonTypes.entLongData)  returns (AgentRegistration.entAgentRegistrationEmailHistory);  
+
+    
+  // ResendLinkForAgentRegistrationPassword
+  rpc ResendLinkForAgentRegistrationPassword (CommonTypes.entLongData) returns (Agent.entAgentContact); 
+
+  rpc DownloadAgentregistrationSearchScreenResultData(AgentRegistration.entAgentRegistrationSearchscreen) returns (CommonTypes.entByteData);
+
+}
+  

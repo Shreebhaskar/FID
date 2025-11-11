@@ -1,0 +1,56 @@
+﻿syntax = "proto3";
+option csharp_namespace = "AgentEntityService";
+import "google/protobuf/Empty.proto";
+import "Master.proto";
+import "CommonTypes.proto";
+import "Admin.proto";
+import "Agent.proto";
+import "PermitApplication.proto";
+
+package AgentProfileInternalService;
+
+service AgentProfileInternalService{
+
+	 //Agent
+	rpc GetAgentInitialData (google.protobuf.Empty) returns(CommonTypes.entDDLData);
+	rpc CreateNewAgentSearch (google.protobuf.Empty) returns(Agent.entAgentSearch);
+	rpc SearchAgent (Agent.entAgentSearch) returns(Agent.entAgentSearchResult);
+	rpc SaveAgent (Agent.entAgent) returns(Agent.entAgent);
+	rpc UploadAgentLogo (Agent.entAgent) returns(Agent.entAgent);
+	rpc SaveAgentAddress (Agent.entAgent) returns(Agent.entAgent);
+	rpc OpenAgentWithChilds (CommonTypes.entLongData) returns(Agent.entAgent);
+	rpc LoadAgentWithChildsByRefNo (CommonTypes.entStringData) returns(Agent.entAgent);	
+	rpc ViewAgentDocument (CommonTypes.entLongData) returns(CommonTypes.entByteData);
+	rpc SaveAgentStatus (CommonTypes.entLongStringData) returns(Agent.entAgent);
+
+	//Agent Contatct
+	rpc GetAgentContactInitialData (google.protobuf.Empty) returns(CommonTypes.entDDLData);
+	rpc CreateNewAgentContactSearch (google.protobuf.Empty) returns(Agent.entAgentContactSearch);
+	rpc SearchAgentContact (Agent.entAgentContactSearch) returns(Agent.entAgentContactSearchResult);
+	rpc CreateNewAgentContact (google.protobuf.Empty) returns(Agent.entAgentContact);
+	rpc SaveAgentContact (Agent.entAgentContact) returns(Agent.entAgentContact);
+	rpc SaveAgentContactProfile (Agent.entAgentContact) returns(Agent.entAgentContact);
+	rpc OpenAgentContact (CommonTypes.entLongData) returns(Agent.entAgentContact);
+	rpc DeleteAgentContact (CommonTypes.entLongData) returns(Agent.entAgentContact);
+	rpc ChangeAgentContactPassword (Agent.entAgentContact) returns(Agent.entAgentContact);
+	rpc SendOTPToContactNo (Agent.entAgentContact) returns(Agent.entAgentContact);
+	rpc VerifyOTPforContactNO (Agent.entAgentContact) returns(Agent.entAgentContact);
+
+	//Agent Comments
+	rpc CreateNewAgentComments (google.protobuf.Empty) returns(Agent.entAgentComments);
+	rpc SaveAgentComments (Agent.entAgentComments) returns(Agent.entAgentComments);
+
+	//MyProfile
+	rpc SendOTPToAgentConatctNo (Agent.entAgentContact) returns(CommonTypes.entLongData);
+	rpc ChangePasswordForAgentContact (Agent.entAgentContact) returns(Agent.entAgentContact);
+	rpc VerifyOTPforAgentContactNO(CommonTypes.entLongStringData) returns(Agent.entAgentContact);
+	rpc ResetPasswordForAgentContact(Agent.entAgentContact) returns(Agent.entAgentContact);
+
+	//DownloadViewAgentScreenResultData
+	rpc DownloadViewAgentScreenResultData (Agent.entAgentSearch) returns(CommonTypes.entByteData);
+
+
+		//Employer Application
+    rpc CreateNewPermitApplicationSearch (google.protobuf.Empty) returns (PermitApplication.entPermitApplicationSearch);
+	rpc SearchPermitApplication (PermitApplication.entPermitApplicationSearch) returns (PermitApplication.entPermitApplicationSearchResult);
+}

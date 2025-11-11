@@ -1,0 +1,129 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+	  <PackageReference Include="Google.Protobuf" Version="3.21.5" />
+	  <PackageReference Include="Grpc.AspNetCore.Server" Version="2.49.0" />
+	  <PackageReference Include="Grpc.Net.ClientFactory" Version="2.49.0" />
+	  <PackageReference Include="Grpc.Tools" Version="2.49.0">
+		  <PrivateAssets>all</PrivateAssets>
+		  <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+	  </PackageReference>
+  </ItemGroup>
+
+	<ItemGroup>
+    <ProjectReference Include="..\..\IBMS\IBMSIntegrationEntityService\IBMSIntegrationEntityService.csproj" />
+    <ProjectReference Include="..\..\Master\Master.Entity\Master.Entity.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Protobuf Include="..\..\Protos\Agent.proto" GrpcServices="Both">
+      <Link>Protos\Agent.proto</Link>
+    </Protobuf>
+    <Protobuf Include="..\..\Protos\AgentRegistration.proto" GrpcServices="Both">
+      <Link>Protos\AgentRegistration.proto</Link>
+    </Protobuf>
+    <Protobuf Include="..\..\Protos\AppealApplication.proto" GrpcServices="Both">
+      <Link>Protos\AppealApplication.proto</Link>
+    </Protobuf>
+    <Protobuf Include="..\..\Protos\CitizenshipApplication.proto" GrpcServices="Both">
+      <Link>Protos\CitizenshipApplication.proto</Link>
+    </Protobuf>
+    <Protobuf Include="..\..\Protos\CommonProtos.proto" GrpcServices="Both">
+      <Link>Protos\CommonProtos.proto</Link>
+    </Protobuf>
+    <Protobuf Include="..\..\Protos\Correspondence.proto" GrpcServices="Both">
+      <Link>Protos\Correspondence.proto</Link>
+    </Protobuf>
+    <Protobuf Include="..\..\Protos\Embassy.proto" GrpcServices="Both">
+      <Link>Protos\Embassy.proto</Link>
+    </Protobuf>
+    <Protobuf Include="..\..\Protos\EmbassyRegistration.proto" GrpcServices="Both">
+      <Link>Protos\EmbassyRegistration.proto</Link>
+    </Protobuf>
+    <Protobuf Include="..\..\Protos\EmbassyService.proto" GrpcServices="Both">
+      <Link>Protos\EmbassyService.proto</Link>
+    </Protobuf>
+    <Protobuf Include="..\..\Protos\Employer.proto" GrpcServices="Both">
+      <Link>Protos\Employer.proto</Link>
+    </Protobuf>
+    <Protobuf Include="..\..\Protos\EmployerRegistration.proto" GrpcServices="Both">
+      <Link>Protos\EmployerRegistration.proto</Link>
+    </Protobuf>
+    <Protobuf Include="..\..\Protos\EmployerService.proto" GrpcServices="Both">
+      <Link>Protos\EmployerService.proto</Link>
+    </Protobuf>
+    <Protobuf Include="..\..\Protos\Exemption.proto" GrpcServices="Both">
+      <Link>Protos\Exemption.proto</Link>
+    </Protobuf>
+    <Protobuf Include="..\..\Protos\ExemptionInternal.proto" GrpcServices="Both">
+      <Link>Protos\ExemptionInternal.proto</Link>
+    </Protobuf>
+    <Protobuf Include="..\..\Protos\IBMSPermit.proto" GrpcServices="Both">
+      <Link>Protos\IBMSPermit.proto</Link>
+    </Protobuf>
+    <Protobuf Include="..\..\Protos\ImmigrationSearch.proto" GrpcServices="Both">
+      <Link>Protos\ImmigrationSearch.proto</Link>
+    </Protobuf>
+    <Protobuf Include="..\..\Protos\IndividualRegistration.proto" GrpcServices="Both">
+      <Link>Protos\IndividualRegistration.proto</Link>
+    </Protobuf>
+    <Protobuf Include="..\..\Protos\Institution.proto" GrpcServices="Both">
+      <Link>Protos\Institution.proto</Link>
+    </Protobuf>
+    <Protobuf Include="..\..\Protos\InstitutionRegistration.proto" GrpcServices="Both">
+      <Link>Protos\InstitutionRegistration.proto</Link>
+    </Protobuf>
+    <Protobuf Include="..\..\Protos\InvestorPermit.proto" GrpcServices="Both">
+      <Link>Protos\InvestorPermit.proto</Link>
+    </Protobuf>
+    <Protobuf Include="..\..\Protos\InvestorPermitService.proto" GrpcServices="Both">
+      <Link>Protos\InvestorPermitService.proto</Link>
+    </Protobuf>
+    <Protobuf Include="..\..\Protos\Payment.proto" GrpcServices="Both">
+      <Link>Protos\Payment.proto</Link>
+    </Protobuf>
+    <Protobuf Include="..\..\Protos\Permit.proto" GrpcServices="Both">
+      <Link>Protos\Permit.proto</Link>
+    </Protobuf>
+    <Protobuf Include="..\..\Protos\PermitApplication.proto" GrpcServices="Both">
+      <Link>Protos\PermitApplication.proto</Link>
+    </Protobuf>
+    <Protobuf Include="..\..\Protos\Person.proto" GrpcServices="Both">
+      <Link>Protos\Person.proto</Link>
+    </Protobuf>
+    <Protobuf Include="..\..\Protos\PIUplift.proto" GrpcServices="Both">
+      <Link>Protos\PIUplift.proto</Link>
+    </Protobuf>
+    <Protobuf Include="..\..\Protos\Report.proto" GrpcServices="Both">
+      <Link>Protos\Report.proto</Link>
+    </Protobuf>
+    <Protobuf Include="..\..\Protos\ReportServer.proto" GrpcServices="Both">
+      <Link>Protos\ReportServer.proto</Link>
+    </Protobuf>
+    <Protobuf Include="..\..\Protos\ResidentPermit.proto" GrpcServices="Both">
+      <Link>Protos\ResidentPermit.proto</Link>
+    </Protobuf>
+    <Protobuf Include="..\..\Protos\StudyPermit.proto" GrpcServices="Both">
+      <Link>Protos\StudyPermit.proto</Link>
+    </Protobuf>
+    <Protobuf Include="..\..\Protos\VisitorsVisa.proto" GrpcServices="Both">
+      <Link>Protos\VisitorsVisa.proto</Link>
+    </Protobuf>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="ITGAdminServiceContract">
+      <HintPath>..\..\..\..\..\Dependencies\ITGAdmin\ITGAdmin\Service\ITGAdminServiceContract.dll</HintPath>
+    </Reference>
+    <Reference Include="ITGCommonServiceContract">
+      <HintPath>..\..\..\..\..\Dependencies\ITGAdmin\ITGAdmin\Service\ITGCommonServiceContract.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+</Project>

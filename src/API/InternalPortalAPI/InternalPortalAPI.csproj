@@ -1,0 +1,91 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="RestSharp" Version="112.1.0" />
+		<PackageReference Include="Swashbuckle.AspNetCore" Version="6.2.3" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+		<PackageReference Include="Swashbuckle.AspNetCore" Version="6.3.1" />
+		<PackageReference Include="Swashbuckle.AspNetCore.Annotations" Version="6.3.1" />
+		<PackageReference Include="Google.Protobuf" Version="3.21.12" />
+		<PackageReference Include="Grpc.Net.Client" Version="2.51.0" />
+		<PackageReference Include="Grpc.Tools" Version="2.51.0">
+			<PrivateAssets>all</PrivateAssets>
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+		</PackageReference>
+		<PackageReference Include="Microsoft.AspNetCore.Http.Abstractions" Version="2.2.0" />
+		<PackageReference Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson" Version="6.0.14" />
+		<PackageReference Include="Swashbuckle.AspNetCore" Version="6.5.0" />
+		<PackageReference Include="Swashbuckle.AspNetCore.Annotations" Version="6.5.0" />
+		<PackageReference Include="Swashbuckle.AspNetCore.SwaggerGen" Version="6.5.0" />
+		<PackageReference Include="System.Net.Http" Version="4.3.4" />
+		<PackageReference Include="System.Text.Json" Version="7.0.2" />
+		<ProjectReference Include="..\..\Application\ApplicationEntity\ApplicationEntity.csproj" />
+		<ProjectReference Include="..\..\Application\EntityService\PaymentEntityService\PaymentEntityService.csproj" />
+		<ProjectReference Include="..\..\BIReportEntityService\ReportServerEntityService.csproj" />
+		<ProjectReference Include="..\..\EmbassyProfileEntityService\EmbassyProfileEntityService.csproj" />
+		<ProjectReference Include="..\..\EmbassyRegistrationApprovalEntityService\EmbassyRegistrationApprovalEntityService.csproj" />
+		<ProjectReference Include="..\..\ExemptionEntityService\ExemptionEntityService.csproj" />
+		<ProjectReference Include="..\..\ExternalPortal\ExternalEntity\ExternalEntity.csproj" />
+		<ProjectReference Include="..\..\IBMS\IBMSIntegrationEntityService\IBMSIntegrationEntityService.csproj" />
+		<ProjectReference Include="..\..\IndividualProfileEntityService\IndividualProfileEntityService.csproj" />
+		<ProjectReference Include="..\..\InstitutionCompanyProfileEntityService\InstitutionCompanyProfileEntityService.csproj" />
+		<ProjectReference Include="..\..\InstitutionContactEntityService\InstitutionContactEntityService.csproj" />
+		<ProjectReference Include="..\..\InstitutionEntityService\InstitutionEntityService.csproj" />
+		<ProjectReference Include="..\..\InstitutionProfileEntityService\InstitutionProfileEntityService.csproj" />
+		<ProjectReference Include="..\..\InstitutionRegistrationApprovalEntityService\InstitutionRegistrationApprovalEntityService.csproj" />
+		<ProjectReference Include="..\..\Services\Internal\AgentProfileEntityService\AgentProfileEntityService.csproj" />
+		<ProjectReference Include="..\..\Services\Internal\AgentRegistrationApprovalEntityService\AgentRegistrationApprovalEntityService.csproj" />
+		<ProjectReference Include="..\..\Services\Internal\AppealApprovalEntityService\AppealApprovalEntityService.csproj" />
+		<ProjectReference Include="..\..\Services\Internal\EmployerProfileEntityService\EmployerProfileEntityService.csproj" />
+		<ProjectReference Include="..\..\Services\Internal\EmployerRegistrationApprovalEntityService\EmployerRegistrationApprovalEntityService.csproj" />
+		<ProjectReference Include="..\..\Services\Internal\ExemptionApprovalEntityService\ExemptionApprovalEntityService.csproj" />
+		<ProjectReference Include="..\..\Services\Internal\PermitEntityService\PermitEntityService.csproj" />
+		<ProjectReference Include="..\..\Services\Internal\ReportEntityService\ReportEntityService.csproj" />
+		<ProjectReference Include="..\..\Services\Internal\ResidencePermitApprovalEntityService\ResidencePermitApprovalEntityService.csproj" />
+		<ProjectReference Include="..\..\Services\Internal\StudyPermitApprovalEntityService\StudyPermitApprovalEntityService.csproj" />
+		<ProjectReference Include="..\..\Services\Internal\VisitorPermitApprovalEntityService\VisitorVisaApprovalEntityService.csproj" />
+		<ProjectReference Include="..\..\Services\Internal\WorkPermitApprovalEntityService\WorkPermitApprovalEntityService.csproj" />
+		<ProjectReference Include="..\..\Services\Internal\CitizenshipApprovalEntityService\CitizenshipApprovalEntityService.csproj" />
+
+		<RuntimeHostConfigurationOption Include="System.Net.SocketsHttpHandler.Http3Support" Value="true" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Reference Include="CitizenshipApplicationEntityService">
+		  <HintPath>..\..\CitizenshipApplicationEntityService\bin\Debug\net8.0\CitizenshipApplicationEntityService.dll</HintPath>
+		</Reference>
+		<Reference Include="Galaxy.APIUtility">
+			<HintPath>..\..\..\..\..\Platform\Galaxy.APIUtility.dll</HintPath>
+		</Reference>
+		<Reference Include="Galaxy.Common">
+			<HintPath>..\..\..\..\..\Platform\Galaxy.Common.dll</HintPath>
+		</Reference>
+		<Reference Include="ImmigrationStatusEntityService">
+		  <HintPath>..\..\Services\Internal\ImmigrationStatusEntityService\bin\Debug\net8.0\ImmigrationStatusEntityService.dll</HintPath>
+		</Reference>
+		<Reference Include="ITGAdminServiceContract">
+		  <HintPath>..\..\..\..\..\Dependencies\ITGAdmin\ITGAdmin\Service\ITGAdminServiceContract.dll</HintPath>
+		</Reference>
+		<Reference Include="ITGCommonServiceContract">
+		  <HintPath>..\..\..\..\..\Dependencies\ITGAdmin\ITGAdmin\Service\ITGCommonServiceContract.dll</HintPath>
+		</Reference>
+		<Reference Include="UpliftPIEntityService">
+		  <HintPath>..\..\Services\Internal\UpliftPIEntityService\bin\Debug\net8.0\UpliftPIEntityService.dll</HintPath>
+		</Reference>
+	</ItemGroup>
+
+	<ItemGroup>
+	  <Folder Include="Properties\PublishProfiles\" />
+	</ItemGroup>
+
+</Project>

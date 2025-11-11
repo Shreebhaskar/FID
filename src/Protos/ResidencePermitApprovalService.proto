@@ -1,0 +1,49 @@
+syntax = "proto3";
+option csharp_namespace = "ResidencePermitApprovalEntityService";
+import "google/protobuf/Empty.proto";
+import "Master.proto";
+import "CommonTypes.proto";
+import "CommonProtos.proto";
+import "PermitApplication.proto";
+import "ResidentPermit.proto";
+import "Admin.proto";
+
+package ResidencePermitApprovalApplicationService;
+
+service ResidencePermitApprovalApplicationService{
+
+  rpc GetResidentPermitApplicationInitialData (google.protobuf.Empty) returns (CommonTypes.entDDLData);
+  rpc CreateNewResidentPermitApplicationSearch (google.protobuf.Empty) returns (ResidentPermit.entResidentPermitApplicationSearch);
+  rpc SearchResidentPermitApplication (ResidentPermit.entResidentPermitApplicationSearch) returns (ResidentPermit.entResidentPermitApplicationSearchResult);
+	rpc LoadResidentPermitApplicationDependentDetails(PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+	rpc LoadResidentPermitApplicationPrimaryApplicantDetails(PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+
+
+ rpc CreateNewPermitApplication (CommonProtos.entCreateApplicationBasedonQuestionaries) returns (PermitApplication.entPermitApplication);
+  rpc SavePermitApplicationBasedOnStepNumber (PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+  rpc OpenResidentPermitApplication (CommonTypes.entLongData) returns (PermitApplication.entPermitApplication);
+
+
+  rpc OpenResidentPermitApplicationDocumentsDetail (CommonTypes.entLongData) returns (ResidentPermit.entResidentPermitApplicationDocumentDetail);
+  rpc SaveResidentPermitApplicationDocumentsDetail (ResidentPermit.entResidentPermitApplicationDocumentDetail) returns (ResidentPermit.entResidentPermitApplicationDocumentDetailList);
+  rpc LoadResidentPermitApplicantDocuments(PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+  rpc DownloadResidentPermitApplicationSearch(ResidentPermit.entResidentPermitApplicationSearch) returns (CommonTypes.entByteData);
+
+
+ rpc LoadResidentPermitApplicationRecommendationDetails(PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+ rpc SaveResidentPermitApplicationRecommendation(PermitApplication.entPermitApplicationRecommendation) returns (PermitApplication.entPermitApplication);
+ rpc LoadNextActionAndOfficerByRecommendationValue (CommonTypes.entStringData) returns (CommonTypes.entPassingParam);
+ rpc CreateNewResidentPermitPermitApplicationRecommendationOnhold (google.protobuf.Empty) returns (PermitApplication.entPermitApplicationRecommendationOnhold);
+ rpc CheckWhetherLoggedinUserisHigherOfficerforResidentPermit (CommonTypes.entLongData) returns (PermitApplication.entPermitApplicationAssignedOfficerHistory); 
+ rpc SavePermitApplicationHigherOfficerManualAssign (PermitApplication.entPermitApplicationAssignedOfficerHistory) returns (PermitApplication.entPermitApplication);
+ rpc SavePermitApplicationAssignedOfficerSelfAssign (PermitApplication.entPermitApplicationAssignedOfficerHistory) returns (PermitApplication.entPermitApplication);
+
+
+ rpc SaveResidentPermitRecommendationCustomerResponseDocumentDetail(PermitApplication.entPermitApplicationRecommendationCustomerResponseDocumentDetail) returns (PermitApplication.entPermitApplicationRecommendationCustomerResponseDocumentDetailList);
+ rpc OpenResidentPermitRecommendationCustomerResponseDocumentDetail(CommonTypes.entLongData) returns (PermitApplication.entPermitApplicationRecommendationCustomerResponseDocumentDetail);
+ rpc OpenResidentPermitApplicationPrimaryApplicantDependentsDetail (CommonTypes.entLongData) returns (ResidentPermit.entResidentPermitApplicationPrimaryApplicantDependentDetails);
+rpc SaveResidentPermitApplicationPrimaryApplicantDependentsDetail (ResidentPermit.entResidentPermitApplicationPrimaryApplicantDependentDetails) returns (ResidentPermit.entResidentPermitApplicationPrimaryApplicantDependentDetailsList);
+rpc SaveResidentPemritApplicationPrimaryApplicantDetail(ResidentPermit.entResidentPermitApplicationPrimaryApplicantDetail) returns (ResidentPermit.entResidentPermitApplicationPrimaryApplicantDetail);
+
+}
+

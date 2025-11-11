@@ -1,0 +1,18 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="Galaxy.BaseModules">
+      <HintPath>..\..\..\..\..\Platform\Galaxy.BaseModules.dll</HintPath>
+    </Reference>
+    <Reference Include="Galaxy.BaseObjectLogics">
+      <HintPath>..\..\..\..\..\Platform\Galaxy.BaseObjectLogics.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+</Project>

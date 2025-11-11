@@ -1,0 +1,64 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+	  <TargetFramework>net8.0</TargetFramework>
+	  <Nullable>enable</Nullable>
+	  <ImplicitUsings>enable</ImplicitUsings>
+	  <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+	  <EnableUnsafeBinaryFormatterSerialization>true</EnableUnsafeBinaryFormatterSerialization>
+  </PropertyGroup>
+  <ItemGroup>
+	  <PackageReference Include="Grpc.AspNetCore" Version="2.46.0" />
+	  <PackageReference Include="Microsoft.AspNetCore.Authentication" Version="2.2.0" />
+	  <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="8.0.0" />
+	  <PackageReference Include="Microsoft.AspNetCore.Authorization" Version="3.1.8" />
+	  <PackageReference Include="Microsoft.Extensions.Configuration" Version="3.1.8" />
+	  <PackageReference Include="Microsoft.Extensions.Configuration.FileExtensions" Version="3.1.8" />
+	  <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="3.1.8" />
+	  <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+	  <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="7.4.0" />
+	  <PackageReference Include="System.ServiceModel.Http" Version="4.10.0-preview1.22261.2" />
+	  <PackageReference Include="System.Text.Json" Version="7.0.0-preview.4.22229.4" />
+	  <PackageReference Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson" Version="3.1.10" />
+	  <PackageReference Include="MySql.Data" Version="8.0.29" />
+	  <PackageReference Include="System.Data.SqlClient" Version="4.8.6" />
+	  <PackageReference Include="Microsoft.Data.SqlClient" Version="5.2.0-preview3.23201.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\PaymentInterface.BusinessLogics\PaymentInterface.BusinessLogics.csproj" />
+    <ProjectReference Include="..\PaymentInterface.BusinessObject\PaymentInterface.BusinessObjects.csproj" />
+    <ProjectReference Include="..\PaymentInterface.Entity\PaymentInterface.Entity.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="Galaxy.BaseModules">
+      <HintPath>..\..\..\..\..\Platform\Galaxy.BaseModules.dll</HintPath>
+    </Reference>
+    <Reference Include="Galaxy.BaseObjectLogics">
+      <HintPath>..\..\..\..\..\Platform\Galaxy.BaseObjectLogics.dll</HintPath>
+    </Reference>
+    <Reference Include="Galaxy.BaseObjects">
+      <HintPath>..\..\..\..\..\Platform\Galaxy.BaseObjects.dll</HintPath>
+    </Reference>
+    <Reference Include="Galaxy.Common">
+      <HintPath>..\..\..\..\..\Platform\Galaxy.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="Galaxy.DBUtility">
+      <HintPath>..\..\..\..\..\Platform\Galaxy.DBUtility.dll</HintPath>
+    </Reference>
+    <Reference Include="Galaxy.SecurityServices">
+      <HintPath>..\..\..\..\..\Platform\Galaxy.SecurityServices.dll</HintPath>
+    </Reference>
+    <Reference Include="Galaxy.UserSession">
+      <HintPath>..\..\..\..\..\Platform\Galaxy.UserSession.dll</HintPath>
+    </Reference>
+    <Reference Include="ITGAdminServiceContract">
+      <HintPath>..\..\..\..\..\Dependencies\ITGAdmin\ITGAdmin\Service\ITGAdminServiceContract.dll</HintPath>
+    </Reference>
+    <Reference Include="ITGCommonServiceContract">
+      <HintPath>..\..\..\..\..\Dependencies\ITGAdmin\ITGAdmin\Service\ITGCommonServiceContract.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+</Project>

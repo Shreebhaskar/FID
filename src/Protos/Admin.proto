@@ -1,0 +1,1018 @@
+syntax = "proto3";
+option csharp_namespace = "ITGAdminServiceContract";
+import "CommonTypes.proto";
+package Admin;
+
+message entCredential {
+	int64 company_id=1;
+    string password =2;
+	repeated string token=3;
+    string clientcode =4;
+	int32 m_pin=5;
+	string email_id=6;
+	string new_password=7;
+	string confirm_password=8;
+	string url_date=9;
+	int32 confirm_m_pin=10;
+    string user_login_id = 11 ;
+    int64 user_serial_id = 12 ;
+    string pin =13;
+    string is_pin_validation =14;
+    string is_password_validation =15;
+}
+
+message entUser {
+    int64 user_serial_id = 1 ;
+    string user_login_id = 2 ;
+    string keyword = 3 ;
+    string first_name = 4 ;
+    string middle_name = 5 ;
+    string last_name = 6 ;
+    string father_name = 7 ;
+    string mother_name = 8 ;
+    string dob = 9 ;
+    string email_id = 10 ;
+    string contact_number = 11 ;
+    string alternate_number = 12 ;
+    int32 gender_id = 13 ;
+    string gender_value = 14 ;
+    string web_session = 15 ;
+    string key_token = 16 ;
+    string begin_date = 17 ;
+    string end_date = 18 ;
+    int32 status_id = 19 ;
+    string status_value = 20 ;
+    int32 designation_id = 21 ;
+    string designation_value = 22 ;
+    int32 location_id = 23 ;
+    string location_value = 24 ;
+    int32 branch_id = 25 ;
+    string branch_value = 26 ;
+    string employee_code = 27 ;
+    int32 department_id = 28 ;
+    string department_value = 29 ;
+    int32 team_id = 30 ;
+    string team_value = 31 ;
+    int64 reference_id = 38 ;
+    string gender_description =33;
+    string designation_description = 34;
+    string team_description = 37;
+    string branch_description=56;
+    string location_description=57;
+    string status_description=58;
+    string DefaultLandingValueDescription=59;
+    string modified_by = 39;
+    int32 update_seq = 40;
+    string idoObjState = 41;
+    entUserAdditionalDetail userAdditionalDetail = 46;
+    repeated entUserRights UserRights=42;
+    repeated entUserGroup UserGroup=43;
+    repeated entRole Role=45;
+    string fullname=47;
+    string Employee_No=48;
+    string AttachmentSizeLimit=49;
+    string FileTypes=50;
+    string IsTempPwd=51;
+    string UserDefaultLandingPage=52;
+    bool IsManagementGroup=53;
+    string UserBranchCode=54;
+    CommonTypes.entIEMessage Msg =55;
+    entGroup pentgroup = 60;
+    string pin = 61 ;
+}
+
+message entUserList
+{
+    repeated entUser ilstUser=1;
+    CommonTypes.entIEMessage Msg =2;
+}
+
+message entuserlogin
+{
+    string userid=1;
+    string password=2;
+    repeated string token=3;
+    string jwt=4;
+    CommonTypes.entIEMessage Msg =55;
+}
+
+message entliststring
+{
+    repeated string data=1;
+}
+
+message entUserSearch
+{
+    string istrUserName=1;
+    string istrFirstName=2;
+    string istrLastName=3;
+    string istrMiddleName=4;
+    string istrDesignation=5;
+    string istrUserStatus=6;
+    string idtmbeginDateFrom=7;
+    string idtmbeginDateTo=8;
+    string idtmendDateFrom=9;
+    string idtmendDateTo=10;
+    int64 istrGroupid =11;
+    string istrGroupStatus=12;
+    string istrLocation=13;
+    string istrBranch=14;
+    string istrSortColumn=15;
+    bool iblSortOrder =16;
+    int32 TotalCount =17;
+    int32 PageSize=18;
+    int32 PageNumber=19;
+    string OrderByColumnName=20;
+    bool Ascending=21;
+    string modified_by = 22;
+    int32 update_seq = 23;
+    string idoObjState = 24;
+    string dob = 25;
+    string email_id = 26;
+    string contact_number = 27;
+    string employee_code = 28;
+}
+
+message entUserSearchResult
+{
+    repeated entUserSearchset SearchResult=1;
+    int64 TotalCount =2;
+    int32 PageSize =3;
+    int32 PageNumber =4;
+}
+
+message entUserSearchset
+{
+    int64 user_serial_id=1;   
+    string user_login_id=2;
+    string First_Name=3;
+    string middle_name=4;
+    string Last_Name=5;
+    string begin_Date_From=6;
+    string end_Date_From=7;
+    string status_description=8;
+    string dob=9;
+    string email_id=10;
+    string contact_number=11;
+    string employee_code=12;
+}
+
+message entRole
+{ 
+    int64 role_id = 1 ;
+    string role_name = 2 ;
+    int32 status_id = 3 ;
+    string status_value = 4 ;
+    string begin_date = 5 ;
+    string end_date = 6 ;
+    int32 module_id = 8 ;
+    string module_value = 9 ;
+    string screen_name = 17 ;
+    int64 reference_id = 15 ;
+    string modified_by = 39;
+    int32 update_seq = 40;
+    string idoObjState = 41;
+    CommonTypes.entIEMessage Msg =55;
+    repeated entRoleResource ilstRoleResource =11;
+    string status_description=13;
+    string module_description =14;
+    repeated entUser ilstentUSer =16;
+}
+
+message entRoleList
+{
+    repeated entRole ilstRole=1; 
+}
+
+message entUserGroup { 
+    int64 user_group_id = 1 ;
+    int64 user_serial_id = 2 ;
+    int64 group_id = 3 ;
+    string begin_date = 4 ;
+    string end_date = 5 ;
+    int32 status_id = 6 ;
+    string status_value = 7 ;
+    string status_description= 8;
+    string strGroupName =9;
+    string strUserLoginId =10;
+    string strUserfullName =11;
+    string strUserStatus =12;
+    int64 reference_id = 14 ;
+    string modified_by = 39;
+    int32 update_seq = 40;
+    string idoObjState = 41;
+    entUser iUser =15;
+    entGroup iGroup=16;
+    CommonTypes.entIEMessage Msg =55;
+}
+
+message entRoleSearch
+{
+    string Role_Id =1;
+    string Role_Name = 2;
+    string From_Begin_Date = 3;
+    string To_Begin_Date=4;
+    string From_End_Date=5; 
+    string To_End_Date=6;
+    string  Role_Status_Id=7;
+    string  Role_Status_Value=8;
+    string  Role_Module_Value=9;
+    string  isortcolumn=10;
+    string isortorder=11;
+    int32 TotalCount =12;
+    int32 PageSize=13;
+    int32 PageNumber=14;
+    string OrderByColumnName=15;
+    bool Ascending=16;
+    string modified_by = 39;
+    int32 update_seq = 40;
+    string idoObjState = 41;
+}
+
+message entRoleSearchResult
+{
+    int64 TotalCount =1;
+    int32 PageSize=2;
+    int32 PageNumber=3;
+    repeated entRoleSearchset SearchResult=4;
+}
+
+message entRoleSearchset
+{
+    string Role_Name=1;
+    string module_description=5;
+    string begin_Date=2;
+    string end_Date=3;
+    string status_description=4;
+    int64 Role_Id=6;
+}
+
+message entUserAdditionalDetail
+{ 
+    int64 user_additional_detail_id = 1 ;
+    int64 USER_SERIAL_ID = 2 ;
+    int64 location_id = 3 ;
+    string location_value = 4 ;
+    int64 branch_id = 5 ;
+    string branch_value = 6 ;
+    string is_temp_password = 7 ;
+    string current_login = 8 ;
+    string last_login = 9 ;
+    string default_landing_page_value = 10 ;
+    string color_code = 11 ;
+    string is_supervisor = 18 ;
+    string is_manager = 19 ;
+    string account_officer_id = 20 ;
+    string modified_by = 39;
+    int32 update_seq = 40;
+    string idoObjState = 41;
+    string DefaultLandingValueDescription=22;
+    repeated CommonTypes.entDDLClass ilstentDDLClass=21;
+    CommonTypes.entIEMessage Msg =55;
+}
+
+message entResourcePermission
+{
+    string iResourceName =1;
+    string iPermission =2;
+}
+
+
+message entUserRights{
+    string iViewName =1;
+    repeated entResourcePermission ResourcePermission =2;
+}
+
+message entAuditLog { 
+    int64 audit_log_id =1;
+    string table_name =2;
+    int64 primary_key =3;
+    string primary_key_2 =4;
+    string primary_key_3 =5;
+    int32 change_mode_id =7;
+    string change_mode_value =8;
+    string machine_ip_address =9;
+    int64 reference_id =10;
+    string change_mode_description=11;
+    repeated entAuditLogDetail lstAuditLogDetail=16;
+    CommonTypes.entIEMessage Msg =55;
+    string modified_by = 39;
+    int32 update_seq = 40;
+    string idoObjState = 41;
+}
+
+message entAuditlogSearch
+{
+    int64 Audit_Log_Id =1;
+    string Table_Name =2;
+    string Primary_Key =3;
+    int64 Primary_Key_2 =4;
+    int64 Primary_Key_3 =5;
+    int32 Change_Mode_Id =6;
+    string Column_Name =7;
+    string Change_Mode_Value =8;
+    string Machine_IP_Address =9;
+    string Old_Value =10;
+    string New_Value =11;
+    string From_Change_date =12;
+    string To_Change_Date =13;
+    string isortcolumn =14;
+    bool isortorder =15;
+    int32 TotalCount =16;
+    int32 PageSize =17;
+    int32 PageNumber =18;
+    string OrderByColumnName =19;
+    bool Ascending =20;
+    string modified_by = 39;
+    int32 update_seq = 40;
+    string idoObjState = 41;
+}
+
+message entAuditLogDetailSearchList
+{
+    int64 TotalCount =1;
+    int32 PageSize=2;
+    int32 PageNumber=3;
+    repeated entAuditLogSearchSet PlstAuditLogDetail=4;
+}
+
+message entAuditLogSearchSet 
+{
+    string Table_Name =1;        
+    string Primary_Key =2;
+    string Column_Name =3;
+    string Old_Value =4;
+    string New_Value =5;
+    int64 Audit_Log_Id=6;
+    string modified_by = 39;
+    string created_date =40;
+}
+
+message entAuditLogDetail
+{ 
+    int64 audit_log_detail_id = 1 ;
+    int64 audit_log_id = 2 ;
+    string column_name = 3 ;
+    string old_value = 4 ;
+    string new_value = 5 ;
+    int64 reference_id = 12 ;
+    entAuditLog iAuditLog=13;
+    CommonTypes.entIEMessage Msg =55;
+    string modified_by = 39;
+    int32 update_seq = 40;
+    string idoObjState = 41;
+}
+message entCommunicationTracking
+{ 
+         int64 communication_tracking_id =1;
+         string from_email_id =2;
+         string to_email_id =3;
+         string cc_email_ids =4;
+         string bcc_email_ids =5;
+         string sent_date =6;
+         int32 sent_status_id =7;
+         string sent_status_value =8;
+         string mail_content =9;
+         int64 reference_id =10;
+         string sent_status_description=11;
+         string modified_by = 39;
+         int32 update_seq = 40;
+         string idoObjState = 41;
+         CommonTypes.entIEMessage Msg =55;
+}
+message entConfig
+{ 
+        int64 Config_Serial_Id =1;
+        int64 Config_Id =2;
+        string Config_Value =3;
+        string Config_Description =4;
+        string modified_by = 7;
+        int32 update_seq = 8;
+        string idoObjState = 9;
+        repeated entConfigValue ConfigValueList =5;
+        CommonTypes.entIEMessage Msg =6;
+}
+
+message entConfigMetaData
+{ 
+         int64 config_meta_data_id =1;
+         string meta_data_name =2;
+         string meta_data_type =3;
+         string meta_data_value =4;
+         int64 config_value_serial_id =5;
+         CommonTypes.entIEMessage Msg =6;
+         int64 reference_id = 13 ;
+         string modified_by = 39;
+         int32 update_seq = 40;
+         string idoObjState = 41;
+         //entConfigValue iConfigValue=14;
+       
+}
+message entConfigMetaDataList
+{
+    repeated entConfigMetaData ilistentConfigMetaData =1;
+    CommonTypes.entIEMessage Msg =2;
+}
+message entConfigValue
+{ 
+         int64 config_id =1;
+         string config_constant =2;
+         string config_const_description =3;
+         int64 config_value_serial_id =4;
+         int64 reference_id = 6;
+         string modified_by = 12;
+         int32 update_seq = 13;
+         string idoObjState = 14;
+         repeated entConfigMetaData ConfigMetaDataList =5;
+         CommonTypes.entIEMessage Msg =8;
+	     entConfig Config=9;
+	     entConfigMetaData ConfigmetaData=10;
+         repeated entConfigValue lstConfigValue =11;
+}
+
+message entconfigValueList
+{
+    repeated entConfigValue ilistConfigValue =1;
+    CommonTypes.entIEMessage Msg =2;
+}
+
+message entConfigSearch
+{
+         string Config_Serial_Id =1;
+         string Config_Id =2;
+         string Config_Value =3;
+         string Config_Description =4;
+         string isortcolumn =5;
+         bool isortorder =6;
+         int32 TotalCount =7;
+         int32 PageSize=8;
+         int32 PageNumber=9;
+         string OrderByColumnName=10;
+         bool Ascending=11;
+}
+
+message entConfigSearchResult
+{
+         repeated entConfigSearchSet SearchResult=1;
+         int64 TotalCount =2;
+         int32 PageSize =3;
+         int32 PageNumber =4;
+}
+message entConfigSearchSet
+{
+         int64 Config_Serial_Id =1;        
+         int64 Config_Id =2;
+         string Config_Value =3;
+         string Config_Description =4;
+}
+message entEmploymentHistory
+{ 
+        int64 employment_history_id = 1 ;
+        int32 designation_id = 2 ;
+        string designation_value = 3 ;
+        int64 user_serial_id = 4 ;
+        int32 status_id = 5 ;
+        string status_value = 6 ;
+        string begin_date = 7 ;
+        string end_date = 8 ;
+        int64 reference_id = 15 ;
+        string modified_by = 39;
+        int32 update_seq = 40;
+        string idoObjState = 41;
+        CommonTypes.entIEMessage Msg =55;
+}
+
+message entGroup
+{ 
+         int64 group_id =1;
+         string group_name =2;
+         string begin_date =3;
+         string end_date =4;
+         int32 status_id =5;
+         string status_value =6;
+         int64 reference_id =7;
+         string status_description =8;
+         repeated entRoleGroup ilstRoleGroup =9;
+         repeated entUserGroup ilstUserGroup =10;
+         int64 CurrentGroupRoleId = 11;
+         CommonTypes.entIEMessage Msg =12;
+         repeated entUserGroup ActiveUserGroupList=13;
+         repeated entUserGroup InActiveUserGroupList=14;
+         int32 update_seq = 15;
+         string idoObjState = 16;
+}
+
+
+message entResource
+{ 
+    int64 resource_id =1;
+	int32 view_name_id =2;
+	string view_name_value =3;
+	string resource_name =4;
+	int32 resource_type_id =5;
+	string resource_type_value = 6;
+	string resource_description = 7;
+	int64 reference_id = 8;
+	string view_name_description =9;
+	string resource_type_description = 10;
+    string modified_by = 13;
+    int32 update_seq = 14;
+    string idoObjState = 15;
+	repeated entResource ilstResource = 11;
+    CommonTypes.entIEMessage Msg =12;
+	repeated entConfigValue ilstConfigValue=16;
+}
+
+message entRoleGroup
+{ 
+    int64 role_group_id =1;
+	int64 group_id =2;
+	int64 role_id= 3;
+	string begin_date =4;
+	string end_date = 5;
+	int32 status_id = 6;
+	string status_value = 7;
+	int64 reference_id = 8;
+	entRole Role =9;
+    CommonTypes.entDDL ddl_rolename=10; 
+    CommonTypes.entIEMessage Msg =11;
+    string status_description=12;
+    string role_name=13;
+    string modified_by = 39;
+    int32 update_seq = 40;
+    string idoObjState = 41;
+    repeated entConfigValue ilstConfigValue=14;
+	entGroup iGroup =16;
+}
+
+message entRoleResource
+{ 
+        int64 role_resource_id = 1 ;
+        int64 role_id = 2 ;
+        int64 resource_id = 3 ;
+        int32 permission_id = 4 ;
+        string permission_value = 5 ;
+        int64 reference_id = 12 ;
+        CommonTypes.entIEMessage Msg =55;
+         	entRole Role = 7;
+              string modified_by = 39;
+         int32 update_seq = 40;
+         string idoObjState = 41;
+	entResource Resource =8;
+  repeated entConfigValue ilstDDLRoleName=9;
+}
+message entRoleResourcelist{
+	
+	repeated entRoleResource ilRoleResource=1;
+ CommonTypes.entIEMessage Msg=2;
+}
+
+message entUserAdditionalDetailCopy { 
+        int64 user_additional_detail_id = 1 ;
+        int64 user_serial_id = 2 ;
+        int64 location_id = 3 ;
+        string location_value = 4 ;
+        int64 branch_id = 5 ;
+        string branch_value = 6 ;
+        string is_temporary_password = 7 ;
+        string current_login = 8 ;
+        string last_login = 9 ;
+        string default_landing_page_value = 10 ;
+        string color_code = 11 ;
+        string is_supervisor = 18 ;
+        string is_manager = 19 ;
+        string account_officer_id = 20 ;
+         CommonTypes.entIEMessage Msg =55;
+          string modified_by = 39;
+         int32 update_seq = 40;
+         string idoObjState = 41;
+}
+
+
+   
+message entModulename{
+    string module =1;
+}
+
+message entResourceSearch{
+
+ int32 resource_id =1;
+ int32 view_name_Id = 2;
+ string view_name_value = 3;
+ string resource_name=4;
+ int32 resource_type_Id=5; 
+ string resource_type_value=6;
+ string  resource_description=7;
+ string  isortcolumn=8;
+ 
+ int32 TotalCount =12;
+       
+         int32 PageSize=13;
+       
+         int32 PageNumber=14;
+       
+         string OrderByColumnName=15;
+       
+         bool Ascending=16;
+          string modified_by = 39;
+         int32 update_seq = 40;
+         string idoObjState = 41;
+    
+
+}
+message entResourceSearchResults{
+    
+         int64 TotalCount =1;
+       
+         int32 PageSize=2;
+       
+
+         int32 PageNumber=3;
+         repeated entResourceSearchset SearchResult=4;
+         
+         
+       
+}
+message entResourceSearchset{
+ string view_name_description = 2;
+ string resource_name=4;
+ string resource_type_description=6;
+ string  resource_description=7;
+ int32 resource_id=8;
+}
+message entGroupeSearch{
+
+ int64 istrgroup_id =1;
+ string istrgroup_name = 2;
+ string istrgroup_beginDateFrom = 3;
+ string istrgroup_beginDateTo=4;
+ string istrgroup_endDateFrom=5; 
+ string istrgroup_endDateTo=6;
+ int64  istrgroup_statusid=7;
+ string  istrgroup_statusvalue=8;
+  int64  istrRole_id=9;
+ string  isortcolumn=10;
+  string  isortorder=11;
+ 
+ int64 TotalCount =12;
+       
+         int32 PageSize=13;
+       
+         int32 PageNumber=14;
+       
+         string OrderByColumnName=15;
+       
+         bool Ascending=16;
+ string modified_by = 39;
+         int32 update_seq = 40;
+         string idoObjState = 41;
+
+}
+message entGroupSearchResults{
+    
+         int64 TotalCount =1;
+       
+         int32 PageSize=2;
+     
+         int32 PageNumber=3;
+
+         repeated entGroupeSearchset SearchResult=4;
+      }
+       message entGroupeSearchset{
+           int64 group_id =5;
+           string Group_Name=1;
+           string begin_Date=2;
+           string end_Date=3;
+           string status_description=4;
+
+      }
+ message entCommunicationTrackingSearch{
+         string To_Mail_Id =1;
+         string Status_Value =2;
+         string From_Date =3;
+         string To_Date =4;
+         string isortcolumn =5;
+         bool isortorder =6;
+         int32 TotalCount =7;
+         int32 PageSize=8;
+         int32 PageNumber=9;
+         string OrderByColumnName=10;
+         bool Ascending=11;
+         string CC_EMAIL_IDS=12;
+          string modified_by = 39;
+         int32 update_seq = 40;
+         string idoObjState = 41;
+	  }
+       
+       message entCommunicationTrackingSearchResult{
+          int64 TotalCount =1;
+       
+         int32 PageSize=2;
+     
+         int32 PageNumber=3;
+         repeated entCommunicationTrackingSearchSet SearchResult=4;
+      }
+        message entCommunicationTrackingSearchSet{
+        int64 Communication_tracking_id =5; 
+        string To_Mail_Id =1;
+        string sent_status_description=11;
+          string sent_date =6;
+          string mail_content =4;
+           string from_email_id =8;
+            string cc_email_ids =7;
+      }
+      message entCommunicationTrackingList
+{
+         repeated entCommunicationTracking plstentCommunicationTracking = 1;
+         CommonTypes.entIEMessage Msg = 2;
+}
+
+      message entProcessLogUI{
+      int64 process_log_id =1;
+      string process_name =2;
+      int32 log_type_id =3;
+      string log_type_value =4;
+      string log_message =5;
+      int64 reference_id =6;
+      CommonTypes.entIEMessage Msg =7;
+       string modified_by = 39;
+         int32 update_seq = 40;
+         string idoObjState = 41;
+	  }
+
+      message entProcessLogSearch{
+      string processLogId =1;
+      string processName=2;
+      string logMessage =3;
+      string DateFrom =4;
+      string DateTo =5;
+      string isortcolumn =6;
+      bool isortorder =7;
+      int32 TotalCount =8;
+      int32 PageSize=9;
+      int32 PageNumber=10;
+      string OrderByColumnName=11;
+       string modified_by = 39;
+         int32 update_seq = 40;
+         string idoObjState = 41;
+	  }
+
+       message entProcessLogSearchResult{
+         int64 TotalCount =1;
+         int32 PageSize=2;
+         int32 PageNumber=3;
+         repeated entProcessLogSearchSet SearchResult=4;
+      }
+      message entProcessLogSearchSet
+      {
+      int64 processLogId=1;
+      string processName=2; 
+      string logMessage=3;
+      string DateFrom=4;
+      }
+
+
+      message entMessageSearch{
+      int64 message_id =1;
+      int32 message_no=2;
+      string message =3;
+      string message_type_value =4;
+      string isortcolumn =5;
+      string isortorder = 6;
+      int32 PageSize=7;
+      int32 PageNumber=8;
+	  }
+
+       message entMessageSearchResult{
+         int64 TotalCount =1;
+         int32 PageSize=2;
+         int32 PageNumber=3;
+         repeated entMessageSearchResultSet SearchResult=4;
+      }
+      message entMessageSearchResultSet
+      {
+      int64 message_id=1;
+      int32 message_no=2; 
+      string message=3;
+      string message_type_description=4;
+      }
+
+      message entMessage
+{
+      int64 message_id =1;
+      int32 message_no=2;
+      string message =3;
+      int32 message_type_id=4;
+      string message_type_value =5;
+      int64 reference_id=6;
+      string message_type_description=7;
+      string modified_by = 8;
+      int32 update_seq = 9;
+      string idoObjState = 10;
+      CommonTypes.entIEMessage Msg =11;
+}
+
+message entMessageList
+{
+    repeated entMessage plstMsgList = 1;
+}
+
+message entUserRequest { 
+        string alternate_number = 1 ;
+        string begin_date = 2 ;
+        int32 branch_id = 3 ;
+        string branch_value = 4 ;
+        string contact_number = 5 ;
+        int32 department_id = 6 ;
+        string department_value = 7 ;
+        int32 designation_id = 8 ;
+        string designation_value = 9 ;
+        string dob = 10 ;
+        string email_id = 11 ;
+        string employee_code = 12 ;
+        string end_date = 13 ;
+        string father_name = 14 ;
+        string first_name = 15 ;
+        int32 gender_id = 16 ;
+        string gender_value = 17 ;
+        string key_token = 18 ;
+        string last_name = 19 ;
+        int32 location_id = 20 ;
+        string location_value = 21 ;
+        string middle_name = 22 ;
+        string mother_name = 23 ;
+        int64 reference_id = 24 ;
+        int32 request_status_id = 25 ;
+        string request_status_value = 26 ;
+        int32 request_type_id = 27 ;
+        string request_type_value = 28 ;
+        int32 salutation_type_id = 29 ;
+        string salutation_type_value = 30 ;
+        int32 status_id = 31 ;
+        string status_value = 32 ;
+        string supervisor_code = 33 ;
+        int32 team_id = 34 ;
+        string team_value = 35 ;
+        int64 user_request_id = 36 ;
+        int64 user_serial_id = 37 ;
+        string web_session = 38 ;
+        string modified_by = 39;
+        int32 update_seq = 40;
+        string designation_description = 41;
+        string full_name = 42;
+        string gender_description = 43;
+        string request_status_description = 44;
+        string request_type_description = 45;
+        string salutation_type_description = 46;
+        string status_description = 47;
+        repeated entUserRequestAssignedOfficer plstentUserRequestAssignedOfficer = 48;
+        repeated entUserRequestEmailHistory plstentUserRequestEmailHistory = 49;
+        repeated entUserRequestGroup plstentUserRequestGroup = 50;
+        repeated entUserRequestNotes plstentUserRequestNotes = 51;
+        repeated entUserRequestStatusHistory plstentUserRequestStatusHistory = 52;
+        CommonTypes.entIEMessage Msg =53;
+        string AssingenedOfficer = 54;
+        string SelfAssingened = 55;
+        string Reassigened = 56;
+        string location_description = 57;
+        string department_description = 58;
+        string team_description = 59;
+        string branch_description = 60;
+        string idoObjState = 61;
+        string old_value = 62;
+        string user_login_id = 63 ;
+}
+message entUserRequestAssignedOfficer { 
+        string assigned_date = 1 ;
+        string assigned_officer_code = 2 ;
+        int64 reference_id = 3 ;
+        int32 request_status_id = 4 ;
+        string request_status_value = 5 ;
+        int64 user_request_assigned_officer_id = 6 ;
+        int64 user_request_id = 7 ;
+        string modified_by = 8;
+        int32 update_seq = 9;
+        string idoObjState = 10;
+        string request_status_description = 11;
+        string assigned_to_full_name = 12;
+        string assigned_by_full_name = 13;
+        repeated CommonTypes.entDDLClass lstentDDLClass=14;
+}
+message entUserRequestAssignedOfficerList { 
+        repeated entUserRequestAssignedOfficer plstentUserRequestAssignedOfficer = 1;
+        CommonTypes.entIEMessage Msg = 2;
+}
+message entUserRequestEmailHistory { 
+        int64 communication_tracking_id = 1 ;
+        int64 reference_id = 2 ;
+        int32 request_status_id = 3 ;
+        string request_status_value = 4 ;
+        int64 user_request_email_history_id = 5 ;
+        int64 user_request_id = 6 ;
+        string modified_by = 7;
+        int32 update_seq = 8;
+        string idoObjState = 9;
+        string request_status_description = 10;
+        entCommunicationTracking pentCommunicationTracking = 11;
+}
+message entUserRequestGroup { 
+        int32 change_type_id = 1 ;
+        string change_type_value = 2 ;
+        int64 group_id = 3 ;
+        int64 reference_id = 4 ;
+        int64 user_request_group_id = 5 ;
+        int64 user_request_id = 6 ;
+        string modified_by = 7;
+        int32 update_seq = 8;
+        string idoObjState = 9;
+        string change_type_description = 10;
+        string group_name = 11;
+        entGroup pentgroup = 12;
+        repeated CommonTypes.entDDLClass lstentDDLClass=13;
+        int64 user_group_id = 14 ;
+}
+message entUserRequestGroupList { 
+        repeated entUserRequestGroup plstentUserRequestGroup = 1;
+        CommonTypes.entIEMessage Msg = 2;
+}
+message entUserRequestNotes { 
+        string notes = 1 ;
+        int64 reference_id = 2 ;
+        int32 request_status_id = 3 ;
+        string request_status_value = 4 ;
+        int64 user_request_id = 5 ;
+        int64 user_request_notes_id = 6 ;
+        string modified_by = 7;
+        int32 update_seq = 8;
+        string idoObjState = 9;
+        string request_status_description = 10;
+        repeated CommonTypes.entDDLClass lstentDDLClass=11;
+        string modified_by_fullname = 12;
+        string modified_date = 13;
+}
+message entUserRequestStatusHistory { 
+        int64 reference_id = 1 ;
+        int32 request_status_id = 2 ;
+        string request_status_value = 3 ;
+        int64 user_request_id = 4 ;
+        int64 user_request_status_history_id = 5 ;
+        string modified_by = 6;
+        int32 update_seq = 7;
+        string idoObjState = 8;
+        string request_status_description = 9;
+        string modified_by_fullname = 10;
+        string modified_date = 11;
+}
+
+message entUserRequestSearch
+{
+    string first_name=1;
+    string last_name=2;
+    string middle_name=3;
+    string designation_value=4;
+    string status_value=5;
+    string begin_date_from=6;
+    string begin_date_to=7;
+    string end_date_from=8;
+    string end_date_to=9;
+    int64 group_id =10;
+    string location_value=11;
+    string branch_value=12;
+    string istrSortColumn=13;
+    bool iblSortOrder =14;
+    int32 PageSize=15;
+    int32 PageNumber=16;
+    string OrderByColumnName=17;
+    bool Ascending=18;
+    string dob = 19;
+    string email_id = 20;
+    string contact_number = 21;
+    string employee_code = 22;
+     string user_login_id = 23;
+}
+
+message entUserRequestSearchResult
+{
+    repeated entUserRequestSearchResultset SearchResult=1;
+    int64 TotalCount =2;
+    int32 PageSize =3;
+    int32 PageNumber =4;
+}
+
+message entUserRequestSearchResultset
+{
+    int64 user_serial_id=1;   
+    string user_login_id=2;
+    string first_Name=3;
+    string middle_name=4;
+    string last_Name=5;
+    string begin_Date=6;
+    string end_Date=7;
+    string status_description=8;
+    string dob=9;
+    string email_id=10;
+    string contact_number=11;
+    string employee_code=12;
+    string request_status_description=13;
+    int64 user_request_id=14;
+}

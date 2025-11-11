@@ -1,0 +1,74 @@
+﻿syntax = "proto3";
+option csharp_namespace = "EmployerEntityService";
+import "google/protobuf/Empty.proto";
+import "Master.proto";
+import "CommonTypes.proto";
+import "Admin.proto";
+import "Employer.proto";
+import "PermitApplication.proto";
+
+package EmployerProfileInternalService;
+
+service EmployerProfileInternalService{
+
+	//Employer
+	rpc GetEmployerInitialData (google.protobuf.Empty) returns(CommonTypes.entDDLData);
+	rpc CreateNewEmployerSearch (google.protobuf.Empty) returns(Employer.entEmployerSearch);
+	rpc SearchEmployer (Employer.entEmployerSearch) returns(Employer.entEmployerSearchResult);
+	rpc SaveEmployer (Employer.entEmployer) returns(Employer.entEmployer);
+	rpc UploadEmployerLogo (Employer.entEmployer) returns(Employer.entEmployer);
+	rpc SaveEmployerAddress (Employer.entEmployer) returns(Employer.entEmployer);
+	rpc OpenEmployerWithChilds (CommonTypes.entLongData) returns(Employer.entEmployer);
+	rpc LoadEmployerWithChildsByRefNo (CommonTypes.entStringData) returns(Employer.entEmployer);	
+	rpc ViewEmployerDocument (CommonTypes.entLongData) returns(CommonTypes.entByteData);
+	rpc SaveEmployerStatus (CommonTypes.entLongStringData) returns(Employer.entEmployer);
+
+	//Employer Contatct
+	rpc GetEmployerContactInitialData (google.protobuf.Empty) returns(CommonTypes.entDDLData);
+	rpc CreateNewEmployerContactSearch (google.protobuf.Empty) returns(Employer.entEmployerContactsSearch);
+	rpc SearchEmployerContact (Employer.entEmployerContactsSearch) returns(Employer.entEmployerContactsSearchResult);
+	rpc CreateNewEmployerContact (google.protobuf.Empty) returns(Employer.entEmployerContacts);
+	rpc SaveEmployerContact (Employer.entEmployerContacts) returns(Employer.entEmployerContacts);
+	rpc SaveEmployerContactProfile (Employer.entEmployerContacts) returns(Employer.entEmployerContacts);
+	rpc OpenEmployerContact (CommonTypes.entLongData) returns(Employer.entEmployerContacts);
+	rpc DeleteEmployerContact (CommonTypes.entLongData) returns(Employer.entEmployerContacts);
+	rpc ChangeEmployerContactPassword (Employer.entEmployerContacts) returns(Employer.entEmployerContacts);
+	rpc SendOTPToContactNo (Employer.entEmployerContacts) returns(Employer.entEmployerContacts);
+	rpc VerifyOTPforContactNO (Employer.entEmployerContacts) returns(Employer.entEmployerContacts);
+
+	
+
+	//Employer Comments
+	rpc CreateNewEmployerComments (google.protobuf.Empty) returns(Employer.entEmployerComments);
+	rpc SaveEmployerComments (Employer.entEmployerComments) returns(Employer.entEmployerComments);
+
+	//MyProfile
+	rpc SendOTPToEmployerConatctNo (Employer.entEmployerContacts) returns(CommonTypes.entLongData);
+	rpc ChangePasswordForempolyercontact (Employer.entEmployerContacts) returns(Employer.entEmployerContacts);
+	rpc VerifyOTPforEmployerContactNO(CommonTypes.entLongStringData) returns(Employer.entEmployerContacts);
+	rpc ResetPasswordForEmployerContacts(Employer.entEmployerContacts) returns(Employer.entEmployerContacts);
+
+
+	//Qualified Employer
+
+	rpc CreateNewQualifiedEmployer(google.protobuf.Empty) returns(Employer.entQualifiedEmployer);
+    rpc SaveQualifiedEmployer(Employer.entQualifiedEmployer) returns(Employer.entQualifiedEmployer);
+    rpc OpenQualifiedEmployer(CommonTypes.entLongData) returns(Employer.entQualifiedEmployer);
+	rpc CreateNewQualifiedEmployerSearch (google.protobuf.Empty) returns(Employer.entQualifiedEmployerSearch);
+	rpc SearchQualifiedEmployer (Employer.entQualifiedEmployerSearch) returns(Employer.entQualifiedEmployerSearchResult);
+	rpc DeleteQualifiedEmployer (CommonTypes.entLongData) returns(Employer.entQualifiedEmployer);
+
+	// Download View Employer Screen Result Data
+	rpc DownloadViewEmployerScreenResultData (Employer.entEmployerSearch) returns(CommonTypes.entByteData);
+
+    //Employer Agent
+	rpc CreateNewEmployerAgentLinkSearch (google.protobuf.Empty) returns(Employer.entEmployerAgentLinkSearch);
+	rpc SearchEmployerAgentLink (Employer.entEmployerAgentLinkSearch) returns(Employer.entEmployerAgentLinkSearchResult);
+
+	//Employer Application
+    rpc CreateNewPermitApplicationSearch (google.protobuf.Empty) returns (PermitApplication.entPermitApplicationSearch);
+	rpc SearchPermitApplication (PermitApplication.entPermitApplicationSearch) returns (PermitApplication.entPermitApplicationSearchResult);
+
+
+
+}

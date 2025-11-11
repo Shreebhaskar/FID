@@ -1,0 +1,1415 @@
+<div class="container ">
+  <div class="w100">
+    <table class="p-details w50" style="background-color: #f6f6f6">
+      <tr>
+        <td class="icon">
+          <img
+            src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAgEASABIAAD/2wBDAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/2wBDAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/wAARCAAYABgDAREAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD+zD9q/wCNr/s1/sx/tA/tBQ6G3ia4+C3wd+InxMs/DwaRI9avvBvhbU9dsdMupoSJbWwvLyygh1G8jy9lYPcXaq5hCkA/MaX9lP8AbUuP2eIv2pY/+CkPx3T9rQfDEfGIeGrM/DSX9iptcbwo/ilvhTb/AAVl8ExrP8MZYmj8LJ47vPFkvj4RoPHUWrW17I2iqAfp9+yx8b4f2lv2avgJ+0HBoz+HF+NPwi+H/wATJfDzyvOdCuvGPhjTdcvdHS5dI2vIdMvLyeyt70xxi9ghju1RVmCgAl/aV+KX7P3wi+C/jjxN+1B4s8F+EvgpqOjX3hLxnL47lVtD8Qad4rsrnRrnwgukrHc3/ia/8TWdxd6ZbeGNHsdR1fWxLLaWOn3TkpQB/Nda6nHJ8Ox8DX+Mv/BaK7/4JrXejReHF0WX9gS7Nw3wTu7KKyT4fyftEDwQf2l7r4JyaK0WjW82mfDhfE7+AJ28Ov4sudJaSRAD+k/9mf4j/s+fE/4JeANb/Zb8V+CvFnwQ0jw9pPg/wNJ4CvUuNE8PaR4V0uy0iw8HS2DFdR8Oap4X06Cy0q/8La7a6fr+gSQrYavp9ndxvCoB+Tf7QvjvxNpH/BTHVviN8b/2QP2xf2gPg9+zp8KPAWlfsmWnwT+BU3xT+Ftv8W/Hsep+IvjH8adTa/17SdOPxJ8N6X/wiPw08Ganai5bQNPHjIxW1jqssOpXAB9Of8POv+sev/BUD/xE3/8AD6gD5e+AHjvxTrP/AAU18PfEb4G/se/tj/s+/B79ob4VfEjS/wBrmH40/A+f4VfCq9+K/giDRPEHwY+Mdmlnr+taY3xL13T4fF3w48U6q8OnS65p0/hk3p1PUohdQAD/2Q=="
+            alt=""
+          />
+        </td>
+
+        <td class="f-head">
+          <b style="line-height: 1">Personal details</b>
+        </td>
+      </tr>
+    </table>
+
+    <table class="w100">
+      <tr >
+        <td class="form-q w50">Are you currently outside Fiji?</td>
+        <td class="form-ans">
+          {% if data.ibusWorkPermitApplication.idoBase.currently_outside_of_fiji == 'N' %}
+          <img
+            src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAgEASABIAAD/2wBDAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/2wBDAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/wAARCAAZABgDAREAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD+njxR8fP+CjnxY/bN/ay/Z/8A2WNY/Ym8G/Dz9mOy+AAfUP2gPhf8dvGnjPxJqHxo+HFz42uJF1H4dfGrwRocVnpV1p95aQwnQIZ/s8ttvnuZFllIB2X9g/8ABbT/AKKt/wAEsf8AxH79rX/6JmgDjfDHx8/4KOfCf9s39kz9n/8Aan1j9ibxl8PP2nLT4/quofs//C/47eC/GfhzUPgx8N7fxvbSNqPxF+NfjfQ5bPVbu/s7SeEaBPN9niufLntpGilUA7P9k7/lJp/wVp+n7Bv/AKoDxJQB+ptAH5ZftY/8pM/+CSv1/bx/9Z/8O0AeI3PxK+Mn7I//AAUF/by+Id1+xD+2D+0D8Pv2i9P/AGU7/wCHnjX9nLwh8J/FuggfCz4S6p4T8WWeuyeOPjL8OL7TdQg1zUBbWtrFY3rTR2s9zKbe3lsZLwA9t/4eZePP+kVn/BU7/wAND+zf/wDRW0AeJW3xL+Mn7XH/AAUF/YN+IVp+xD+2D+z98P8A9nSw/as1D4h+Nf2jfCHwn8JaCR8UvhHpvhLwnZ6FJ4H+MvxHvtS1CfXLA21zay2Nm0MV1BdRGe3ivpLMA/bugAoAKAD/2Q=="
+            alt=""
+          />
+          {% else %}
+          <img
+          
+          src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAgEASABIAAD/2wBDAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/2wBDAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/wAARCAAZABgDAREAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD+njxR8fP+CjnxY/bN/ay/Z/8A2WNY/Ym8G/Dz9mOy+AAfUP2gPhf8dvGnjPxJqHxo+HFz42uJF1H4dfGrwRocVnpV1p95aQwnQIZ/s8ttvnuZFllIB2X9g/8ABbT/AKKt/wAEsf8AxH79rX/6JmgDjfDHx8/4KOfCf9s39kz9n/8Aan1j9ibxl8PP2nLT4/quofs//C/47eC/GfhzUPgx8N7fxvbSNqPxF+NfjfQ5bPVbu/s7SeEaBPN9niufLntpGilUA6n9l25ks/8AgpN/wV2vIrK71KW0tP2FbmPT7D7N9uv5IP2e/E8qWVn9tubOz+13TKILf7XeWtt5zp59zBFvlUA8J1L9vH4if8FIoLD9mf8AYFh+LXwC8XyPFF+2j8cviR4CuvB/jT9iTRbDXb3SPEnwc0rSNbhvdI1f9q3xdc6LqujeGrbSrjXPDvgzw2158QjrDS/2BdQgHu37UVtJZ/8ABSb/AIJE2ct7d6lLaW37dNtJqF/9m+3X8kH7PPhqJ728+xW1nZ/a7plM9x9ks7W28538i2gi2RKAeN3PxK+Mn7I//BQX9vL4h3X7EP7YP7QPw+/aL0/9lO/+HnjX9nLwh8J/FuggfCz4S6p4T8WWeuyeOPjL8OL7TdQg1zUBbWtrFY3rTR2s9zKbe3lsZLwA9a0//gov4i0m51m80r/gkt/wU70y78Ramut+ILrT/gl+zLZ3Ou6ymlaZoSavrM9t+1RHLqeppomiaNo6396090ulaRpmniUWlhawxAHktt8S/jJ+1x/wUF/YN+IVp+xD+2D+z98P/wBnSw/as1D4h+Nf2jfCHwn8JaCR8UvhHpvhLwnZ6FJ4H+MvxHvtS1CfXLA21zay2Nm0MV1BdRGe3ivpLMA/bugAoAKAAP/Z"
+          alt=""
+        />
+        {% endif %}
+
+          <sup class="sup-font">Yes</sup>
+          {% if data.ibusWorkPermitApplication.idoBase.currently_outside_of_fiji == 'Y' %}
+          <img
+            src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAgEASABIAAD/2wBDAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/2wBDAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/wAARCAAZABgDAREAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD+njxR8fP+CjnxY/bN/ay/Z/8A2WNY/Ym8G/Dz9mOy+AAfUP2gPhf8dvGnjPxJqHxo+HFz42uJF1H4dfGrwRocVnpV1p95aQwnQIZ/s8ttvnuZFllIB2X9g/8ABbT/AKKt/wAEsf8AxH79rX/6JmgDjfDHx8/4KOfCf9s39kz9n/8Aan1j9ibxl8PP2nLT4/quofs//C/47eC/GfhzUPgx8N7fxvbSNqPxF+NfjfQ5bPVbu/s7SeEaBPN9niufLntpGilUA7P9k7/lJp/wVp+n7Bv/AKoDxJQB+ptAH5ZftY/8pM/+CSv1/bx/9Z/8O0AeI3PxK+Mn7I//AAUF/by+Id1+xD+2D+0D8Pv2i9P/AGU7/wCHnjX9nLwh8J/FuggfCz4S6p4T8WWeuyeOPjL8OL7TdQg1zUBbWtrFY3rTR2s9zKbe3lsZLwA9t/4eZePP+kVn/BU7/wAND+zf/wDRW0AeJW3xL+Mn7XH/AAUF/YN+IVp+xD+2D+z98P8A9nSw/as1D4h+Nf2jfCHwn8JaCR8UvhHpvhLwnZ6FJ4H+MvxHvtS1CfXLA21zay2Nm0MV1BdRGe3ivpLMA/bugAoAKAD/2Q=="
+            alt=""
+          />
+          {% else %}
+          <img
+          class="p-l"
+          src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAgEASABIAAD/2wBDAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/2wBDAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/wAARCAAZABgDAREAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD+njxR8fP+CjnxY/bN/ay/Z/8A2WNY/Ym8G/Dz9mOy+AAfUP2gPhf8dvGnjPxJqHxo+HFz42uJF1H4dfGrwRocVnpV1p95aQwnQIZ/s8ttvnuZFllIB2X9g/8ABbT/AKKt/wAEsf8AxH79rX/6JmgDjfDHx8/4KOfCf9s39kz9n/8Aan1j9ibxl8PP2nLT4/quofs//C/47eC/GfhzUPgx8N7fxvbSNqPxF+NfjfQ5bPVbu/s7SeEaBPN9niufLntpGilUA6n9l25ks/8AgpN/wV2vIrK71KW0tP2FbmPT7D7N9uv5IP2e/E8qWVn9tubOz+13TKILf7XeWtt5zp59zBFvlUA8J1L9vH4if8FIoLD9mf8AYFh+LXwC8XyPFF+2j8cviR4CuvB/jT9iTRbDXb3SPEnwc0rSNbhvdI1f9q3xdc6LqujeGrbSrjXPDvgzw2158QjrDS/2BdQgHu37UVtJZ/8ABSb/AIJE2ct7d6lLaW37dNtJqF/9m+3X8kH7PPhqJ728+xW1nZ/a7plM9x9ks7W28538i2gi2RKAeN3PxK+Mn7I//BQX9vL4h3X7EP7YP7QPw+/aL0/9lO/+HnjX9nLwh8J/FuggfCz4S6p4T8WWeuyeOPjL8OL7TdQg1zUBbWtrFY3rTR2s9zKbe3lsZLwA9a0//gov4i0m51m80r/gkt/wU70y78Ramut+ILrT/gl+zLZ3Ou6ymlaZoSavrM9t+1RHLqeppomiaNo6396090ulaRpmniUWlhawxAHktt8S/jJ+1x/wUF/YN+IVp+xD+2D+z98P/wBnSw/as1D4h+Nf2jfCHwn8JaCR8UvhHpvhLwnZ6FJ4H+MvxHvtS1CfXLA21zay2Nm0MV1BdRGe3ivpLMA/bugAoAKAAP/Z"
+          alt=""
+        />
+        {% endif %}
+          <sup class="sup-font">No</sup>
+        </td>
+      </tr>
+      <tr >
+        <td class="form-q w50">Preferred Title</td>
+        <td class="form-ans">{{data.ibusWorkPermitApplicationPrimaryApplicantDetail.idoBase.preferred_title_description}}</td>
+      </tr>
+      <tr >
+        <td class="form-q w50">Other Title</td>
+        <td class="form-ans">{{data.ibusWorkPermitApplication.ibusWorkPermitApplicationPrimaryApplicantDetail.idoBase.other_title}}</td>
+      </tr>
+      <tr >
+        <td class="form-q w50">Surname</td>
+        <td class="form-ans">{{data.ibusWorkPermitApplication.ibusWorkPermitApplicationPrimaryApplicantDetail.idoBase.surname}}</td>
+      </tr>
+      <tr >
+        <td class="form-q w50">Given Names</td>
+        <td class="form-ans">{{data.ibusWorkPermitApplication.ibusWorkPermitApplicationPrimaryApplicantDetail.idoBase.given_names}}</td>
+      </tr>
+      <tr >
+        <td class="form-q w50">Any other names Applicant known by</td>
+        <td class="form-ans">{{data.ibusWorkPermitApplication.ibusWorkPermitApplicationPrimaryApplicantDetail.idoBase.is_any_other_name }} </td>
+      </tr>
+      <tr >
+        <td class="form-q">Gender</td>
+        <td class="form-ans">
+          {% if data.ibusWorkPermitApplication.ibusWorkPermitApplicationPrimaryApplicantDetail.idoBase.gender_value == 'FEMAL' %}
+          <img
+            src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAgEASABIAAD/2wBDAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/2wBDAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/wAARCAAZABgDAREAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD+njxR8fP+CjnxY/bN/ay/Z/8A2WNY/Ym8G/Dz9mOy+AAfUP2gPhf8dvGnjPxJqHxo+HFz42uJF1H4dfGrwRocVnpV1p95aQwnQIZ/s8ttvnuZFllIB2X9g/8ABbT/AKKt/wAEsf8AxH79rX/6JmgDjfDHx8/4KOfCf9s39kz9n/8Aan1j9ibxl8PP2nLT4/quofs//C/47eC/GfhzUPgx8N7fxvbSNqPxF+NfjfQ5bPVbu/s7SeEaBPN9niufLntpGilUA7P9k7/lJp/wVp+n7Bv/AKoDxJQB+ptAH5ZftY/8pM/+CSv1/bx/9Z/8O0AeI3PxK+Mn7I//AAUF/by+Id1+xD+2D+0D8Pv2i9P/AGU7/wCHnjX9nLwh8J/FuggfCz4S6p4T8WWeuyeOPjL8OL7TdQg1zUBbWtrFY3rTR2s9zKbe3lsZLwA9t/4eZePP+kVn/BU7/wAND+zf/wDRW0AeJW3xL+Mn7XH/AAUF/YN+IVp+xD+2D+z98P8A9nSw/as1D4h+Nf2jfCHwn8JaCR8UvhHpvhLwnZ6FJ4H+MvxHvtS1CfXLA21zay2Nm0MV1BdRGe3ivpLMA/bugAoAKAD/2Q=="
+            alt=""
+          />
+          {% else %}
+          <img
+          src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAgEASABIAAD/2wBDAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/2wBDAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/wAARCAAZABgDAREAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD+njxR8fP+CjnxY/bN/ay/Z/8A2WNY/Ym8G/Dz9mOy+AAfUP2gPhf8dvGnjPxJqHxo+HFz42uJF1H4dfGrwRocVnpV1p95aQwnQIZ/s8ttvnuZFllIB2X9g/8ABbT/AKKt/wAEsf8AxH79rX/6JmgDjfDHx8/4KOfCf9s39kz9n/8Aan1j9ibxl8PP2nLT4/quofs//C/47eC/GfhzUPgx8N7fxvbSNqPxF+NfjfQ5bPVbu/s7SeEaBPN9niufLntpGilUA6n9l25ks/8AgpN/wV2vIrK71KW0tP2FbmPT7D7N9uv5IP2e/E8qWVn9tubOz+13TKILf7XeWtt5zp59zBFvlUA8J1L9vH4if8FIoLD9mf8AYFh+LXwC8XyPFF+2j8cviR4CuvB/jT9iTRbDXb3SPEnwc0rSNbhvdI1f9q3xdc6LqujeGrbSrjXPDvgzw2158QjrDS/2BdQgHu37UVtJZ/8ABSb/AIJE2ct7d6lLaW37dNtJqF/9m+3X8kH7PPhqJ728+xW1nZ/a7plM9x9ks7W28538i2gi2RKAeN3PxK+Mn7I//BQX9vL4h3X7EP7YP7QPw+/aL0/9lO/+HnjX9nLwh8J/FuggfCz4S6p4T8WWeuyeOPjL8OL7TdQg1zUBbWtrFY3rTR2s9zKbe3lsZLwA9a0//gov4i0m51m80r/gkt/wU70y78Ramut+ILrT/gl+zLZ3Ou6ymlaZoSavrM9t+1RHLqeppomiaNo6396090ulaRpmniUWlhawxAHktt8S/jJ+1x/wUF/YN+IVp+xD+2D+z98P/wBnSw/as1D4h+Nf2jfCHwn8JaCR8UvhHpvhLwnZ6FJ4H+MvxHvtS1CfXLA21zay2Nm0MV1BdRGe3ivpLMA/bugAoAKAAP/Z"
+          alt=""
+        />
+        {% endif %}
+          <sup class="sup-font">Male</sup>
+          {% if data.ibusWorkPermitApplication.ibusWorkPermitApplicationPrimaryApplicantDetail.idoBase.gender_value == 'MALE' %}
+          <img
+          class="p-l"
+            src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAgEASABIAAD/2wBDAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/2wBDAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/wAARCAAZABgDAREAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD+njxR8fP+CjnxY/bN/ay/Z/8A2WNY/Ym8G/Dz9mOy+AAfUP2gPhf8dvGnjPxJqHxo+HFz42uJF1H4dfGrwRocVnpV1p95aQwnQIZ/s8ttvnuZFllIB2X9g/8ABbT/AKKt/wAEsf8AxH79rX/6JmgDjfDHx8/4KOfCf9s39kz9n/8Aan1j9ibxl8PP2nLT4/quofs//C/47eC/GfhzUPgx8N7fxvbSNqPxF+NfjfQ5bPVbu/s7SeEaBPN9niufLntpGilUA7P9k7/lJp/wVp+n7Bv/AKoDxJQB+ptAH5ZftY/8pM/+CSv1/bx/9Z/8O0AeI3PxK+Mn7I//AAUF/by+Id1+xD+2D+0D8Pv2i9P/AGU7/wCHnjX9nLwh8J/FuggfCz4S6p4T8WWeuyeOPjL8OL7TdQg1zUBbWtrFY3rTR2s9zKbe3lsZLwA9t/4eZePP+kVn/BU7/wAND+zf/wDRW0AeJW3xL+Mn7XH/AAUF/YN+IVp+xD+2D+z98P8A9nSw/as1D4h+Nf2jfCHwn8JaCR8UvhHpvhLwnZ6FJ4H+MvxHvtS1CfXLA21zay2Nm0MV1BdRGe3ivpLMA/bugAoAKAD/2Q=="
+            alt=""
+          />
+          {% else %}
+          <img
+          class="p-l"
+          src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAgEASABIAAD/2wBDAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/2wBDAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/wAARCAAZABgDAREAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD+njxR8fP+CjnxY/bN/ay/Z/8A2WNY/Ym8G/Dz9mOy+AAfUP2gPhf8dvGnjPxJqHxo+HFz42uJF1H4dfGrwRocVnpV1p95aQwnQIZ/s8ttvnuZFllIB2X9g/8ABbT/AKKt/wAEsf8AxH79rX/6JmgDjfDHx8/4KOfCf9s39kz9n/8Aan1j9ibxl8PP2nLT4/quofs//C/47eC/GfhzUPgx8N7fxvbSNqPxF+NfjfQ5bPVbu/s7SeEaBPN9niufLntpGilUA6n9l25ks/8AgpN/wV2vIrK71KW0tP2FbmPT7D7N9uv5IP2e/E8qWVn9tubOz+13TKILf7XeWtt5zp59zBFvlUA8J1L9vH4if8FIoLD9mf8AYFh+LXwC8XyPFF+2j8cviR4CuvB/jT9iTRbDXb3SPEnwc0rSNbhvdI1f9q3xdc6LqujeGrbSrjXPDvgzw2158QjrDS/2BdQgHu37UVtJZ/8ABSb/AIJE2ct7d6lLaW37dNtJqF/9m+3X8kH7PPhqJ728+xW1nZ/a7plM9x9ks7W28538i2gi2RKAeN3PxK+Mn7I//BQX9vL4h3X7EP7YP7QPw+/aL0/9lO/+HnjX9nLwh8J/FuggfCz4S6p4T8WWeuyeOPjL8OL7TdQg1zUBbWtrFY3rTR2s9zKbe3lsZLwA9a0//gov4i0m51m80r/gkt/wU70y78Ramut+ILrT/gl+zLZ3Ou6ymlaZoSavrM9t+1RHLqeppomiaNo6396090ulaRpmniUWlhawxAHktt8S/jJ+1x/wUF/YN+IVp+xD+2D+z98P/wBnSw/as1D4h+Nf2jfCHwn8JaCR8UvhHpvhLwnZ6FJ4H+MvxHvtS1CfXLA21zay2Nm0MV1BdRGe3ivpLMA/bugAoAKAAP/Z"
+          alt=""
+        />
+        {% endif %}
+          <sup class="sup-font">Female</sup>
+        </td>
+      </tr>
+      <tr >
+        <td class="form-q w50">Date of Birth</td>
+        <td class="form-ans">{{data.ibusWorkPermitApplication.ibusWorkPermitApplicationPrimaryApplicantDetail.idoBase.date_of_birth | date}}</td>
+      </tr>
+      <tr >
+        <td class="form-q w50">Nationality</td>
+        <td class="form-ans">{{data.ibusWorkPermitApplication.ibusWorkPermitApplicationPrimaryApplicantDetail.idoBase.nationality_description}}</td>
+      </tr>
+      <tr >
+        <td class="form-q w50">Other Nationality</td>
+        <td class="form-ans">{{data.ibusWorkPermitApplication.ibusWorkPermitApplicationPrimaryApplicantDetail.idoBase.other_nationality}}</td>
+      </tr>
+      <tr >
+        <td class="form-q w50">Martial Status</td>
+        <td class="form-ans">{{data.ibusWorkPermitApplication.ibusWorkPermitApplicationPrimaryApplicantDetail.idoBase.marital_status_description}}</td>
+      </tr>
+      <tr>
+        <td class="form-q">Is currently Resident in Fiji</td>
+        <td class="form-ans">
+          <img
+            src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAgEASABIAAD/2wBDAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/2wBDAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/wAARCAAZABgDAREAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD+njxR8fP+CjnxY/bN/ay/Z/8A2WNY/Ym8G/Dz9mOy+AAfUP2gPhf8dvGnjPxJqHxo+HFz42uJF1H4dfGrwRocVnpV1p95aQwnQIZ/s8ttvnuZFllIB2X9g/8ABbT/AKKt/wAEsf8AxH79rX/6JmgDjfDHx8/4KOfCf9s39kz9n/8Aan1j9ibxl8PP2nLT4/quofs//C/47eC/GfhzUPgx8N7fxvbSNqPxF+NfjfQ5bPVbu/s7SeEaBPN9niufLntpGilUA6n9l25ks/8AgpN/wV2vIrK71KW0tP2FbmPT7D7N9uv5IP2e/E8qWVn9tubOz+13TKILf7XeWtt5zp59zBFvlUA8J1L9vH4if8FIoLD9mf8AYFh+LXwC8XyPFF+2j8cviR4CuvB/jT9iTRbDXb3SPEnwc0rSNbhvdI1f9q3xdc6LqujeGrbSrjXPDvgzw2158QjrDS/2BdQgHu37UVtJZ/8ABSb/AIJE2ct7d6lLaW37dNtJqF/9m+3X8kH7PPhqJ728+xW1nZ/a7plM9x9ks7W28538i2gi2RKAeN3PxK+Mn7I//BQX9vL4h3X7EP7YP7QPw+/aL0/9lO/+HnjX9nLwh8J/FuggfCz4S6p4T8WWeuyeOPjL8OL7TdQg1zUBbWtrFY3rTR2s9zKbe3lsZLwA9a0//gov4i0m51m80r/gkt/wU70y78Ramut+ILrT/gl+zLZ3Ou6ymlaZoSavrM9t+1RHLqeppomiaNo6396090ulaRpmniUWlhawxAHktt8S/jJ+1x/wUF/YN+IVp+xD+2D+z98P/wBnSw/as1D4h+Nf2jfCHwn8JaCR8UvhHpvhLwnZ6FJ4H+MvxHvtS1CfXLA21zay2Nm0MV1BdRGe3ivpLMA/bugAoAKAAP/Z"
+            alt=""
+          />
+        </td>
+      </tr>
+      <tr >
+        <td class="form-q">Date of Entry</td>
+        <td class="form-ans">Date of Entry</td>
+      </tr>
+      <tr >
+        <td class="form-q">Port of Entry</td>
+        <td class="form-ans">Port of Entry</td>
+      </tr>
+      <tr >
+        <td class="form-q">Type of Permit</td>
+        <td class="form-ans">Type of Permit</td>
+      </tr>
+      <tr >
+        <td class="form-q">Permit Expiry Date</td>
+        <td class="form-ans">Permit Expiry Date</td>
+      </tr>   
+    </table>
+  </div>
+
+  <div class="w100 mt-15">
+    <table class="p-details w50" style="background-color: #f6f6f6">
+      <tr>
+        <td class="icon">
+          <img
+            src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAgEASABIAAD/2wBDAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/2wBDAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/wAARCAAYABgDAREAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD+zD9q/wCNr/s1/sx/tA/tBQ6G3ia4+C3wd+InxMs/DwaRI9avvBvhbU9dsdMupoSJbWwvLyygh1G8jy9lYPcXaq5hCkA/MaX9lP8AbUuP2eIv2pY/+CkPx3T9rQfDEfGIeGrM/DSX9iptcbwo/ilvhTb/AAVl8ExrP8MZYmj8LJ47vPFkvj4RoPHUWrW17I2iqAfp9+yx8b4f2lv2avgJ+0HBoz+HF+NPwi+H/wATJfDzyvOdCuvGPhjTdcvdHS5dI2vIdMvLyeyt70xxi9ghju1RVmCgAl/aV+KX7P3wi+C/jjxN+1B4s8F+EvgpqOjX3hLxnL47lVtD8Qad4rsrnRrnwgukrHc3/ia/8TWdxd6ZbeGNHsdR1fWxLLaWOn3TkpQB/Nda6nHJ8Ox8DX+Mv/BaK7/4JrXejReHF0WX9gS7Nw3wTu7KKyT4fyftEDwQf2l7r4JyaK0WjW82mfDhfE7+AJ28Ov4sudJaSRAD+k/9mf4j/s+fE/4JeANb/Zb8V+CvFnwQ0jw9pPg/wNJ4CvUuNE8PaR4V0uy0iw8HS2DFdR8Oap4X06Cy0q/8La7a6fr+gSQrYavp9ndxvCoB+Tf7QvjvxNpH/BTHVviN8b/2QP2xf2gPg9+zp8KPAWlfsmWnwT+BU3xT+Ftv8W/Hsep+IvjH8adTa/17SdOPxJ8N6X/wiPw08Ganai5bQNPHjIxW1jqssOpXAB9Of8POv+sev/BUD/xE3/8AD6gD5e+AHjvxTrP/AAU18PfEb4G/se/tj/s+/B79ob4VfEjS/wBrmH40/A+f4VfCq9+K/giDRPEHwY+Mdmlnr+taY3xL13T4fF3w48U6q8OnS65p0/hk3p1PUohdQAD/2Q=="
+            alt=""
+          />
+        </td>
+
+        <td class="f-head">
+          <b>Passport Details</b>
+        </td>
+      </tr>
+    </table>
+
+    <table class="w100">
+      <tr >
+        <td class="form-q w50">Passport Number</td>
+        <td class="form-ans">{{data.ibusWorkPermitApplication.ibusWorkPermitApplicationPrimaryApplicantDetail.idoBase.passport_number}}</td>
+      </tr>
+      <tr >
+        <td class="form-q w50">Country of Passport</td>
+        <td class="form-ans">{{data.ibusWorkPermitApplication.ibusWorkPermitApplicationPrimaryApplicantDetail.idoBase.country_of_passport_description}}</td>
+      </tr>
+      <tr >
+        <td class="form-q w50">Other Country</td>
+        <td class="form-ans">{{data.ibusWorkPermitApplication.ibusWorkPermitApplicationPrimaryApplicantDetail.idoBase.other_country}}</td>
+      </tr>
+      <tr >
+        <td class="form-q w50">Date of Issue</td>
+        <td class="form-ans">{{data.ibusWorkPermitApplication.ibusWorkPermitApplicationPrimaryApplicantDetail.idoBase.date_of_issue | date}}</td>
+      </tr>
+      <tr >
+        <td class="form-q w50">Date of Expiry</td>
+        <td class="form-ans">{{data.ibusWorkPermitApplication.ibusWorkPermitApplicationPrimaryApplicantDetail.idoBase.date_of_expiry | date}}</td>
+      </tr>
+      <tr >
+        <td class="form-q w50">Place of Issue</td>
+        <td class="form-ans">{{data.ibusWorkPermitApplication.ibusWorkPermitApplicationPrimaryApplicantDetail.idoBase.place_of_issue}}</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="w100 mt-15">
+    <div class="w70 blue-line"></div>
+    
+      <table class="w100 mt-15">
+        <tr >
+          <td class="form-q w50">Other Current Passport Details (If yes)</td>
+          <td class="form-ans">
+            {% if data.ibusWorkPermitApplication.ibusWorkPermitApplicationPrimaryApplicantDetail.idoBase.is_any_other_passport == 'N' %}
+          <img
+            src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAgEASABIAAD/2wBDAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/2wBDAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/wAARCAAZABgDAREAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD+njxR8fP+CjnxY/bN/ay/Z/8A2WNY/Ym8G/Dz9mOy+AAfUP2gPhf8dvGnjPxJqHxo+HFz42uJF1H4dfGrwRocVnpV1p95aQwnQIZ/s8ttvnuZFllIB2X9g/8ABbT/AKKt/wAEsf8AxH79rX/6JmgDjfDHx8/4KOfCf9s39kz9n/8Aan1j9ibxl8PP2nLT4/quofs//C/47eC/GfhzUPgx8N7fxvbSNqPxF+NfjfQ5bPVbu/s7SeEaBPN9niufLntpGilUA7P9k7/lJp/wVp+n7Bv/AKoDxJQB+ptAH5ZftY/8pM/+CSv1/bx/9Z/8O0AeI3PxK+Mn7I//AAUF/by+Id1+xD+2D+0D8Pv2i9P/AGU7/wCHnjX9nLwh8J/FuggfCz4S6p4T8WWeuyeOPjL8OL7TdQg1zUBbWtrFY3rTR2s9zKbe3lsZLwA9t/4eZePP+kVn/BU7/wAND+zf/wDRW0AeJW3xL+Mn7XH/AAUF/YN+IVp+xD+2D+z98P8A9nSw/as1D4h+Nf2jfCHwn8JaCR8UvhHpvhLwnZ6FJ4H+MvxHvtS1CfXLA21zay2Nm0MV1BdRGe3ivpLMA/bugAoAKAD/2Q=="
+            alt=""
+          />
+          {% else %}
+          <img
+          src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAgEASABIAAD/2wBDAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/2wBDAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/wAARCAAZABgDAREAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD+njxR8fP+CjnxY/bN/ay/Z/8A2WNY/Ym8G/Dz9mOy+AAfUP2gPhf8dvGnjPxJqHxo+HFz42uJF1H4dfGrwRocVnpV1p95aQwnQIZ/s8ttvnuZFllIB2X9g/8ABbT/AKKt/wAEsf8AxH79rX/6JmgDjfDHx8/4KOfCf9s39kz9n/8Aan1j9ibxl8PP2nLT4/quofs//C/47eC/GfhzUPgx8N7fxvbSNqPxF+NfjfQ5bPVbu/s7SeEaBPN9niufLntpGilUA6n9l25ks/8AgpN/wV2vIrK71KW0tP2FbmPT7D7N9uv5IP2e/E8qWVn9tubOz+13TKILf7XeWtt5zp59zBFvlUA8J1L9vH4if8FIoLD9mf8AYFh+LXwC8XyPFF+2j8cviR4CuvB/jT9iTRbDXb3SPEnwc0rSNbhvdI1f9q3xdc6LqujeGrbSrjXPDvgzw2158QjrDS/2BdQgHu37UVtJZ/8ABSb/AIJE2ct7d6lLaW37dNtJqF/9m+3X8kH7PPhqJ728+xW1nZ/a7plM9x9ks7W28538i2gi2RKAeN3PxK+Mn7I//BQX9vL4h3X7EP7YP7QPw+/aL0/9lO/+HnjX9nLwh8J/FuggfCz4S6p4T8WWeuyeOPjL8OL7TdQg1zUBbWtrFY3rTR2s9zKbe3lsZLwA9a0//gov4i0m51m80r/gkt/wU70y78Ramut+ILrT/gl+zLZ3Ou6ymlaZoSavrM9t+1RHLqeppomiaNo6396090ulaRpmniUWlhawxAHktt8S/jJ+1x/wUF/YN+IVp+xD+2D+z98P/wBnSw/as1D4h+Nf2jfCHwn8JaCR8UvhHpvhLwnZ6FJ4H+MvxHvtS1CfXLA21zay2Nm0MV1BdRGe3ivpLMA/bugAoAKAAP/Z"
+          alt=""
+        />
+        {% endif %}
+            <sup class="sup-font">Yes</sup>
+            {% if data.ibusWorkPermitApplication.ibusWorkPermitApplicationPrimaryApplicantDetail.idoBase.is_any_other_passport == 'Y' %}
+            <img
+            class="p-l"
+              src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAgEASABIAAD/2wBDAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/2wBDAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/wAARCAAZABgDAREAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD+njxR8fP+CjnxY/bN/ay/Z/8A2WNY/Ym8G/Dz9mOy+AAfUP2gPhf8dvGnjPxJqHxo+HFz42uJF1H4dfGrwRocVnpV1p95aQwnQIZ/s8ttvnuZFllIB2X9g/8ABbT/AKKt/wAEsf8AxH79rX/6JmgDjfDHx8/4KOfCf9s39kz9n/8Aan1j9ibxl8PP2nLT4/quofs//C/47eC/GfhzUPgx8N7fxvbSNqPxF+NfjfQ5bPVbu/s7SeEaBPN9niufLntpGilUA7P9k7/lJp/wVp+n7Bv/AKoDxJQB+ptAH5ZftY/8pM/+CSv1/bx/9Z/8O0AeI3PxK+Mn7I//AAUF/by+Id1+xD+2D+0D8Pv2i9P/AGU7/wCHnjX9nLwh8J/FuggfCz4S6p4T8WWeuyeOPjL8OL7TdQg1zUBbWtrFY3rTR2s9zKbe3lsZLwA9t/4eZePP+kVn/BU7/wAND+zf/wDRW0AeJW3xL+Mn7XH/AAUF/YN+IVp+xD+2D+z98P8A9nSw/as1D4h+Nf2jfCHwn8JaCR8UvhHpvhLwnZ6FJ4H+MvxHvtS1CfXLA21zay2Nm0MV1BdRGe3ivpLMA/bugAoAKAD/2Q=="
+              alt=""
+            />
+            {% else %}
+            <img
+            class="p-l"
+            src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAgEASABIAAD/2wBDAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/2wBDAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/wAARCAAZABgDAREAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD+njxR8fP+CjnxY/bN/ay/Z/8A2WNY/Ym8G/Dz9mOy+AAfUP2gPhf8dvGnjPxJqHxo+HFz42uJF1H4dfGrwRocVnpV1p95aQwnQIZ/s8ttvnuZFllIB2X9g/8ABbT/AKKt/wAEsf8AxH79rX/6JmgDjfDHx8/4KOfCf9s39kz9n/8Aan1j9ibxl8PP2nLT4/quofs//C/47eC/GfhzUPgx8N7fxvbSNqPxF+NfjfQ5bPVbu/s7SeEaBPN9niufLntpGilUA6n9l25ks/8AgpN/wV2vIrK71KW0tP2FbmPT7D7N9uv5IP2e/E8qWVn9tubOz+13TKILf7XeWtt5zp59zBFvlUA8J1L9vH4if8FIoLD9mf8AYFh+LXwC8XyPFF+2j8cviR4CuvB/jT9iTRbDXb3SPEnwc0rSNbhvdI1f9q3xdc6LqujeGrbSrjXPDvgzw2158QjrDS/2BdQgHu37UVtJZ/8ABSb/AIJE2ct7d6lLaW37dNtJqF/9m+3X8kH7PPhqJ728+xW1nZ/a7plM9x9ks7W28538i2gi2RKAeN3PxK+Mn7I//BQX9vL4h3X7EP7YP7QPw+/aL0/9lO/+HnjX9nLwh8J/FuggfCz4S6p4T8WWeuyeOPjL8OL7TdQg1zUBbWtrFY3rTR2s9zKbe3lsZLwA9a0//gov4i0m51m80r/gkt/wU70y78Ramut+ILrT/gl+zLZ3Ou6ymlaZoSavrM9t+1RHLqeppomiaNo6396090ulaRpmniUWlhawxAHktt8S/jJ+1x/wUF/YN+IVp+xD+2D+z98P/wBnSw/as1D4h+Nf2jfCHwn8JaCR8UvhHpvhLwnZ6FJ4H+MvxHvtS1CfXLA21zay2Nm0MV1BdRGe3ivpLMA/bugAoAKAAP/Z"
+            alt=""
+          />
+          {% endif %}
+            <sup class="sup-font">No</sup>
+          </td>
+        </tr>
+      </table>
+   
+  </div>
+
+  <div class="w100 mt-15 new-page">
+    <table
+      class="w100"
+      style="border-collapse: collapse;"
+    >
+      <tr class="table-h">
+        <td style="padding: 15px 0 8px 12px">
+          <b class="th-clr fs-14px">Passport No</b>
+
+          <br />
+          <b class="th-clr fs-14px">Country of Passport</b>
+        </td>
+        <td><b class="th-clr fs-14px">Place of Issue</b></td>
+        <td><b class="th-clr fs-14px">Date of Issue</b></td>
+        <td><b class="th-clr fs-14px">Date of Expiry</b></td>
+      </tr>
+      <tr>
+        <td class="r-h fs-14px">
+          <table class="w90">
+            <tr>
+              <th class="test bb">{{data.ibusWorkPermitApplication.ibusWorkPermitApplicationPrimaryApplicantDetail.idoBase.passport_number}}</th>
+            </tr>
+          </table>
+        </td>
+
+        <td class="r-h fs-14px">
+          <table class="w90">
+            <tr>
+              <th class="test bb">{{data.ibusWorkPermitApplication.ibusWorkPermitApplicationPrimaryApplicantDetail.idoBase.place_of_issue}}</th>
+            </tr>
+          </table>
+        </td>
+        <td class="r-h fs-14px">
+          <table class="w90">
+            <tr>
+              <th class="test bb">{{data.ibusWorkPermitApplication.ibusWorkPermitApplicationPrimaryApplicantDetail.idoBase.date_of_issue | date}}</th>
+            </tr>
+          </table>
+        </td>
+        <td class="r-h fs-14px">
+          <table class="w90">
+            <tr>
+              <th class="test bb">{{data.ibusWorkPermitApplication.ibusWorkPermitApplicationPrimaryApplicantDetail.idoBase.date_of_expiry | date}}</th>
+            </tr>
+          </table>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="2">
+          <table class="w90">
+            <tr>
+              <th class="test bb">{{data.ibusWorkPermitApplication.ibusWorkPermitApplicationPrimaryApplicantDetail.idoBase.country_of_passport_description}}</th>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="mt-15">
+    <table class="w100 mt-15">
+      <tr>
+        <td class="form-q fs-14px w50">
+          Did you held any previous passport(s) ?
+        </td>
+        <td class="form-ans" >
+          {% if data.ibusWorkPermitApplication.ibusWorkPermitApplicationPrimaryApplicantDetail.idoBase.is_any_previous_passports == 'N' %}
+          <img
+            src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAgEASABIAAD/2wBDAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/2wBDAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/wAARCAAZABgDAREAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD+njxR8fP+CjnxY/bN/ay/Z/8A2WNY/Ym8G/Dz9mOy+AAfUP2gPhf8dvGnjPxJqHxo+HFz42uJF1H4dfGrwRocVnpV1p95aQwnQIZ/s8ttvnuZFllIB2X9g/8ABbT/AKKt/wAEsf8AxH79rX/6JmgDjfDHx8/4KOfCf9s39kz9n/8Aan1j9ibxl8PP2nLT4/quofs//C/47eC/GfhzUPgx8N7fxvbSNqPxF+NfjfQ5bPVbu/s7SeEaBPN9niufLntpGilUA7P9k7/lJp/wVp+n7Bv/AKoDxJQB+ptAH5ZftY/8pM/+CSv1/bx/9Z/8O0AeI3PxK+Mn7I//AAUF/by+Id1+xD+2D+0D8Pv2i9P/AGU7/wCHnjX9nLwh8J/FuggfCz4S6p4T8WWeuyeOPjL8OL7TdQg1zUBbWtrFY3rTR2s9zKbe3lsZLwA9t/4eZePP+kVn/BU7/wAND+zf/wDRW0AeJW3xL+Mn7XH/AAUF/YN+IVp+xD+2D+z98P8A9nSw/as1D4h+Nf2jfCHwn8JaCR8UvhHpvhLwnZ6FJ4H+MvxHvtS1CfXLA21zay2Nm0MV1BdRGe3ivpLMA/bugAoAKAD/2Q=="
+            alt=""
+          />
+          {% else %}
+          <img
+          src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAgEASABIAAD/2wBDAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/2wBDAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/wAARCAAZABgDAREAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD+njxR8fP+CjnxY/bN/ay/Z/8A2WNY/Ym8G/Dz9mOy+AAfUP2gPhf8dvGnjPxJqHxo+HFz42uJF1H4dfGrwRocVnpV1p95aQwnQIZ/s8ttvnuZFllIB2X9g/8ABbT/AKKt/wAEsf8AxH79rX/6JmgDjfDHx8/4KOfCf9s39kz9n/8Aan1j9ibxl8PP2nLT4/quofs//C/47eC/GfhzUPgx8N7fxvbSNqPxF+NfjfQ5bPVbu/s7SeEaBPN9niufLntpGilUA6n9l25ks/8AgpN/wV2vIrK71KW0tP2FbmPT7D7N9uv5IP2e/E8qWVn9tubOz+13TKILf7XeWtt5zp59zBFvlUA8J1L9vH4if8FIoLD9mf8AYFh+LXwC8XyPFF+2j8cviR4CuvB/jT9iTRbDXb3SPEnwc0rSNbhvdI1f9q3xdc6LqujeGrbSrjXPDvgzw2158QjrDS/2BdQgHu37UVtJZ/8ABSb/AIJE2ct7d6lLaW37dNtJqF/9m+3X8kH7PPhqJ728+xW1nZ/a7plM9x9ks7W28538i2gi2RKAeN3PxK+Mn7I//BQX9vL4h3X7EP7YP7QPw+/aL0/9lO/+HnjX9nLwh8J/FuggfCz4S6p4T8WWeuyeOPjL8OL7TdQg1zUBbWtrFY3rTR2s9zKbe3lsZLwA9a0//gov4i0m51m80r/gkt/wU70y78Ramut+ILrT/gl+zLZ3Ou6ymlaZoSavrM9t+1RHLqeppomiaNo6396090ulaRpmniUWlhawxAHktt8S/jJ+1x/wUF/YN+IVp+xD+2D+z98P/wBnSw/as1D4h+Nf2jfCHwn8JaCR8UvhHpvhLwnZ6FJ4H+MvxHvtS1CfXLA21zay2Nm0MV1BdRGe3ivpLMA/bugAoAKAAP/Z"
+          alt=""
+        />
+        {% endif %}
+
+          <sup class="sup-font">Yes</sup>
+          {% if data.ibusWorkPermitApplication.ibusWorkPermitApplicationPrimaryApplicantDetail.idoBase.is_any_previous_passports == 'Y' %}
+          <img
+            src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAgEASABIAAD/2wBDAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/2wBDAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/wAARCAAZABgDAREAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD+njxR8fP+CjnxY/bN/ay/Z/8A2WNY/Ym8G/Dz9mOy+AAfUP2gPhf8dvGnjPxJqHxo+HFz42uJF1H4dfGrwRocVnpV1p95aQwnQIZ/s8ttvnuZFllIB2X9g/8ABbT/AKKt/wAEsf8AxH79rX/6JmgDjfDHx8/4KOfCf9s39kz9n/8Aan1j9ibxl8PP2nLT4/quofs//C/47eC/GfhzUPgx8N7fxvbSNqPxF+NfjfQ5bPVbu/s7SeEaBPN9niufLntpGilUA7P9k7/lJp/wVp+n7Bv/AKoDxJQB+ptAH5ZftY/8pM/+CSv1/bx/9Z/8O0AeI3PxK+Mn7I//AAUF/by+Id1+xD+2D+0D8Pv2i9P/AGU7/wCHnjX9nLwh8J/FuggfCz4S6p4T8WWeuyeOPjL8OL7TdQg1zUBbWtrFY3rTR2s9zKbe3lsZLwA9t/4eZePP+kVn/BU7/wAND+zf/wDRW0AeJW3xL+Mn7XH/AAUF/YN+IVp+xD+2D+z98P8A9nSw/as1D4h+Nf2jfCHwn8JaCR8UvhHpvhLwnZ6FJ4H+MvxHvtS1CfXLA21zay2Nm0MV1BdRGe3ivpLMA/bugAoAKAD/2Q=="
+            alt=""
+          />
+          {% else %}
+          <img
+          class="p-l"
+          src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAgEASABIAAD/2wBDAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/2wBDAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/wAARCAAZABgDAREAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD+njxR8fP+CjnxY/bN/ay/Z/8A2WNY/Ym8G/Dz9mOy+AAfUP2gPhf8dvGnjPxJqHxo+HFz42uJF1H4dfGrwRocVnpV1p95aQwnQIZ/s8ttvnuZFllIB2X9g/8ABbT/AKKt/wAEsf8AxH79rX/6JmgDjfDHx8/4KOfCf9s39kz9n/8Aan1j9ibxl8PP2nLT4/quofs//C/47eC/GfhzUPgx8N7fxvbSNqPxF+NfjfQ5bPVbu/s7SeEaBPN9niufLntpGilUA6n9l25ks/8AgpN/wV2vIrK71KW0tP2FbmPT7D7N9uv5IP2e/E8qWVn9tubOz+13TKILf7XeWtt5zp59zBFvlUA8J1L9vH4if8FIoLD9mf8AYFh+LXwC8XyPFF+2j8cviR4CuvB/jT9iTRbDXb3SPEnwc0rSNbhvdI1f9q3xdc6LqujeGrbSrjXPDvgzw2158QjrDS/2BdQgHu37UVtJZ/8ABSb/AIJE2ct7d6lLaW37dNtJqF/9m+3X8kH7PPhqJ728+xW1nZ/a7plM9x9ks7W28538i2gi2RKAeN3PxK+Mn7I//BQX9vL4h3X7EP7YP7QPw+/aL0/9lO/+HnjX9nLwh8J/FuggfCz4S6p4T8WWeuyeOPjL8OL7TdQg1zUBbWtrFY3rTR2s9zKbe3lsZLwA9a0//gov4i0m51m80r/gkt/wU70y78Ramut+ILrT/gl+zLZ3Ou6ymlaZoSavrM9t+1RHLqeppomiaNo6396090ulaRpmniUWlhawxAHktt8S/jJ+1x/wUF/YN+IVp+xD+2D+z98P/wBnSw/as1D4h+Nf2jfCHwn8JaCR8UvhHpvhLwnZ6FJ4H+MvxHvtS1CfXLA21zay2Nm0MV1BdRGe3ivpLMA/bugAoAKAAP/Z"
+          alt=""
+        />
+        {% endif %}
+          <sup class="sup-font">No</sup>
+        </td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="w100 mt-15">
+    <table
+      class="w100"
+      style="border-collapse: collapse; border: 1px dotted #aaa"
+    >
+      <tr class="table-h">
+        <td style="padding: 15px 0 8px 12px">
+          <b class="th-clr fs-14px">Passport No</b>
+
+          <br />
+          <b class="th-clr fs-14px">Country of Passport</b>
+        </td>
+        <td><b class="th-clr fs-14px">Place of Issue</b></td>
+        <td><b class="th-clr fs-14px">Date of Issue</b></td>
+        <td><b class="th-clr fs-14px">Date of Expiry</b></td>
+      </tr>
+      <tr>
+        <td class="r-h fs-14px">
+          <table class="w90">
+            <tr>
+              <th class="test bb">{{data.ibusWorkPermitApplication.ibusWorkPermitApplicationPrimaryApplicantDetail.idoBase.passport_number}}</th>
+            </tr>
+          </table>
+        </td>
+
+        <td class="r-h fs-14px">
+          <table class="w90">
+            <tr>
+              <th class="test bb">{{data.ibusWorkPermitApplication.ibusWorkPermitApplicationPrimaryApplicantDetail.idoBase.place_of_issue}}</th>
+            </tr>
+          </table>
+        </td>
+        <td class="r-h fs-14px">
+          <table class="w90">
+            <tr>
+              <th class="test bb">{{data.ibusWorkPermitApplication.ibusWorkPermitApplicationPrimaryApplicantDetail.idoBase.date_of_issue | date}}</th>
+            </tr>
+          </table>
+        </td>
+        <td class="r-h fs-14px">
+          <table class="w90">
+            <tr>
+              <th class="test bb">{{data.ibusWorkPermitApplication.ibusWorkPermitApplicationPrimaryApplicantDetail.idoBase.date_of_expiry | date}}</th>
+            </tr>
+          </table>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="2">
+          <table class="w90">
+            <tr>
+              <th class="test bb">{{data.ibusWorkPermitApplication.ibusWorkPermitApplicationPrimaryApplicantDetail.idoBase.country_of_passport_description}}</th>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="mt-15">
+    <div class="w100">
+      <table class="p-details w50" style="background-color: #f6f6f6">
+        <tr>
+          <td class="icon">
+            <img
+              src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAgEASABIAAD/2wBDAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/2wBDAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/wAARCAAZABgDAREAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDwH9tD/goj/wAFdfE3/BVL9pj9k79lL9pD45316P2mPid8PvhJ8KfBd9oNvb2WkeH9Z1Z7fT7R7/T4LHStD8PaBpl1qWsa3rOoWul6Jomnahrmu6naafZXt9EAbP7Xfib/AIOT/wBib4XJ8aPjP+098TLz4aWmrx+HfFvij4bfFj4c/Ee2+HfiSW5tbBdE8f2nhqC61Dw9KuqXtnos2qvaXHhy21y90vRbnWotU1rRLTUQD9fP+CEf/BbLTviB8L/hx+z7+2T8Svjn8Tf2nfjR+0R4s8HfDTxzrfw61bW/COo6Vd6D4Vn0LwxP490ixt9Kin0u9TWrvUYHgnk0S01K2vdVmtdMkWeAA/CvxR8f/hX8Af8Aguf/AMFIX+MniNvh/wCCfjT4k/bN/Z5m+Lceial4if4Oax8V5dS0rQviJPo+ho/iG90Wy1O1t9C8XReHgdaPgvxB4iFlFdMWs7gA/TP/AIKSftbfsa/Cv9mX9rseD/2xfhN+0548/al8U/tn/wDCtPhL8I/F1n8QU07Q/wBrrxX+y7rek6x491XRhqumeD7T4OaR8GvEPiGx0rW5dH1y78aXXhzR9GgltLLW7mEA+YP+DZvTr/8AaA/ai/Z+8HXNpcSeCf2DvDf7Vf7RstxcQudKuPih+0lZfDH4IaJpzoA8FxqFn4T0C88Q6RNdqos59Nv59PdLy3dqAPln9uP9l3/gpz8NP+CtH7WH7Sn7OP7Gv7TXiO6X9oz4z+I/hx8QNO/Y78S/HT4da5oPjh/EGj/2vp2n+KfhX8QPhj4v0/UfDfiK8Fjc3el6xFp13NFqNg1lrem2l1ZgHlvxqb/gvR+0L8MvEvwf+Kv7Fv7RWreAvF/9jf29p/hv/glV4K+HGtXH9geINK8UaX9i8Z/DX9lbwj410bytZ0XTp7j+xfEOn/2jaRz6VqP2vSb6/sbkA/p//wCDWj9hz4sfsu/s8/tG/FP4+fCHx/8ABr4n/GT4p6B4V0zwn8VPBOv+BPGsfw7+Fvh17vS9Z/sDxVpuma5p2la94p8feKraIzWluupnw3BebZ7aPT5yAf1NUAFABQAA/9k="
+              alt=""
+            />
+          </td>
+
+          <td class="f-head"><b style="line-height: 1">Address Details</b></td>
+        </tr>
+      </table>
+
+      <table class="w100" style="padding-right: 62px">
+        <tr class="w70">
+          <td class="form-q">Residential Address</td>
+          <td class="form-ans-address w50 fs-14px">
+            <table class="w100">
+              <tr>
+                <th class="p f-w fs-14px bb" style="text-align: left">
+                  {{data.ibusWorkPermitApplication.ibusWorkPermitApplicationPrimaryApplicantDetail.ientResidentialAddress.Line1 }}, <br />
+                  {{data.ibusWorkPermitApplication.ibusWorkPermitApplicationPrimaryApplicantDetail.ientResidentialAddress.Line2}},<br />
+                  {{data.ibusWorkPermitApplication.ibusWorkPermitApplicationPrimaryApplicantDetail.ientResidentialAddress.Line3}}
+                  
+                  <br />
+                  <br />
+                  {{data.ibusWorkPermitApplication.ibusWorkPermitApplicationPrimaryApplicantDetail.ientResidentialAddress.CityVillageDescription}}, {{data.ibusWorkPermitApplication.ibusWorkPermitApplicationPrimaryApplicantDetail.ientResidentialAddress.ProvinceDescription}}, {{data.ibusWorkPermitApplication.ibusWorkPermitApplicationPrimaryApplicantDetail.ientResidentialAddress.CountryDescription}}
+                </th>
+              </tr>
+            </table>
+          </td>
+        </tr>
+        <tr class="w70">
+          <td class="form-q">Same as Residential Adddress</td>
+          <td class="form-ans">
+            <img
+              src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAgEASABIAAD/2wBDAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/2wBDAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/wAARCAAZABgDAREAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD+njxR8fP+CjnxY/bN/ay/Z/8A2WNY/Ym8G/Dz9mOy+AAfUP2gPhf8dvGnjPxJqHxo+HFz42uJF1H4dfGrwRocVnpV1p95aQwnQIZ/s8ttvnuZFllIB2X9g/8ABbT/AKKt/wAEsf8AxH79rX/6JmgDjfDHx8/4KOfCf9s39kz9n/8Aan1j9ibxl8PP2nLT4/quofs//C/47eC/GfhzUPgx8N7fxvbSNqPxF+NfjfQ5bPVbu/s7SeEaBPN9niufLntpGilUA6n9l25ks/8AgpN/wV2vIrK71KW0tP2FbmPT7D7N9uv5IP2e/E8qWVn9tubOz+13TKILf7XeWtt5zp59zBFvlUA8J1L9vH4if8FIoLD9mf8AYFh+LXwC8XyPFF+2j8cviR4CuvB/jT9iTRbDXb3SPEnwc0rSNbhvdI1f9q3xdc6LqujeGrbSrjXPDvgzw2158QjrDS/2BdQgHu37UVtJZ/8ABSb/AIJE2ct7d6lLaW37dNtJqF/9m+3X8kH7PPhqJ728+xW1nZ/a7plM9x9ks7W28538i2gi2RKAeN3PxK+Mn7I//BQX9vL4h3X7EP7YP7QPw+/aL0/9lO/+HnjX9nLwh8J/FuggfCz4S6p4T8WWeuyeOPjL8OL7TdQg1zUBbWtrFY3rTR2s9zKbe3lsZLwA9a0//gov4i0m51m80r/gkt/wU70y78Ramut+ILrT/gl+zLZ3Ou6ymlaZoSavrM9t+1RHLqeppomiaNo6396090ulaRpmniUWlhawxAHktt8S/jJ+1x/wUF/YN+IVp+xD+2D+z98P/wBnSw/as1D4h+Nf2jfCHwn8JaCR8UvhHpvhLwnZ6FJ4H+MvxHvtS1CfXLA21zay2Nm0MV1BdRGe3ivpLMA/bugAoAKAAP/Z"
+              alt=""
+            />
+            <sup class="sup-font">Yes</sup>
+            <img
+              class="p-l"
+              src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAgEASABIAAD/2wBDAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/2wBDAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/wAARCAAZABgDAREAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD+njxR8fP+CjnxY/bN/ay/Z/8A2WNY/Ym8G/Dz9mOy+AAfUP2gPhf8dvGnjPxJqHxo+HFz42uJF1H4dfGrwRocVnpV1p95aQwnQIZ/s8ttvnuZFllIB2X9g/8ABbT/AKKt/wAEsf8AxH79rX/6JmgDjfDHx8/4KOfCf9s39kz9n/8Aan1j9ibxl8PP2nLT4/quofs//C/47eC/GfhzUPgx8N7fxvbSNqPxF+NfjfQ5bPVbu/s7SeEaBPN9niufLntpGilUA7P9k7/lJp/wVp+n7Bv/AKoDxJQB+ptAH5ZftY/8pM/+CSv1/bx/9Z/8O0AeI3PxK+Mn7I//AAUF/by+Id1+xD+2D+0D8Pv2i9P/AGU7/wCHnjX9nLwh8J/FuggfCz4S6p4T8WWeuyeOPjL8OL7TdQg1zUBbWtrFY3rTR2s9zKbe3lsZLwA9t/4eZePP+kVn/BU7/wAND+zf/wDRW0AeJW3xL+Mn7XH/AAUF/YN+IVp+xD+2D+z98P8A9nSw/as1D4h+Nf2jfCHwn8JaCR8UvhHpvhLwnZ6FJ4H+MvxHvtS1CfXLA21zay2Nm0MV1BdRGe3ivpLMA/bugAoAKAD/2Q=="
+              alt=""
+            />
+            <sup class="sup-font">No</sup>
+          </td>
+        </tr>
+        <tr class="w70">
+          <td class="form-q">Postal Address</td>
+          <td class="form-ans-address w50 fs-14px">
+            <table class="w100">
+              <tr>
+                <th class="p f-w fs-14px bb" style="text-align: left">
+                  {{data.ibusWorkPermitApplication.ibusWorkPermitApplicationPrimaryApplicantDetail.ientPostalAddress.Line1 }}, <br />
+                  {{data.ibusWorkPermitApplication.ibusWorkPermitApplicationPrimaryApplicantDetail.ientPostalAddress.Line2}},<br />
+                  {{data.ibusWorkPermitApplication.ibusWorkPermitApplicationPrimaryApplicantDetail.ientPostalAddress.Line3}}
+                  <br />
+                  <br />
+                  {{data.ibusWorkPermitApplication.ibusWorkPermitApplicationPrimaryApplicantDetail.ientPostalAddress.CityVillageDescription}}, {{data.ibusWorkPermitApplication.ibusWorkPermitApplicationPrimaryApplicantDetail.ientPostalAddress.ProvinceDescription}}, {{data.ibusWorkPermitApplication.ibusWorkPermitApplicationPrimaryApplicantDetail.ientPostalAddress.CountryDescription}}
+
+                </th>
+              </tr>
+            </table>
+          </td>
+        </tr>
+        <tr class="w70">
+          <td class="form-q">Intended Residential Address in Fiji</td>
+          <td class="form-ans-address w50 fs-14px">
+            <table class="w100">
+              <tr>
+                <th class="p f-w fs-14px mt-15 bb" style="text-align: left">
+                  {{data.ibusWorkPermitApplication.ibusWorkPermitApplicationPrimaryApplicantDetail.ientIntendedResidentialAddress.Line1 }}, <br />
+                  {{data.ibusWorkPermitApplication.ibusWorkPermitApplicationPrimaryApplicantDetail.ientIntendedResidentialAddress.Line2}},<br />
+                  {{data.ibusWorkPermitApplication.ibusWorkPermitApplicationPrimaryApplicantDetail.ientIntendedResidentialAddress.Line3}}
+                  <br />
+                  <br />
+                  {{data.ibusWorkPermitApplication.ibusWorkPermitApplicationPrimaryApplicantDetail.ientIntendedResidentialAddress.CityVillageDescription}}, {{data.ibusWorkPermitApplication.ibusWorkPermitApplicationPrimaryApplicantDetail.ientIntendedResidentialAddress.ProvinceDescription}}, {{data.ibusWorkPermitApplication.ibusWorkPermitApplicationPrimaryApplicantDetail.ientIntendedResidentialAddress.CountryDescription}}
+                </th>
+              </tr>
+            </table>
+          </td>
+        </tr>
+        <tr class="w70">
+          <td class="form-q">Same as Intended Residential Adddress</td>
+          <td class="form-ans">
+            <img
+              src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAgEASABIAAD/2wBDAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/2wBDAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/wAARCAAZABgDAREAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD+njxR8fP+CjnxY/bN/ay/Z/8A2WNY/Ym8G/Dz9mOy+AAfUP2gPhf8dvGnjPxJqHxo+HFz42uJF1H4dfGrwRocVnpV1p95aQwnQIZ/s8ttvnuZFllIB2X9g/8ABbT/AKKt/wAEsf8AxH79rX/6JmgDjfDHx8/4KOfCf9s39kz9n/8Aan1j9ibxl8PP2nLT4/quofs//C/47eC/GfhzUPgx8N7fxvbSNqPxF+NfjfQ5bPVbu/s7SeEaBPN9niufLntpGilUA6n9l25ks/8AgpN/wV2vIrK71KW0tP2FbmPT7D7N9uv5IP2e/E8qWVn9tubOz+13TKILf7XeWtt5zp59zBFvlUA8J1L9vH4if8FIoLD9mf8AYFh+LXwC8XyPFF+2j8cviR4CuvB/jT9iTRbDXb3SPEnwc0rSNbhvdI1f9q3xdc6LqujeGrbSrjXPDvgzw2158QjrDS/2BdQgHu37UVtJZ/8ABSb/AIJE2ct7d6lLaW37dNtJqF/9m+3X8kH7PPhqJ728+xW1nZ/a7plM9x9ks7W28538i2gi2RKAeN3PxK+Mn7I//BQX9vL4h3X7EP7YP7QPw+/aL0/9lO/+HnjX9nLwh8J/FuggfCz4S6p4T8WWeuyeOPjL8OL7TdQg1zUBbWtrFY3rTR2s9zKbe3lsZLwA9a0//gov4i0m51m80r/gkt/wU70y78Ramut+ILrT/gl+zLZ3Ou6ymlaZoSavrM9t+1RHLqeppomiaNo6396090ulaRpmniUWlhawxAHktt8S/jJ+1x/wUF/YN+IVp+xD+2D+z98P/wBnSw/as1D4h+Nf2jfCHwn8JaCR8UvhHpvhLwnZ6FJ4H+MvxHvtS1CfXLA21zay2Nm0MV1BdRGe3ivpLMA/bugAoAKAAP/Z"
+              alt=""
+            />
+            <sup class="sup-font">Yes</sup>
+            <img
+              class="p-l"
+              src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAgEASABIAAD/2wBDAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/2wBDAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/wAARCAAZABgDAREAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD+njxR8fP+CjnxY/bN/ay/Z/8A2WNY/Ym8G/Dz9mOy+AAfUP2gPhf8dvGnjPxJqHxo+HFz42uJF1H4dfGrwRocVnpV1p95aQwnQIZ/s8ttvnuZFllIB2X9g/8ABbT/AKKt/wAEsf8AxH79rX/6JmgDjfDHx8/4KOfCf9s39kz9n/8Aan1j9ibxl8PP2nLT4/quofs//C/47eC/GfhzUPgx8N7fxvbSNqPxF+NfjfQ5bPVbu/s7SeEaBPN9niufLntpGilUA7P9k7/lJp/wVp+n7Bv/AKoDxJQB+ptAH5ZftY/8pM/+CSv1/bx/9Z/8O0AeI3PxK+Mn7I//AAUF/by+Id1+xD+2D+0D8Pv2i9P/AGU7/wCHnjX9nLwh8J/FuggfCz4S6p4T8WWeuyeOPjL8OL7TdQg1zUBbWtrFY3rTR2s9zKbe3lsZLwA9t/4eZePP+kVn/BU7/wAND+zf/wDRW0AeJW3xL+Mn7XH/AAUF/YN+IVp+xD+2D+z98P8A9nSw/as1D4h+Nf2jfCHwn8JaCR8UvhHpvhLwnZ6FJ4H+MvxHvtS1CfXLA21zay2Nm0MV1BdRGe3ivpLMA/bugAoAKAD/2Q=="
+              alt=""
+            />
+            <sup class="sup-font">No</sup>
+          </td>
+        </tr>
+        <tr class="w70">
+          <td class="form-q">Intended Postal Address in Fiji</td>
+          <td class="form-ans-address w50 fs-14px">
+            <table class="w100">
+              <tr>
+                <th class="p f-w fs-14px mt-15 bb" style="text-align: left">
+                  {{data.ibusWorkPermitApplication.ibusWorkPermitApplicationPrimaryApplicantDetail.ientIntendedPostalAddress.Line1 }}, <br />
+                  {{data.ibusWorkPermitApplication.ibusWorkPermitApplicationPrimaryApplicantDetail.ientIntendedPostalAddress.Line2}},<br />
+                  {{data.ibusWorkPermitApplication.ibusWorkPermitApplicationPrimaryApplicantDetail.ientIntendedPostalAddress.Line3}}
+                  <br />
+                  <br />
+                  {{data.ibusWorkPermitApplication.ibusWorkPermitApplicationPrimaryApplicantDetail.ientIntendedPostalAddress.CityVillageDescription}}, {{data.ibusWorkPermitApplication.ibusWorkPermitApplicationPrimaryApplicantDetail.ientIntendedPostalAddress.ProvinceDescription}}, {{data.ibusWorkPermitApplication.ibusWorkPermitApplicationPrimaryApplicantDetail.ientIntendedPostalAddress.CountryDescription}}
+                </th>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="mt-15 ">
+    <div class="RA-12m-10y">
+      Residential addresses of the applicant and spouse where they lived for 12
+      months or more in the last 10 years:
+    </div>
+
+    <div class="mt-15">
+      <div style="padding: 10px 0 15px 13px; font-size: 14px">Address # 1</div>
+      <div class="w45" style="float: left; border: 10px solid #fff">
+        {% for rows in data.ibusWorkPermitApplication.ibusWorkPermitApplicationPrimaryApplicantDetail.ilstbusWorkPermitApplicationPrimaryApplicantSpouseResidentialDetail %}
+        <div class="applicant"><b class="date-clr">Applicant</b></div>
+        <table>
+          <tr class="bb">
+            <td class="ad-f-t-date">
+              <table>
+                <tr>
+                  <th class="back-normal">From Date</th>
+                  <th class="back-normal-p-bg">{{rows.primary_applicant_from_date }}</th>
+                </tr>
+              </table>
+            </td>
+            <td class="ad-f-t-date">
+              <table>
+                <tr>
+                  <th class="back-normal">To Date</th>
+                  <th class="back-normal-p-bg">{{rows.primary_applicant_to_date }}</th>
+                </tr>
+              </table>
+            </td>
+          </tr>
+        </table>
+
+        <table class="w100">
+          <tr>
+            <td class="w25 address-name">Address</td>
+            <td>
+              <table class="w100">
+                <tr>
+                  <th class="address-box">
+                    {{rows.ientPrimaryApplicantAddress.Line1}}, {{rows.ientPrimaryApplicantAddress.Line2}}, <br />
+                    {{rows.ientPrimaryApplicantAddress.Line3}} {{rows.ientPrimaryApplicantAddress.CityVillageDescription}}, {{rows.ientPrimaryApplicantAddress.ProvinceDescription}}, <br />
+                    {{rows.ientPrimaryApplicantAddress.CountryDescription}}
+                  </th>
+                </tr>
+              </table>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="w45" style="border: 10px solid #fff">
+        <div class="applicant"><b class="date-clr">Spose</b></div>
+        <table>
+          <tr class="bb">
+            <td class="ad-f-t-date">
+              <table>
+                <tr>
+                  <th class="back-normal">From Date</th>
+                  <th class="back-normal-p-bg">{{rows.spouse_from_date }}</th>
+                </tr>
+              </table>
+            </td>
+            <td class="ad-f-t-date">
+              <table>
+                <tr>
+                  <th class="back-normal">To Date</th>
+                  <th class="back-normal-p-bg">{{rows.spouse_to_date }}</th>
+                </tr>
+              </table>
+            </td>
+          </tr>
+        </table>
+
+        <table class="w100">
+          <tr>
+            <td class="w25 address-name">Address</td>
+            <td>
+              <table class="w100">
+                <tr>
+                  <th class="address-box">
+                    {{rows.ientSpouseAddress.Line1}}, {{rows.ientSpouseAddress.Line2}}, <br />
+                    {{rows.ientSpouseAddress.Line3}} {{rows.ientSpouseAddress.CityVillageDescription}}, {{rows.ientSpouseAddress.ProvinceDescription}}, <br />
+                    {{rows.ientSpouseAddress.CountryDescription}}
+                  </th>
+                </tr>
+              </table>
+            </td>
+          </tr>
+        </table>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="mt-15">
+    <div class="w100" style="border-bottom: 0.5px dashed #c2d9ff"></div>
+  </div>
+  <div class="mt-15">
+    <div class="w100">
+      <div class="big-table-h w45">
+        <b>Primary Applicant Documents</b>
+      </div>
+      <div style="margin-top: 6px">
+        <table
+          class="w100"
+          style="font-size: 13.8px; border-collapse: collapse"
+        >
+          <tr style="background-color: #eff2f6">
+            <td class="header-b-t">
+              <b>Document Name</b>
+            </td>
+            <td class="header-b-t"><b>Uploaded File Name</b></td>
+            <td class="header-b-t"><b>Document Number</b></td>
+            <td class="header-b-t">
+              <b
+                >Expiry Date </b
+              >
+            </td>
+          </tr>
+          {% for rows in data.ibusWorkPermitApplication.ibusWorkPermitApplicationPrimaryApplicantDetail.ilstbusWorkPermitApplicationDocuments %}
+          <tr style="background-color: #f5f7f9">
+            <td class="b-t-1st-column">{{rows.idoBase.document_for_description}}</td>
+            <td class="b-t-column">
+              {{rows.idoBase.document_type_description}}
+            </td>
+            {% for childRow in rows.ilstbusWorkPermitApplicationDocumentsDetail %}
+            <td class="b-t-column">              
+              {{childRow.idoBase.document_ref_no}}
+            </td>
+            <td class="b-t-column">{{childRow.idoBase.expiry_date}}</td>
+            {% endfor %}
+          </tr>
+          {% endfor %}
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-15">
+    <div class="w100" style="border-bottom: 0.5px dashed #c2d9ff"></div>
+  </div>
+
+  <div class="mt-15">
+    <table class="p-details w50" style="background-color: #f6f6f6">
+      <tr>
+        <td class="icon">
+          <img
+            class="ptb"
+            src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAWCAYAAADAQbwGAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAHWSURBVHgBvVTLasJAFJ0k4zsLKTFIySKgCxcuSr/AT/cTsgjiwkVARUEtoWiIcQw9VyetTScpodADYZL7ODlz750xWAkmkwk/n89PlmXZXcC2bX44HKKyHK3I0ev1zE6nM8ZrM+eKT6eTv9vtjqo8Q2V0XbfJOX/VNC3Fpx8EwTwMwwAiQ3xb8D3X6/W3KIqSfK7O1Bjpui6weiALM6N898gH9UNVoq5Sh6V7uVxWIIjzfmnbUoyMLSdksma1Wk1ZI4nwMbaUsN1ui6LgDOg8pxXNEb8SzmazY5qmFNgvImw0GhaWWNVpZVPQwYDda+TmfdJGPwtUuYVzKBPpiQ3D2F+vVw7lFjpM2w0IlQglKSnpg8iUYxRLspD9FwoV0jmGEhPzaGKEbl3Fu6BxKlOoFRA52KYj66UCbZ1Ig/zwfyOkmoFoKInoNGxhO06nU/Gomt273GdfNd3+IMy6CjKaQ1917HI/b6LzY0wAlWWxXq9Xn4RwdrG8IGC/XC59VgHIHUm1t4skG2wyxoPBYM4qAiQLysXObrePIdU5eBae572z6khbrRYNv0P3pS6EsOjsPha2KjabTUgcIKXLl1PXhOrcVpKZpixJkmY2Z3RVuewPQA1p4R/RbOK9kgsb3gAAAABJRU5ErkJggg=="
+            alt=""
+          />
+        </td>
+
+        <td class="f-head"><b style="line-height: 1">Employment Details</b></td>
+      </tr>
+    </table>
+
+    <table class="w40 mt-15">
+      <tr class="w30">
+        <td class="form-q" style="text-align: left">Is this new position</td>
+        <td class="form-ans">
+          <img
+            src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAgEASABIAAD/2wBDAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/2wBDAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/wAARCAAZABgDAREAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD+njxR8fP+CjnxY/bN/ay/Z/8A2WNY/Ym8G/Dz9mOy+AAfUP2gPhf8dvGnjPxJqHxo+HFz42uJF1H4dfGrwRocVnpV1p95aQwnQIZ/s8ttvnuZFllIB2X9g/8ABbT/AKKt/wAEsf8AxH79rX/6JmgDjfDHx8/4KOfCf9s39kz9n/8Aan1j9ibxl8PP2nLT4/quofs//C/47eC/GfhzUPgx8N7fxvbSNqPxF+NfjfQ5bPVbu/s7SeEaBPN9niufLntpGilUA6n9l25ks/8AgpN/wV2vIrK71KW0tP2FbmPT7D7N9uv5IP2e/E8qWVn9tubOz+13TKILf7XeWtt5zp59zBFvlUA8J1L9vH4if8FIoLD9mf8AYFh+LXwC8XyPFF+2j8cviR4CuvB/jT9iTRbDXb3SPEnwc0rSNbhvdI1f9q3xdc6LqujeGrbSrjXPDvgzw2158QjrDS/2BdQgHu37UVtJZ/8ABSb/AIJE2ct7d6lLaW37dNtJqF/9m+3X8kH7PPhqJ728+xW1nZ/a7plM9x9ks7W28538i2gi2RKAeN3PxK+Mn7I//BQX9vL4h3X7EP7YP7QPw+/aL0/9lO/+HnjX9nLwh8J/FuggfCz4S6p4T8WWeuyeOPjL8OL7TdQg1zUBbWtrFY3rTR2s9zKbe3lsZLwA9a0//gov4i0m51m80r/gkt/wU70y78Ramut+ILrT/gl+zLZ3Ou6ymlaZoSavrM9t+1RHLqeppomiaNo6396090ulaRpmniUWlhawxAHktt8S/jJ+1x/wUF/YN+IVp+xD+2D+z98P/wBnSw/as1D4h+Nf2jfCHwn8JaCR8UvhHpvhLwnZ6FJ4H+MvxHvtS1CfXLA21zay2Nm0MV1BdRGe3ivpLMA/bugAoAKAAP/Z"
+            alt=""
+          />
+          <sup class="sup-font">Yes</sup>
+          <img
+            class="p-l"
+            src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAgEASABIAAD/2wBDAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/2wBDAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/wAARCAAZABgDAREAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD+njxR8fP+CjnxY/bN/ay/Z/8A2WNY/Ym8G/Dz9mOy+AAfUP2gPhf8dvGnjPxJqHxo+HFz42uJF1H4dfGrwRocVnpV1p95aQwnQIZ/s8ttvnuZFllIB2X9g/8ABbT/AKKt/wAEsf8AxH79rX/6JmgDjfDHx8/4KOfCf9s39kz9n/8Aan1j9ibxl8PP2nLT4/quofs//C/47eC/GfhzUPgx8N7fxvbSNqPxF+NfjfQ5bPVbu/s7SeEaBPN9niufLntpGilUA7P9k7/lJp/wVp+n7Bv/AKoDxJQB+ptAH5ZftY/8pM/+CSv1/bx/9Z/8O0AeI3PxK+Mn7I//AAUF/by+Id1+xD+2D+0D8Pv2i9P/AGU7/wCHnjX9nLwh8J/FuggfCz4S6p4T8WWeuyeOPjL8OL7TdQg1zUBbWtrFY3rTR2s9zKbe3lsZLwA9t/4eZePP+kVn/BU7/wAND+zf/wDRW0AeJW3xL+Mn7XH/AAUF/YN+IVp+xD+2D+z98P8A9nSw/as1D4h+Nf2jfCHwn8JaCR8UvhHpvhLwnZ6FJ4H+MvxHvtS1CfXLA21zay2Nm0MV1BdRGe3ivpLMA/bugAoAKAD/2Q=="
+            alt=""
+          />
+          <sup class="sup-font">No</sup>
+        </td>
+      </tr>
+    </table>
+
+    <div class="w80 mt-15">
+      <table class="w100">
+        <tr>
+          <td class="p">Position of Employee</td>
+        </tr>
+        <tr>
+          <td class="input-td bb">Position of Employee</td>
+        </tr>
+        <tr>
+          <td class="p">Duties of the Position</td>
+        </tr>
+        <tr>
+          <td class="input-td bb">Duties of the Position</td>
+        </tr>
+        <tr>
+          <td class="p">Experience required for the position</td>
+        </tr>
+        <tr>
+          <td class="input-td bb">Experience required for the position</td>
+        </tr>
+        <tr>
+          <td class="p">Qualification required for the position</td>
+        </tr>
+        <tr>
+          <td class="input-td bb">Qualification required for the position</td>
+        </tr>
+        <tr>
+          <td class="p">What qualifications does the applicant have ?</td>
+        </tr>
+        <tr>
+          <td class="input-td bb">Qualifications of applicant</td>
+        </tr>
+        <tr>
+          <td class="p">
+            Give reasons why this position cannot be filled by a citizen of the
+            Fiji Islands:
+          </td>
+        </tr>
+        <tr>
+          <td class="input-td bb">
+            Reasons why this position cannot be filled by a citizen of the Fiji
+            Islands
+          </td>
+        </tr>
+        <tr>
+          <td class="p">
+            Give reasons why the local applicants were not suitable:
+          </td>
+        </tr>
+        <tr>
+          <td class="input-td bb">
+            Reasons why the local applicants were not suitable
+          </td>
+        </tr>
+        <tr>
+          <td class="p">
+            What type of training does the organization intend to do to fill
+            this position by a local person ?
+          </td>
+        </tr>
+        <tr>
+          <td class="input-td bb">
+            Type of training does the organization intend to do to fill this
+            position by a local person
+          </td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  
+
+  <div class="mt-15">
+    <div class="mt-15">
+      <table class="w100">
+        <tr>
+          <td class="form-q w50" style="text-align: left">
+            Is Family members also included in this Application?
+          </td>
+          <td class="form-ans">
+            {% if data.ibusWorkPermitApplication.ibusWorkPermitApplicationPrimaryApplicantDetail.idoBase.is_any_previous_passports == 'N' %}
+          <img
+            src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAgEASABIAAD/2wBDAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/2wBDAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/wAARCAAZABgDAREAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD+njxR8fP+CjnxY/bN/ay/Z/8A2WNY/Ym8G/Dz9mOy+AAfUP2gPhf8dvGnjPxJqHxo+HFz42uJF1H4dfGrwRocVnpV1p95aQwnQIZ/s8ttvnuZFllIB2X9g/8ABbT/AKKt/wAEsf8AxH79rX/6JmgDjfDHx8/4KOfCf9s39kz9n/8Aan1j9ibxl8PP2nLT4/quofs//C/47eC/GfhzUPgx8N7fxvbSNqPxF+NfjfQ5bPVbu/s7SeEaBPN9niufLntpGilUA7P9k7/lJp/wVp+n7Bv/AKoDxJQB+ptAH5ZftY/8pM/+CSv1/bx/9Z/8O0AeI3PxK+Mn7I//AAUF/by+Id1+xD+2D+0D8Pv2i9P/AGU7/wCHnjX9nLwh8J/FuggfCz4S6p4T8WWeuyeOPjL8OL7TdQg1zUBbWtrFY3rTR2s9zKbe3lsZLwA9t/4eZePP+kVn/BU7/wAND+zf/wDRW0AeJW3xL+Mn7XH/AAUF/YN+IVp+xD+2D+z98P8A9nSw/as1D4h+Nf2jfCHwn8JaCR8UvhHpvhLwnZ6FJ4H+MvxHvtS1CfXLA21zay2Nm0MV1BdRGe3ivpLMA/bugAoAKAD/2Q=="
+            alt=""
+          />
+          {% else %}
+          <img
+          src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAgEASABIAAD/2wBDAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/2wBDAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/wAARCAAZABgDAREAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD+njxR8fP+CjnxY/bN/ay/Z/8A2WNY/Ym8G/Dz9mOy+AAfUP2gPhf8dvGnjPxJqHxo+HFz42uJF1H4dfGrwRocVnpV1p95aQwnQIZ/s8ttvnuZFllIB2X9g/8ABbT/AKKt/wAEsf8AxH79rX/6JmgDjfDHx8/4KOfCf9s39kz9n/8Aan1j9ibxl8PP2nLT4/quofs//C/47eC/GfhzUPgx8N7fxvbSNqPxF+NfjfQ5bPVbu/s7SeEaBPN9niufLntpGilUA6n9l25ks/8AgpN/wV2vIrK71KW0tP2FbmPT7D7N9uv5IP2e/E8qWVn9tubOz+13TKILf7XeWtt5zp59zBFvlUA8J1L9vH4if8FIoLD9mf8AYFh+LXwC8XyPFF+2j8cviR4CuvB/jT9iTRbDXb3SPEnwc0rSNbhvdI1f9q3xdc6LqujeGrbSrjXPDvgzw2158QjrDS/2BdQgHu37UVtJZ/8ABSb/AIJE2ct7d6lLaW37dNtJqF/9m+3X8kH7PPhqJ728+xW1nZ/a7plM9x9ks7W28538i2gi2RKAeN3PxK+Mn7I//BQX9vL4h3X7EP7YP7QPw+/aL0/9lO/+HnjX9nLwh8J/FuggfCz4S6p4T8WWeuyeOPjL8OL7TdQg1zUBbWtrFY3rTR2s9zKbe3lsZLwA9a0//gov4i0m51m80r/gkt/wU70y78Ramut+ILrT/gl+zLZ3Ou6ymlaZoSavrM9t+1RHLqeppomiaNo6396090ulaRpmniUWlhawxAHktt8S/jJ+1x/wUF/YN+IVp+xD+2D+z98P/wBnSw/as1D4h+Nf2jfCHwn8JaCR8UvhHpvhLwnZ6FJ4H+MvxHvtS1CfXLA21zay2Nm0MV1BdRGe3ivpLMA/bugAoAKAAP/Z"
+          alt=""
+        />
+        {% endif %}
+            <sup class="sup-font">Yes</sup>
+            <img
+              class="p-l"
+              src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAgEASABIAAD/2wBDAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/2wBDAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/wAARCAAZABgDAREAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD+njxR8fP+CjnxY/bN/ay/Z/8A2WNY/Ym8G/Dz9mOy+AAfUP2gPhf8dvGnjPxJqHxo+HFz42uJF1H4dfGrwRocVnpV1p95aQwnQIZ/s8ttvnuZFllIB2X9g/8ABbT/AKKt/wAEsf8AxH79rX/6JmgDjfDHx8/4KOfCf9s39kz9n/8Aan1j9ibxl8PP2nLT4/quofs//C/47eC/GfhzUPgx8N7fxvbSNqPxF+NfjfQ5bPVbu/s7SeEaBPN9niufLntpGilUA7P9k7/lJp/wVp+n7Bv/AKoDxJQB+ptAH5ZftY/8pM/+CSv1/bx/9Z/8O0AeI3PxK+Mn7I//AAUF/by+Id1+xD+2D+0D8Pv2i9P/AGU7/wCHnjX9nLwh8J/FuggfCz4S6p4T8WWeuyeOPjL8OL7TdQg1zUBbWtrFY3rTR2s9zKbe3lsZLwA9t/4eZePP+kVn/BU7/wAND+zf/wDRW0AeJW3xL+Mn7XH/AAUF/YN+IVp+xD+2D+z98P8A9nSw/as1D4h+Nf2jfCHwn8JaCR8UvhHpvhLwnZ6FJ4H+MvxHvtS1CfXLA21zay2Nm0MV1BdRGe3ivpLMA/bugAoAKAD/2Q=="
+              alt=""
+            />
+            <sup class="sup-font">No</sup>
+          </td>
+        </tr>
+      </table>
+    </div>
+  </div>
+  {% for rows in data.ibusWorkPermitApplication.ibusWorkPermitApplicationPrimaryApplicantDetail.ilstbusWorkPermitApplicationPrimaryApplicantDependentsDetail %}
+  <div class="mt-15">
+    <table class="p-details w50">
+      <tr>
+        <td class="icon">
+          <img
+            src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAWCAYAAADAQbwGAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAHWSURBVHgBvVTLasJAFJ0k4zsLKTFIySKgCxcuSr/AT/cTsgjiwkVARUEtoWiIcQw9VyetTScpodADYZL7ODlz750xWAkmkwk/n89PlmXZXcC2bX44HKKyHK3I0ev1zE6nM8ZrM+eKT6eTv9vtjqo8Q2V0XbfJOX/VNC3Fpx8EwTwMwwAiQ3xb8D3X6/W3KIqSfK7O1Bjpui6weiALM6N898gH9UNVoq5Sh6V7uVxWIIjzfmnbUoyMLSdksma1Wk1ZI4nwMbaUsN1ui6LgDOg8pxXNEb8SzmazY5qmFNgvImw0GhaWWNVpZVPQwYDda+TmfdJGPwtUuYVzKBPpiQ3D2F+vVw7lFjpM2w0IlQglKSnpg8iUYxRLspD9FwoV0jmGEhPzaGKEbl3Fu6BxKlOoFRA52KYj66UCbZ1Ig/zwfyOkmoFoKInoNGxhO06nU/Gomt273GdfNd3+IMy6CjKaQ1917HI/b6LzY0wAlWWxXq9Xn4RwdrG8IGC/XC59VgHIHUm1t4skG2wyxoPBYM4qAiQLysXObrePIdU5eBae572z6khbrRYNv0P3pS6EsOjsPha2KjabTUgcIKXLl1PXhOrcVpKZpixJkmY2Z3RVuewPQA1p4R/RbOK9kgsb3gAAAABJRU5ErkJggg=="
+            alt=""
+          />
+        </td>
+        <td class="f-head">
+          <b style="line-height: 1">{{rows.idoBase.surname }} {{rows.idoBase.given_names }} (Dependent)</b>
+        </td>
+      </tr>
+    </table>
+
+    <table class="w100" style="border-collapse: collapse">
+      <tr class="dd-1st-row">
+        <td class="dd-th-col first-th-col">Full Name</td>
+        <td class="dd-th-col">Gender</td>
+        <td class="dd-th-col">Date of Birth</td>
+        <td class="dd-th-col">Passport No</td>
+        <td class="dd-th-col">Relationship</td>
+      </tr>
+      <tr>
+        <td class="dd-td-col" style="padding-left: 20px">
+          <table class="w90">
+            <tr>
+              <th
+                class="back-normal bb"
+                style="padding: 5px; color: #035cfa; text-align: left"
+              >
+              {{rows.idoBase.surname }} {{rows.idoBase.given_names }}
+              </th>
+            </tr>
+          </table>
+        </td>
+        <td class="dd-td-col">
+          <table class="w90">
+            <tr>
+              <th class="back-normal bb" style="padding: 5px; text-align: left">
+                {{rows.idoBase.gender_description}}
+              </th>
+            </tr>
+          </table>
+        </td>
+        <td class="dd-td-col">
+          <table class="w90">
+            <tr>
+              <th class="back-normal bb" style="padding: 5px; text-align: left">
+                {{rows.idoBase.date_of_birth }}
+              </th>
+            </tr>
+          </table>
+        </td>
+        <td class="dd-td-col">
+          <table class="w90">
+            <tr>
+              <th class="back-normal bb" style="padding: 5px; text-align: left">
+                {{rows.idoBase.passport_number}}
+              </th>
+            </tr>
+          </table>
+        </td>
+        <td class="dd-td-col">
+          <table class="w90">
+            <tr>
+              <th class="back-normal bb" style="padding: 5px; text-align: left">
+                {{rows.idoBase.relationship_description}}
+              </th>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </div>
+  {% endfor %}
+
+  <div class="m-15">
+    <div class="dep-dec-heading mt-15">Dependent Character Declaration</div>
+
+    <div class="w20 mt-15 dep-dec-subhead">Conviction Offences</div>
+
+    <table class="w100 mt-15" >
+      {% for rows in data.ibusWorkPermitApplication.ibusWorkPermitApplicationPrimaryApplicantDetail.ilstbusWorkPermitApplicationPrimaryApplicantDependentsDetail %}
+      {% for childRow in rows.ilstbusWorkPermitApplicationCharactorDeclaration %}
+      <tr class="w90">
+        <td class="w80 dep-dec-form" style="font-size: 14px">
+          {{childRow.idoBase.declaration}}
+        </td>
+        <td class="form-ans">
+          {% if childRow.idoBase.is_checked == 'N' %}
+          <img
+            src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAgEASABIAAD/2wBDAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/2wBDAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/wAARCAAZABgDAREAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD+njxR8fP+CjnxY/bN/ay/Z/8A2WNY/Ym8G/Dz9mOy+AAfUP2gPhf8dvGnjPxJqHxo+HFz42uJF1H4dfGrwRocVnpV1p95aQwnQIZ/s8ttvnuZFllIB2X9g/8ABbT/AKKt/wAEsf8AxH79rX/6JmgDjfDHx8/4KOfCf9s39kz9n/8Aan1j9ibxl8PP2nLT4/quofs//C/47eC/GfhzUPgx8N7fxvbSNqPxF+NfjfQ5bPVbu/s7SeEaBPN9niufLntpGilUA7P9k7/lJp/wVp+n7Bv/AKoDxJQB+ptAH5ZftY/8pM/+CSv1/bx/9Z/8O0AeI3PxK+Mn7I//AAUF/by+Id1+xD+2D+0D8Pv2i9P/AGU7/wCHnjX9nLwh8J/FuggfCz4S6p4T8WWeuyeOPjL8OL7TdQg1zUBbWtrFY3rTR2s9zKbe3lsZLwA9t/4eZePP+kVn/BU7/wAND+zf/wDRW0AeJW3xL+Mn7XH/AAUF/YN+IVp+xD+2D+z98P8A9nSw/as1D4h+Nf2jfCHwn8JaCR8UvhHpvhLwnZ6FJ4H+MvxHvtS1CfXLA21zay2Nm0MV1BdRGe3ivpLMA/bugAoAKAD/2Q=="
+            alt=""
+          />
+          {% else %}
+          <img
+          src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAgEASABIAAD/2wBDAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/2wBDAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/wAARCAAZABgDAREAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD+njxR8fP+CjnxY/bN/ay/Z/8A2WNY/Ym8G/Dz9mOy+AAfUP2gPhf8dvGnjPxJqHxo+HFz42uJF1H4dfGrwRocVnpV1p95aQwnQIZ/s8ttvnuZFllIB2X9g/8ABbT/AKKt/wAEsf8AxH79rX/6JmgDjfDHx8/4KOfCf9s39kz9n/8Aan1j9ibxl8PP2nLT4/quofs//C/47eC/GfhzUPgx8N7fxvbSNqPxF+NfjfQ5bPVbu/s7SeEaBPN9niufLntpGilUA6n9l25ks/8AgpN/wV2vIrK71KW0tP2FbmPT7D7N9uv5IP2e/E8qWVn9tubOz+13TKILf7XeWtt5zp59zBFvlUA8J1L9vH4if8FIoLD9mf8AYFh+LXwC8XyPFF+2j8cviR4CuvB/jT9iTRbDXb3SPEnwc0rSNbhvdI1f9q3xdc6LqujeGrbSrjXPDvgzw2158QjrDS/2BdQgHu37UVtJZ/8ABSb/AIJE2ct7d6lLaW37dNtJqF/9m+3X8kH7PPhqJ728+xW1nZ/a7plM9x9ks7W28538i2gi2RKAeN3PxK+Mn7I//BQX9vL4h3X7EP7YP7QPw+/aL0/9lO/+HnjX9nLwh8J/FuggfCz4S6p4T8WWeuyeOPjL8OL7TdQg1zUBbWtrFY3rTR2s9zKbe3lsZLwA9a0//gov4i0m51m80r/gkt/wU70y78Ramut+ILrT/gl+zLZ3Ou6ymlaZoSavrM9t+1RHLqeppomiaNo6396090ulaRpmniUWlhawxAHktt8S/jJ+1x/wUF/YN+IVp+xD+2D+z98P/wBnSw/as1D4h+Nf2jfCHwn8JaCR8UvhHpvhLwnZ6FJ4H+MvxHvtS1CfXLA21zay2Nm0MV1BdRGe3ivpLMA/bugAoAKAAP/Z"
+          alt=""
+        />
+        {% endif %}
+          <sup class="sup-font">Yes</sup>
+          {% if childRow.idoBase.is_checked == 'Y' %}
+          <img
+          class="p-l"
+            src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAgEASABIAAD/2wBDAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/2wBDAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/wAARCAAZABgDAREAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD+njxR8fP+CjnxY/bN/ay/Z/8A2WNY/Ym8G/Dz9mOy+AAfUP2gPhf8dvGnjPxJqHxo+HFz42uJF1H4dfGrwRocVnpV1p95aQwnQIZ/s8ttvnuZFllIB2X9g/8ABbT/AKKt/wAEsf8AxH79rX/6JmgDjfDHx8/4KOfCf9s39kz9n/8Aan1j9ibxl8PP2nLT4/quofs//C/47eC/GfhzUPgx8N7fxvbSNqPxF+NfjfQ5bPVbu/s7SeEaBPN9niufLntpGilUA7P9k7/lJp/wVp+n7Bv/AKoDxJQB+ptAH5ZftY/8pM/+CSv1/bx/9Z/8O0AeI3PxK+Mn7I//AAUF/by+Id1+xD+2D+0D8Pv2i9P/AGU7/wCHnjX9nLwh8J/FuggfCz4S6p4T8WWeuyeOPjL8OL7TdQg1zUBbWtrFY3rTR2s9zKbe3lsZLwA9t/4eZePP+kVn/BU7/wAND+zf/wDRW0AeJW3xL+Mn7XH/AAUF/YN+IVp+xD+2D+z98P8A9nSw/as1D4h+Nf2jfCHwn8JaCR8UvhHpvhLwnZ6FJ4H+MvxHvtS1CfXLA21zay2Nm0MV1BdRGe3ivpLMA/bugAoAKAD/2Q=="
+            alt=""
+          />
+          {% else %}
+          <img
+          class="p-l"
+          src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAgEASABIAAD/2wBDAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/2wBDAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/wAARCAAZABgDAREAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD+njxR8fP+CjnxY/bN/ay/Z/8A2WNY/Ym8G/Dz9mOy+AAfUP2gPhf8dvGnjPxJqHxo+HFz42uJF1H4dfGrwRocVnpV1p95aQwnQIZ/s8ttvnuZFllIB2X9g/8ABbT/AKKt/wAEsf8AxH79rX/6JmgDjfDHx8/4KOfCf9s39kz9n/8Aan1j9ibxl8PP2nLT4/quofs//C/47eC/GfhzUPgx8N7fxvbSNqPxF+NfjfQ5bPVbu/s7SeEaBPN9niufLntpGilUA6n9l25ks/8AgpN/wV2vIrK71KW0tP2FbmPT7D7N9uv5IP2e/E8qWVn9tubOz+13TKILf7XeWtt5zp59zBFvlUA8J1L9vH4if8FIoLD9mf8AYFh+LXwC8XyPFF+2j8cviR4CuvB/jT9iTRbDXb3SPEnwc0rSNbhvdI1f9q3xdc6LqujeGrbSrjXPDvgzw2158QjrDS/2BdQgHu37UVtJZ/8ABSb/AIJE2ct7d6lLaW37dNtJqF/9m+3X8kH7PPhqJ728+xW1nZ/a7plM9x9ks7W28538i2gi2RKAeN3PxK+Mn7I//BQX9vL4h3X7EP7YP7QPw+/aL0/9lO/+HnjX9nLwh8J/FuggfCz4S6p4T8WWeuyeOPjL8OL7TdQg1zUBbWtrFY3rTR2s9zKbe3lsZLwA9a0//gov4i0m51m80r/gkt/wU70y78Ramut+ILrT/gl+zLZ3Ou6ymlaZoSavrM9t+1RHLqeppomiaNo6396090ulaRpmniUWlhawxAHktt8S/jJ+1x/wUF/YN+IVp+xD+2D+z98P/wBnSw/as1D4h+Nf2jfCHwn8JaCR8UvhHpvhLwnZ6FJ4H+MvxHvtS1CfXLA21zay2Nm0MV1BdRGe3ivpLMA/bugAoAKAAP/Z"
+          alt=""
+        />
+        {% endif %}
+          <sup class="sup-font">No</sup>
+        </td>
+      </tr>    
+      {% endfor %} 
+      {% endfor %} 
+    </table>
+  </div>
+
+
+  <div class="mt-15">
+    <div class="w100 mt-15" style="border-bottom: 0.5px dashed #c2d9ff"></div>
+  </div>
+
+  <div class="mt-15">
+    <div class="big-table-h">
+      <b>Dependent Document</b>
+    </div>
+    <div class="w100" style="border-bottom: 0.1px dashed #aaa"></div>
+    <table class="w100" style="font-size: 14px; border-collapse: collapse">
+      <tr style="background-color: #eff2f6">
+        <td class="header-b-t">
+          <b>Document Name</b>
+        </td>
+        <td class="header-b-t"><b>Dependent Name</b></td>
+        <td class="header-b-t"><b>Uploaded File Name</b></td>
+        <td class="header-b-t"><b>Document Number</b></td>
+        <td class="header-b-t"><b>Expiry Date</b></td>
+      </tr>
+  {% for rows in data.ibusWorkPermitApplication.ibusWorkPermitApplicationPrimaryApplicantDetail.ilstbusWorkPermitApplicationPrimaryApplicantDependentsDetail %}
+  {% for childRow in rows.ilstbusWorkPermitApplicationDocuments %}
+      
+  <tr style="background-color: #f5f7f9">
+    <td class="b-t-1st-column">{{rows.idoBase.document_for_description}}</td>
+    <td class="b-t-1st-column">{{rows.idoBase.surname}} {{rows.idoBase.given_names }}</td>
+    <td class="b-t-column">
+      {{rows.idoBase.document_type_description}}
+    </td>
+    {% for childChildRow in childRow.ilstbusWorkPermitApplicationDocumentsDetail %}
+    <td class="b-t-column">              
+      {{childChildRow.idoBase.document_ref_no}}
+    </td>
+    <td class="b-t-column">{{childChildRow.idoBase.expiry_date}}</td>
+    {% endfor %}
+  </tr>
+      {% endfor %}
+      {% endfor %}
+     
+    </table>
+  </div>
+
+  <div class="mt-15 w100">
+    <table class="p-details w50" style="background-color: #f6f6f6">
+      <tr>
+        <td class="icon">
+          <img
+            class="ptb"
+            src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAWCAYAAADAQbwGAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAHWSURBVHgBvVTLasJAFJ0k4zsLKTFIySKgCxcuSr/AT/cTsgjiwkVARUEtoWiIcQw9VyetTScpodADYZL7ODlz750xWAkmkwk/n89PlmXZXcC2bX44HKKyHK3I0ev1zE6nM8ZrM+eKT6eTv9vtjqo8Q2V0XbfJOX/VNC3Fpx8EwTwMwwAiQ3xb8D3X6/W3KIqSfK7O1Bjpui6weiALM6N898gH9UNVoq5Sh6V7uVxWIIjzfmnbUoyMLSdksma1Wk1ZI4nwMbaUsN1ui6LgDOg8pxXNEb8SzmazY5qmFNgvImw0GhaWWNVpZVPQwYDda+TmfdJGPwtUuYVzKBPpiQ3D2F+vVw7lFjpM2w0IlQglKSnpg8iUYxRLspD9FwoV0jmGEhPzaGKEbl3Fu6BxKlOoFRA52KYj66UCbZ1Ig/zwfyOkmoFoKInoNGxhO06nU/Gomt273GdfNd3+IMy6CjKaQ1917HI/b6LzY0wAlWWxXq9Xn4RwdrG8IGC/XC59VgHIHUm1t4skG2wyxoPBYM4qAiQLysXObrePIdU5eBae572z6khbrRYNv0P3pS6EsOjsPha2KjabTUgcIKXLl1PXhOrcVpKZpixJkmY2Z3RVuewPQA1p4R/RbOK9kgsb3gAAAABJRU5ErkJggg=="
+            alt=""
+          />
+        </td>
+
+        <td class="f-head"><b style="line-height: 1">Employer Details</b></td>
+      </tr>
+    </table>
+
+    <table class="w100">
+      <tr >
+        <td class="form-q w50">Name of Employer</td>
+        <td class="form-ans">{{data.ibusWorkPermitApplication.ibusWorkPermitApplicationPrimaryApplicantDetail.ibusWorkPermitApplicationEmployerDetail.idoBase.organization_name}}</td>
+      </tr>
+      <tr >
+        <td class="form-q">Address</td>
+        <td class="form-ans">
+          {{data.ibusWorkPermitApplication.ibusWorkPermitApplicationPrimaryApplicantDetail.ibusWorkPermitApplicationEmployerDetail.ientAddress.Line1}}
+          {{data.ibusWorkPermitApplication.ibusWorkPermitApplicationPrimaryApplicantDetail.ibusWorkPermitApplicationEmployerDetail.ientAddress.Line2}}
+          {{data.ibusWorkPermitApplication.ibusWorkPermitApplicationPrimaryApplicantDetail.ibusWorkPermitApplicationEmployerDetail.ientAddress.Line3}}
+        </td>
+      </tr>
+      <tr >
+        <td class="form-q">Post Box No. & Location</td>
+        <td class="form-ans">{{data.ibusWorkPermitApplication.ibusWorkPermitApplicationPrimaryApplicantDetail.ibusWorkPermitApplicationEmployerDetail.ientAddress.PostBoxNoLocation}}</td>
+      </tr>
+      <tr >
+        <td class="form-q">Province</td>
+        <td class="form-ans">{{data.ibusWorkPermitApplication.ibusWorkPermitApplicationPrimaryApplicantDetail.ibusWorkPermitApplicationEmployerDetail.ientAddress.ProvinceDescription}}</td>
+      </tr>
+      <tr >
+        <td class="form-q">Division / Island</td>
+        <td class="form-ans">{{data.ibusWorkPermitApplication.ibusWorkPermitApplicationPrimaryApplicantDetail.ibusWorkPermitApplicationEmployerDetail.ientAddress.IslandDescription}} </td>
+      </tr>
+      <!-- <tr class="w70">
+        <td class="form-q">Gender</td>
+        <td class="form-ans">
+          <img
+            src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAgEASABIAAD/2wBDAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/2wBDAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/wAARCAAZABgDAREAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD+njxR8fP+CjnxY/bN/ay/Z/8A2WNY/Ym8G/Dz9mOy+AAfUP2gPhf8dvGnjPxJqHxo+HFz42uJF1H4dfGrwRocVnpV1p95aQwnQIZ/s8ttvnuZFllIB2X9g/8ABbT/AKKt/wAEsf8AxH79rX/6JmgDjfDHx8/4KOfCf9s39kz9n/8Aan1j9ibxl8PP2nLT4/quofs//C/47eC/GfhzUPgx8N7fxvbSNqPxF+NfjfQ5bPVbu/s7SeEaBPN9niufLntpGilUA6n9l25ks/8AgpN/wV2vIrK71KW0tP2FbmPT7D7N9uv5IP2e/E8qWVn9tubOz+13TKILf7XeWtt5zp59zBFvlUA8J1L9vH4if8FIoLD9mf8AYFh+LXwC8XyPFF+2j8cviR4CuvB/jT9iTRbDXb3SPEnwc0rSNbhvdI1f9q3xdc6LqujeGrbSrjXPDvgzw2158QjrDS/2BdQgHu37UVtJZ/8ABSb/AIJE2ct7d6lLaW37dNtJqF/9m+3X8kH7PPhqJ728+xW1nZ/a7plM9x9ks7W28538i2gi2RKAeN3PxK+Mn7I//BQX9vL4h3X7EP7YP7QPw+/aL0/9lO/+HnjX9nLwh8J/FuggfCz4S6p4T8WWeuyeOPjL8OL7TdQg1zUBbWtrFY3rTR2s9zKbe3lsZLwA9a0//gov4i0m51m80r/gkt/wU70y78Ramut+ILrT/gl+zLZ3Ou6ymlaZoSavrM9t+1RHLqeppomiaNo6396090ulaRpmniUWlhawxAHktt8S/jJ+1x/wUF/YN+IVp+xD+2D+z98P/wBnSw/as1D4h+Nf2jfCHwn8JaCR8UvhHpvhLwnZ6FJ4H+MvxHvtS1CfXLA21zay2Nm0MV1BdRGe3ivpLMA/bugAoAKAAP/Z"
+            alt=""
+          />
+          <sup class="sup-font">Male</sup>
+          <img
+            class="p-l"
+            src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAgEASABIAAD/2wBDAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/2wBDAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/wAARCAAZABgDAREAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD+njxR8fP+CjnxY/bN/ay/Z/8A2WNY/Ym8G/Dz9mOy+AAfUP2gPhf8dvGnjPxJqHxo+HFz42uJF1H4dfGrwRocVnpV1p95aQwnQIZ/s8ttvnuZFllIB2X9g/8ABbT/AKKt/wAEsf8AxH79rX/6JmgDjfDHx8/4KOfCf9s39kz9n/8Aan1j9ibxl8PP2nLT4/quofs//C/47eC/GfhzUPgx8N7fxvbSNqPxF+NfjfQ5bPVbu/s7SeEaBPN9niufLntpGilUA7P9k7/lJp/wVp+n7Bv/AKoDxJQB+ptAH5ZftY/8pM/+CSv1/bx/9Z/8O0AeI3PxK+Mn7I//AAUF/by+Id1+xD+2D+0D8Pv2i9P/AGU7/wCHnjX9nLwh8J/FuggfCz4S6p4T8WWeuyeOPjL8OL7TdQg1zUBbWtrFY3rTR2s9zKbe3lsZLwA9t/4eZePP+kVn/BU7/wAND+zf/wDRW0AeJW3xL+Mn7XH/AAUF/YN+IVp+xD+2D+z98P8A9nSw/as1D4h+Nf2jfCHwn8JaCR8UvhHpvhLwnZ6FJ4H+MvxHvtS1CfXLA21zay2Nm0MV1BdRGe3ivpLMA/bugAoAKAD/2Q=="
+            alt=""
+          />
+          <sup class="sup-font">Female</sup>
+        </td>
+      </tr> -->
+      <tr class="w70">
+        <td class="form-q">Tikina</td>
+        <td class="form-ans">{{data.ibusWorkPermitApplication.ibusWorkPermitApplicationPrimaryApplicantDetail.ibusWorkPermitApplicationEmployerDetail.ientAddress.TikinaDescription}}</td>
+      </tr>
+      <tr class="w70">
+        <td class="form-q">City / Village</td>
+        <td class="form-ans">{{data.ibusWorkPermitApplication.ibusWorkPermitApplicationPrimaryApplicantDetail.ibusWorkPermitApplicationEmployerDetail.ientAddress.CityVillageDescription}}</td>
+      </tr>
+      <tr class="w70">
+        <td class="form-q">Nature of Business</td>
+        <td class="form-ans">{{data.ibusWorkPermitApplication.ibusWorkPermitApplicationPrimaryApplicantDetail.ibusWorkPermitApplicationEmployerDetail.idoBase.industry_type_description}}</td>
+      </tr>
+      <tr class="w70">
+        <td class="form-q">Details about number of Employees</td>
+        <td class="form-ans">
+          Local {{data.ibusWorkPermitApplication.ibusWorkPermitApplicationPrimaryApplicantDetail.ibusWorkPermitApplicationEmployerDetail.idoBase.industry_type_description}}
+          Expatriate {{data.ibusWorkPermitApplication.ibusWorkPermitApplicationPrimaryApplicantDetail.ibusWorkPermitApplicationEmployerDetail.idoBase.industry_type_description}}
+
+        </td>
+      </tr>
+    </table>
+
+    <div class="w100" style="padding: 17px">
+      <div class="w45" style="text-align: right; color: rgba(33, 33, 33, 0.5)">
+        <b>Employee Contract Details</b>
+      </div>
+
+      <table class="w100 mt-15">
+        <tr >
+          <td class="form-q w50">Job Title</td>
+          <td class="form-ans">{{data.ibusWorkPermitApplication.ibusWorkPermitApplicationPrimaryApplicantDetail.ibusWorkPermitApplicationEmployeeContractDetail.idoBase.job_title}}</td>
+        </tr>
+        <tr >
+          <td class="form-q w50">Duration of Contract</td>
+          <td class="form-ans">{{data.ibusWorkPermitApplication.ibusWorkPermitApplicationPrimaryApplicantDetail.ibusWorkPermitApplicationEmployeeContractDetail.idoBase.duration_of_contract}}</td>
+          <td class="choose">{{data.ibusWorkPermitApplication.ibusWorkPermitApplicationPrimaryApplicantDetail.ibusWorkPermitApplicationEmployeeContractDetail.idoBase.shift_hour}}Day(s)</td>
+        </tr>
+        <tr >
+          <td class="form-q w50">Start Date of employment</td>
+          <td class="form-ans">{{data.ibusWorkPermitApplication.ibusWorkPermitApplicationPrimaryApplicantDetail.ibusWorkPermitApplicationEmployeeContractDetail.idoBase.employment_start_date | date}}</td>
+        </tr>
+        <tr >
+          <td class="form-q w50">End Date of employment</td>
+          <td class="form-ans">{{data.ibusWorkPermitApplication.ibusWorkPermitApplicationPrimaryApplicantDetail.ibusWorkPermitApplicationEmployeeContractDetail.idoBase.employment_end_date | date}}</td>
+        </tr>
+        <tr >
+          <td class="form-q w50">Place of work</td>
+          <td class="form-ans">{{data.ibusWorkPermitApplication.ibusWorkPermitApplicationPrimaryApplicantDetail.ibusWorkPermitApplicationEmployeeContractDetail.idoBase.place_of_work}}</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="mt-15">
+    <div class="w100">
+      <div class="big-table-h">
+        <b>Employer Document</b>
+      </div>
+      <div class="w100" style="border-bottom: 0.1px dashed #aaa"></div>
+      <div style="margin-top: 6px">
+        <table class="w100" style="font-size: 14px; border-collapse: collapse">
+          <tr style="background-color: #eff2f6">
+            <td class="header-b-t">
+              <b>Document Name</b>
+            </td>
+            <td class="header-b-t"><b>Uploaded File Name</b></td>
+            <td class="header-b-t"><b>Document Number</b></td>
+            <td class="header-b-t"><b>Expiry Date</b></td>
+          </tr>
+          {% for rows in data.ibusWorkPermitApplication.ibusWorkPermitApplicationPrimaryApplicantDetail.ibusWorkPermitApplicationEmployerDetail.ilstbusWorkPermitApplicationDocuments %}
+          <tr style="background-color: #f5f7f9">
+            <td class="b-t-1st-column">{{rows.idoBase.document_for_description}}</td>
+            <td class="b-t-column">
+              {{rows.idoBase.document_type_description}}
+            </td>
+            {% for childRow in rows.ilstbusWorkPermitApplicationDocumentsDetail %}
+            <td class="b-t-column">              
+              {{childRow.idoBase.document_ref_no}}
+            </td>
+            <td class="b-t-column">{{childRow.idoBase.expiry_date}}</td>
+            {% endfor %}
+          </tr>
+          {% endfor %}
+        </table>
+      </div>
+    </div>
+</div>
+
+<div class="m-15">
+  <div class="dep-dec-heading mt-15">Character Declaration</div>
+
+  <div class="w20 mt-15 dep-dec-subhead">Conviction Offences</div>
+
+  <table class="w100 mt-15" id="oo">
+    {% for rows in data.ibusWorkPermitApplication.ibusWorkPermitApplicationPrimaryApplicantDetail.ilstPrimaryApplicantbusWorkPermitApplicationCharactorDeclaration %}
+    <tr class="w90">
+      <td class="w80 dep-dec-form" style="font-size: 14px">
+        {{rows.idoBase.declaration}}
+      </td>
+      <td class="form-ans">
+        {% if rows.idoBase.is_checked == 'N' %}
+          <img
+            src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAgEASABIAAD/2wBDAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/2wBDAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/wAARCAAZABgDAREAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD+njxR8fP+CjnxY/bN/ay/Z/8A2WNY/Ym8G/Dz9mOy+AAfUP2gPhf8dvGnjPxJqHxo+HFz42uJF1H4dfGrwRocVnpV1p95aQwnQIZ/s8ttvnuZFllIB2X9g/8ABbT/AKKt/wAEsf8AxH79rX/6JmgDjfDHx8/4KOfCf9s39kz9n/8Aan1j9ibxl8PP2nLT4/quofs//C/47eC/GfhzUPgx8N7fxvbSNqPxF+NfjfQ5bPVbu/s7SeEaBPN9niufLntpGilUA7P9k7/lJp/wVp+n7Bv/AKoDxJQB+ptAH5ZftY/8pM/+CSv1/bx/9Z/8O0AeI3PxK+Mn7I//AAUF/by+Id1+xD+2D+0D8Pv2i9P/AGU7/wCHnjX9nLwh8J/FuggfCz4S6p4T8WWeuyeOPjL8OL7TdQg1zUBbWtrFY3rTR2s9zKbe3lsZLwA9t/4eZePP+kVn/BU7/wAND+zf/wDRW0AeJW3xL+Mn7XH/AAUF/YN+IVp+xD+2D+z98P8A9nSw/as1D4h+Nf2jfCHwn8JaCR8UvhHpvhLwnZ6FJ4H+MvxHvtS1CfXLA21zay2Nm0MV1BdRGe3ivpLMA/bugAoAKAD/2Q=="
+            alt=""
+          />
+          {% else %}
+          <img
+          class="p-l"
+          src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAgEASABIAAD/2wBDAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/2wBDAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/wAARCAAZABgDAREAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD+njxR8fP+CjnxY/bN/ay/Z/8A2WNY/Ym8G/Dz9mOy+AAfUP2gPhf8dvGnjPxJqHxo+HFz42uJF1H4dfGrwRocVnpV1p95aQwnQIZ/s8ttvnuZFllIB2X9g/8ABbT/AKKt/wAEsf8AxH79rX/6JmgDjfDHx8/4KOfCf9s39kz9n/8Aan1j9ibxl8PP2nLT4/quofs//C/47eC/GfhzUPgx8N7fxvbSNqPxF+NfjfQ5bPVbu/s7SeEaBPN9niufLntpGilUA6n9l25ks/8AgpN/wV2vIrK71KW0tP2FbmPT7D7N9uv5IP2e/E8qWVn9tubOz+13TKILf7XeWtt5zp59zBFvlUA8J1L9vH4if8FIoLD9mf8AYFh+LXwC8XyPFF+2j8cviR4CuvB/jT9iTRbDXb3SPEnwc0rSNbhvdI1f9q3xdc6LqujeGrbSrjXPDvgzw2158QjrDS/2BdQgHu37UVtJZ/8ABSb/AIJE2ct7d6lLaW37dNtJqF/9m+3X8kH7PPhqJ728+xW1nZ/a7plM9x9ks7W28538i2gi2RKAeN3PxK+Mn7I//BQX9vL4h3X7EP7YP7QPw+/aL0/9lO/+HnjX9nLwh8J/FuggfCz4S6p4T8WWeuyeOPjL8OL7TdQg1zUBbWtrFY3rTR2s9zKbe3lsZLwA9a0//gov4i0m51m80r/gkt/wU70y78Ramut+ILrT/gl+zLZ3Ou6ymlaZoSavrM9t+1RHLqeppomiaNo6396090ulaRpmniUWlhawxAHktt8S/jJ+1x/wUF/YN+IVp+xD+2D+z98P/wBnSw/as1D4h+Nf2jfCHwn8JaCR8UvhHpvhLwnZ6FJ4H+MvxHvtS1CfXLA21zay2Nm0MV1BdRGe3ivpLMA/bugAoAKAAP/Z"
+          alt=""
+        />
+        {% endif %}
+        <sup class="sup-font">Yes</sup>
+        {% if rows.idoBase.is_checked == 'Y' %}
+          <img
+            src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAgEASABIAAD/2wBDAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/2wBDAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/wAARCAAZABgDAREAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD+njxR8fP+CjnxY/bN/ay/Z/8A2WNY/Ym8G/Dz9mOy+AAfUP2gPhf8dvGnjPxJqHxo+HFz42uJF1H4dfGrwRocVnpV1p95aQwnQIZ/s8ttvnuZFllIB2X9g/8ABbT/AKKt/wAEsf8AxH79rX/6JmgDjfDHx8/4KOfCf9s39kz9n/8Aan1j9ibxl8PP2nLT4/quofs//C/47eC/GfhzUPgx8N7fxvbSNqPxF+NfjfQ5bPVbu/s7SeEaBPN9niufLntpGilUA7P9k7/lJp/wVp+n7Bv/AKoDxJQB+ptAH5ZftY/8pM/+CSv1/bx/9Z/8O0AeI3PxK+Mn7I//AAUF/by+Id1+xD+2D+0D8Pv2i9P/AGU7/wCHnjX9nLwh8J/FuggfCz4S6p4T8WWeuyeOPjL8OL7TdQg1zUBbWtrFY3rTR2s9zKbe3lsZLwA9t/4eZePP+kVn/BU7/wAND+zf/wDRW0AeJW3xL+Mn7XH/AAUF/YN+IVp+xD+2D+z98P8A9nSw/as1D4h+Nf2jfCHwn8JaCR8UvhHpvhLwnZ6FJ4H+MvxHvtS1CfXLA21zay2Nm0MV1BdRGe3ivpLMA/bugAoAKAD/2Q=="
+            alt=""
+          />
+          {% else %}
+          <img
+          class="p-l"
+          src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAgEASABIAAD/2wBDAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/2wBDAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/wAARCAAZABgDAREAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD+njxR8fP+CjnxY/bN/ay/Z/8A2WNY/Ym8G/Dz9mOy+AAfUP2gPhf8dvGnjPxJqHxo+HFz42uJF1H4dfGrwRocVnpV1p95aQwnQIZ/s8ttvnuZFllIB2X9g/8ABbT/AKKt/wAEsf8AxH79rX/6JmgDjfDHx8/4KOfCf9s39kz9n/8Aan1j9ibxl8PP2nLT4/quofs//C/47eC/GfhzUPgx8N7fxvbSNqPxF+NfjfQ5bPVbu/s7SeEaBPN9niufLntpGilUA6n9l25ks/8AgpN/wV2vIrK71KW0tP2FbmPT7D7N9uv5IP2e/E8qWVn9tubOz+13TKILf7XeWtt5zp59zBFvlUA8J1L9vH4if8FIoLD9mf8AYFh+LXwC8XyPFF+2j8cviR4CuvB/jT9iTRbDXb3SPEnwc0rSNbhvdI1f9q3xdc6LqujeGrbSrjXPDvgzw2158QjrDS/2BdQgHu37UVtJZ/8ABSb/AIJE2ct7d6lLaW37dNtJqF/9m+3X8kH7PPhqJ728+xW1nZ/a7plM9x9ks7W28538i2gi2RKAeN3PxK+Mn7I//BQX9vL4h3X7EP7YP7QPw+/aL0/9lO/+HnjX9nLwh8J/FuggfCz4S6p4T8WWeuyeOPjL8OL7TdQg1zUBbWtrFY3rTR2s9zKbe3lsZLwA9a0//gov4i0m51m80r/gkt/wU70y78Ramut+ILrT/gl+zLZ3Ou6ymlaZoSavrM9t+1RHLqeppomiaNo6396090ulaRpmniUWlhawxAHktt8S/jJ+1x/wUF/YN+IVp+xD+2D+z98P/wBnSw/as1D4h+Nf2jfCHwn8JaCR8UvhHpvhLwnZ6FJ4H+MvxHvtS1CfXLA21zay2Nm0MV1BdRGe3ivpLMA/bugAoAKAAP/Z"
+          alt=""
+        />
+        {% endif %}
+        <sup class="sup-font">No</sup>
+      </td>
+    </tr>
+    {% endfor %} 
+  </table>
+ 
+
+  <div class="mt-15">
+    <div class="w100 mt-15">
+      <div class="50 health-sub">
+        If answered Yes to any questions above, Give full details
+      </div>
+
+      <div
+        class="w90 mt-15 bb"
+        style="
+          padding: 10px;
+          color: rgba(33, 33, 33, 0.8);
+          font-size: 13.8px;
+          height: 75px;
+          margin-left: 15px;
+        "
+      >
+        {{data.ibusWorkPermitApplication.ibusWorkPermitApplicationPrimaryApplicantDetail.ibusWorkPermitApplicationPrimaryApplicantCharactorDeclarationComment.idoBase.comments}}
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-15">
+    <div class="w100 mt-15" style="border-bottom: 0.5px dashed #c2d9ff"></div>
+  </div>
+</div>
+
+<div class="mt-15 ">
+  <div class="w20 dep-dec-heading mt-15" style="background-color: #f6f6f6;">Declaration</div>
+
+  <div class=" mt-15 dep-dec-subhead" style="background-color: transparent; padding-left: 30px;">Employer Declaration </div>
+  <table class="w100 mt-15">
+    <tr class="w50">
+      <td class="form-q w40" style="text-align: left">
+        Name of Person doing the Declaration
+      </td>
+      <td class="form-ans" style="text-align: left">Applying contact name</td>
+    </tr>
+    <tr class="w50">
+      <td class="form-q w40" style="padding-right: 36px">
+        Position in Organization
+      </td>
+      <td class="form-ans" style="text-align: left">Applying contact name</td>
+    </tr>
+  </table>
+
+ <table class="w100 mt-15">
+  {% for rows in data.ibusWorkPermitApplication.ibusWorkPermitApplicationPrimaryApplicantDetail.ibusWorkPermitApplicationEmployerDetail.ibusWorkPermitApplicationEmployerDeclarationSummary.ilstbusWorkPermitApplicationEmployerDeclaration %}
+  <tr>
+    <td class="w5 p-ns">
+      {% if rows.idoBase.is_checked == 'N' %}
+      <img
+        src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAgEASABIAAD/2wBDAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/2wBDAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/wAARCAAZABgDAREAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD+njxR8fP+CjnxY/bN/ay/Z/8A2WNY/Ym8G/Dz9mOy+AAfUP2gPhf8dvGnjPxJqHxo+HFz42uJF1H4dfGrwRocVnpV1p95aQwnQIZ/s8ttvnuZFllIB2X9g/8ABbT/AKKt/wAEsf8AxH79rX/6JmgDjfDHx8/4KOfCf9s39kz9n/8Aan1j9ibxl8PP2nLT4/quofs//C/47eC/GfhzUPgx8N7fxvbSNqPxF+NfjfQ5bPVbu/s7SeEaBPN9niufLntpGilUA7P9k7/lJp/wVp+n7Bv/AKoDxJQB+ptAH5ZftY/8pM/+CSv1/bx/9Z/8O0AeI3PxK+Mn7I//AAUF/by+Id1+xD+2D+0D8Pv2i9P/AGU7/wCHnjX9nLwh8J/FuggfCz4S6p4T8WWeuyeOPjL8OL7TdQg1zUBbWtrFY3rTR2s9zKbe3lsZLwA9t/4eZePP+kVn/BU7/wAND+zf/wDRW0AeJW3xL+Mn7XH/AAUF/YN+IVp+xD+2D+z98P8A9nSw/as1D4h+Nf2jfCHwn8JaCR8UvhHpvhLwnZ6FJ4H+MvxHvtS1CfXLA21zay2Nm0MV1BdRGe3ivpLMA/bugAoAKAD/2Q=="
+        alt=""
+      />
+      {% else %}
+      <img
+      class="p-l"
+      src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAgEASABIAAD/2wBDAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/2wBDAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/wAARCAAZABgDAREAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD+njxR8fP+CjnxY/bN/ay/Z/8A2WNY/Ym8G/Dz9mOy+AAfUP2gPhf8dvGnjPxJqHxo+HFz42uJF1H4dfGrwRocVnpV1p95aQwnQIZ/s8ttvnuZFllIB2X9g/8ABbT/AKKt/wAEsf8AxH79rX/6JmgDjfDHx8/4KOfCf9s39kz9n/8Aan1j9ibxl8PP2nLT4/quofs//C/47eC/GfhzUPgx8N7fxvbSNqPxF+NfjfQ5bPVbu/s7SeEaBPN9niufLntpGilUA6n9l25ks/8AgpN/wV2vIrK71KW0tP2FbmPT7D7N9uv5IP2e/E8qWVn9tubOz+13TKILf7XeWtt5zp59zBFvlUA8J1L9vH4if8FIoLD9mf8AYFh+LXwC8XyPFF+2j8cviR4CuvB/jT9iTRbDXb3SPEnwc0rSNbhvdI1f9q3xdc6LqujeGrbSrjXPDvgzw2158QjrDS/2BdQgHu37UVtJZ/8ABSb/AIJE2ct7d6lLaW37dNtJqF/9m+3X8kH7PPhqJ728+xW1nZ/a7plM9x9ks7W28538i2gi2RKAeN3PxK+Mn7I//BQX9vL4h3X7EP7YP7QPw+/aL0/9lO/+HnjX9nLwh8J/FuggfCz4S6p4T8WWeuyeOPjL8OL7TdQg1zUBbWtrFY3rTR2s9zKbe3lsZLwA9a0//gov4i0m51m80r/gkt/wU70y78Ramut+ILrT/gl+zLZ3Ou6ymlaZoSavrM9t+1RHLqeppomiaNo6396090ulaRpmniUWlhawxAHktt8S/jJ+1x/wUF/YN+IVp+xD+2D+z98P/wBnSw/as1D4h+Nf2jfCHwn8JaCR8UvhHpvhLwnZ6FJ4H+MvxHvtS1CfXLA21zay2Nm0MV1BdRGe3ivpLMA/bugAoAKAAP/Z"
+      alt=""
+    />
+    {% endif %}
+    </td>
+    <td  style="line-height: 1.3; font-size: 14px;">
+      {{rows.employer_declaration_description}}
+    </td>
+  </tr>
+  {% endfor %} 
+
+</table> 
+</div>
+
+
+    <!-- <table class="w40 mt-15">
+      <tr class="w30">
+        <td class="form-q" style="text-align: left">Is this new position</td>
+        <td class="form-ans">
+          <img
+            src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAgEASABIAAD/2wBDAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/2wBDAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/wAARCAAZABgDAREAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD+njxR8fP+CjnxY/bN/ay/Z/8A2WNY/Ym8G/Dz9mOy+AAfUP2gPhf8dvGnjPxJqHxo+HFz42uJF1H4dfGrwRocVnpV1p95aQwnQIZ/s8ttvnuZFllIB2X9g/8ABbT/AKKt/wAEsf8AxH79rX/6JmgDjfDHx8/4KOfCf9s39kz9n/8Aan1j9ibxl8PP2nLT4/quofs//C/47eC/GfhzUPgx8N7fxvbSNqPxF+NfjfQ5bPVbu/s7SeEaBPN9niufLntpGilUA6n9l25ks/8AgpN/wV2vIrK71KW0tP2FbmPT7D7N9uv5IP2e/E8qWVn9tubOz+13TKILf7XeWtt5zp59zBFvlUA8J1L9vH4if8FIoLD9mf8AYFh+LXwC8XyPFF+2j8cviR4CuvB/jT9iTRbDXb3SPEnwc0rSNbhvdI1f9q3xdc6LqujeGrbSrjXPDvgzw2158QjrDS/2BdQgHu37UVtJZ/8ABSb/AIJE2ct7d6lLaW37dNtJqF/9m+3X8kH7PPhqJ728+xW1nZ/a7plM9x9ks7W28538i2gi2RKAeN3PxK+Mn7I//BQX9vL4h3X7EP7YP7QPw+/aL0/9lO/+HnjX9nLwh8J/FuggfCz4S6p4T8WWeuyeOPjL8OL7TdQg1zUBbWtrFY3rTR2s9zKbe3lsZLwA9a0//gov4i0m51m80r/gkt/wU70y78Ramut+ILrT/gl+zLZ3Ou6ymlaZoSavrM9t+1RHLqeppomiaNo6396090ulaRpmniUWlhawxAHktt8S/jJ+1x/wUF/YN+IVp+xD+2D+z98P/wBnSw/as1D4h+Nf2jfCHwn8JaCR8UvhHpvhLwnZ6FJ4H+MvxHvtS1CfXLA21zay2Nm0MV1BdRGe3ivpLMA/bugAoAKAAP/Z"
+            alt=""
+          />
+          <sup class="sup-font">Yes</sup>
+          <img
+            class="p-l"
+            src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAgEASABIAAD/2wBDAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/2wBDAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/wAARCAAZABgDAREAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD+njxR8fP+CjnxY/bN/ay/Z/8A2WNY/Ym8G/Dz9mOy+AAfUP2gPhf8dvGnjPxJqHxo+HFz42uJF1H4dfGrwRocVnpV1p95aQwnQIZ/s8ttvnuZFllIB2X9g/8ABbT/AKKt/wAEsf8AxH79rX/6JmgDjfDHx8/4KOfCf9s39kz9n/8Aan1j9ibxl8PP2nLT4/quofs//C/47eC/GfhzUPgx8N7fxvbSNqPxF+NfjfQ5bPVbu/s7SeEaBPN9niufLntpGilUA7P9k7/lJp/wVp+n7Bv/AKoDxJQB+ptAH5ZftY/8pM/+CSv1/bx/9Z/8O0AeI3PxK+Mn7I//AAUF/by+Id1+xD+2D+0D8Pv2i9P/AGU7/wCHnjX9nLwh8J/FuggfCz4S6p4T8WWeuyeOPjL8OL7TdQg1zUBbWtrFY3rTR2s9zKbe3lsZLwA9t/4eZePP+kVn/BU7/wAND+zf/wDRW0AeJW3xL+Mn7XH/AAUF/YN+IVp+xD+2D+z98P8A9nSw/as1D4h+Nf2jfCHwn8JaCR8UvhHpvhLwnZ6FJ4H+MvxHvtS1CfXLA21zay2Nm0MV1BdRGe3ivpLMA/bugAoAKAD/2Q=="
+            alt=""
+          />
+          <sup class="sup-font">No</sup>
+        </td>
+      </tr>
+    </table>
+
+    <div class="w80 mt-15">
+      <table class="w100">
+        <tr>
+          <td class="p">Position of Employee</td>
+        </tr>
+        <tr>
+          <td class="input-td bb">Position of Employee</td>
+        </tr>
+        <tr>
+          <td class="p">Duties of the Position</td>
+        </tr>
+        <tr>
+          <td class="input-td bb">Duties of the Position</td>
+        </tr>
+        <tr>
+          <td class="p">Experience required for the position</td>
+        </tr>
+        <tr>
+          <td class="input-td bb">Experience required for the position</td>
+        </tr>
+        <tr>
+          <td class="p">Qualification required for the position</td>
+        </tr>
+        <tr>
+          <td class="input-td bb">Qualification required for the position</td>
+        </tr>
+        <tr>
+          <td class="p">What qualifications does the applicant have ?</td>
+        </tr>
+        <tr>
+          <td class="input-td bb">Qualifications of applicant</td>
+        </tr>
+        <tr>
+          <td class="p">
+            Give reasons why this position cannot be filled by a citizen of the
+            Fiji Islands:
+          </td>
+        </tr>
+        <tr>
+          <td class="input-td bb">
+            Reasons why this position cannot be filled by a citizen of the Fiji
+            Islands
+          </td>
+        </tr>
+        <tr>
+          <td class="p">
+            Give reasons why the local applicants were not suitable:
+          </td>
+        </tr>
+        <tr>
+          <td class="input-td bb">
+            Reasons why the local applicants were not suitable
+          </td>
+        </tr>
+      </table>
+    </div> -->
+
+    <!-- <div class="w80 mt-15 new-page">
+    <table class="w100">
+      <tr>
+        <td class="p">
+          What type of training does the organization intend to do to fill this
+          position by a local person ?
+        </td>
+      </tr>
+      <tr>
+        <td class="input-td bb">
+          Type of training does the organization intend to do to fill this
+          position by a local person
+        </td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="mt-15">
+    <div class="w100" style="border-bottom: 0.5px dashed #c2d9ff"></div>
+  </div>
+
+  <div class="w90">
+    <table class="p-details w50">
+      <tr>
+        <td class="icon">
+          <img
+            src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAgEASABIAAD/2wBDAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/2wBDAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/wAARCAAYABgDAREAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD+zD9q/wCNr/s1/sx/tA/tBQ6G3ia4+C3wd+InxMs/DwaRI9avvBvhbU9dsdMupoSJbWwvLyygh1G8jy9lYPcXaq5hCkA/MaX9lP8AbUuP2eIv2pY/+CkPx3T9rQfDEfGIeGrM/DSX9iptcbwo/ilvhTb/AAVl8ExrP8MZYmj8LJ47vPFkvj4RoPHUWrW17I2iqAfp9+yx8b4f2lv2avgJ+0HBoz+HF+NPwi+H/wATJfDzyvOdCuvGPhjTdcvdHS5dI2vIdMvLyeyt70xxi9ghju1RVmCgAl/aV+KX7P3wi+C/jjxN+1B4s8F+EvgpqOjX3hLxnL47lVtD8Qad4rsrnRrnwgukrHc3/ia/8TWdxd6ZbeGNHsdR1fWxLLaWOn3TkpQB/Nda6nHJ8Ox8DX+Mv/BaK7/4JrXejReHF0WX9gS7Nw3wTu7KKyT4fyftEDwQf2l7r4JyaK0WjW82mfDhfE7+AJ28Ov4sudJaSRAD+k/9mf4j/s+fE/4JeANb/Zb8V+CvFnwQ0jw9pPg/wNJ4CvUuNE8PaR4V0uy0iw8HS2DFdR8Oap4X06Cy0q/8La7a6fr+gSQrYavp9ndxvCoB+Tf7QvjvxNpH/BTHVviN8b/2QP2xf2gPg9+zp8KPAWlfsmWnwT+BU3xT+Ftv8W/Hsep+IvjH8adTa/17SdOPxJ8N6X/wiPw08Ganai5bQNPHjIxW1jqssOpXAB9Of8POv+sev/BUD/xE3/8AD6gD5e+AHjvxTrP/AAU18PfEb4G/se/tj/s+/B79ob4VfEjS/wBrmH40/A+f4VfCq9+K/giDRPEHwY+Mdmlnr+taY3xL13T4fF3w48U6q8OnS65p0/hk3p1PUohdQAD/2Q=="
+            alt=""
+          />
+        </td>
+        <td class="f-head"><b style="line-height: 1">Employer Details</b></td>
+      </tr>
+    </table>
+
+    <table class="w100">
+      <tr class="w70">
+        <td class="form-q">Name of Employer</td>
+        <td class="form-ans">ITGalax Solutions Pvt Ltd.</td>
+      </tr>
+      <tr class="w70">
+        <td class="form-q">Address</td>
+        <td class="form-ans">Suite 3A, level 2,</td>
+      </tr>
+      <tr class="w70">
+        <td class="form-q">Post Box No. & Location</td>
+        <td class="form-ans">Kwong Tiy Plaza,</td>
+      </tr>
+      <tr class="w70">
+        <td class="form-q">Email ID</td>
+        <td class="form-ans">sales@itgalax.com</td>
+      </tr>
+      <tr class="w70">
+        <td class="form-q">Contact No</td>
+        <td class="form-ans">+679 800 4585</td>
+      </tr>
+      <tr class="w70">
+        <td class="form-q">Province</td>
+        <td class="form-ans">Rewa</td>
+      </tr>
+      <tr class="w70">
+        <td class="form-q">Division / Island</td>
+        <td class="form-ans">Viti levu</td>
+      </tr>
+      <tr class="w70">
+        <td class="form-q">Tikina</td>
+        <td class="form-ans">Suva</td>
+      </tr>
+      <tr class="w70">
+        <td class="form-q">City / Village</td>
+        <td class="form-ans">Suva</td>
+      </tr>
+
+      <tr class="w70">
+        <td class="form-q">Nature of Business</td>
+        <td class="form-ans">IT Software Development</td>
+      </tr>
+      <tr class="w70">
+        <td class="form-q">Details about number of Employees</td>
+
+        <div class="w50" style="text-align: left">
+          <td>
+            Local &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;5
+          </td>
+          <td>
+            Expatriate
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2
+          </td>
+        </div>
+      </tr>
+    </table>
+  </div>
+
+  <div class="mt-15">
+    <div class="w100" style="border-bottom: 0.5px dashed #c2d9ff"></div>
+  </div>
+
+ 
+
+    <div class="mt-15">
+      <div class="w100">
+        <div class="big-table-h">
+          <b>Employer Declaration</b>
+        </div>
+        <div class="w100" style="border-bottom: 0.1px dashed #aaa"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-15">
+    <table class="w100 mt-15">
+      <tr class="w50">
+        <td class="form-q w40" style="text-align: left">
+          Name of Person doing the Declaration
+        </td>
+        <td class="form-ans" style="text-align: left">Applying contact name</td>
+      </tr>
+      <tr class="w50">
+        <td class="form-q w40" style="padding-right: 36px">
+          Position in Organization
+        </td>
+        <td class="form-ans" style="text-align: left">Applying contact name</td>
+      </tr>
+    </table>
+
+   
+  </div> -->
+  </div>
+</div>

@@ -1,0 +1,66 @@
+syntax = "proto3";
+option csharp_namespace = "ApplicationEntity";
+import "google/protobuf/Empty.proto";
+import "Master.proto";
+import "CommonTypes.proto";
+import "PermitApplication.proto";
+import "InvestorPermit.proto";
+import "Admin.proto";
+
+package InvestorPermitService;
+
+service InvestorPermitService{
+
+	rpc ChangeInvestorPermitApplicationRecommendation(PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+	rpc CheckWhetherLoggedinUserisHigherOfficerforInvestor (CommonTypes.entLongData) returns (PermitApplication.entPermitApplicationAssignedOfficerHistory);
+	rpc CreateInvestorPermitApplicationAssignedOfficerHistory (PermitApplication.entPermitApplicationAssignedOfficerHistory) returns (PermitApplication.entPermitApplicationAssignedOfficerHistory);
+	rpc SaveInvestorPermitApplicationAssignedOfficerManualAssign (PermitApplication.entPermitApplicationAssignedOfficerHistory) returns (PermitApplication.entPermitApplication);
+	rpc SaveInvestorPermitApplicationHigherOfficerManualAssign (PermitApplication.entPermitApplicationAssignedOfficerHistory) returns (PermitApplication.entPermitApplication);
+	rpc SaveInvestorPermitApplicationAssignedOfficerSelfAssign (PermitApplication.entPermitApplicationAssignedOfficerHistory) returns (PermitApplication.entPermitApplication);
+	rpc LoadInvestorPermitApplicationRequiredInfoAppealDetails(PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+
+	rpc LoadInvestorPermitApplicationDeclarationCommand(PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+	rpc LoadAssisgtingPersonDeclaration(PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+	rpc LoadInvestorPermitApplicationRecommendationDetails(PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+	rpc LoadInvestorPermitApplicationEmployerDetails(PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+	
+		rpc LoadInvesterPermitApplicationAdditionalInfo(PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+
+	rpc GetInvestorPermitApplicationInitialData (google.protobuf.Empty) returns (CommonTypes.entDDLData);
+	rpc CreateNewInvestorPermitApplicationSearch (google.protobuf.Empty) returns (InvestorPermit.entInvestorPermitApplicationSearch);
+	rpc SearchInvestorPermitApplication (InvestorPermit.entInvestorPermitApplicationSearch) returns (InvestorPermit.entInvestorPermitApplicationSearchResult);
+
+	rpc OpenInvestorPermitApplicationWithAllChilds(CommonTypes.entLongData) returns (PermitApplication.entPermitApplication);
+	rpc LoadInvesterPermitApplicationPrimaryApplicantDetails(PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+	rpc LoadInvesterPermitApplicationPrimaryApplicantDocuments(PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+	rpc LoadInvestorPermitApplicationDependentDetails(PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+
+	rpc OpenInvestorPermitApplicationDocumentsDetail(CommonTypes.entLongData) returns (InvestorPermit.entInvestorPermitApplicationDocumentsDetail);
+	rpc ViewWorkPermitApplicationDocument(CommonTypes.entLongData) returns (CommonTypes.entByteData);
+	rpc SaveInvestorPermitApplicationDocumentsDetail(InvestorPermit.entInvestorPermitApplicationDocumentsDetail) returns (InvestorPermit.entInvestorPermitApplicationDocumentsDetailList);
+
+
+	// PermitApplicationRecommendation
+
+	rpc CreateNewInvestorPermitApplicationRecommendation (CommonTypes.entPassingParam) returns (PermitApplication.entPermitApplicationRecommendation);
+	rpc CreateNewInvestorPermitApplicationRecommendationOnhold (google.protobuf.Empty) returns (PermitApplication.entPermitApplicationRecommendationOnhold);
+	rpc LoadNextActionAndOfficerByInvestorRecommendationValue (CommonTypes.entStringData) returns (CommonTypes.entPassingParam);
+	rpc SaveInvestorPermitApplicationRecommendation (PermitApplication.entPermitApplicationRecommendation) returns (PermitApplication.entPermitApplication);
+	//DownloadInvestorPermitApplicationSearchScreenResultData
+	rpc DownloadInvestorPermitApplicationSearchScreenResultData (InvestorPermit.entInvestorPermitApplicationSearch) returns (CommonTypes.entByteData);
+
+
+	// SavePermitPrimaryApplicantDetail
+
+	rpc SaveInvestorPermitPrimaryApplicantDetail(InvestorPermit.entInvestorPermitApplicationPrimaryApplicantDetail) returns (InvestorPermit.entInvestorPermitApplicationPrimaryApplicantDetail);
+
+// PermitApplicationPrimaryApplicantDependentsDetail
+	rpc SaveInvestorPermitApplicationPrimaryApplicantDependentsDetail (InvestorPermit.entInvestorPermitApplicationPrimaryApplicantDependentsDetail) returns (PermitApplication.entPermitApplication);
+
+	
+	rpc OpenInvestorPermitApplicationRecommendationCustomerResponseDocumentDetail(CommonTypes.entLongData) returns (PermitApplication.entPermitApplicationRecommendationCustomerResponseDocumentDetail);
+	rpc SaveInvestorPermitApplicationRecommendationCustomerResponseDocumentDetail(PermitApplication.entPermitApplicationRecommendationCustomerResponseDocumentDetail) returns (PermitApplication.entPermitApplicationRecommendationCustomerResponseDocumentDetailList);
+   
+	rpc LoadInvesterPermitApplicationPIupliftDocument(PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+}
+

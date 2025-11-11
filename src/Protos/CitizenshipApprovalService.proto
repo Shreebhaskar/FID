@@ -1,0 +1,46 @@
+syntax = "proto3";
+option csharp_namespace = "CitizenshipApplicationEntityService";
+import "google/protobuf/Empty.proto";
+import "Master.proto";
+import "CommonTypes.proto";
+import "CommonProtos.proto";
+import "CitizenshipApplication.proto";
+import "PermitApplication.proto";
+import "Admin.proto";
+
+package CitizenshipApprovalService;
+
+service CitizenshipApprovalService{
+
+   rpc GetCitizenshipApplicationInitialData (google.protobuf.Empty) returns (CommonTypes.entDDLData);
+   rpc CreateNewCitizenshipApplicationSearch (google.protobuf.Empty) returns (CitizenshipApplication.entCitizenshipApplicationSearch);
+   rpc SearchCitizenshipApplication (CitizenshipApplication.entCitizenshipApplicationSearch) returns (CitizenshipApplication.entCitizenshipApplicationSearchResult);
+
+    rpc SavePermitApplicationBasedOnStepNumber (PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+   rpc OpenPermitApplication (CommonTypes.entLongData) returns (PermitApplication.entPermitApplication);
+   rpc SaveCitizenshipApplicationPrimaryApplicantDetail(CitizenshipApplication.entCitizenshipApplicationPrimaryApplicantDetail) returns (CitizenshipApplication.entCitizenshipApplicationPrimaryApplicantDetail);
+
+   rpc OpenCitizenshipApplicationDocumentsDetail (CommonTypes.entLongData) returns (CitizenshipApplication.entCitizenshipApplicationDocumentDetail);
+   rpc SaveCitizenshipApplicationDocumentsDetail (CitizenshipApplication.entCitizenshipApplicationDocumentDetail) returns (CitizenshipApplication.entCitizenshipApplicationDocumentDetailList);
+   rpc LoadCitizenshipApplicantDocuments(PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+   rpc DownloadCitizenshipApplicationSearch(CitizenshipApplication.entCitizenshipApplicationSearch) returns (CommonTypes.entByteData);
+
+
+   rpc LoadCitizenshipApplicationRecommendationDetails(PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+   rpc SaveCitizenshipApplicationRecommendation(PermitApplication.entPermitApplicationRecommendation) returns (PermitApplication.entPermitApplication);
+   rpc LoadNextActionAndOfficerByRecommendationValue (CommonTypes.entStringData) returns (CommonTypes.entPassingParam);
+   rpc CreateNewCitizenshipApplicationRecommendationOnhold (google.protobuf.Empty) returns (PermitApplication.entPermitApplicationRecommendationOnhold);
+   rpc CheckWhetherLoggedinUserisHigherOfficerforCitizenship (CommonTypes.entLongData) returns (PermitApplication.entPermitApplicationAssignedOfficerHistory); 
+   rpc SavePermitApplicationHigherOfficerManualAssign (PermitApplication.entPermitApplicationAssignedOfficerHistory) returns (PermitApplication.entPermitApplication);
+   rpc SavePermitApplicationAssignedOfficerSelfAssign (PermitApplication.entPermitApplicationAssignedOfficerHistory) returns (PermitApplication.entPermitApplication);
+
+
+   rpc SaveCitizenshipRecommendationCustomerResponseDocumentDetail(PermitApplication.entPermitApplicationRecommendationCustomerResponseDocumentDetail) returns (PermitApplication.entPermitApplicationRecommendationCustomerResponseDocumentDetailList);
+   rpc OpenCitizenshipRecommendationCustomerResponseDocumentDetail(CommonTypes.entLongData) returns (PermitApplication.entPermitApplicationRecommendationCustomerResponseDocumentDetail);
+   rpc PrintcitizenshipRejectionLetter(CommonTypes.entLongData) returns(CommonTypes.entByteData);
+   rpc LoadInterviewSlotTimeBasedOnDate(CommonTypes.entStringData) returns (CommonTypes.entDDLData);
+
+
+}
+
+

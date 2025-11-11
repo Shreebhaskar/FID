@@ -1,0 +1,807 @@
+syntax = "proto3";
+option csharp_namespace = "ApplicationEntity";
+import "CommonTypes.proto";
+import "Master.proto";
+package InvestorPermit;
+
+
+
+message entInvestorDocumentDelete{
+    int64 docment_detail_id = 1 ;
+    int64 investor_permit_application_id = 2 ;
+    int64 source_id = 3 ;
+    string source_value = 4 ;
+    string date_of_birth = 5 ;
+}
+
+
+message entInvestorPermitApplicationSearch
+{
+    string permit_application_no = 1 ;
+    string applied_by_value = 2 ;
+    string applied_by_ref_no = 3 ;
+    int64 applied_for_employer_id = 4 ;
+    string application_type_value = 5 ;
+    string permit_type_value = 6 ;
+    string permit_category_value = 7 ;
+    string payment_date_from = 8;
+    string payment_date_to = 9;
+    string payment_receipt_no = 10;
+    string payment_amount_from = 11;
+    string payment_amount_to = 12;
+    string payment_status_value = 13;
+    string status_value = 14;
+    int32 completed_tat_in_days_from = 15;
+    int32 completed_tat_in_days_to = 16;
+    string applicant_name = 17;
+    string isortcolumn = 18;
+    bool isortorder = 19;
+    int64 TotalCount = 20;
+    int32 PageSize = 21;
+    int32 PageNumber = 22;
+    string start_date_from = 23;
+    string start_date_to = 24;
+    string end_date_from = 25;
+    string end_date_to = 26;
+    string permit_number = 27;
+    string passport_number = 28;
+    string application_category_value =29;
+    string approved_date_from=30;
+    string approved_date_to=31;
+    string registration_ref_no =32;
+    int64 applied_by_source_id=33;
+    string assigned_to = 34;
+    string payment_status=35;
+    string screen_menu_name=36;
+    string assigned_date_from=37;
+    string assigned_date_to=38;
+    string ibms_permit_ref_no=39;
+    string recommended_for_value=40;
+    int64 applied_for_embassy_id=42;
+    int64 applied_for_institution_id=43;
+
+    
+}
+
+message entExternalInvestorPermitApplicationSearch
+{
+    string permit_application_no = 1 ;
+    string applied_by_value = 2 ;
+    string applied_by_ref_no = 3 ;
+    int64 applied_for_employer_id = 4 ;
+    string application_type_value = 5 ;
+    string permit_type_value = 6 ;
+    string permit_category_value = 7 ;
+    string payment_date_from = 8;
+    string payment_date_to = 9;
+    string payment_receipt_no = 10;
+    string payment_amount_from = 11;
+    string payment_amount_to = 12;
+    string payment_status_value = 13;
+    string status_value = 14;
+    int32 completed_tat_in_days_from = 15;
+    int32 completed_tat_in_days_to = 16;
+    string applicant_name = 17;
+    string isortcolumn = 18;
+    bool isortorder = 19;
+    int64 TotalCount = 20;
+    int32 PageSize = 21;
+    int32 PageNumber = 22;
+    string start_date_from = 23;
+    string start_date_to = 24;
+    string end_date_from = 25;
+    string end_date_to = 26;
+    string permit_number = 27;
+    string passport_number = 28;
+    string application_category_value =29;
+    string approved_date_from=30;
+    string approved_date_to=31;
+    string registration_ref_no =32;
+    int64 applied_by_source_id=33;
+    string assigned_to = 34;
+    string payment_status=35;
+    string screen_menu_name=36;
+    string external_status_value=37;
+    string permit_status_value=38;
+    string permit_category_Visa_value=39;
+    int64 applied_for_embassy_id=42;
+    int64 applied_for_institution_id=43;
+
+    string name_of_institution_value=44;
+    string name_of_sponsor_value=45;
+
+}
+
+message entInvestorPermitApplicationSearchResult { 
+        repeated entInvestorPermitApplicationSearchResultset plstentInvestorPermitApplicationSearchResultset=1;
+        int64 TotalCount =2;
+        int32 PageSize =3;
+        int32 PageNumber =4;    
+}
+
+message entInvestorPermitApplicationSearchResultset{
+    int64 permit_application_id = 1 ;
+    string permit_application_no = 2 ;
+    string applicant_name = 3 ;
+    string application_type_description = 4 ;
+    string permit_type_description = 5 ;
+    string permit_category_description = 6 ;
+    string status_description = 7 ;
+    string payment_status_description = 8 ;
+    string payment_date = 9;
+    string payment_receipt_no = 10;
+    string payment_amount = 11;
+    int32 completed_tat_in_days = 12;
+    int32 total_tat_in_days = 13;
+    string application_type = 14;
+    string tat = 15;
+    string applied_date = 16;
+    string passport_number = 17;
+    string permit_number = 18;
+    string end_date = 19;
+    string start_date = 20;
+    string application_category_description = 21;
+    int64 payment_receipt_id=22;
+    string payment_receipt_date=23;
+    int64 offline_payment_transaction_id=24;
+    string total_tat=25;
+    string completed_tat=26;
+    string assigned_to_full_name = 27;
+    int64 work_flow_id = 28 ;   
+    string status_value=30;
+    string is_payment_btn_show = 31;
+    string assigned_date = 32;
+    string ibms_permit_ref_no=33;
+    string permit_category_value=34;
+     string external_status_value=35;
+     string permit_status_description=36;
+     string application_type_value =37;
+     int32 completed_tat_minutes=38;
+    int32 total_tat_minutes=39;    
+    string color_code=40;   
+
+    int64 student_permit_status_id=41;    
+    string student_permit_status_description=42;
+
+    int64 permit_id = 43;
+    
+    
+} 
+
+
+
+
+
+message entInvestorPermitApplicationDocumentDetailRejectionReason { 
+        int64 investor_permit_application_document_detail_rejection_reason_id = 1 ;
+        int64 investor_permit_application_document_detail_id = 2 ;
+        int32 reason_id = 3 ;
+        string reason_value = 4 ;
+        string is_checked = 5 ;
+        string other_reason = 6;
+        string reason_description = 7;
+        int32 update_seq = 9 ;
+        string idoObjState = 10 ;
+        CommonTypes.entIEMessage Msg = 11 ;
+}
+
+
+
+
+
+
+
+
+
+message entInvestorPermitApplicationPrimaryApplicantDetail { 
+        int64 investor_permit_application_primary_applicant_detail_id = 1 ;
+        int64 investor_permit_application_id = 2 ;
+        int32 preferred_title_id = 3 ;
+        string preferred_title_value = 4 ;
+        string other_preferred_title = 5 ;
+        string other_title = 6 ;
+        string surname = 7 ;
+        string given_names = 8 ;
+        string email_id = 9 ;
+        string mobile_no = 10 ;
+        string is_any_other_name = 11 ;
+        string other_given_names = 12 ;
+        string other_surname = 13 ;
+        int32 gender_id = 14 ;
+        string gender_value = 15 ;
+        string date_of_birth = 16 ;
+        int32 nationality_id = 17 ;
+        string nationality_value = 18 ;
+        string other_nationality = 19 ;
+        string passport_number = 20 ;
+        int32 country_of_passport_id = 21 ;
+        string country_of_passport_value = 22 ;
+        string other_country = 23 ;
+        string date_of_issue = 24 ;
+        string date_of_expiry = 25 ;
+        string place_of_issue = 26 ;
+        string is_any_other_passport = 27 ;
+        string is_any_previous_passports = 28 ;
+        int64 current_residential_address_id = 29 ;
+        int64 current_postal_address_id = 30 ;
+        int32 marital_status_id = 31 ;
+        string marital_status_value = 32 ;
+        string is_currently_outside_of_fiji = 33 ;
+        string is_any_criminal_offence = 34 ;
+        int64 intended_fiji_residential_address_id = 35 ;
+        int64 intended_fiji_postal_address_id = 36 ;
+        string old_value = 37 ;
+        string preferred_title_description  = 38;
+        string gender_description =39;
+        string nationality_description =40;
+        string country_of_passport_description =41;
+        string marital_status_description =42;
+        int32 update_seq = 99 ;
+        string idoObjState = 100 ;
+        CommonTypes.entIEMessage Msg = 101 ;
+        repeated entInvestorPermitApplicationDocuments plstentInvestorPermitApplicationDocuments=43;
+        entInvestorPermitApplicationPrimaryApplicantPreviousPassports pentInvestorPermitApplicationPrimaryApplicantPreviousPassports=44;
+        entInvestorPermitApplicationPrimaryApplicantOtherPassports pentInvestorPermitApplicationPrimaryApplicantOtherPassports=45;
+        repeated entInvestorPermitApplicationPrimaryApplicantDependentsDetail plstentInvestorPermitApplicationPrimaryApplicantDependentsDetail=46;
+        entInvestorPermitApplicationCompanyDetail pentInvestorPermitApplicationCompanyDetail =47;
+        repeated entInvestorPermitApplicationShareHoldingStructureDetail plstentInvestorPermitApplicationShareHoldingStructureDetail =48;
+        entInvestorPermitApplicationAssistingPersonDetail pentInvestorPermitApplicationAssistingPersonDetail = 49;
+        entInvestorPermitApplicationAuthorizedPersonDetail pentInvestorPermitApplicationAuthorizedPersonDetail=50;
+        Master.entAddress ientResidentialAddress =51;
+        Master.entAddress ientPostalAddress =52;
+        Master.entAddress ientIntentedResidentialAddress =53;
+        Master.entAddress ientIntentedPostallAddress =54;
+        entInvestorPermitApplicationPrimaryApplicantCharactorDeclarationComment ientInvestorPermitApplicationPrimaryApplicantCharactorDeclarationComment = 55;
+        entInvestorPermitApplicationDeclarationComment ientInvestorPermitApplicationDeclarationComment = 56;
+        repeated entInvestorPermitApplicationCharacterDeclaration plstentInvestorPermitApplicationCharacterDeclaration = 57;
+        repeated entInvestorPermitApplicationDeclaration plstentInvestorPermitApplicationDeclaration = 58;
+        entInvestorPermitApplicationPrimaryApplicantDependentsDetail pentInvestorPermitApplicationPrimaryApplicantDependentsDetail=59;
+        string intented_arraival_date = 60;
+        string existing_date_of_entry = 61;
+        string existing_port_of_entry = 62 ;
+        int32 type_of_existing_permit_id = 63 ;
+        string type_of_existing_permit_value = 64 ;
+        string existing_permit_expiry_date = 65 ;
+        string is_previous_visit_to_fiji = 66 ;           
+        string is_investor = 68 ;     
+      //  repeated entInvestorPermitApplicationPrimaryApplicantCriminalOffenceDetail plstentInvestorPermitApplicationPrimaryApplicantCriminalOffenceDetail=71;
+      //  entInvestorPermitApplicationPrimaryApplicantShareHoldingDetail pentInvestorPermitApplicationPrimaryApplicantShareHoldingDetail =72;
+        //entInvestorPermitApplicationAuthorisedRecipientDetail  pentInvestorPermitApplicationAuthorisedRecipientDetail=73;
+        //entInvestorPermitApplicationEmployerDetail pentInvestorPermitApplicationEmployerDetail=74;
+      //  entInvestorPermitApplicationPrimaryApplicantPositionDetail pentInvestorPermitApplicationPrimaryApplicantPositionDetail=75;
+       // entInvestorPermitApplicationEmployeeContractDetail pentInvestorPermitApplicationEmployeeContractDetail=76;
+        entInvestorPermitApplicationEmployeeDeclarationSummary pentInvestorPermitApplicationEmployeeDeclarationSummary=77; 
+       // entInvestorPermitApplicationPersonCurrentEmployement pentInvestorPermitApplicationPersonCurrentEmployement=78;	
+     //   repeated entInvestorPermitApplicationPersonPreviousEmployment plstentInvestorPermitApplicationPersonPreviousEmployment =79;
+        repeated entInvestorPermitApplicationPersonEducationDetails plstentInvestorPermitApplicationPersonEducationDetails=80;           
+        string type_of_existing_permit_description = 86;
+      //  repeated entInvestorPermitApplicationPrimaryApplicantSpouseResidentialDetail plstentInvestorPermitApplicationPrimaryApplicantSpouseResidentialDetail = 87;
+        Master.entAddress pentResidentialAddress = 88;
+        Master.entAddress pentPostalAddress = 89;
+        Master.entAddress pentIntendedResidentialAddress = 90;
+        Master.entAddress pentIntendedPostalAddress = 91;
+      //  repeated entPrimaryApplicantCotraversialList plstentPrimaryApplicantCotraversialList = 96;
+       // repeated entPrimaryApplicantTravelHitory plstentPrimaryApplicantTravelHitory = 97;
+     //   repeated entPrimaryApplicantPIStatusList plstentPrimaryApplicantPIStatusList = 98;
+      //  repeated entPrimaryApplicantDPOList plstentPrimaryApplicantDPOList = 107;
+      //  entInvestorPermitApplicationPrimaryApplicantDependentsDetail ientInvestorPermitApplicationPrimaryApplicantDependentsDetail=106;
+        string is_same_as_residential_address = 105;
+        string is_same_as_intended_residential_address_fiji = 102;
+       // entInvestorPermitApplicationOverseasEmployerDetail pentInvestorPermitApplicationOverseasEmployerDetail=103;
+        string existing_permit_number = 104;
+        string last_edited_by_full_name=106;
+}
+
+message entInvestorPermitApplicationCharacterDeclarationSummary { 
+        int64 investor_permit_application_character_declaration_summary_id = 1 ;
+        int64 investor_permit_application_primary_applicant_detail_id = 2 ;
+        string signature = 3 ;
+        string date = 4 ;
+        string old_value = 5 ;
+        repeated entInvestorPermitApplicationCharacterDeclaration plstentInvestorPermitApplicationCharacterDeclaration = 6;
+        int32 update_seq = 49 ;
+        string idoObjState = 50 ;
+        CommonTypes.entIEMessage Msg = 51 ;
+}
+message entInvestorPermitApplicationPrimaryApplicantDependentsDetail { 
+        int64 investor_permit_application_primary_applicant_dependents_detail_id = 1 ;
+        int64 investor_permit_application_primary_applicant_detail_id = 2 ;
+        string surname = 3 ;
+        string given_names = 4 ;
+        string date_of_birth = 5 ;
+        int32 country_of_birth_id = 6 ;
+        string country_of_birth_value = 7 ;
+        string other_country_of_birth = 8 ;
+        string passport_number = 9 ;
+        int32 country_of_passport_id = 10 ;
+        string country_of_passport_value = 11 ;
+        string other_country_of_passport = 12 ;
+        int32 gender_id = 13 ;
+        string gender_value = 14 ;
+        int32 relationship_id = 15 ;
+        string relationship_value = 16 ;
+        string old_value = 17 ;
+        string country_of_birth_description  = 18;
+        string country_of_passport_description =19;
+        string gender_description =20;
+        string relationship_description =21;
+        int32 update_seq = 49 ;
+        string idoObjState = 50 ;
+        CommonTypes.entIEMessage Msg = 51 ;
+
+        repeated entInvestorPermitApplicationDocuments plstentInvestorPermitApplicationDocuments=25;
+        entInvestorPermitApplicationDependentCharactorDeclarationComment ientInvestorPermitApplicationDependentCharactorDeclarationComment = 74;
+        repeated entInvestorPermitApplicationCharacterDeclaration plstentInvestorPermitApplicationCharacterDeclaration = 77;
+        string last_edited_by_full_name=78;
+
+        string date_of_issue = 79 ;
+        string date_of_expiry = 80 ;
+        string exisiting_permit_number = 81;
+
+        string applied_date=82;
+
+        string is_qualified=83;
+}
+message entInvestorPermitApplicationPrimaryApplicantDependentsDetailList { 
+    repeated entInvestorPermitApplicationPrimaryApplicantDependentsDetail plstentInvestorPermitApplicationPrimaryApplicantDependentsDetail=1;
+    CommonTypes.entIEMessage Msg = 51 ;
+}
+
+message entInvestorPermitApplicationCompanyDetail { 
+        int64 investor_permit_application_company_detail_id = 1 ;
+        int64 investor_permit_application_primary_applicant_detail_id = 2 ;
+        string organization_name = 3 ;
+        int64 organization_address_id = 4 ;
+        int32 type_of_business_id = 5 ;
+        string type_of_business_value = 6 ;
+        int32 industry_type_id = 7 ;
+        string industry_type_value = 8 ;
+        string email_id = 9 ;
+        string mobile_no = 10 ;
+        string position_in_company = 11 ;
+        string duties_of_position = 12 ;
+        string commencement_date = 13 ;
+        string years_of_investment_experience = 14 ;
+        string old_value = 15 ;
+        string industry_type_description  = 16;
+        string type_of_business_description = 17;
+       
+        int32 update_seq = 49 ;
+        string idoObjState = 50 ;
+        CommonTypes.entIEMessage Msg = 51 ;
+
+        repeated entInvestorPermitApplicationEmployedPersonDetail plstentInvestorPermitApplicationEmployedPersonDetail = 18;
+        repeated entInvestorPermitApplicationInvestmentThreshold plstentInvestorPermitApplicationInvestmentThreshold = 19;
+        repeated entInvestorPermitApplicationDocuments plstentInvestorPermitApplicationDocuments=20;
+        entInvestorPermitApplicationEmployerDeclarationSummary pentInvestorPermitApplicationEmployerDeclarationSummary=21;
+
+        string other_type_of_business = 22 ;
+        string other_industry_type = 23 ;
+        string type_of_business_details = 24 ;
+
+         Master.entAddress ientCompanyAddress = 25 ;
+
+}
+message entInvestorPermitApplicationPrimaryApplicantPreviousPassports { 
+        int64 investor_permit_application_primary_applicant_previous_passports_id = 1 ;
+        int64 investor_permit_application_primary_applicant_detail_id = 2 ;
+        string passport_number = 3 ;
+        int32 country_of_passport_id = 4 ;
+        string country_of_passport_value = 5 ;
+        string other_country = 6 ;
+        string date_of_issue = 7 ;
+        string date_of_expiry = 8 ;
+        string place_of_issue = 9 ;
+        string old_value = 10 ;
+        string country_of_passport_description =11;
+        int32 update_seq = 49 ;
+        string idoObjState = 50 ;
+        CommonTypes.entIEMessage Msg = 51 ;
+}
+
+message entInvestorPermitApplicationAuthorizedPersonDetail { 
+        int64 investor_permit_application_authorized_person_detail_id = 1 ;
+        int64 investor_permit_application_primary_applicant_detail_id = 2 ;
+        string is_applicant_authorzed_person = 3 ;
+        string surname = 4 ;
+        string given_names = 5 ;
+        string organisation_name = 6 ;
+        int64 business_or_residential_address_id = 7 ;
+        int64 address_of_correspondence_id = 8 ;
+        string email_id = 9 ;
+        string contact_number = 10 ;
+        string consent_from_authorized_person = 11 ;
+        Master.entAddress ientBusinessorResidentialAddress =12;
+        Master.entAddress ientCorrespondenceAddress =13;
+        int32 update_seq = 49 ;
+        string idoObjState = 50 ;
+        CommonTypes.entIEMessage Msg = 51 ;
+}
+message entInvestorPermitApplicationInvestmentThreshold { 
+        int64 investor_permit_application_investment_threshold_id = 1 ;
+        int64 investor_permit_application_company_detail_id = 2 ;
+        string investment_amount = 3 ;
+        string projected_return_of_investment = 4 ;
+        string business_expansion_plan = 5 ;
+        int32 update_seq = 49 ;
+        string idoObjState = 50 ;
+        CommonTypes.entIEMessage Msg = 51 ;
+}
+
+message entInvestorPermitApplicationInvestmentThresholdList { 
+        repeated entInvestorPermitApplicationInvestmentThreshold plstentInvestorPermitApplicationInvestmentThreshold = 1 ;
+        CommonTypes.entIEMessage Msg = 51 ;
+}
+
+message entInvestorPermitApplicationDocuments { 
+        int64 investor_permit_application_document_id = 1 ;
+        int64 investor_permit_application_id = 2 ;
+        int32 document_for_id = 3 ;
+        string document_for_value = 4 ;
+        int64 document_for_source_id = 5 ;
+        int32 document_type_id = 6 ;
+        string document_type_value = 7 ;
+        string is_mandatory = 8 ;
+        int64 reference_id = 18 ;
+        CommonTypes.entIEMessage Msg=19;
+        string idoObjState=20;
+        int64 update_seq=21;
+        string document_type_description = 22;
+        repeated entInvestorPermitApplicationDocumentsDetail PlstentInvestorPermitApplicationDocumentsDetail =24;
+        int64 permit_master_document_id = 25 ;
+        CommonTypes.entDDLClass pentDDLData = 27;   
+        int64 police_portal_document_id = 28;
+        string is_uploaded_from_pcc = 29 ;
+}
+
+message entInvestorPermitApplicationDocumentsDetail { 
+        int64 Investor_permit_application_document_detail_id = 1 ;
+        int64 Investor_permit_application_document_id = 2 ;
+        int64 document_file_id = 9 ;
+        string dms_ref_no = 10 ;
+        string document_ref_no = 11 ;
+        string expiry_date = 12 ;
+        string document_date = 13 ;
+        string issued_date = 14 ;
+        string old_value = 15 ;
+        int32 document_status_id = 16 ;
+        string document_status_value = 17 ;
+        int64 reference_id = 18 ;
+        CommonTypes.entIEMessage Msg=19;
+        string idoObjState=20;
+        int64 update_seq=21;
+        string document_status_description = 23;
+        Master.entDocumentFile pentDocumentFile =24;
+        string comments = 25;
+        string changed_by_full_name = 27;
+        string days_to_expire = 28;
+        string changed_by = 29 ;
+        string created_date = 30 ;
+        string str_expiry_comment = 31 ;
+        repeated entInvestorPermitApplicationDocumentDetailRejectionReason plstentInvestorPermitApplicationDocumentDetailRejectionReason = 32;
+}
+
+message entInvestorPermitApplicationDocumentsDetailList{
+    repeated entInvestorPermitApplicationDocumentsDetail plstentInvestorPermitApplicationDocumentsDetail = 1;
+    CommonTypes.entIEMessage Msg=2;
+}
+
+message entInvestorPermitApplicationEmployerDeclarationSummary { 
+        int64 investor_permit_application_employer_declaration_summary_id = 1 ;
+        int64 investor_permit_application_company_detail_id = 2 ;
+        string signature = 3 ;
+        string date = 4 ;
+        string old_value = 5 ;
+        int32 update_seq = 49 ;
+        string idoObjState = 50 ;
+        CommonTypes.entIEMessage Msg = 51 ;
+
+        repeated entInvestorPermitApplicationEmployerDeclaration plstentInvestorPermitApplicationEmployerDeclaration=9;
+         string name_of_person = 10;
+        string position_in_organization = 11;
+
+}
+message entInvestorPermitApplicationEmployerDeclaration { 
+        int64 Investor_permit_application_employer_declaration_id = 1 ;
+        int64 Investor_permit_application_employer_declaration_summary_id = 2 ;
+        int32 employer_declaration_id = 3 ;
+        string employer_declaration_value = 4 ;
+        string is_checked = 5 ;
+        string old_value = 6 ;
+        CommonTypes.entIEMessage Msg=7;
+        string idoObjState=8;
+        int64 update_seq=9;
+        string employer_declaration_description = 10;
+}
+
+message entInvestorPermitApplicationEmployedPersonDetail { 
+        int64 investor_permit_application_employed_person_detail_id = 1 ;
+        int64 investor_permit_application_company_detail_id = 2 ;
+        string employed_person_name = 3 ;
+        string employed_person_position = 4 ;
+        string is_local = 5 ;
+        string is_expatriate = 6 ;
+        string old_value = 7 ;
+        int32 update_seq = 49 ;
+        string idoObjState = 50 ;
+        CommonTypes.entIEMessage Msg = 51 ;
+}
+
+message entInvestorPermitApplicationEmployedPersonDetailList { 
+    repeated entInvestorPermitApplicationEmployedPersonDetail plstentInvestorPermitApplicationEmployedPersonDetail=1;
+    CommonTypes.entIEMessage Msg=10;
+}
+
+message entInvestorPermitApplicationShareHoldingStructureDetail { 
+        int64 investor_permit_application_share_holding_structure_detail_id = 1 ;
+        int64 investor_permit_application_primary_applicant_detail_id = 2 ;
+        string name = 3 ;
+        string share_holding_percentage = 4 ;
+        string monetary_value = 5 ;
+        string vouting_rights = 6 ;
+        string old_value = 7 ;
+        int32 update_seq = 49 ;
+        string idoObjState = 50 ;
+        CommonTypes.entIEMessage Msg = 51 ;
+}
+
+message entInvestorPermitApplicationShareHoldingStructureDetailList{
+    repeated entInvestorPermitApplicationShareHoldingStructureDetail plstentInvestorPermitApplicationShareHoldingStructureDetail = 1;
+    CommonTypes.entIEMessage Msg=2;
+}
+
+message entInvestorPermitApplicationPrimaryApplicantOtherPassports { 
+        int64 investor_permit_application_primary_applicant_other_passports_id = 1 ;
+        int64 investor_permit_application_primary_applicant_detail_id = 2 ;
+        string passport_number = 3 ;
+        int32 country_of_passport_id = 4 ;
+        string country_of_passport_value = 5 ;
+        string other_country = 6 ;
+        string date_of_issue = 7 ;
+        string date_of_expiry = 8 ;
+        string place_of_issue = 9 ;
+        string old_value = 10 ;
+        string country_of_passport_description = 11;
+        int32 update_seq = 49 ;
+        string idoObjState = 50 ;
+        CommonTypes.entIEMessage Msg = 51 ;
+}
+   message entInvestorPermitApplication { 
+        int64 investor_permit_application_id = 1 ;
+        int64 permit_application_id = 2 ;
+        string currently_outside_of_fiji = 3 ;
+        string indented_arraival_date = 4 ;
+        string is_including_dependent = 5 ;
+
+        int32 update_seq = 49 ;
+        string idoObjState = 50 ;
+        CommonTypes.entIEMessage Msg = 51 ;
+
+        string application_type_questioner = 6;
+        string applying_period = 7;
+
+        entInvestorPermitApplicationPrimaryApplicantDetail pentInvestorPermitApplicationPrimaryApplicantDetail = 8;
+        repeated entInvestorPermitApplicationFees plstentInvestorPermitApplicationFees=9;
+        repeated entInvestorPermitApplicationChecklist plstentInvestorPermitApplicationChecklist=10;
+
+        string comments =11;
+
+        entInvestorPermitApplicationDocuments pentInvestorPermitApplicationDocuments=12;
+
+        string old_value = 13 ;
+         string is_additional_info_include =22;
+         entInvestorPermitApplicationDocuments pentPIUpliftDocuments=23;
+}
+message entInvestorPermitApplicationAssistingPersonDetail { 
+        int64 investor_permit_application_assisting_person_detail_id = 1 ;
+        int64 investor_permit_application_primary_applicant_detail_id = 2 ;
+        string full_name = 3 ;
+        string email_id = 4 ;
+        string contact_number = 5 ;
+        int64 photo_file_id = 6 ;
+        string signature = 7 ;
+        string date = 8 ;
+        int64 person_declaration_document_file_id = 9 ;
+        string old_value = 10 ;
+        repeated entInvestorPermitApplicationAssistingPersonDetail pentInvestorPermitApplicationAssistingPersonDetail=11;
+        int32 update_seq = 49 ;
+        string idoObjState = 50 ;
+        CommonTypes.entIEMessage Msg = 51 ;
+        entInvestorPermitApplicationAssistingPersonDeclarationComment ientInvestorPermitApplicationAssistingPersonDeclarationComment=45;
+        repeated entInvestorPermitApplicationDeclaration plstentInvestorPermitApplicationAssistingPersonDeclaration=12;
+        string is_filled_by = 13 ;
+}
+
+message entInvestorPermitApplicationAssistingPersonDeclarationComment { 
+        int64 investor_permit_application_assisting_person_declaration_comment_id = 1 ;
+        int64 investor_permit_application_assisting_person_detail_id = 2 ;
+        string comments = 3 ;
+        string name = 4 ;
+        string email = 5 ;
+        string telephone = 9;
+        CommonTypes.entIEMessage Msg=6;
+        string idoObjState=7;
+        int64 update_seq=8;
+}
+
+message entInvestorPermitApplicationAssistingPersonDeclaration { 
+        int64 investor_permit_application_assisting_person_declaration_id = 1 ;
+        int64 investor_permit_application_assisting_person_detail_id = 2 ;
+        int64 permit_master_application_declaration_id = 3 ;
+        string declaration = 4 ;
+        string is_checked = 5 ;
+        string is_mandatory = 10;
+        CommonTypes.entIEMessage Msg=6;
+        string idoObjState=7;
+        int64 update_seq=8;      
+}
+
+message entInvestorPermitApplicationAssistingPersonDeclarationList { 
+        repeated entInvestorPermitApplicationAssistingPersonDeclaration plstentInvestorPermitApplicationAssistingPersonDeclaration=1;
+        CommonTypes.entIEMessage Msg=6;   
+}
+
+
+message entInvestorPermitApplicationQuestions { 
+        int64 Investor_permit_application_questions_id = 1 ;
+        int64 Investor_permit_application_id = 2 ;
+        int64 permit_master_questions_id = 3 ;
+        string questions = 4 ;
+        string answer = 5 ;
+        string is_mandatory = 6 ;
+        string comments = 7 ;
+        string old_value = 8 ;
+        CommonTypes.entIEMessage Msg=10;
+        string idoObjState=11;
+        int64 update_seq=12;
+}
+message entInvestorPermitApplicationCharacterDeclaration { 
+        int64 Investor_permit_application_charactor_declaration_id = 1 ;
+        int64 Investor_permit_application_primary_applicant_detail_id = 2 ;
+        int64 permit_master_character_declaration_id = 3 ;
+        string declaration = 4 ;
+        string comments = 5 ;
+        string is_mandatory = 6 ;
+        string is_checked = 7 ;
+        string old_value = 8 ;
+        CommonTypes.entIEMessage Msg=9;
+        string idoObjState=10;
+        int64 update_seq=11;
+        int32 declaration_for_id = 12;
+        string declaration_for_value = 13;
+        int64 declaration_source_id = 14;
+}
+message entInvestorPermitApplicationDeclaration { 
+        int64 investor_permit_application_declaration_id = 1 ;
+        int64 investor_permit_application_primary_applicant_detail_id = 2 ;
+        int64 permit_master_application_declaration_id = 3 ;
+        string declaration = 4 ;
+        string is_mandatory = 6 ;
+        string is_checked = 7 ;
+        string old_value = 8 ;
+        CommonTypes.entIEMessage Msg=10;
+        string idoObjState=11;
+        int64 update_seq=12;
+        int32 declaration_for_id = 13;
+        string declaration_for_value = 14;
+        int64 declaration_source_id = 15;
+}
+message entInvestorPermitApplicationChecklist { 
+        int64 Investor_permit_application_checklist_id = 1 ;
+        int64 Investor_permit_application_id = 2 ;
+        int64 permit_master_checklist_id = 3 ;
+        string checklist = 4 ;
+        string is_mandatory = 5 ;
+        string old_value = 6 ;
+        string checked_by = 7 ;
+        string check_date = 8 ;
+        int64 group_id = 9 ;
+        CommonTypes.entIEMessage Msg=10;
+        string idoObjState=11;
+        int64 update_seq=12;
+}
+message entInvestorPermitApplicationFees { 
+        int64 Investor_permit_application_fees_id = 1 ;
+        int64 Investor_permit_application_id = 2 ;
+        int64 permit_master_fees_detail_id = 3 ;
+        string old_value = 4 ;
+        string fees_amount = 5 ;
+        string Fee_Type = 8;
+        string Mandatory = 9;
+        string tax_amount  =10;
+        string total_fee =11;
+        string tax_percentage =12;
+
+        CommonTypes.entIEMessage Msg=13;
+        string idoObjState=14;
+        int64 update_seq=15;
+}
+message entInvestorPermitApplicationPrimaryApplicantCharactorDeclarationComment { 
+        int64 Investor_permit_application_primary_applicant_charactor_declaration_id = 1 ;
+        int64 Investor_permit_application_primary_applicant_detail_id = 2 ;
+        string comments = 3 ;
+       CommonTypes.entIEMessage Msg=10;
+        string idoObjState=11;
+        int64 update_seq=12;
+}
+message entInvestorPermitApplicationDependentCharactorDeclarationComment { 
+        int64 Investor_permit_application_dependent_charactor_declaration_comment_id = 1 ;
+        int64 Investor_permit_application_primary_applicant_dependents_detail_id = 2 ;
+        string comments = 3 ;
+        CommonTypes.entIEMessage Msg=10;
+        string idoObjState=11;
+        int64 update_seq=12;
+}
+message entInvestorPermitApplicationDeclarationComment { 
+        int64 Investor_permit_application_declaration_comment_id = 1 ;
+        int64 Investor_permit_application_primary_applicant_detail_id = 2 ;
+        string comments = 3 ;
+        string name_of_declaration_person =4;
+        string position_in_organization =5;
+        
+        CommonTypes.entIEMessage Msg=10;
+        string idoObjState=11;
+        int64 update_seq=12;
+}
+
+message entInvestorPermitApplicationDocumentsList{
+     repeated entInvestorPermitApplicationDocuments plstentInvestorPermitApplicationDocuments=1;
+      CommonTypes.entIEMessage Msg=9;
+}
+
+message entInvestorPermitApplicationQuestionsList{
+     repeated entInvestorPermitApplicationQuestions plstentInvestorPermitApplicationQuestions = 18;
+}
+
+message entInvestorPermitApplicationChecklistList{
+      repeated entInvestorPermitApplicationChecklist PlstentInvestorPermitApplicationChecklist = 19;
+}
+
+message entInvestorPermitApplicationFeesList{
+     repeated entInvestorPermitApplicationFees PlstentInvestorPermitApplicationFees = 20;
+}
+
+message entInvestorPermitApplicationCharacterDeclarationList{
+     repeated entInvestorPermitApplicationCharacterDeclaration plstentInvestorPermitApplicationCharacterDeclaration = 20;
+}
+
+message entInvestorPermitApplicationDeclarationList{
+     repeated entInvestorPermitApplicationDeclaration PlstentInvestorPermitApplicationDeclaration = 20;
+}
+
+message entInvestorPermitApplicationEmployeeDeclarationSummary { 
+        int64 investor_permit_application_employee_declaration_summary_id = 1 ;
+        int64 investor_permit_application_primary_applicant_detail_id = 2 ;
+        string signature = 3 ;
+        string date = 4 ;
+        string old_value = 5 ;
+        CommonTypes.entIEMessage Msg=6;
+        string idoObjState=7;
+        int64 update_seq=8;
+        repeated entInvestorPermitApplicationEmployeeDeclaration plstentInvestorPermitApplicationEmployeeDeclaration=9;
+        string name_of_adult_witness = 10;
+}
+message entInvestorPermitApplicationEmployeeDeclaration { 
+        int64 investor_permit_application_employee_declaration_id = 1 ;
+        int64 investor_permit_application_employee_declaration_summary_id = 2 ;
+        int32 employee_declaration_id = 3 ;
+        string employee_declaration_value = 4 ;
+        string is_checked = 5 ;
+        string old_value = 6 ;
+        CommonTypes.entIEMessage Msg=7;
+        string idoObjState=8;
+        int64 update_seq=9;
+        string employee_declaration_description = 10;
+}
+message entInvestorPermitApplicationPersonEducationDetails { 
+        int64 investor_permit_application_person_education_detail_id = 1 ;
+        int64 investor_permit_application_primary_applicant_detail_id = 2 ;
+        string educational_institute_name = 3 ;
+        string qualification_attained = 4 ;
+        string attained_date = 5 ;
+        string old_value = 6 ;
+        CommonTypes.entIEMessage Msg=7;
+        string idoObjState=8;
+        int64 update_seq=9;
+}
+

@@ -1,0 +1,49 @@
+syntax = "proto3";
+option csharp_namespace = "PermitApplicationEntityService";
+import "google/protobuf/Empty.proto";
+import "Master.proto";
+import "CommonTypes.proto";
+import "CommonProtos.proto";
+import "PermitApplication.proto";
+import "StudyPermit.proto";
+import "Admin.proto";
+
+package StudyPermitApprovalApplicationService;
+
+service StudyPermitApprovalApplicationService{
+
+rpc GetStudyPermitApplicationInitialData (google.protobuf.Empty) returns (CommonTypes.entDDLData);
+rpc CreateNewStudyPermitApplicationSearch (google.protobuf.Empty) returns (StudyPermit.entStudyPermitApplicationSearch);
+rpc SearchStudyPermitApplication (StudyPermit.entStudyPermitApplicationSearch) returns (StudyPermit.entStudyPermitApplicationSearchResult);
+
+rpc CreateNewPermitApplication (CommonProtos.entCreateApplicationBasedonQuestionaries) returns (PermitApplication.entPermitApplication);
+rpc SavePermitApplicationBasedOnStepNumber (PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+rpc OpenStudyPermitApplication (CommonTypes.entLongData) returns (PermitApplication.entPermitApplication);
+
+rpc OpenStudyPermitApplicationDocumentsDetail (CommonTypes.entLongData) returns (StudyPermit.entStudyPermitApplicationDocumentDetail);
+rpc SaveStudyPermitApplicationDocumentsDetail (StudyPermit.entStudyPermitApplicationDocumentDetail) returns (StudyPermit.entStudyPermitApplicationDocumentDetailList);
+rpc LoadStudyPermitApplicantDocuments(PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+rpc DownloadStudyPermitApplicationSearch(StudyPermit.entStudyPermitApplicationSearch) returns (CommonTypes.entByteData);
+
+rpc PrintPermitLetterForStudyPermit (CommonTypes.entLongData) returns(CommonTypes.entByteData);
+rpc PrintRejectionStudyPermit (CommonTypes.entLongData) returns(CommonTypes.entByteData);
+rpc OpenStudyPermitApplicationPrimaryApplicantDependentsDetail (CommonTypes.entLongData) returns (StudyPermit.entStudyPermitApplicationPrimaryApplicantDependentDetails);
+rpc SaveStudyPermitApplicationPrimaryApplicantDependentsDetail (StudyPermit.entStudyPermitApplicationPrimaryApplicantDependentDetails) returns (StudyPermit.entStudyPermitApplicationPrimaryApplicantDependentDetailsList);
+rpc LoadPrimaryApplicantDependentDetails (CommonTypes.entLongData) returns (StudyPermit.entStudyPermitApplicationPrimaryApplicantDependentDetails);
+rpc SaveStudyPemritApplicationPrimaryApplicantDetail(StudyPermit.entStudyPermitApplicationPrimaryApplicantDetail) returns (StudyPermit.entStudyPermitApplicationPrimaryApplicantDetail);
+
+rpc LoadStudyPermitApplicationRecommendationDetails(PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+rpc SaveStudyPermitApplicationRecommendation(PermitApplication.entPermitApplicationRecommendation) returns (PermitApplication.entPermitApplication);
+rpc LoadNextActionAndOfficerByRecommendationValue (CommonTypes.entStringData) returns (CommonTypes.entPassingParam);
+rpc CreateNewStudyPermitPermitApplicationRecommendationOnhold (google.protobuf.Empty) returns (PermitApplication.entPermitApplicationRecommendationOnhold);
+rpc CheckWhetherLoggedinUserisHigherOfficerforStudyPermit (CommonTypes.entLongData) returns (PermitApplication.entPermitApplicationAssignedOfficerHistory); 
+rpc SavePermitApplicationHigherOfficerManualAssign (PermitApplication.entPermitApplicationAssignedOfficerHistory) returns (PermitApplication.entPermitApplication);
+rpc SavePermitApplicationAssignedOfficerSelfAssign (PermitApplication.entPermitApplicationAssignedOfficerHistory) returns (PermitApplication.entPermitApplication);
+
+
+rpc SaveStudyPermitRecommendationCustomerResponseDocumentDetail(PermitApplication.entPermitApplicationRecommendationCustomerResponseDocumentDetail) returns (PermitApplication.entPermitApplicationRecommendationCustomerResponseDocumentDetailList);
+rpc OpenStudyPermitRecommendationCustomerResponseDocumentDetail(CommonTypes.entLongData) returns (PermitApplication.entPermitApplicationRecommendationCustomerResponseDocumentDetail);
+
+
+}
+

@@ -1,0 +1,24 @@
+﻿syntax = "proto3";
+option csharp_namespace = "IBMSIntegrationEntity";
+import "IBMSIntegration.proto";
+import "CommonTypes.proto";
+import "google/protobuf/Empty.proto";
+
+package IBMSIntegrationService;
+
+service IBMSIntegrationService
+{
+
+        rpc test(google.protobuf.Empty) returns(google.protobuf.Empty);
+        rpc AuthenticateIBMSUser(CommonTypes.entStringData1) returns (CommonTypes.entStringData);
+
+
+        rpc GetPermitDetails(IBMSIntegration.entPermitInfoInput) returns (IBMSIntegration.entPermitInfo);
+        rpc GetPassportList(IBMSIntegration.entGetListOfPassportInfoInput) returns (IBMSIntegration.entGetListOfPassportInfo);
+        rpc GetControversialList(IBMSIntegration.entGetActiveControversiallistInput) returns (IBMSIntegration.entGetActiveControversiallist);
+
+        rpc GetTravelHistory(IBMSIntegration.entTravelhistoryInput) returns (IBMSIntegration.entTravelhistory);
+        rpc CreatePermitApplication(IBMSIntegration.entCreatePermitApplicationRequest) returns (IBMSIntegration.entCreatePermitApplicationResponse);
+        rpc CheckifPersonLeftCountry(IBMSIntegration.entLastTravelRecordInput) returns (IBMSIntegration.entLastTravelRecord);
+        rpc updatePermit(IBMSIntegration.entCreateOrUpdatePermitRequest) returns (IBMSIntegration.entCreateOrUpdatePermitResponse);
+}

@@ -1,0 +1,126 @@
+﻿syntax = "proto3";
+option csharp_namespace = "Master.Entity";
+import "google/protobuf/Empty.proto";
+import "Master.proto";
+import "CommonTypes.proto";
+import "Admin.proto";
+
+package MasterService;
+
+service MasterService{
+
+///////////////////////// External Common ///////////////////////
+
+//JWT Token
+rpc GetJwt(Admin.entCredential) returns(CommonTypes.entStringData);
+
+rpc GetDivisionInitialData (google.protobuf.Empty) returns(CommonTypes.entDDLData);
+rpc GetProvinceInitialData (google.protobuf.Empty) returns(CommonTypes.entDDLData);
+rpc GetTikinaInitialData (google.protobuf.Empty) returns(CommonTypes.entDDLData);
+rpc GetCityInitialData (google.protobuf.Empty) returns(CommonTypes.entDDLData);
+
+
+rpc GetTikinabyProvince (CommonTypes.entStringData) returns (CommonTypes.entDDL);
+
+rpc GetCityorVillagebyTikina (CommonTypes.entStringData) returns (CommonTypes.entDDL);
+
+rpc GetDataFromURLforOTPandPassword (CommonTypes.entStringData3) returns (CommonTypes.entStringData3);
+
+rpc ValidateCaptcha (CommonTypes.entStringData3) returns (CommonTypes.entStringData);
+
+rpc SentLoginResetPasswordLink (CommonTypes.entStringData3) returns (google.protobuf.Empty);
+
+rpc ResendOTP (CommonTypes.entStringData3) returns (google.protobuf.Empty);
+
+rpc Resend2FACode (CommonTypes.entStringData3) returns (google.protobuf.Empty);
+
+rpc SavePortalAddress(Master.entAddress) returns (Master.entAddress);
+
+rpc LoadAllEnaledDocumentfromConfig(CommonTypes.entLongData) returns (CommonTypes.entDDL);
+
+rpc ValidateDocumentExpiryDate (CommonTypes.entStringData3) returns (CommonTypes.entStringData);
+
+rpc CreateDMSFolderforRegistration (CommonTypes.entStringData3) returns (CommonTypes.entLongData);
+
+rpc ValidateCaptchawhileLogin (CommonTypes.entStringData) returns (CommonTypes.entStringData);
+
+
+//JWT Token
+//rpc GetJwt(Admin.entCredential) returns(CommonTypes.entStringData);  
+
+//Address
+rpc CreateNewAddress (google.protobuf.Empty) returns (Master.entAddress);
+rpc SaveAddress (Master.entAddress) returns (Master.entAddress);
+rpc OpenAddress (CommonTypes.entLongData) returns (Master.entAddress);
+rpc OpenPortalAddress (CommonTypes.entLongData) returns (Master.entAddress);
+rpc DeleteAddress (CommonTypes.entLongData) returns (Master.entAddress);  
+rpc GetAllAddressByAddressIds(CommonTypes.entStringData) returns (Master.entAddressList);
+rpc GetCountryByType (CommonTypes.entStringData) returns (CommonTypes.entDDLClass);
+rpc GetProvinceByCountry (CommonTypes.entStringData) returns (CommonTypes.entDDLClass);
+rpc GetIslandByProvince (CommonTypes.entStringData) returns (CommonTypes.entDDL);
+rpc GetLocationByIsland (CommonTypes.entStringData) returns (CommonTypes.entDDLClass);
+rpc GetMuncipalityByLocation (CommonTypes.entStringData) returns (CommonTypes.entDDLClass);
+
+
+//Document File
+rpc CreateNewDocumentFile (google.protobuf.Empty) returns (Master.entDocumentFile);
+rpc SaveDocumentFile (Master.entDocumentFile) returns (Master.entDocumentFile);
+rpc SavePortalDocumentFile (Master.entDocumentFile) returns (Master.entDocumentFile);
+rpc OpenDocumentFileByDocumentFileId (CommonTypes.entLongData) returns (Master.entDocumentFile);
+rpc OpenPortalDocumentFileByDocumentFileId (CommonTypes.entLongData) returns (Master.entDocumentFile);
+rpc DeleteDocumentFileByDocumentFileId (CommonTypes.entLongData) returns (Master.entDocumentFile); 
+rpc ViewOrDownloadDocumentFileAsBase64ByDocumentFileId (CommonTypes.entLongData) returns (Master.entDocumentFile);
+rpc ViewOrDownloadDocumentFileAsByteArrayByDocumentFileId (CommonTypes.entLongData) returns (CommonTypes.entByteData);
+rpc SaveAndWriteDocumentFile (Master.entDocumentFile) returns (Master.entDocumentFile);
+rpc GetDocumentFileListByDocumentFileIds(CommonTypes.entStringData) returns (Master.entDocumentFileList);
+
+rpc OpenFileContentByDocumentFileId (CommonTypes.entLongData) returns (CommonTypes.entByteData);
+
+
+
+
+
+//Document File Link
+
+rpc SaveDocumentFileLink (Master.entDocumentFileLink) returns (Master.entDocumentFileLink);
+rpc LoadDocumentFileLinkByDocumentFileLinkId (CommonTypes.entLongData) returns (Master.entDocumentFileLink);
+rpc LoadDocumentFileLinkByDocumentFileId (CommonTypes.entLongData) returns (Master.entDocumentFileLink);
+rpc OpenDocumentFilewithContent (CommonTypes.entLongData) returns (Master.entDocumentFile);
+
+
+//PhotoFile
+rpc CreateNewPhotoFile (google.protobuf.Empty) returns (Master.entPhotoFile);
+rpc SavePhotoFile (Master.entPhotoFile) returns (Master.entPhotoFile);
+rpc SavePortalPhotoFile (Master.entPhotoFile) returns (Master.entPhotoFile);
+rpc OpenPhotoFileByPhotoFileId (CommonTypes.entLongData) returns (Master.entPhotoFile);
+rpc OpenPortalPhotoFileByPhotoFileId (CommonTypes.entLongData) returns (Master.entPhotoFile);
+rpc DeletePhotoFileByPhotoFileId (CommonTypes.entLongData) returns (Master.entPhotoFile); 
+rpc ViewOrDownloadPhotoFileByPhotoFileId (CommonTypes.entLongData) returns (Master.entPhotoFile);
+rpc SaveAndWritePhotoFile (Master.entPhotoFile) returns (Master.entPhotoFile);
+
+
+
+//PhotoFile Link
+
+rpc SavePhotoFileLink (Master.entPhotoFileLink) returns (Master.entPhotoFileLink);
+rpc LoadPhotoFileLinkByPhotoFileLinkId (CommonTypes.entLongData) returns (Master.entPhotoFileLink);
+rpc LoadPhotoFileLinkByPhotoFileId (CommonTypes.entLongData) returns (Master.entPhotoFileLink);
+
+//TKEC
+
+rpc LoadAllMProvince(CommonTypes.entLongData) returns(CommonTypes.entDDL);
+ rpc LoadAllMIslandswithProvince(CommonTypes.entLongData) returns(Master.entIslanddetailsList);
+ rpc LoadAllMVillageAddress(CommonTypes.entLongData) returns(CommonTypes.entDDL);
+ rpc LoadTikinaDetailsbasedonProvinceIslandAddress(CommonTypes.entLongData1) returns(Master.entTikinadetailsList);
+
+  rpc ViewDocumentFile(CommonTypes.entLongData) returns(CommonTypes.entByteData);
+
+  rpc CheckService(google.protobuf.Empty) returns(CommonTypes.entStringData);
+
+  //Tat Compute
+    rpc ComputeTat (CommonTypes.entLongData) returns (CommonTypes.entStringData3);
+
+    //Document Tool Tip
+       rpc GetDDLTooltipDocument (CommonTypes.entIntData) returns (CommonTypes.entDDL);
+  
+}

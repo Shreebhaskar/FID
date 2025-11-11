@@ -1,0 +1,45 @@
+syntax = "proto3";
+option csharp_namespace = "Workflow.Entity";
+package Workflow;
+
+// Workflow Step Search
+message entWorkflowStepSearch {
+        string workflow_ref_no=1;
+        string step_status_value=2;
+        string assigned_date_time_from=3;
+        string assigned_date_time_to=4;
+        string assigned_to=5;
+        string source_ref_value=6;      
+        string isortcolumn = 8;
+        bool   isortorder = 9;
+        int64  TotalCount = 10;
+        int32  PageSize = 11;
+        int32  PageNumber = 12;
+}
+
+message entWorkflowStepSearchResult {
+       repeated entWorkflowStepSearchResultSet plstentWorkflowStepSearchResultSet=1;
+        int64 TotalCount =2;
+        int32 PageSize =3;
+        int32 PageNumber =4;
+}
+
+message entWorkflowStepSearchResultSet {
+        int64  workflow_id = 1;
+        string workflow_element_step_id = 2;
+        string workflow_name = 3;
+        string workflow_ref_no = 4;
+        string assigned_date_time = 5;
+        string step_status_description = 6;
+        string source_ref_description = 7;
+        string source_ref_no = 8;
+        string source_ref_value=9;
+        int32 sla_hour=10;
+        int32 sla_min=11;
+        int32 escalation_level=12;
+        string remaining_tat_in_minutes=13;
+        string total_tat_in_minutes=14;
+        string completed_tat_in_minutes=15;
+        string tat_completed_percentage=16;
+}
+

@@ -1,0 +1,275 @@
+syntax = "proto3";
+option csharp_namespace = "IBMSIntegrationEntity";
+import "CommonTypes.proto";
+
+package IBMSIntegration;
+
+
+
+message entIDMSAPIInput{
+    string url=1;
+    string routePath=2;
+    string AuthenticateUrl=3;
+    string data =4;
+}
+
+
+message entPermitInfoInput{
+	string passportNo=1;
+    string nationality=2;
+    string firstName =3;
+    string lastName=4;
+    string dateOfBirth =5;
+}
+
+message entPermitInfo{
+    string passportno=1;
+    string firstname=2;
+    string lastname=3;
+    string dateofbirth=4;
+    repeated entPermitInfoDetails PermitList =8;
+    CommonTypes.entIEMessage Msg=5;
+    string idoObjState=6;
+    int64 update_seq=7; 
+    repeated entIBMSMsg errorList =9;
+}
+
+message entPermitInfoDetails{
+    string permitno=1;
+    string permittype=2;
+    string startdate=3;
+    string enddate=4;
+    string permitstatus=6;
+}
+
+
+message entGetListOfPassportInfoInput{
+	string firstname=1;
+    string lastname=2;
+    string dateofbirth=3;
+    string gender =4;
+}
+
+message entGetListOfPassportInfo{
+	string FirstName=1;
+    string LastName=2;
+    string DateofBirth=3;
+    string Gender =4;
+    repeated entGetListOfPassportInfoDetails PassportList =5;
+    CommonTypes.entIEMessage Msg=6;
+    string idoObjState=7;
+    int64 update_seq=8; 
+    repeated entIBMSMsg errorList =9;
+
+}
+
+
+message entGetListOfPassportInfoDetails{
+	string PassportNo=1;
+    string DateofIssue=2;
+    string PlaceofIssue=3;
+    string Nationality =4;
+    string ValidFrom =5;
+    string ValidTo =6;
+}
+
+
+message entGetActiveControversiallistInput{
+    string firstname=1;
+    string lastname=2;
+    string dateofbirth=3;
+    string gender =4;
+    string nationality =5;
+    string passportno =6;
+} 
+
+message entGetActiveControversiallist{
+    repeated entGetActiveControversial cllist=1;
+    CommonTypes.entIEMessage Msg=2;
+    repeated entIBMSMsg errorList =3;
+}
+
+message entGetActiveControversial{
+    string FirstName=1;
+    string LastName=2;
+    string DateOfBirth=3;
+    string PassportNo =4;
+    string Reason =5;
+    string FromDate =6;
+    string ToDate =7;
+    string nationality =8;
+    CommonTypes.entIEMessage Msg=9;
+    string idoObjState=10;
+    int64 update_seq=11; 
+    repeated entIBMSMsg errorList =12;
+} 
+
+message entLastTravelRecordInput{
+    string passportno=1;
+    string nationality=2;
+    string firstname=3;
+    string lastname =4;
+    string dateofbirth =5;
+    string gender =6;
+}
+
+message entLastTravelRecord{
+    string firstname=1;
+    string lastname=2;
+    string dateofbirth=3;
+    entLastTravelRecordDetails lasttravelrecord =4;
+    CommonTypes.entIEMessage Msg=5;
+    string idoObjState=6;
+    int64 update_seq=7; 
+    repeated entIBMSMsg errorList =9;
+    
+}
+
+
+message entLastTravelRecordDetails{
+    string passportno=1;
+    string nationality=2;
+    string entrydate=3;
+    string exitdate =4;
+}
+
+
+message entTravelhistoryInput{
+    string passportno=1;
+    string nationality=2;
+    string firstname=3;
+    string lastname =4;
+    string dateofbirth =5;
+    string gender =6;
+}
+
+message entTravelhistory{
+    string FirstName=1;
+    string LastName=2;
+    string DateOfBirth=3;
+    repeated entTravelhistoryDetails TravelHistory =4;
+    CommonTypes.entIEMessage Msg=5;
+    string idoObjState=6;
+    int64 update_seq=7; 
+    repeated entIBMSMsg errorList =9;
+}
+
+message entTravelhistoryDetails{
+    string PassportNo=1;
+    string Nationality=2;
+    string EntryDate=3;
+    string ExitDate =4;
+}
+
+
+message entCheckPermitDetailsInput{
+    string PassportNo=1;
+    string Nationality=2;
+    string FirstName=3;
+    string LastName =4;
+    string DateofBirth =5;
+}
+
+
+message entCheckPermit{
+    string PassportNo=1;
+    string FirstName=2;
+    string LastName =3;
+    string DateofBirth =4;
+    repeated entCheckPermitDetails PermitList =5;
+    repeated entIBMSMsg errorList =9;
+}
+
+message entCheckPermitDetails{
+    string PermitNo=1;
+    string PermitType=2;
+    string StartDate =3;
+    string EndDate =4;
+    string PermitStatus =5;
+    CommonTypes.entIEMessage Msg=6;
+    string idoObjState=7;
+    int64 update_seq=8; 
+}
+
+
+message entCreatePermitApplicationRequest{
+    string dateOfBirth=1;
+    string endDate=2;
+    string firstName=3;
+    string gender =4;
+    string lastName =5;
+    string locationCode=6;
+    string nationality=7;
+    string passportExpiryDate=8;
+    string passportNo =9;
+    string permitCategory =10;
+    string permitType =11;
+    string startDate=12;
+    string status=13;
+    string transactionType=14;
+    string dmsapplicationRefNo = 15;
+    string mainAppDependant = 16;
+}
+message entCreatePermitApplicationResponse
+{
+    string passportNo=1;
+    string nationality=2;
+    string firstName=3;
+    string lastName=4;
+    string dateOfBirth =5;  
+    string status =6;
+    string ibmsPermitRefNo=7;
+    string mainAppDependant = 8;
+    string dmsapplicationRefNo = 9;
+    string ibmsdependantPermitRefNo = 10;
+    CommonTypes.entIEMessage Msg=50;
+    string idoObjState=51;
+    int64 update_seq=52; 
+    repeated entIBMSMsg errorList =53;
+}
+
+message entCreateOrUpdatePermitRequest
+{
+     string dateOfBirth=1;
+     string  endDate=2;
+     string  firstName=3;
+     string  gender=4;
+     string  lastName=5;
+     string  nationality=6;
+     string  passportExpiryDate=7;
+     string  passportNo =8;
+     string permitNo =9;
+     string permitType =10;
+     string startDate=11;
+     string status =12;
+}
+
+
+message entCreateOrUpdatePermitResponse
+{
+    string passportno=1;
+    string firstname=2;
+    string lastname=3;
+    string dateofbirth =4;
+    string status =5;
+    string ibmspermitrefno=6;
+    string nationality=7;
+    CommonTypes.entIEMessage Msg=8;
+    string idoObjState=9;
+    int64 update_seq=10; 
+    repeated entIBMSMsg errorList =11;
+}
+
+message entIBMSMsg
+{
+    int32 messageCode=1;
+     string messageType=2;
+     string messageDescription =3;
+}
+
+
+message entIBMSMsgDetailList{
+    
+}
+
+

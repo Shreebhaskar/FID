@@ -1,0 +1,88 @@
+syntax = "proto3";
+option csharp_namespace = "PermitApplicationEntityService";
+import "google/protobuf/Empty.proto";
+import "Master.proto";
+import "CommonTypes.proto";
+import "CommonProtos.proto";
+import "PermitApplication.proto";
+import "InvestorPermit.proto";
+import "Admin.proto";
+
+
+package InvestorPermitApplicationService;
+
+service InvestorPermitApplicationService{
+
+rpc GetInvestorPermitApplicationInitialData (google.protobuf.Empty) returns (CommonTypes.entDDLData);
+
+rpc CreateNewInvestorPermitApplicationSearch (google.protobuf.Empty) returns (InvestorPermit.entExternalInvestorPermitApplicationSearch);
+
+rpc SearchInvestorPermitApplication (InvestorPermit.entExternalInvestorPermitApplicationSearch) returns (InvestorPermit.entInvestorPermitApplicationSearchResult);
+
+rpc CreateNewPermitApplication (CommonProtos.entCreateApplicationBasedonQuestionaries) returns (PermitApplication.entPermitApplication);
+rpc SavePermitApplicationBasedOnStepNumber (PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+rpc OpenPermitApplication (CommonTypes.entLongData) returns (PermitApplication.entPermitApplication);
+
+
+
+///Dependent
+rpc CreateNewInvestorPermitApplicationPrimaryApplicantDependentsDetail (google.protobuf.Empty) returns (InvestorPermit.entInvestorPermitApplicationPrimaryApplicantDependentsDetail);
+rpc SaveInvestorPermitApplicationPrimaryApplicantDependentsDetail (InvestorPermit.entInvestorPermitApplicationPrimaryApplicantDetail) returns (InvestorPermit.entInvestorPermitApplicationPrimaryApplicantDetail);	
+rpc SaveInvestorPermitApplicationDependentsDetail (InvestorPermit.entInvestorPermitApplicationPrimaryApplicantDependentsDetail) returns (InvestorPermit.entInvestorPermitApplicationPrimaryApplicantDependentsDetail);
+rpc DeleteInvestorPermitApplicationPrimaryApplicantDependentsDetail (CommonTypes.entLongData) returns (InvestorPermit.entInvestorPermitApplicationPrimaryApplicantDependentsDetailList);
+
+rpc DeleteInvestorApplicationAdditonalInfoDocument (CommonTypes.entLongData) returns (InvestorPermit.entInvestorPermitApplicationDocuments);
+
+
+
+	//CompanyPersonEmployedPosition
+	rpc DeleteCompanyPersonEmployedPositionDetail (CommonTypes.entLongData) returns (InvestorPermit.entInvestorPermitApplicationEmployedPersonDetailList);
+
+    //CompanyThreshHold
+	rpc DeleteCompanyThreshHoldDetail (CommonTypes.entLongData) returns (InvestorPermit.entInvestorPermitApplicationInvestmentThresholdList);
+
+    //CompanyShareHolding
+	rpc DeleteShareHoldingDetail (CommonTypes.entLongData) returns (InvestorPermit.entInvestorPermitApplicationShareHoldingStructureDetailList);
+
+
+    //LoadMethod
+	rpc LoadDiclaimerDocumentsList (PermitApplication.entPermitApplication)  returns (CommonTypes.entDDLData);
+	rpc LoadDocumentBasedonReferenceType(PermitApplication.entPermitApplication) returns(InvestorPermit.entInvestorPermitApplicationDocumentsList);
+
+    rpc LoadCharactorDeclarationBasedonReferenceType(PermitApplication.entPermitApplication) returns(InvestorPermit.entInvestorPermitApplicationCharacterDeclarationList);
+
+
+
+	rpc LoadApplicationDeclarationBasedonReferenceType(PermitApplication.entPermitApplication) returns(InvestorPermit.entInvestorPermitApplicationDeclarationList);
+
+
+	//SaveMethod
+	rpc SaveQuestionspermitApplication(PermitApplication.entPermitApplication) returns(PermitApplication.entPermitApplication);
+	rpc SaveCharactorDeclarationWithComments(PermitApplication.entPermitApplication) returns(PermitApplication.entPermitApplication);
+	rpc SaveApplicationDeclarationWithComments(PermitApplication.entPermitApplication) returns(PermitApplication.entPermitApplication);	
+	rpc SaveAssitingPersonDeclarationWithComments(PermitApplication.entPermitApplication) returns(PermitApplication.entPermitApplication);
+
+
+	 
+	rpc UploadDocumentusingReferenceType(InvestorPermit.entInvestorPermitApplicationDocuments) returns(InvestorPermit.entInvestorPermitApplicationDocuments);
+    rpc DeleteApplicationDocument (CommonTypes.entLongData) returns (InvestorPermit.entInvestorPermitApplicationDocumentsList);
+    rpc DeleteApplicationDocumentBasedOnParameter (InvestorPermit.entInvestorDocumentDelete) returns (InvestorPermit.entInvestorPermitApplicationDocumentsList);
+
+
+    //Dependent Detail	
+	rpc LoadDependentListByApplicantID(CommonTypes.entLongData) returns(InvestorPermit.entInvestorPermitApplicationPrimaryApplicantDependentsDetailList);
+
+	rpc LoadDependentInformation(PermitApplication.entPermitApplication) returns(InvestorPermit.entInvestorPermitApplicationPrimaryApplicantDependentsDetail);
+
+	//Submit InvestorPermit
+    rpc SubmitPermitApplication(PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+
+
+	//Dpendent Validation
+	rpc DependentValidation(CommonTypes.entLongData3) returns (InvestorPermit.entInvestorPermitApplicationPrimaryApplicantDetail);
+
+		//Additional Info & Document
+	rpc SaveAdditionalInfoandDocument (PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+
+}
+  

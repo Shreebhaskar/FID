@@ -1,0 +1,61 @@
+﻿syntax = "proto3";
+option csharp_namespace = "ReportEntityService";
+import "google/protobuf/Empty.proto";
+import "CommonTypes.proto";
+import "Report.proto";
+
+package ReportServices;
+
+service ReportServices
+{
+rpc GetSummaryReportInitialData(google.protobuf.Empty) returns(CommonTypes.entDDLData);
+rpc GetSummaryReportDetailForTransactionAmount (CommonTypes.entStringData3) returns(Report.entDetailForProviderTypeAndDateList);
+rpc GetSummaryReportForTransactionAmount (CommonTypes.entStringData3) returns(Report.entBasedOnBothProviderTypeAnddate);
+rpc DownloadSummaryReportDetailForTransactionAmount (Report.entDetailForProviderTypeAndDate) returns(CommonTypes.entByteData);
+rpc DownloadSummaryReportForTransactionAmount (Report.entBasedOnProviderTypeAndDate) returns(CommonTypes.entByteData);
+
+
+// Officer task weekly Report
+
+rpc CreateOfficerTaskReportDocumentSearch (google.protobuf.Empty) returns(Report.entOfficerTaskReportDocumentSearch);
+rpc SearchOfficerTaskReportDocument (Report.entOfficerTaskReportDocumentSearch) returns(Report.entOfficerTaskReportDocumentSearchResult);
+
+rpc DownloadOfficerTaskReportAsExcel (CommonTypes.entLongData) returns(CommonTypes.entByteData);
+
+// ApplicationApprovedRejectedCountReport
+rpc GetInitialDataApplicationApprovedRejectedCountReport (google.protobuf.Empty) returns(CommonTypes.entDDLData);
+rpc GetApplicationApprovedRejectedCountReport (Report.entApplicationApprovedRejectedCountReportSearch) returns(Report.entApplicationApprovedRejectedCountReport);
+rpc DownloadExcelApplicationApprovedRejectedCountReport (Report.entApplicationApprovedRejectedCountReportSearch) returns(CommonTypes.entByteData);
+
+
+// RDLC Report 
+rpc CreateReportForApplicationApprovedRejectedCountReport(google.protobuf.Empty) returns(Report.entApplicationApprovedRejectedCountReportSearch);
+rpc GenerateReportForApplicationApprovedRejectedCountReport(Report.entApplicationApprovedRejectedCountReportSearch) returns(CommonTypes.entByteData);
+rpc GenerateReportSummaryReport(Report.entSummaryreportSearch) returns(CommonTypes.entByteData);
+rpc CreateReportforSummaryReport(google.protobuf.Empty) returns(Report.entSummaryreportSearch);
+rpc GenerateReportSummaryDetailReport(Report.entSummaryDetailReportSearch) returns(CommonTypes.entByteData);
+rpc CreateReportforSummaryDetailReport(google.protobuf.Empty) returns(Report.entSummaryDetailReportSearch);
+
+// OfficerAssignedHistoryReport
+rpc GetInitialDataForOfficerAssignedHistoryReport (google.protobuf.Empty) returns(CommonTypes.entDDLData);
+rpc GetOfficerAssignedHistoryReport (Report.entOfficerAssignedHistoryReportSearch) returns(Report.entOfficerAssignedHistoryReport);
+rpc DownloadExcelOfficerAssignedHistoryReport (Report.entOfficerAssignedHistoryReportSearch) returns(CommonTypes.entByteData);
+
+//IndividualOfficerProcessingReport
+rpc GenerateIndividualOfficerProcessingReport(Report.entIndividualOfficerProcessingReport) returns(CommonTypes.entByteData);
+rpc CreateIndividualOfficerProcessingReport(google.protobuf.Empty) returns(Report.entIndividualOfficerProcessingReport);
+rpc GetInitialDataIndividualOfficerProcessingReport (google.protobuf.Empty) returns(CommonTypes.entDDLData);
+rpc DownloadExcelIndividualOfficerProcessingRefusalReport (Report.entIndividualOfficerProcessingReport) returns(CommonTypes.entByteData);
+rpc CheckIfRefusalCountIsThereOrNot(Report.entIndividualOfficerProcessingReport) returns(CommonTypes.entStringData);
+
+//AppealApplicationReport
+rpc GenerateAppealApplicationReport(Report.entAppealApplicationReport) returns(CommonTypes.entByteData);
+rpc CreateAppealApplicationReport(google.protobuf.Empty) returns(Report.entAppealApplicationReport);
+rpc GetInitialDataAppealApplicationReport (google.protobuf.Empty) returns(CommonTypes.entDDLData);
+
+rpc CreateMonthlyApplicationReport(google.protobuf.Empty) returns(Report.entAppealApplicationReport);
+rpc GenerateMonthlyApplicationReport(Report.entAppealApplicationReport) returns(CommonTypes.entByteData);
+rpc DownloadExcelforMonthlyApplicationReport (Report.entAppealApplicationReport) returns(CommonTypes.entByteData);
+
+
+}

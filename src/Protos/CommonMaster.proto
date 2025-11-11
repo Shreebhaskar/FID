@@ -1,0 +1,45 @@
+﻿syntax = "proto3";
+import "google/protobuf/any.proto";
+option csharp_namespace = "ExternalEntity";
+
+package CommonMaster;
+
+message entDocumentFile { 
+        int64 document_file_id = 1 ;
+        int32 reference_type_id = 2 ;
+        string reference_type_value = 3 ;
+        string relative_path = 4 ;
+        string file_content = 5 ;
+        string document_size = 6 ;
+        string document_type = 7 ;
+        string document_file_name = 8 ;
+}
+message entAddress { 
+        int64 address_id = 1 ;
+        int32 reference_type_id = 2 ;
+        string reference_type_value = 3 ;
+        string post_box_no_location = 4 ;
+        string address = 5 ;
+        int32 country_id = 6 ;
+        string country_value = 7 ;
+        string country = 8 ;
+        int32 province_id = 9 ;
+        string province_value = 10 ;
+        string province_state = 11 ;
+        int32 island_id = 12 ;
+        string island_value = 13 ;
+        string island_district = 14 ;
+        int32 tikina_id = 15 ;
+        string tikina_value = 16 ;
+        string city_town = 17 ;
+        int32 city_village_id = 18 ;
+        string city_village_value = 19 ;
+        string line_1 = 20 ;
+        string line_2 = 21 ;
+        string latitude = 22 ;
+        string longitude = 23 ;
+        int64 reference_id = 24 ;
+}
+
+
+

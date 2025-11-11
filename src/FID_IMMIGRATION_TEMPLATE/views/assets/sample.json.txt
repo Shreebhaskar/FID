@@ -1,0 +1,62 @@
+{
+  "Table": [
+    {
+      "REGISTER_NUMBER": "111-00045",
+      "FULL_NAME": "DRASA INDIAN SCH.",
+      "SECTOR_NAME": "Drasa                         ",
+      "SAMPLE_BY": "Bernard Sahai",
+      "SAMPLE_DATE": "11/07/2023",
+      "SAMPLE_ID": 722
+    }
+  ],
+  "Table1": [
+    {
+      "LAB_NO": "GS202300001",
+      "TYPE_VALUE": "SOIL",
+      "DEPTH": 20.00,
+      "PLOT_NO": "2",
+      "RATOON_NO": 0,
+      "RECIEVED_DATE": "11/07/2023"
+    }
+  ],
+  "Table2": [
+    {
+      "SAMPLE_DATE": "11/07/2023",
+      "SECTOR_NAME": "Drasa                         ",
+      "LAB_NO": "GS202300001",
+      "TYPE_VALUE": "SOIL",
+      "DEPTH": 20.00,
+      "RATOON_NO": 0,
+      "RECIEVED_DATE": "11/07/2023",
+      "P_PPM": 37.00,
+      "K_PPM": 185.00,
+      "CA_PPM": 3193.00,
+      "MG_PPM": 722.00,
+      "NA_PPM": 0.00,
+      "PHA": 4.70,
+      "P_KGHA": 83.00,
+      "K_KGHA": 416.00,
+      "CA_KGHA": 7191.00,
+      "MG_KGHA": 1627.00,
+      "NA_KGHA": 0.00,
+      "N": 0.01,
+      "P": 20.00,
+      "K": 87.00,
+      "LIME": 2.50,
+      "PLOT_NO": "2",
+      "RECOMMENDATIONS": "Apply Blend A in the furrow (drill) at the time of planting\nTopdress with Blend B along the cane row when the crop is 8 to 10 weeks old.\nLime to be broadcasted and incorporated into the soil during land preparation."
+    }
+  ],
+  "Table3": [
+    {
+      "QUA1": 2,
+      "QUA2": 14,
+      "QUA3": 0
+    }
+  ],
+  "Table4": [
+    {
+      "Column1": "2024-02-13T14:19:05.14"
+    }
+  ]
+}

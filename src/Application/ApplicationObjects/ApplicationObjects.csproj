@@ -1,0 +1,77 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+	  <EnableUnsafeBinaryFormatterSerialization>true</EnableUnsafeBinaryFormatterSerialization>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="Appeal Application\BusSearchObjects\**" />
+    <EmbeddedResource Remove="Appeal Application\BusSearchObjects\**" />
+    <None Remove="Appeal Application\BusSearchObjects\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Remove="Mapper\Permit Application\Citizenship\jxktjl1t.3dq~" />
+    <None Remove="Permit Application\Citizenship\BusObjects\busCitizenshipApplicationPrimaryApplicantCriminalOffenceDetails.cs~RF202fd28.TMP" />
+    <None Remove="Permit Application\Citizenship\BusObjects\busCitizenshipApplicationPrimaryApplicantGuardianDetailsInFiji.cs~RF2073cfc.TMP" />
+    <None Remove="Permit Application\Citizenship\BusObjects\busCitizenshipApplicationPrimaryApplicantLegalAdoptedDetail.cs~RF20ab5b8.TMP" />
+    <None Remove="Permit Application\Citizenship\BusObjects\busCitizenshipApplicationPrimaryApplicantParentsHoldingFijiCitizenshipDetails.cs~RF7c30c9.TMP" />
+    <None Remove="Permit Application\Study Permit\BusObjects\busStudyPermitApplicationDocumentsDetail.cs~RF591cce.TMP" />
+  </ItemGroup>
+
+  <ItemGroup>
+	  <PackageReference Include="Google.Protobuf" Version="3.21.5" />
+	  <PackageReference Include="Grpc.AspNetCore.Server" Version="2.49.0" />
+	  <PackageReference Include="Grpc.Net.ClientFactory" Version="2.49.0" />
+	  <PackageReference Include="Grpc.Tools" Version="2.49.0">
+		  <PrivateAssets>all</PrivateAssets>
+		  <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+	  </PackageReference>
+  </ItemGroup>
+
+	<ItemGroup>
+		<Reference Include="Galaxy.BaseObjectLogics">
+		  <HintPath>..\..\..\..\..\Platform\Galaxy.BaseObjectLogics.dll</HintPath>
+		</Reference>
+		<Reference Include="Galaxy.BaseObjects">
+			<HintPath>..\..\..\..\..\Platform\Galaxy.BaseObjects.dll</HintPath>
+		</Reference>
+		<Reference Include="Galaxy.Common">
+			<HintPath>..\..\..\..\..\Platform\Galaxy.Common.dll</HintPath>
+		</Reference>
+		<Reference Include="Galaxy.Workflow.Runtime">
+		  <HintPath>..\..\..\..\..\Dependencies\ITGAdmin\ITGAdmin\Service\Galaxy.Workflow.Runtime.dll</HintPath>
+		</Reference>
+		<Reference Include="Galaxy.Workflow.Template">
+		  <HintPath>..\..\..\..\..\Dependencies\ITGAdmin\ITGAdmin\Service\Galaxy.Workflow.Template.dll</HintPath>
+		</Reference>
+		<Reference Include="ITGAdminServiceContract">
+		  <HintPath>..\..\..\..\..\Dependencies\ITGAdmin\ITGAdmin\Service\ITGAdminServiceContract.dll</HintPath>
+		</Reference>
+		<Reference Include="ITGCommonServiceContract">
+			<HintPath>..\..\..\..\..\Dependencies\ITGAdmin\ITGAdmin\Service\ITGCommonServiceContract.dll</HintPath>
+		</Reference>
+		
+	</ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Master\Master.Entity\Master.Entity.csproj" />
+    <ProjectReference Include="..\..\SearchUtility\SearchUtility.csproj" />
+    <ProjectReference Include="..\ApplicationConstants\ApplicationConstants.csproj" />
+    <ProjectReference Include="..\ApplicationEntity\ApplicationEntity.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Permit Application\Exemption\CdoObjects\" />
+    <Folder Include="Permit Application\Work Permit Application\BusObjects\NewFolder\" />
+    <Folder Include="Permit Application\Work Permit Application\CdoObjects\NewFolder\" />
+    <Folder Include="PermitMaster\CdoObjects\" />
+    <Folder Include="PermitMaster\DoObjects\" />
+    <Folder Include="PI Uplift\DoObjects\" />
+    <Folder Include="PI Uplift\CdoObjects\" />
+  </ItemGroup>
+
+</Project>

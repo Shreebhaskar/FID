@@ -1,0 +1,59 @@
+using System.Runtime.Serialization;
+using ApplicationConstants;
+using Galaxy.Common;
+
+namespace ApplicationObjects
+{
+    [DataContract]
+    [Serializable]
+    public class cdoImmigrationSearch : doImmigrationSearch
+    {
+        public cdoImmigrationSearch() 
+        {
+            natioanlity_id = MasterConstants.nationality_id;
+            permit_type_id = PermitApplicationConstants.PermitApplication.permit_type_id;
+            permit_category_id = 4086;
+            permit_status_id = PermitApplicationConstants.PermitApplication.permit_status_id;
+            gender_id = MasterConstants.gender_id;
+            application_type_id = PermitApplicationConstants.PermitApplication.application_type_id;
+            applicant_type_id = PermitApplicationConstants.PermitApplication.document_for_id;
+            is_status_updated = MasterConstants.NoConst;
+            is_remark_to_be_in_letter = MasterConstants.NoConst;
+        }
+
+        [DataMember]
+        [ITGConfigValueDescription]
+        public string natioanlity_description { get; set; }
+        [DataMember]
+        [ITGConfigValueDescription]
+        public string permit_type_description { get; set; }
+        [DataMember]
+        [ITGConfigValueDescription]
+        public string permit_category_description { get; set; }
+        [DataMember]
+        [ITGConfigValueDescription]
+        public string permit_status_description { get; set; }
+
+        [DataMember]
+        [ITGConfigValueDescription]
+        public string gender_description { get; set; }
+
+        [DataMember]
+        [ITGConfigValueDescription]
+        public string application_type_description { get; set; }
+        [DataMember]
+        [ITGConfigValueDescription]
+        public string applicant_type_description { get; set; }
+
+        [DataMember]
+        public string permit_application_no { get; set; }
+        [DataMember]
+        public string permit_application_status { get; set; }
+
+        [DataMember]
+        public string permit_application_status_value { get; set; }
+
+        [DataMember]
+        public string navigation_type { get; set; }
+    }
+}

@@ -1,0 +1,225 @@
+syntax = "proto3";
+option csharp_namespace = "ITGAdminServiceContract";
+import "Admin.proto";
+
+package WorkflowRuntime;
+
+message entWorkflowParams
+{
+	int64 workflow_id =1;
+    int64 workflow_step_id =2;
+    string workflow_template_guid =3;
+    string workflow_name =4;
+    int32 source_ref_id =5;
+    string source_ref_value =6;
+    string source_ref_no =7;
+    string assign_to_user_login_id =8;
+    bool assignByWorkLoad =9;
+    bool assignToInitiator =10;
+    string branch_value =11;
+    string department_value =12;
+    string team_value =13;
+    string ibusBaseApplication =14;
+    string source_primary_key =15;
+
+}
+message entResult
+{
+    string data = 1;
+}
+message entWorkflow
+{
+    int64 workflow_id = 1;
+    int64 workflow_template_id = 2;
+    string workflow_template_guid = 3;
+    string workflow_ref_no = 4; 
+    string workflow_name = 5;
+    string description = 6;
+    int32 status_id = 7;
+    string status_value= 8;
+    int32 source_ref_id =9;
+    string source_ref_value =10;
+    string source_ref_no =11;
+    int64 source_primary_key =12;
+    string status_description =13;
+    string source_ref_description =14;
+
+    entWorkflowElementStep ientCurrentWorkflowElementStep = 15;
+    repeated entWorkflowElementStep ilstentWorkflowElementStep = 16;
+    //entWorkflowStatusHistory ientWorkflowStatusHistory = 17;
+    repeated entWorkflowStatusHistory ilstentWorkflowStatusHistory = 18;
+     entWorkflowElementStep ientWorkflowElementNewStep = 19;
+}
+message entWorkflowStatusHistory
+{
+    int64 workflow_status_history_id =1;
+    int64 workflow_id =2;
+    int32 status_id =3;
+    string status_value =4;
+    string step_no =5;
+    string changed_datetime =6;
+    string status_description=7;
+}
+message entWorkflowElementStep
+{
+    int64 workflow_element_step_id =1;
+    int64 workflow_id =2;
+    int64 workflow_template_element_id =3;
+    int64 element_type_id =4;
+    string element_type_value =5;
+    string step_no =6;
+    string step_name =7;
+    string description =8;
+    int32 sla_day =9;
+    int32 sla_hour =10;
+    int32 sla_min =11;
+    int32 step_status_id =12;
+    string step_status_value =13;
+    string assigned_to =14;
+    string assigned_date_time =15;
+    string object_name =16;
+    string property_name =17;
+    string configured_value =18;
+    string actual_value =19;
+    string property_result =20;
+    int64 previous_element_step_id =21;
+    string actual_tat_in_minutes =22;
+    string element_type_description =23;
+    string step_status_description =24;
+
+    //entWorkflowElementStepAssignedHistory ientWorkflowElementStepAssignedHistory = 25;
+    repeated entWorkflowElementStepAssignedHistory ilstentWorkflowElementStepAssignedHistory = 26;
+    //entWorkflowElementStepEmailHistory ientWorkflowElementStepEmailHistory = 27;
+    repeated entWorkflowElementStepEmailHistory ilstentWorkflowElementStepEmailHistory = 28;
+    ///entWorkflowElementStepStatusHistory ientWorkflowElementStepStatusHistory = 29;
+    repeated entWorkflowElementStepStatusHistory ilstentWorkflowElementStepStatusHistory = 30;
+    //entWorkflowStepEscalation ientWorkflowStepEscalation = 31;
+    repeated entWorkflowStepEscalation ilstentWorkflowStepEscalation = 32;
+
+    string assigned_to_full_name = 33;
+
+    string actual_tat_in_hours =34;
+    string tat_completed_percentage =35;
+    string total_tat_in_minutes =36;
+    string completed_tat_in_minutes =37;
+    string remaining_tat_in_minutes =38;
+    string total_tat_in_words =39;
+    string completed_tat_in_words =40;
+    string remaining_tat_in_words =41;
+    string expectedCompletionDateTime =42;
+    int32 escalation_level = 43;
+
+
+}
+message entWorkflowElementStepAssignedHistory
+{
+    int64 workflow_element_step_assigned_history_id =1;
+    int64 workflow_element_step_id =2;
+    string assigned_to =3;
+    string assigned_datetime =4;
+    string step_no =5;
+    string assigned_to_full_name=6;
+}
+message entWorkflowElementStepEmailHistory
+{
+    int64 workflow_element_step_email_history_id =1;
+    int64 workflow_element_step_id =2;
+    int64 workflow_id =3;
+    int64 communication_tracking_id =4;
+    string sent_by =5;
+    string sent_date =6;
+    string sent_by_full_name=7;
+    Admin.entCommunicationTracking ientCommunicationTracking = 8;
+}
+message entWorkflowElementStepStatusHistory
+{
+    int64 workflow_element_step_status_history_id =1;
+    int64 workflow_element_step_id =2;
+    int64 status_id =3;
+    string status_value =4;
+    string step_no =5;
+    string changed_datetime =6;
+    string object_name =7;
+    string property_name =8;
+    string configured_value =9;
+    string actual_value =10;
+    string property_result =11;
+    string status_description=12;
+}
+message entWorkflowStepEscalation
+{
+    int64 workflow_step_escalation_id =1;
+    int64 workflow_element_step_id =2;
+    int32 escalation_level =3;
+    string escalation_group_name =4;
+    string escalated_to =5;
+    string escalated_datetime =6;
+    int32 sla_day =7;
+    int32 sla_hour =8;
+    int32 sla_min =9;
+    int64 communication_tracking_id =10;
+    Admin.entCommunicationTracking ientCommunicationTracking = 11;
+    string escalated_to_full_name = 12;
+}
+
+
+message entWorkflowSearch
+{
+    string workflow_name=1;
+    string status_value=2;
+    string source_ref_value =3;
+    string source_ref_no =4;
+    string step_name =5;
+    string step_status_value =6;
+    string assigned_to =7;
+    string sourceName=8;
+    int32 TotalCount =50;
+    int32 PageSize=51;
+    int32 PageNumber=52;
+    string OrderByColumnName=53;
+    bool Ascending=54;  
+    string istrSortColumn=55;
+    bool istrSortOrder=56;
+}
+message entWorkflowSearchResult
+{
+    repeated entWorkflowSearchResultSet SearchResult = 1;
+    int64 TotalCount =2;
+    int32 PageSize =3;
+    int32 PageNumber =4;
+}
+message entWorkflowSearchResultSet
+{
+    int64 workflow_id =1;
+    int64 workflow_template_id =2;
+    string workflow_ref_no =3;
+    string workflow_name =4;
+    string source_name =5;
+    string source_ref_value =6;
+    string source_ref_no =7;
+    int64 source_primary_key =8;
+    int64 workflow_element_step_id =9;
+    string step_name =10;
+    string step_status_description =11;
+    int64 workflow_template_element_id =12;
+    string actual_tat_in_minutes =13;
+    string assigned_to =14;
+    string assigned_date_time =15;
+    //string source_name =16;
+    int32 sla_day =17;
+    int32 sla_hour =18;
+    int32 sla_min =19;
+    int32 escalation_level =20;
+    string remaining_tat_in_minutes =21;
+    string total_tat_in_minutes =22;
+    string completed_tat_in_minutes =23;
+    string tat_completed_percentage = 24;
+    string assigned_to_full_name = 25;
+    string workflow_status_description= 26;
+    string total_tat_in_words =27;
+    string completed_tat_in_words =28;
+    string remaining_tat_in_words = 29;
+    string expectedCompletionDateTime = 30;
+
+    string colorForTAT = 31;
+}

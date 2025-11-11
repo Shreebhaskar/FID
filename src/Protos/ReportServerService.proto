@@ -1,0 +1,16 @@
+﻿syntax = "proto3";
+option csharp_namespace = "BiReportEntityService";
+import "google/protobuf/Empty.proto";
+import "CommonTypes.proto";
+import "ReportServer.proto";
+
+package ReportServerService;
+
+service ReportServerService
+{
+	rpc Test(google.protobuf.Empty) returns(CommonTypes.entStringData);
+
+	rpc CreateGenerateReportRequest(google.protobuf.Empty) returns (ReportServer.entReportRequest);
+	rpc GenerateReport(ReportServer.entReportRequest) returns (ReportServer.entReportResponse);
+	rpc GetInitialDataForReportFileFormat (google.protobuf.Empty) returns(CommonTypes.entDDLData);
+}

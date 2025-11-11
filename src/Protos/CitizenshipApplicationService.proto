@@ -1,0 +1,76 @@
+syntax = "proto3";
+option csharp_namespace = "CitizenshipApplicationEntityService";
+import "google/protobuf/Empty.proto";
+import "Master.proto";
+import "CommonTypes.proto";
+import "CommonProtos.proto";
+import "CitizenshipApplication.proto";
+import "PermitApplication.proto";
+import "Admin.proto";
+
+package CitizenshipApplicationService;
+
+service CitizenshipApplicationService{
+
+   rpc GetCitizenshipApplicationInitialData (google.protobuf.Empty) returns (CommonTypes.entDDLData);
+   rpc CreateNewCitizenshipApplicationSearch (google.protobuf.Empty) returns (CitizenshipApplication.entCitizenshipApplicationSearch);
+   rpc SearchCitizenshipApplication (CitizenshipApplication.entCitizenshipApplicationSearch) returns (CitizenshipApplication.entCitizenshipApplicationSearchResult);
+
+
+   
+   rpc CreateNewPermitApplication (CommonProtos.entCreateApplicationBasedonQuestionaries) returns (PermitApplication.entPermitApplication);
+   rpc SavePermitApplicationBasedOnStepNumber (PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+   rpc OpenPermitApplication (CommonTypes.entLongData) returns (PermitApplication.entPermitApplication);
+   rpc SubmitCitizenshipApplication(PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+   rpc PrintCitizenshipApplication(CommonTypes.entLongData) returns (CommonTypes.entByteData);
+   rpc LoadCitizenshipDiclaimerDocumentList(PermitApplication.entPermitApplication) returns (CommonTypes.entDDLData);
+   rpc LoadCitizenshipDiclaimerEligibilityList(PermitApplication.entPermitApplication) returns (CommonTypes.entDDLData);
+
+   rpc CreatePrimaryApplicantGuardianDetailsInFiji (google.protobuf.Empty) returns (CitizenshipApplication.entCitizenshipApplicationPrimaryApplicantGuardianDetailsInFiji);
+   rpc OpenPrimaryApplicantGuardianDetailsInFiji (CommonTypes.entLongData) returns (CitizenshipApplication.entCitizenshipApplicationPrimaryApplicantGuardianDetailsInFiji);
+   rpc SavePrimaryApplicantGuardianDetailsInFiji(CitizenshipApplication.entCitizenshipApplicationPrimaryApplicantGuardianDetailsInFiji) returns (CitizenshipApplication.entCitizenshipApplicationPrimaryApplicantGuardianDetailsInFiji);
+   rpc DeletePrimaryApplicantGuardianDetailsInFiji (CommonTypes.entLongData) returns (CitizenshipApplication.entCitizenshipApplicationPrimaryApplicantGuardianDetailsInFijilist);
+   rpc LoadPrimaryApplicantGuardianDetails(PermitApplication.entPermitApplication)  returns (CitizenshipApplication.entCitizenshipApplicationPrimaryApplicantGuardianDetailsInFijilist);
+
+
+   rpc CreateCitizenshipApplicantCriminalOffenceDetails (google.protobuf.Empty) returns (CitizenshipApplication.entCitizenshipApplicationPrimaryApplicantCriminalOffenceDetails);
+   rpc OpenCitizenshipApplicantCriminalOffenceDetails (CommonTypes.entLongData) returns (CitizenshipApplication.entCitizenshipApplicationPrimaryApplicantCriminalOffenceDetails);
+   rpc SaveCitizenshipApplicantCriminalOffenceDetails(CitizenshipApplication.entCitizenshipApplicationPrimaryApplicantCriminalOffenceDetails) returns (CitizenshipApplication.entCitizenshipApplicationPrimaryApplicantCriminalOffenceDetailslist);
+   rpc DeleteCitizenshipApplicantCriminalOffenceDetails (CommonTypes.entLongData) returns (CitizenshipApplication.entCitizenshipApplicationPrimaryApplicantCriminalOffenceDetailslist);
+
+
+   
+   rpc CreateCitizenshipApplicantLanguageDetails (google.protobuf.Empty) returns (CitizenshipApplication.entCitizenshipApplicationPrimaryApplicantLanguageDetails);
+   rpc OpenCitizenshipApplicantLanguageDetails (CommonTypes.entLongData) returns (CitizenshipApplication.entCitizenshipApplicationPrimaryApplicantLanguageDetails);
+   rpc SaveCitizenshipApplicantLanguageDetails(CitizenshipApplication.entCitizenshipApplicationPrimaryApplicantLanguageDetails) returns (CitizenshipApplication.entCitizenshipApplicationPrimaryApplicantLanguageDetailslist);
+   rpc DeleteCitizenshipApplicantLanguageDetails (CommonTypes.entLongData) returns (CitizenshipApplication.entCitizenshipApplicationPrimaryApplicantLanguageDetailslist);
+
+
+   rpc CreateCitizenshipApplicantPermitDetailsOfFiveYears (google.protobuf.Empty) returns (CitizenshipApplication.entCitizenshipApplicationPrimaryApplicantPermitDetailsOfFiveYears);
+   rpc OpenCitizenshipApplicantPermitDetailsOfFiveYears (CommonTypes.entLongData) returns (CitizenshipApplication.entCitizenshipApplicationPrimaryApplicantPermitDetailsOfFiveYears);
+   rpc SaveCitizenshipApplicantPermitDetailsOfFiveYears(CitizenshipApplication.entCitizenshipApplicationPrimaryApplicantPermitDetailsOfFiveYears) returns (CitizenshipApplication.entCitizenshipApplicationPrimaryApplicantPermitDetailsOfFiveYearsList);
+   rpc DeleteCitizenshipApplicantPermitDetailsOfFiveYears (CommonTypes.entLongData) returns (CitizenshipApplication.entCitizenshipApplicationPrimaryApplicantPermitDetailsOfFiveYearsList);
+
+   rpc LoadApplicationDeclarationBasedonReferenceType(PermitApplication.entPermitApplication) returns(CitizenshipApplication.entCitizenshipApplicationDeclarationList);
+   rpc LoadCharactorDeclarationBasedonReferenceType(PermitApplication.entPermitApplication) returns(CitizenshipApplication.entCitizenshipApplicationCharactorDeclarationlist);
+   rpc LoadDocumentBasedonReferenceType(PermitApplication.entPermitApplication) returns(CitizenshipApplication.entCitizenshipApplicationDocumentsList);
+
+
+
+   rpc SaveApplicationDeclaration(PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+   rpc SaveCharactorDeclarationWithComments(PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+   rpc UploadDocumentusingReferenceType (CitizenshipApplication.entCitizenshipApplicationDocuments) returns (CitizenshipApplication.entCitizenshipApplicationDocuments);
+   rpc DeleteApplicationDocumentBasedOnParameter (CitizenshipApplication.entCitizenshipDocumentDelete) returns (CitizenshipApplication.entCitizenshipApplicationDocumentsList);
+   rpc DeleteApplicationAdditonalInfoDocument (CommonTypes.entLongData) returns (CitizenshipApplication.entCitizenshipApplicationDocuments);
+
+
+   	rpc SaveInterviewScheduleCustomerResponse(PermitApplication.entPermitApplicationRecommendation) returns (PermitApplication.entPermitApplication);
+	rpc ViewInterviewScheduleCustomerResponses(CommonTypes.entLongData) returns (PermitApplication.entPermitApplicationRecommendation);
+	rpc LoadInterviewDetails(PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplicationRecommendation);
+	rpc PrintcitizenshipRejectionLetter(CommonTypes.entLongData) returns(CommonTypes.entByteData);
+    rpc DependentValidationForGuardian(CommonTypes.entLongData) returns (CitizenshipApplication.entCitizenshipApplicationPrimaryApplicantDetail);
+
+	rpc GetService(google.protobuf.Empty) returns (CommonTypes.entByteData);
+}
+
+

@@ -1,0 +1,23 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Application\ApplicationUtility\ApplicationUtility.csproj" />
+    <ProjectReference Include="..\PolicePortal.Entity\PolicePortal.Entity.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="Galaxy.BaseObjects">
+      <HintPath>..\..\..\..\..\Platform\Galaxy.BaseObjects.dll</HintPath>
+    </Reference>
+    <Reference Include="Galaxy.Common">
+      <HintPath>..\..\..\..\..\Platform\Galaxy.Common.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+</Project>

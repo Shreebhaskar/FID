@@ -1,0 +1,57 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>net8.0</TargetFramework>
+	</PropertyGroup>
+
+
+
+
+
+	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+		<OutputPath>..\bin\</OutputPath>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
+		<OutputPath>../bin/</OutputPath>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Google.Protobuf" Version="3.21.5.0" />
+		<PackageReference Include="Grpc.AspNetCore.Server" Version="2.49.0" />
+		<PackageReference Include="Grpc.Core" Version="2.32.0" />
+		<PackageReference Include="Grpc.Net.ClientFactory" Version="2.49.0" />
+		<PackageReference Include="Grpc.Tools" Version="2.49.0">
+			<PrivateAssets>all</PrivateAssets>
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+		</PackageReference>
+		<PackageReference Include="System.Text.Json" Version="4.7.2" />
+	</ItemGroup>
+
+
+	<ItemGroup>
+		<Protobuf Include="Protos\*.proto" outputDir="%(RelativePath)ProtoCode" ProtoRoot="Protos\" GrpcServices="Both" CompileOutputs="false">   </Protobuf>
+	</ItemGroup>
+
+
+	<ItemGroup>
+	  <Protobuf Include="..\..\Protos\Master.proto" GrpcServices="Both">
+	    <Link>Protos\Master.proto</Link>
+	  </Protobuf>
+	  <Protobuf Include="..\..\Protos\MasterService.proto" GrpcServices="Both">
+	    <Link>Protos\MasterService.proto</Link>
+	  </Protobuf>
+	</ItemGroup>
+
+
+	<ItemGroup>
+	  <Reference Include="ITGAdminServiceContract">
+	    <HintPath>..\..\..\..\..\Dependencies\ITGAdmin\ITGAdmin\Service\ITGAdminServiceContract.dll</HintPath>
+	  </Reference>
+	  <Reference Include="ITGCommonServiceContract">
+	    <HintPath>..\..\..\..\..\Dependencies\ITGAdmin\ITGAdmin\Service\ITGCommonServiceContract.dll</HintPath>
+	  </Reference>
+	</ItemGroup>
+
+
+</Project>

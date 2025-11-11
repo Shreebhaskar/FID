@@ -1,0 +1,14 @@
+﻿syntax = "proto3";
+option csharp_namespace = "IBMSPermitEntity";
+import "IBMSPermit.proto";
+import "CommonTypes.proto";
+import "google/protobuf/Empty.proto";
+
+package IBMSPermitService;
+
+service IBMSPermitService
+{
+	//rpc TestService (IBMSPermit.Test) returns (IBMSPermit.Test);
+
+	//rpc GetPermitAndApplicationDetails(google.protobuf.Empty) returns(IBMSPermit.entIBMSPermitDataList);
+}

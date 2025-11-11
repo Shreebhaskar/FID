@@ -1,0 +1,50 @@
+﻿syntax = "proto3";
+option csharp_namespace = "PaymentInterface.Entity";
+import "google/protobuf/Empty.proto";
+import "CommonTypes.proto";
+import "PaymentTransaction.proto";
+
+package PaymentTransactionService;
+
+service PaymentTransactionService
+{
+	rpc CreateEncryptedPaymentTransactionRequest(PaymentTransaction.entPaymentTransactionRequest) returns (CommonTypes.entStringData);
+	rpc InitiatePayment (CommonTypes.entStringData) returns(PaymentTransaction.entImmigrationPaymentTransactionForPayment);
+	rpc UpdateImmiPaymentTransaction (PaymentTransaction.entImmigrationPaymentTransactionForPayment) returns (PaymentTransaction.entImmigrationPaymentTransactionForPayment); 
+	rpc CreatePaymentTransaction (PaymentTransaction.entImmigrationPaymentTransactionForPayment) returns (PaymentTransaction.entImmigrationPaymentTransactionForPayment); 
+	rpc CalculatePaymentTransactionFees(PaymentTransaction.entImmigrationPaymentTransactionForPayment) returns (PaymentTransaction.entImmigrationPaymentTransactionForPayment); 
+	rpc SavePaymentResponse (PaymentTransaction.entImmigrationPaymentTransactionForPayment) returns (PaymentTransaction.entImmigrationPaymentTransactionForPayment);
+	rpc CheckProviderTransactionStatus (PaymentTransaction.entImmigrationPaymentTransactionForPayment) returns (PaymentTransaction.entImmigrationPaymentTransactionForPayment);
+	rpc CancelPaymentTransaction (CommonTypes.entLongData) returns (PaymentTransaction.entImmigrationPaymentTransactionForPayment);
+	rpc OpenPaymentTransactionByURL(CommonTypes.entStringData) returns(PaymentTransaction.entImmigrationPaymentTransactionForPayment);
+	rpc GetProviderTransactionStatusResponse(PaymentTransaction.entImmigrationPaymentTransactionForPayment) returns(PaymentTransaction.entImmigrationPaymentTransactionForPayment);
+
+
+	// MPaisa
+	rpc CreateMPaisaPaymentTransactionRequestUrl(PaymentTransaction.entImmigrationPaymentTransactionForPayment) returns (PaymentTransaction.entImmigrationPaymentTransactionForPayment); 
+	rpc UpdateMPaisaProviderTransactionStatus (PaymentTransaction.entImmigrationPaymentTransactionForPayment) returns (PaymentTransaction.entImmigrationPaymentTransactionForPayment);
+
+
+	// My Cash
+	rpc UpdateMyCashPaymentRequestResponse(PaymentTransaction.entImmigrationPaymentTransactionForPayment) returns (PaymentTransaction.entImmigrationPaymentTransactionForPayment);
+	rpc ProcessMyCashPaymentOTP(PaymentTransaction.entImmigrationPaymentTransactionForPayment) returns (PaymentTransaction.entImmigrationPaymentTransactionForPayment);
+	rpc UpdateMyCashPaymentOTPResponse(PaymentTransaction.entImmigrationPaymentTransactionForPayment) returns (PaymentTransaction.entImmigrationPaymentTransactionForPayment);
+	rpc ProcessMyCashPaymentApproveMethod(PaymentTransaction.entImmigrationPaymentTransactionForPayment) returns (PaymentTransaction.entImmigrationPaymentTransactionForPayment);
+
+
+
+	// Batch
+	rpc GetInProgressPaymentTransaction(google.protobuf.Empty) returns (PaymentTransaction.entImmigrationPaymentTransactionForPaymentList);
+
+
+	// Search
+	rpc CreateImmiPaymentTransactionSearch(google.protobuf.Empty) returns(PaymentTransaction.entImmigrationPaymentTransactionSearch);
+	rpc SearchImmiPaymentTransactionSearch(PaymentTransaction.entImmigrationPaymentTransactionSearch) returns(PaymentTransaction.entImmigrationPaymentTransactionSearchResult);
+	rpc CheckImmiPaymentTransactionStatus(CommonTypes.entLongData) returns(PaymentTransaction.entImmigrationPaymentTransactionForPayment);
+
+	// After Payment Success
+	rpc InitiatePaymentReceiptIfPaymentSuccessFromProvider(CommonTypes.entLongStringData) returns (PaymentTransaction.entImmigrationPaymentTransaction);
+
+	// Online Payment Status Update By Manual
+	rpc UpdateOnlinePaymentResponseCodeByManually(CommonTypes.entLongStringData) returns (CommonTypes.entStringData);
+}

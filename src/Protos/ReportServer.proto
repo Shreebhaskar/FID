@@ -1,0 +1,50 @@
+﻿syntax = "proto3";
+option csharp_namespace = "ApplicationEntity";
+import "google/protobuf/Empty.proto";
+import "CommonTypes.proto";
+
+package ReportServer;
+
+message entReportRequest
+{
+    string report_server_url =1;
+    string report_path =2;
+    string file_format = 3;
+    bool write_file_flag = 4;
+    string file_path =5;
+    repeated entReportParameters parameters = 7;
+
+    CommonTypes.entIEMessage Msg = 51;
+}
+
+message entReportResponse
+{
+    string file_name = 1;
+    string content_type = 2;
+    bytes byteData = 3;
+	
+    CommonTypes.entIEMessage Msg=51;
+}
+
+message entReportParameters
+{
+    string Name = 1;
+    string Value = 2;
+    entReportDataType Type = 3;
+}
+
+enum entReportDataType 
+{
+    DATA_TYPE_UNSPECIFIED = 0; // Default value
+    INTEGER = 1;
+    FLOAT = 2;
+    STRING = 3;
+    BOOLEAN = 4;
+    DOUBLE = 5;
+    DATE = 6;
+    TIME = 7;
+    TIMESTAMP = 8;
+    DATETIME = 9;
+    LONG = 10;
+}
+

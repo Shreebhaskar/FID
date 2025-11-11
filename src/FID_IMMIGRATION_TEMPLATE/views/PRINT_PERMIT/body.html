@@ -1,0 +1,90 @@
+<div class="w100">
+  <div class="f12b" style="padding-top: 10px">22 Feb 2024</div>
+  <div class="f12b" style="padding-top: 40px">Dear Applicant,</div>
+
+  <div class="f12b" style="padding-top: 40px">
+    The Fiji Immigration Department is pleased to advise that your application
+    for work permit has been approved
+  </div>
+  <table>
+    <tr>
+      <th>Name</th>
+      <th>Nationality</th>
+      <th>D.O.B</th>
+      <th>Passport no</th>
+    </tr>
+    <tr>
+      <td>{{data.APPLICANT_NAME }}</td>
+      <td>{{data.NATIONALITY }}</td>
+      <td>{{data.DATE_OF_BIRTH }}</td>
+      <td>{{data.PASSPORT_NUMBER }}</td>
+    </tr>
+  </table>
+  <table>
+    <tr>
+      <th>Permit Type</th>
+      <th>Permit No</th>
+      <th>Validity Period</th>
+    </tr>
+    <tr>
+      <td>{{data.PERMIT_TYPE }}</td>
+      <td>{{data.PERMIT_NUMBER }}</td>
+      <td>{{data.VALIDITY_PERIOD }}</td>
+    </tr>
+  </table>
+  <table>
+    <tr>
+      <th>Employed as</th>
+      <th>Organization</th>
+    </tr>
+    <tr>
+      <td>{{data.EMPLOYED_AS}}</td>
+      <td>{{data.ORGANIZATION}}</td>
+    </tr>
+  </table>
+  {% if data.busPrintPermit.lstbusPrintPermitDependent.length > 0 %}
+  <div style="padding-top: 20px; font-size: 11px; font-weight: bold">
+    DEPENTENTS DETAILS
+  </div>
+  <table style="margin-top: 0px">
+    <tr>
+      <th>Name</th>
+      <th>Nationality</th>
+      <th>D.O.B</th>
+      <th>Passport No</th>
+      <th>Application No</th>
+      <th>Validity</th>
+    </tr>
+    {% for rows in data.busPrintPermit.lstbusPrintPermitDependent %}
+    <tr>
+      <td>{{rows.DEPENDENT_NAME }}</td>
+      <td>{{rows.DEPENDENT_NATIONALITY }}</td>
+      <td>{{rows.DEPENDENT_DATE_OF_BIRTH }}</td>
+      <td>{{rows.DEPENDENT_PASSPORT_NUMBER }}</td>
+      <td>{{rows.DEPENDENT_APPLICATION_NUMBER }}</td>
+      <td>{{rows.DEPENDENT_VALIDITY_PERIOD }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% endif %}
+  <div class="f12b" style="padding-top: 20px">
+    Extension for the above permit should be lodged 30 days prior to expiry
+  </div>
+  <div class="f12b">
+    For Further inquiries please contact the department
+    <span class="hyp-link">fijipermits@gmail.com</span> or visit the website
+    <div class="hyp-link">www.immigration.gov.fj</div>
+  </div>
+  <div class="f16b" style="padding-top: 20px">
+    PRINT THIS DOCUMENT WHEN TRAVELLING
+  </div>
+  <div class="f12b" style="padding-top: 20px">
+    This notification grants the issuance of permit as per the authorization of
+    the :
+  </div>
+  <div class="f12b" style="padding-top: 150px">
+    <div>Director</div>
+    <div>Fiji immigration Department</div>
+    <div>Ministry of Home Affairs and Immigration</div>
+  </div>
+</div>

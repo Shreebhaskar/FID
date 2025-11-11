@@ -1,0 +1,104 @@
+syntax = "proto3";
+option csharp_namespace = "ResidencePermitEntityService";
+import "google/protobuf/Empty.proto";
+import "Master.proto";
+import "CommonTypes.proto";
+import "CommonProtos.proto";
+import "PermitApplication.proto";
+import "ResidentPermit.proto";
+import "Admin.proto";
+
+package ResidentPermitApplicationService;
+
+service ResidentPermitApplicationService{
+
+  rpc GetResidentPermitApplicationInitialData (google.protobuf.Empty) returns (CommonTypes.entDDLData);
+  rpc CreateNewResidentPermitApplicationSearch (google.protobuf.Empty) returns (ResidentPermit.entResidentPermitApplicationSearch);
+  rpc SearchResidentPermitApplication (ResidentPermit.entResidentPermitApplicationSearch) returns (ResidentPermit.entResidentPermitApplicationSearchResult);
+
+
+
+  rpc CreateNewPermitApplication (CommonProtos.entCreateApplicationBasedonQuestionaries) returns (PermitApplication.entPermitApplication);
+  rpc SavePermitApplicationBasedOnStepNumber (PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+  rpc OpenResidentPermitApplication (CommonTypes.entLongData) returns (PermitApplication.entPermitApplication);
+
+
+  rpc CreatePrimaryApplicantPreviousVisitToFijiDetails (google.protobuf.Empty) returns (ResidentPermit.entResidentPermitApplicationPrimaryApplicantPreviousVisitToFiji);
+  rpc SavePrimaryApplicantPreviousVisitToFijiDetails (ResidentPermit.entResidentPermitApplicationPrimaryApplicantPreviousVisitToFiji) returns (ResidentPermit.entResidentPermitApplicationPrimaryApplicantPreviousVisitToFijiList);	
+  rpc DeletePrimaryApplicantPreviousVisitToFijiDetails (CommonTypes.entLongData) returns (ResidentPermit.entResidentPermitApplicationPrimaryApplicantPreviousVisitToFijiList);
+  rpc OpenPrimaryApplicantPreviousVisitToFijiDetails (CommonTypes.entLongData) returns (ResidentPermit.entResidentPermitApplicationPrimaryApplicantPreviousVisitToFiji);
+   rpc CreatePrimaryApplicantResidentialAddressOfDecade (google.protobuf.Empty) returns (ResidentPermit.entResidentPermitApplicationPrimaryApplicantResidentialAddressOfDecade);
+    rpc SavePrimaryApplicantResidentialAddressOfDecade (ResidentPermit.entResidentPermitApplicationPrimaryApplicantResidentialAddressOfDecade) returns (ResidentPermit.entResidentPermitApplicationPrimaryApplicantResidentialAddressOfDecadelist);	
+    rpc DeletePrimaryApplicantResidentialAddressOfDecade (CommonTypes.entLongData) returns (ResidentPermit.entResidentPermitApplicationPrimaryApplicantResidentialAddressOfDecadelist);
+    rpc OpenPrimaryApplicantResidentialAddressOfDecade (CommonTypes.entLongData) returns (ResidentPermit.entResidentPermitApplicationPrimaryApplicantResidentialAddressOfDecade);
+
+    rpc CreatePrimaryApplicantContactDetailInFiji (google.protobuf.Empty) returns (ResidentPermit.entResidentPermitApplicationPrimaryApplicantContactDetailInFiji);
+    rpc SavePrimaryApplicantContactDetailInFiji (ResidentPermit.entResidentPermitApplicationPrimaryApplicantContactDetailInFiji) returns (ResidentPermit.entResidentPermitApplicationPrimaryApplicantContactDetailInFijiList);	
+    rpc DeletePrimaryApplicantContactDetailInFiji (CommonTypes.entLongData) returns (ResidentPermit.entResidentPermitApplicationPrimaryApplicantContactDetailInFijiList);
+    rpc OpenPrimaryApplicantContactDetailInFiji (CommonTypes.entLongData) returns (ResidentPermit.entResidentPermitApplicationPrimaryApplicantContactDetailInFiji);
+
+    rpc CreatePrimaryApplicantDetailsToCompleteApplication (google.protobuf.Empty) returns (ResidentPermit.entResidentPermitApplicationPrimaryApplicantDetailsToCompleteApplication);
+    rpc SavePrimaryApplicantDetailsToCompleteApplication (ResidentPermit.entResidentPermitApplicationPrimaryApplicantDetailsToCompleteApplication) returns (ResidentPermit.entResidentPermitApplicationPrimaryApplicantDetailsToCompleteApplicationList);	
+    rpc DeletePrimaryApplicantDetailsToCompleteApplication (CommonTypes.entLongData) returns (ResidentPermit.entResidentPermitApplicationPrimaryApplicantDetailsToCompleteApplicationList);
+    rpc OpenPrimaryApplicantDetailsToCompleteApplication (CommonTypes.entLongData) returns (ResidentPermit.entResidentPermitApplicationPrimaryApplicantDetailsToCompleteApplication);
+
+    rpc CreatePrimaryApplicantDependentDetails (google.protobuf.Empty) returns (ResidentPermit.entResidentPermitApplicationPrimaryApplicantDependentDetails);
+    rpc SavePrimaryApplicantDependentDetails (ResidentPermit.entResidentPermitApplicationPrimaryApplicantDependentDetails) returns (ResidentPermit.entResidentPermitApplicationPrimaryApplicantDependentDetails);	
+    rpc DeletePrimaryApplicantDependentDetails (CommonTypes.entLongData) returns (ResidentPermit.entResidentPermitApplicationPrimaryApplicantDependentDetailsList);
+    rpc OpenPrimaryApplicantDependentDetails (CommonTypes.entLongData) returns (ResidentPermit.entResidentPermitApplicationPrimaryApplicantDependentDetails);
+    rpc LoadPrimaryApplicantDependentDetails (PermitApplication.entPermitApplication) returns (ResidentPermit.entResidentPermitApplicationPrimaryApplicantDependentDetailsList);
+
+    rpc LoadCharactorDeclarationBasedonReferenceType(PermitApplication.entPermitApplication) returns (ResidentPermit.entResidentPermitApplicationCharactorDeclarationList);
+    rpc LoadCharactorDeclarationComments(PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+    rpc LoadDocumentBasedonReferenceType(PermitApplication.entPermitApplication) returns (ResidentPermit.entResidentPermitApplicationDocumentsList);
+    rpc LoadTermsAndConditionsBasedonReferenceType(PermitApplication.entPermitApplication) returns (ResidentPermit.entResidentPermitApplicationTermsAndConditionsList);
+    rpc LoadApplicationDeclarationBasedonReferenceType(PermitApplication.entPermitApplication) returns(ResidentPermit.entResidentPermitApplicationDeclarationList);
+    rpc DeleteApplicationDocumentBasedOnParameter(ResidentPermit.entResidentPermitDocumentDelete)  returns (ResidentPermit.entResidentPermitApplicationDocumentsList);
+
+    rpc SaveCharactorDeclarationWithComments(PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);  
+    rpc UploadDocumentusingReferenceType (ResidentPermit.entResidentPermitApplicationDocuments) returns (ResidentPermit.entResidentPermitApplicationDocuments);
+	rpc SaveApplicationDeclaration(PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+    rpc SaveApplicationTermsAndConditions(PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+    rpc SubmitResidentPermitApplication(PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+    rpc PrintResidentPermitApplication(CommonTypes.entLongData) returns (CommonTypes.entByteData);
+
+    rpc LoadResidentPermitDiclaimerEligibilityList(PermitApplication.entPermitApplication) returns (CommonTypes.entDDLData);
+    rpc LoadResidentPermitDiclaimerDocumentList(PermitApplication.entPermitApplication) returns (CommonTypes.entDDLData);
+
+    rpc PrintCharacterDeclarationPDF(PermitApplication.entPermitApplication) returns (CommonTypes.entByteData);
+    rpc DeleteApplicationAdditonalInfoDocument(CommonTypes.entLongData) returns(ResidentPermit.entResidentPermitApplicationDocuments);
+    
+    rpc ApplyAppealApplication(PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+    rpc LoadAppealApplication(CommonTypes.entLongData) returns (PermitApplication.entPermitApplication);
+    rpc LoadRejectionReason(CommonTypes.entLongData) returns (CommonTypes.entListString);
+
+
+    rpc CreatePrimaryApplicantCriminalOffenceDetails (google.protobuf.Empty) returns (ResidentPermit.entResidentPermitApplicationPrimaryApplicantCriminalOffenceDetails);
+    rpc SavePrimaryApplicantCriminalOffenceDetails (ResidentPermit.entResidentPermitApplicationPrimaryApplicantCriminalOffenceDetails) returns (ResidentPermit.entResidentPermitApplicationPrimaryApplicantCriminalOffenceDetailslist);	
+    rpc DeletePrimaryApplicantCriminalOffenceDetails (CommonTypes.entLongData) returns (ResidentPermit.entResidentPermitApplicationPrimaryApplicantCriminalOffenceDetailslist);
+    rpc OpenPrimaryApplicantCriminalOffenceDetails (CommonTypes.entLongData) returns (ResidentPermit.entResidentPermitApplicationPrimaryApplicantCriminalOffenceDetails);
+
+
+    rpc DependentValidation(CommonTypes.entLongData) returns (ResidentPermit.entResidentPermitApplicationPrimaryApplicantDetail);	
+
+
+    
+  rpc CreatePrimaryApplicantAssuredIncomeDetails (google.protobuf.Empty) returns (ResidentPermit.entResidentPermitApplicationPrimaryApplicantAssuredIncomeDetails);
+  rpc SavePrimaryApplicantAssuredIncomeDetails (ResidentPermit.entResidentPermitApplicationPrimaryApplicantAssuredIncomeDetails) returns (ResidentPermit.entResidentPermitApplicationPrimaryApplicantAssuredIncomeDetailsList);	
+  rpc DeletePrimaryApplicantAssuredIncomeDetails (CommonTypes.entLongData) returns (ResidentPermit.entResidentPermitApplicationPrimaryApplicantAssuredIncomeDetailsList);
+  rpc OpenPrimaryApplicantAssuredIncomeDetails (CommonTypes.entLongData) returns (ResidentPermit.entResidentPermitApplicationPrimaryApplicantAssuredIncomeDetails);
+
+
+
+  rpc CreatePrimaryApplicantPurposeToResideInFijiDetails (google.protobuf.Empty) returns (ResidentPermit.entResidentPermitApplicationPrimaryApplicantPurposeToResideInFiji);
+  rpc SavePrimaryApplicantPurposeToResideInFijiDetails (ResidentPermit.entResidentPermitApplicationPrimaryApplicantPurposeToResideInFiji) returns (ResidentPermit.entResidentPermitApplicationPrimaryApplicantPurposeToResideInFijiList);	
+  rpc DeletePrimaryApplicantPurposeToResideInFijiDetails (CommonTypes.entLongData) returns (ResidentPermit.entResidentPermitApplicationPrimaryApplicantPurposeToResideInFijiList);
+  rpc OpenPrimaryApplicantPurposeToResideInFijiDetails (CommonTypes.entLongData) returns (ResidentPermit.entResidentPermitApplicationPrimaryApplicantPurposeToResideInFiji);
+
+  
+  rpc CreatePrimaryApplicantFamilyDetailsOutsideFiji (google.protobuf.Empty) returns (ResidentPermit.entResidentPermitApplicationPrimaryApplicantFamilyDetailsOutsideFiji);
+  rpc SavePrimaryApplicantFamilyDetailsOutsideFiji (ResidentPermit.entResidentPermitApplicationPrimaryApplicantFamilyDetailsOutsideFiji) returns (ResidentPermit.entResidentPermitApplicationPrimaryApplicantFamilyDetailsOutsideFijiList);	
+  rpc DeletePrimaryApplicantFamilyDetailsOutsideFiji (CommonTypes.entLongData) returns (ResidentPermit.entResidentPermitApplicationPrimaryApplicantFamilyDetailsOutsideFijiList);
+  rpc OpenPrimaryApplicantFamilyDetailsOutsideFiji (CommonTypes.entLongData) returns (ResidentPermit.entResidentPermitApplicationPrimaryApplicantFamilyDetailsOutsideFiji);
+}
+

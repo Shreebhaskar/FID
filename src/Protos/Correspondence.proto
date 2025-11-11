@@ -1,0 +1,125 @@
+syntax = "proto3";
+option csharp_namespace = "ApplicationEntity";
+import "CommonTypes.proto";
+import "Master.proto";
+package Correspondence;
+
+
+
+message entUserAdminMessage { 
+        int64 user_admin_message_id = 1 ;
+        int64 admin_message_id = 2 ;
+        int64 user_meassage_id = 3 ;
+        string user_full_name = 4 ;
+        string permit_application_no = 5 ;
+        int64 user_id = 6 ;
+        int64 update_seq=51;
+        string modified_by =52;
+         CommonTypes.entIEMessage Msg=53;
+
+}
+message entAdminMessage { 
+        int64 admin_message_id = 1 ;
+        int32 send_to_type_id = 2 ;
+        string send_to_type_value = 3 ;
+        int32 message_type_id = 4 ;
+        string message_type_value = 5 ;
+        string send_or_recieve_date = 6 ;
+        int32 category_id = 7 ;
+        string category_value = 8 ;
+        string message_content = 9 ;
+        int32 message_status_id = 10 ;
+        string message_status_value = 11 ;
+        int32 delivery_status_id = 12 ;
+        string delivery_status_value = 13 ;
+        int64 update_seq=51;
+        string modified_by =52;
+         CommonTypes.entIEMessage Msg=53;
+}
+message entUserMessage { 
+        int64 user_meassage_id = 1 ;
+        int64 user_id = 2 ;
+        string permit_application_no = 3 ;
+        string user_full_name = 4 ;
+        int32 message_type_id = 5 ;
+        string message_type_value = 6 ;
+        string send_or_recieve_date = 7 ;
+        int32 category_id = 8 ;
+        string category_value = 9 ;
+        int32 message_status_id = 10 ;
+        string message_status_value = 11 ;
+        string message_content = 12 ;
+        int32 delivery_status_id = 13 ;
+        string delivery_status_value = 14 ;
+        int64 update_seq=51;
+        string modified_by =52;
+         CommonTypes.entIEMessage Msg=53;
+}
+
+
+message entUserMessageSearch{
+        string delivery_status_value = 1;
+        string message_type_value = 2;
+        string user_id = 3;
+        string istrSortColumn = 4;
+        bool iblSortOrder = 5;
+        int32 TotalCount = 6;
+        int32 PageSize=7;
+        int32 PageNumber=8;
+}
+message entUserMessageResult{
+        int64 TotalCount =2;
+        int32 PageSize =3;
+        int32 PageNumber =4;
+        repeated entUserMessageResultset ilstentUserMessageResultset=1;
+}
+message entUserMessageResultset{
+        int64 user_message_id  = 1;
+        string date = 2 ;
+        string category = 3 ;
+        string user_id = 4 ;
+        string message_status_value = 5 ;
+        string message_status = 6 ;
+        string delivered_status = 7 ;
+        string member_name = 8 ;
+        string sent_user_id = 9 ;
+ }
+
+
+
+
+message entAdminMessageSearch{
+        string sent_from_date = 1;
+        string sent_to_date = 2;
+        string received_from_date = 3;
+        string received_to_date = 4;
+        string delivery_status_value = 5;
+        string message_status_value = 6;
+        string category_value = 7;
+        string user_no = 8;
+        string from_user_id = 9;
+        string istrSortColumn = 10;
+        bool iblSortOrder = 11;
+        int32 TotalCount = 12;
+        int32 PageSize=13;
+        int32 PageNumber=14;
+}
+message entAdminMessageResult{
+        int64 TotalCount =2;
+        int32 PageSize =3;
+        int32 PageNumber =4;
+        repeated entAdminMessageResultset ilstentAdminMessageResultset=1;
+}
+message entAdminMessageResultset{
+        int64 admin_message_id  = 1;
+        string date = 2 ;
+        string user_id = 3 ;
+        string member_name = 4 ;
+        string message_status_value = 5 ;
+        string message_status = 6 ;
+        string delivered_status = 7 ;
+        string category = 8 ;
+        string sent_user_id = 9 ;
+ }
+
+

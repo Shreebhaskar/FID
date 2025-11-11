@@ -1,0 +1,19 @@
+﻿syntax = "proto3";
+option csharp_namespace = "PaymentInterface.Entity";
+import "google/protobuf/Empty.proto";
+import "CommonTypes.proto";
+import "Admin.proto";
+
+package PaymentProviderService;
+
+service PaymentProviderService
+{
+
+
+
+
+// Admin
+rpc GetConfigValuesByConfigId(CommonTypes.entLongData) returns (Admin.entconfigValueList);
+rpc GetListOfConfigMetaDataByConfigIdAndConstant(CommonTypes.entIntStringData) returns (Admin.entConfigMetaDataList);
+rpc SaveProcessLogForPaymentBatch(CommonTypes.entStringData3) returns(CommonTypes.entLongData);
+}

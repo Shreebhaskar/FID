@@ -1,0 +1,29 @@
+﻿syntax = "proto3";
+option csharp_namespace = "EmployerEntityService";
+import "google/protobuf/Empty.proto";
+import "Master.proto";
+import "CommonTypes.proto";
+import "Admin.proto";
+import "Employer.proto";
+import "Correspondence.proto";
+
+package EmployerCorrespondenceService;
+
+service EmployerCorrespondenceService{
+
+//External
+    rpc GetMessageInitialData(google.protobuf.Empty) returns(CommonTypes.entDDLData);
+	rpc CreateUserMessageSearch (google.protobuf.Empty) returns(Correspondence.entUserMessageSearch);
+	rpc SearchUserMessage (Correspondence.entUserMessageSearch) returns(Correspondence.entUserMessageResult);
+
+
+
+	rpc CreateNewUserMessage (CommonTypes.entLongData) returns(Correspondence.entUserMessage);
+	rpc GetAllReceivedMessages (CommonTypes.entLongData) returns(Correspondence.entUserMessage);
+	rpc GetAllSentMessages (CommonTypes.entLongData) returns(Correspondence.entUserMessage);
+	rpc OpenUserMessage (CommonTypes.entLongData) returns(Correspondence.entUserMessage);
+	rpc SendUserMessage (Correspondence.entUserMessage) returns(Correspondence.entUserMessage);
+	rpc GetUnreadMessagesTotalCount (CommonTypes.entLongData) returns(CommonTypes.entLongData);
+
+
+}

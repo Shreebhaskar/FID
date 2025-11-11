@@ -1,0 +1,14 @@
+syntax = "proto3";
+option csharp_namespace = "IndividualEntityService";
+import "google/protobuf/Empty.proto";
+import "CommonTypes.proto";
+import "IndividualRegistration.proto";
+
+
+package IndividualPermitService;
+
+service IndividualPermitService{
+	
+
+}
+  

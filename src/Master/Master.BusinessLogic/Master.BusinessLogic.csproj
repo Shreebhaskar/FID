@@ -1,0 +1,44 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+	  <TargetFramework>net8.0</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Application\ApplicationConstants\ApplicationConstants.csproj" />
+    <ProjectReference Include="..\..\Application\ApplicationUtility\ApplicationUtility.csproj" />
+    <ProjectReference Include="..\..\DMSRestAPIIntegration\DMSRestAPIIntegration.csproj" />
+    <ProjectReference Include="..\..\ExternalPortal\ExternalServiceLogics\ExternalServiceLogics.csproj" />
+    <ProjectReference Include="..\Master.BusinessObject\Master.BusinessObject.csproj" />
+    <ProjectReference Include="..\Master.Entity\Master.Entity.csproj" />
+    <ProjectReference Include="..\Master.ServiceLogic\Master.ServiceLogic.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+	  <Reference Include="Galaxy.BaseModules">
+		  <HintPath>..\..\..\..\..\Platform\Galaxy.BaseModules.dll</HintPath>
+	  </Reference>
+	  <Reference Include="Galaxy.BaseObjectLogics">
+		  <HintPath>..\..\..\..\..\Platform\Galaxy.BaseObjectLogics.dll</HintPath>
+	  </Reference>
+	  <Reference Include="Galaxy.BaseObjects">
+		  <HintPath>..\..\..\..\..\Platform\Galaxy.BaseObjects.dll</HintPath>
+	  </Reference>
+	  <Reference Include="Galaxy.Common">
+		  <HintPath>..\..\..\..\..\Platform\Galaxy.Common.dll</HintPath>
+	  </Reference>
+	  <Reference Include="Galaxy.DBUtility">
+		  <HintPath>..\..\..\..\..\Platform\Galaxy.DBUtility.dll</HintPath>
+	  </Reference>
+	  <Reference Include="Galaxy.SecurityServices">
+		  <HintPath>..\..\..\..\..\Platform\Galaxy.SecurityServices.dll</HintPath>
+	  </Reference>
+	  <Reference Include="ITGAdminServiceContract">
+	    <HintPath>..\..\..\..\..\Dependencies\ITGAdmin\ITGAdmin\Service\ITGAdminServiceContract.dll</HintPath>
+	  </Reference>
+	  <Reference Include="ITGCommonServiceContract">
+	    <HintPath>..\..\..\..\..\Dependencies\ITGAdmin\ITGAdmin\Service\ITGCommonServiceContract.dll</HintPath>
+	  </Reference>
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,30 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+	  <TargetFramework>net8.0</TargetFramework>
+	  <ImplicitUsings>enable</ImplicitUsings>
+	  <EnableUnsafeBinaryFormatterSerialization>true</EnableUnsafeBinaryFormatterSerialization>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="MasterUserData.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Application\ApplicationUtility\ApplicationUtility.csproj" />
+    <ProjectReference Include="..\Master.Entity\Master.Entity.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+	  <Reference Include="Galaxy.BaseObjects">
+		  <HintPath>..\..\..\..\..\Platform\Galaxy.BaseObjects.dll</HintPath>
+	  </Reference>
+	  <Reference Include="Galaxy.Common">
+		  <HintPath>..\..\..\..\..\Platform\Galaxy.Common.dll</HintPath>
+	  </Reference>
+	  <Reference Include="ITGCommonServiceContract">
+	    <HintPath>..\..\..\..\..\Dependencies\ITGAdmin\ITGAdmin\Service\ITGCommonServiceContract.dll</HintPath>
+	  </Reference>
+  </ItemGroup>
+
+</Project>

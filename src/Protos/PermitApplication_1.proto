@@ -1,0 +1,336 @@
+syntax = "proto3";
+option csharp_namespace = "ApplicationEntity";
+import "CommonTypes.proto";
+package PermitApplication;
+
+message entPermitApplicationPersonEducationDetails { 
+        int64 permit_application_person_education_detail_id = 1 ;
+        int64 permit_application_person_details_id = 2 ;
+        string educational_institute_name = 3 ;
+        string qualification_attained = 4 ;
+        string attained_date = 5 ;
+        string old_value = 6 ;
+        int64 reference_id = 7 ;
+        int32 update_seq = 8 ;
+        string idoObjState = 9 ;
+        CommonTypes.entIEMessage Msg = 10 ;
+}
+message entPermitApplicationPersonDependentsDetail { 
+        int64 permit_application_person_dependents_detail_id = 1 ;
+        int64 permit_application_person_details_id = 2 ;
+        string surname = 3 ;
+        string given_name = 4 ;
+        string date_of_birth = 5 ;
+        int32 country_of_birth_id = 6 ;
+        string country_of_birth_value = 7 ;
+        int32 gender_id = 8 ;
+        string gender_value = 9 ;
+        int32 relationship_id = 10 ;
+        string relationship_value = 11 ;
+        string old_value = 12 ;
+        int64 reference_id = 13 ;
+        int32 update_seq = 14 ;
+        string idoObjState = 15 ;
+        CommonTypes.entIEMessage Msg = 16 ;
+        string country_of_birth_description = 17 ;
+        string gender_description = 18 ;
+        string relationship_description = 19 ;
+}
+message entPermitApplicationCharacterDeclaration { 
+        int64 permit_application_character_declaration_id = 1 ;
+        int64 permit_application_person_details_id = 2 ;
+        int32 character_declaration_id = 3 ;
+        string character_declaration_value = 4 ;
+        string is_checked = 5 ;
+        string old_value = 6 ;
+        int64 reference_id = 7 ;
+        int32 update_seq = 8 ;
+        string idoObjState = 9 ;
+        CommonTypes.entIEMessage Msg = 10 ;
+        string character_declaration_description = 11 ;
+}
+message entPermitApplicationEmployeeDeclarationSummary { 
+        int64 permit_application_employee_declaration_summary_id = 1 ;
+        int64 permit_application_person_details_id = 2 ;
+        string signature = 3 ;
+        string date = 4 ;
+        string old_value = 5 ;
+        int64 reference_id = 6 ;
+        int32 update_seq = 7 ;
+        string idoObjState = 8 ;
+        CommonTypes.entIEMessage Msg = 9 ;
+}
+message entPermitApplicationEmployeeDeclaration { 
+        int64 permit_application_employee_declaration_id = 1 ;
+        int64 permit_application_employee_declaration_summary_id = 2 ;
+        int32 employee_declaration_id = 3 ;
+        string employee_declaration_value = 4 ;
+        string is_checked = 5 ;
+        string old_value = 6 ;
+        int64 reference_id = 7 ;
+        int32 update_seq = 8 ;
+        string idoObjState = 9 ;
+        CommonTypes.entIEMessage Msg = 10 ;
+        string employee_declaration_description = 11 ;
+}
+message entPermitApplicationEmployerDetail { 
+        int64 permit_application_employer_detail_id = 1 ;
+        int64 permit_application_person_details_id = 2 ;
+        string organization_name = 3 ;
+        int64 organization_address_id = 4 ;
+        string organization_nature_detail = 5 ;
+        string email_id = 6 ;
+        string mobile_no = 7 ;
+        string old_value = 8 ;
+        int64 reference_id = 9 ;
+        int32 update_seq = 10 ;
+        string idoObjState = 11 ;
+        CommonTypes.entIEMessage Msg = 12 ;
+}
+message entPermitApplicationEmployeeContractDetail { 
+        int64 permit_application_employee_contact_detail_id = 1 ;
+        int64 permit_application_person_details_id = 2 ;
+        string job_title = 3 ;
+        int64 contract_duration_days = 4 ;
+        int64 contract_duration_months = 5 ;
+        int64 contract_duration_years = 6 ;
+        string employement_start_date = 7 ;
+        string employement_end_date = 8 ;
+        string place_of_work = 9 ;
+        string old_value = 10 ;
+        int64 reference_id = 11 ;
+        int32 update_seq = 12 ;
+        string idoObjState = 13 ;
+        CommonTypes.entIEMessage Msg = 14 ;
+}
+message entPermitApplication { 
+        int64 permit_application_no = 1 ;
+        int32 applied_by_id = 2 ;
+        string applied_by_value = 3 ;
+        int64 applied_by_source_id = 4 ;
+        int64 agent_id = 5 ;
+        int64 individual_user_id = 6 ;
+        int32 application_type_id = 7 ;
+        string application_type_value = 8 ;
+        int32 permit_type_id = 9 ;
+        string permit_type_value = 10 ;
+        int64 previous_permit_id = 11 ;
+        int32 status_id = 12 ;
+        string status_value = 13 ;
+        string old_value = 14 ;
+        int64 reference_id = 15 ;
+        int32 update_seq = 16 ;
+        string idoObjState = 17 ;
+        CommonTypes.entIEMessage Msg = 18 ;
+        string applied_by_description = 19 ;
+        string application_type_description = 20 ;
+        string permit_type_description = 21 ;
+        string status_description = 22 ;
+}
+message entPermitApplicationNotes { 
+        int64 permit_application_notes_id = 1 ;
+        int64 permit_application_id = 2 ;
+        string notes = 3 ;
+        int32 status_id = 4 ;
+        string status_value = 5 ;
+        string entered_by = 6 ;
+        string entered_date = 7 ;
+        int64 reference_id = 8 ;
+        int32 update_seq = 9 ;
+        string idoObjState = 10 ;
+        CommonTypes.entIEMessage Msg = 11 ;
+        string status_description = 12 ;
+        string entered_by_full_name = 13 ;
+}
+message entPermitApplicationAssignedOfficerHistory { 
+        int64 permit_application_assigned_officer_history_id = 1 ;
+        int64 permit_application_id = 2 ;
+        string assigned_by = 3 ;
+        string assigned_date = 4 ;
+        string assigned_to = 5 ;
+        int32 status_id = 6 ;
+        string status_value = 7 ;
+        int64 reference_id = 8 ;
+        int32 update_seq = 9 ;
+        string idoObjState = 10 ;
+        CommonTypes.entIEMessage Msg = 11 ;
+        string status_description = 12 ;
+        string assigned_by_full_name = 13 ;
+        string assigned_to_full_name = 14 ;
+}
+message entPermitApplicationStatusHistory { 
+        int64 permit_application_status_history_id = 1 ;
+        int64 permit_application_id = 2 ;
+        int32 status_id = 3 ;
+        string status_value = 4 ;
+        string changed_by = 5 ;
+        string changed_date = 6 ;
+        string tat_in_hours = 7 ;
+        int64 reference_id = 8 ;
+        int32 update_seq = 9 ;
+        string idoObjState = 10 ;
+        CommonTypes.entIEMessage Msg = 11 ;
+        string status_description = 12 ;
+        string changed_by_full_name = 13 ;
+}
+message entPermitApplicationEmailHistory { 
+        int64 permit_application_email_history_id = 1 ;
+        int64 permit_application_id = 2 ;
+        int64 email_tracking_id = 3 ;
+        int32 status_id = 4 ;
+        string status_value = 5 ;
+        int64 reference_id = 6 ;
+        int32 update_seq = 7 ;
+        string idoObjState = 8 ;
+        CommonTypes.entIEMessage Msg = 9 ;
+        string status_description = 10 ;
+}
+message entPermitApplicationInformation { 
+        int64 permit_application_information_id = 1 ;
+        int64 permit_application_id = 2 ;
+        string currently_outside_of_fiji = 3 ;
+        string indented_arraival_date = 4 ;
+        string is_including_dependent = 5 ;
+        string old_value = 6 ;
+        int64 reference_id = 7 ;
+        int32 update_seq = 8 ;
+        string idoObjState = 9 ;
+        CommonTypes.entIEMessage Msg = 10 ;
+}
+message entPermitApplicationDocuments { 
+        int64 permit_application_document_id = 1 ;
+        int64 permit_application_id = 2 ;
+        int32 document_for_id = 3 ;
+        string document_for_value = 4 ;
+        int64 document_for_source_id = 5 ;
+        int32 document_type_id = 6 ;
+        string document_type_value = 7 ;
+        string is_mandatory = 8 ;
+        int64 document_file_id = 9 ;
+        string dms_ref_no = 10 ;
+        string document_ref_no = 11 ;
+        string expiry_date = 12 ;
+        string old_value = 13 ;
+        int64 reference_id = 14 ;
+        int32 update_seq = 15 ;
+        string idoObjState = 16 ;
+        CommonTypes.entIEMessage Msg = 17 ;
+        string document_for_description = 18 ;
+        string document_type_description = 19 ;
+}
+message entPermitApplicationPrimaryApplicantDetail { 
+        int64 permit_application_primary_applicant_details_id = 1 ;
+        int64 permit_application_information_id = 2 ;
+        int32 preferred_title_id = 3 ;
+        string preferred_title_value = 4 ;
+        string other_title = 5 ;
+        string surname = 6 ;
+        string given_name = 7 ;
+        string is_any_previous_name = 8 ;
+        string other_surname = 9 ;
+        string other_given_name = 10 ;
+        string date_of_birth = 11 ;
+        int32 gender_id = 12 ;
+        string gender_value = 13 ;
+        int32 country_of_birth_id = 14 ;
+        string country_of_birth_value = 15 ;
+        string place_of_birth = 16 ;
+        int32 country_of_citizenship_id = 17 ;
+        string country_of_citizenship_value = 18 ;
+        int32 marital_status_id = 19 ;
+        string marital_status_value = 20 ;
+        string passport_number = 21 ;
+        int32 country_of_passport_id = 22 ;
+        string country_of_passport_value = 23 ;
+        string date_of_issue = 24 ;
+        string date_of_expiry = 25 ;
+        string place_of_issue = 26 ;
+        string is_any_other_passport = 27 ;
+        string other_passport_number = 28 ;
+        int32 country_of_other_passport_id = 29 ;
+        string country_of_other_passport_value = 30 ;
+        string is_fijian = 31 ;
+        int64 postal_address_id = 32 ;
+        int64 current_residential_address_id = 33 ;
+        string email_id = 34 ;
+        int64 fiji_resedential_address_id = 35 ;
+        string is_any_previous_passports = 36 ;
+        string old_value = 37 ;
+        string is_any_criminal_offence = 38 ;
+        string criminal_offence_description = 39 ;
+        int64 reference_id = 40 ;
+        int32 update_seq = 41 ;
+        string idoObjState = 42 ;
+        CommonTypes.entIEMessage Msg = 43 ;
+        string preferred_title_description = 44 ;
+        string gender_description = 45 ;
+        string country_of_birth_description = 46 ;
+        string country_of_citizenship_description = 47 ;
+        string marital_status_description = 48 ;
+        string country_of_passport_description = 49 ;
+}
+message entPermitApplicationPersonPreviousPassports { 
+        int64 permit_application_person_previous_passports_id = 1 ;
+        int64 permit_application_person_details_id = 2 ;
+        string passport_number = 3 ;
+        int32 country_of_passport_id = 4 ;
+        string country_of_passport_value = 5 ;
+        string date_of_issue = 6 ;
+        string date_of_expiry = 7 ;
+        string place_of_issue = 8 ;
+        string old_value = 9 ;
+        int64 reference_id = 10 ;
+        int32 update_seq = 11 ;
+        string idoObjState = 12 ;
+        CommonTypes.entIEMessage Msg = 13 ;
+        string country_of_passport_description = 14 ;
+}
+message entPermitApplicationPersonOtherPassports { 
+        int64 permit_application_person_other_passports_id = 1 ;
+        int64 permit_application_person_details_id = 2 ;
+        string passport_number = 3 ;
+        int32 country_of_passport_id = 4 ;
+        string country_of_passport_value = 5 ;
+        string date_of_issue = 6 ;
+        string date_of_expiry = 7 ;
+        string place_of_issue = 8 ;
+        string old_value = 9 ;
+        int64 reference_id = 10 ;
+        int32 update_seq = 11 ;
+        string idoObjState = 12 ;
+        CommonTypes.entIEMessage Msg = 13 ;
+        string country_of_passport_description = 14 ;
+}
+message entPermitApplicationPersonCurrentEmployment { 
+        int64 permit_application_person_current_employment_id = 1 ;
+        int64 permit_application_person_details_id = 2 ;
+        int32 current_employment_status_id = 3 ;
+        string current_employment_status_value = 4 ;
+        string business_or_organization_name = 5 ;
+        int64 business_or_organization_address_id = 6 ;
+        string position_held = 7 ;
+        string start_date_of_employment = 8 ;
+        string contact_person_name = 9 ;
+        string contact_person_position = 10 ;
+        string contact_person_email_id = 11 ;
+        string contact_person_phone_no = 12 ;
+        string old_value = 13 ;
+        int64 reference_id = 14 ;
+        int32 update_seq = 15 ;
+        string idoObjState = 16 ;
+        CommonTypes.entIEMessage Msg = 17 ;
+        string current_employment_status_description = 18 ;
+}
+message entPermitApplicationPersonPreviousEmployment { 
+        int64 permit_application_person_previous_employment_id = 1 ;
+        int64 permit_application_person_details_id = 2 ;
+        string business_or_organization_name = 3 ;
+        string position_held = 4 ;
+        string start_date = 5 ;
+        string end_date = 6 ;
+        string old_value = 7 ;
+        int64 reference_id = 8 ;
+        int32 update_seq = 9 ;
+        string idoObjState = 10 ;
+        CommonTypes.entIEMessage Msg = 11 ;
+}

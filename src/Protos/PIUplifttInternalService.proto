@@ -1,0 +1,50 @@
+syntax = "proto3";
+option csharp_namespace = "PermitApplicationEntityService";
+import "google/protobuf/Empty.proto";
+import "CommonTypes.proto";
+import "PIUplift.proto";
+import "PermitApplication.proto";
+import "CitizenshipApplication.proto";
+import "CommonProtos.proto";
+import "Master.proto";
+import "Admin.proto";
+
+
+package PIUplifttInternalService;
+
+service PIUplifttInternalService{
+	rpc GetPIUpliftInitialData (google.protobuf.Empty) returns (CommonTypes.entDDLData);
+    rpc CreatePIUpliftApplicationSearch (google.protobuf.Empty) returns (PIUplift.entPIUpliftApplicationSearch);
+    rpc SearchPIUpliftApplication (PIUplift.entPIUpliftApplicationSearch) returns (PIUplift.entPIUpliftApplicationSearchResult);
+
+    rpc CreateNewPermitApplication (CommonProtos.entCreateApplicationBasedonQuestionaries) returns (PermitApplication.entPermitApplication);
+    rpc SavePermitApplicationBasedOnStepNumber (PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+    rpc OpenPermitApplication (CommonTypes.entLongData) returns (PermitApplication.entPermitApplication);
+    rpc PrintPIUpliftApplication(CommonTypes.entLongData) returns (CommonTypes.entByteData);
+    rpc PrintPIUpliftApprovalLetter(CommonTypes.entLongData) returns(CommonTypes.entByteData);
+    rpc PrintPIUpliftRejectionLetter(CommonTypes.entLongData) returns(CommonTypes.entByteData);
+
+
+
+    rpc OpenPIUpliftApplicationDocumentsDetail (CommonTypes.entLongData) returns (PIUplift.entPiUpliftApplicationDocumentDetail);
+    rpc SavePIUpliftApplicationDocumentsDetail (PIUplift.entPiUpliftApplicationDocumentDetail) returns (PIUplift.entPiUpliftApplicationDocumentDetailList);
+    rpc LoadPIUpliftApplicantDocuments(PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+    rpc DownloadPIUpliftApplicationSearch(PIUplift.entPIUpliftApplicationSearch) returns (CommonTypes.entByteData);
+    rpc SavePIUpliftApplicationPrimaryApplicantDetail(PIUplift.entPiUpliftApplicationPrimaryApplicantDetail) returns (PIUplift.entPiUpliftApplicationPrimaryApplicantDetail);
+
+
+    rpc LoadPIUpliftApplicationRecommendationDetails(PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+    rpc SavePIUpliftApplicationRecommendation(PermitApplication.entPermitApplicationRecommendation) returns (PermitApplication.entPermitApplication);
+    rpc LoadPIUpliftNextActionAndOfficerByRecommendationValue (CommonTypes.entStringData) returns (CommonTypes.entPassingParam);
+    rpc CreatePIUpliftPermitApplicationRecommendationOnhold (google.protobuf.Empty) returns (PermitApplication.entPermitApplicationRecommendationOnhold);
+    rpc CheckWhetherLoggedinUserisHigherOfficerforPIUplift (CommonTypes.entLongData) returns (PermitApplication.entPermitApplicationAssignedOfficerHistory); 
+    rpc SavePIUpliftApplicationHigherOfficerManualAssign (PermitApplication.entPermitApplicationAssignedOfficerHistory) returns (PermitApplication.entPermitApplication);
+    rpc SavePIUpliftApplicationAssignedOfficerSelfAssign (PermitApplication.entPermitApplicationAssignedOfficerHistory) returns (PermitApplication.entPermitApplication);
+
+
+   rpc SavePIUpliftRecommendationCustomerResponseDocumentDetail(PermitApplication.entPermitApplicationRecommendationCustomerResponseDocumentDetail) returns (PermitApplication.entPermitApplicationRecommendationCustomerResponseDocumentDetailList);
+   rpc OpenPIUpliftRecommendationCustomerResponseDocumentDetail(CommonTypes.entLongData) returns (PermitApplication.entPermitApplicationRecommendationCustomerResponseDocumentDetail);
+
+
+}
+  

@@ -1,0 +1,31 @@
+syntax = "proto3";
+option csharp_namespace = "ApplicationEntity";
+import "google/protobuf/Empty.proto";
+import "CommonTypes.proto";
+import "Admin.proto";
+import "AppealApplication.proto";
+
+package AppealApplicationService;
+
+service AppealApplicationService{
+
+  //JWT Token
+  rpc GetJwt(Admin.entCredential) returns(CommonTypes.entStringData);
+
+  rpc GetInitialDataAppealApplication(google.protobuf.Empty) returns(CommonTypes.entDDLData);
+  rpc CreateNewAppealApplicationSearch(google.protobuf.Empty) returns(AppealApplication.entAppealApplicationSearch);
+  rpc SearchAppealApplication(AppealApplication.entAppealApplicationSearch) returns (AppealApplication.entAppealApplicationSearchResults);
+
+  rpc CreateNewAppealApplication(CommonTypes.entLongData) returns (AppealApplication.entAppealApplication);
+  rpc LoadAppealApplication(CommonTypes.entLongData) returns (AppealApplication.entAppealApplication);
+  rpc SubmitAppealApplication(AppealApplication.entAppealApplication) returns (AppealApplication.entAppealApplication);
+  rpc UploadSingleDocument(AppealApplication.entAppealApplicationDocuments) returns (AppealApplication.entAppealApplicationDocuments);
+
+
+  
+
+
+  
+
+}
+  

@@ -1,0 +1,92 @@
+﻿syntax = "proto3";
+option csharp_namespace = "EmbassyEntityService";
+import "google/protobuf/Empty.proto";
+import "CommonTypes.proto";
+import "CommonProtos.proto";
+import "EmbassyRegistration.proto";
+import "Embassy.proto";
+import "Admin.proto";
+
+package EmbassyRegistrastionLoginService;
+
+service EmbassyRegistrastionLoginService{
+	rpc GetInitialDataEmbassyRegistration(google.protobuf.Empty) returns(CommonTypes.entDDLData);
+
+rpc CreateNewEmbassyRegistrationApplication(google.protobuf.Empty) returns(EmbassyRegistration.entEmbassyRegistration);
+
+rpc SaveEmbassyRegistrationBasicInformation(EmbassyRegistration.entEmbassyRegistration) returns(EmbassyRegistration.entEmbassyRegistration);
+
+rpc SaveEmbassyRegistrationPrimaryContact(EmbassyRegistration.entEmbassyRegistrationContacts) returns(EmbassyRegistration.entEmbassyRegistration);
+
+rpc UploadSingleDocument(EmbassyRegistration.entEmbassyRegistrationDocument) returns(EmbassyRegistration.entEmbassyRegistrationDocument);
+
+rpc UploadMultipleDocument(EmbassyRegistration.entEmbassyListDocumentforMultipleUpload) returns(EmbassyRegistration.entEmbassyRegistration);
+
+rpc LoadEmbassyRegistrationApplicationforPreview(CommonTypes.entLongData) returns(EmbassyRegistration.entEmbassyRegistration);
+
+rpc PreviewEmbassyRegistrationDocument(CommonTypes.entLongData) returns(CommonTypes.entByteData);
+
+rpc PrintEmbassyRegistrationApplication(CommonTypes.entLongData) returns(CommonTypes.entByteData);
+
+rpc DownloadPreviewEmbassyRegistrationApplication(CommonTypes.entLongData) returns(CommonProtos.entDownloadDocumentResult);
+
+rpc SubmitEmbassyRegistrationApplication(EmbassyRegistration.entEmbassyRegistration) returns(EmbassyRegistration.entEmbassyRegistration);
+
+rpc ValidateEmbassyRegistrationpasswordLinkExpiredorNot(CommonTypes.entLongData) returns(CommonTypes.entStringData);
+
+rpc ValidateEmbassyRegistrationOTP(CommonTypes.entLongStringData) returns(Embassy.entEmbassyContacts);
+
+rpc EmbassyPasswordCreation(Embassy.entEmbassyContacts) returns(Embassy.entEmbassyContacts);
+
+rpc ValidateEmbassyNoforLogin(CommonTypes.entStringData) returns(CommonTypes.entStringData);
+
+rpc ValidateEmbassyNoandMailforLogin(CommonTypes.entStringData3) returns(CommonTypes.entStringData);
+
+rpc ValidateEmbassyNoandMailPasswordforLogin(CommonProtos.entPortalLogin) returns(CommonTypes.entStringData);
+
+rpc ValidateEmbassyCaptchaandLogin(CommonTypes.entStringData3) returns(CommonTypes.entStringData);
+
+rpc ValidateEmbassy2FAOTP(CommonTypes.entLongStringData) returns(Embassy.entEmbassy);
+
+rpc CheckEmbassyRegistrationStatusCheck(CommonTypes.entStringData) returns(CommonTypes.entStringData3);
+
+rpc AuthenticateEmbassy(CommonTypes.entStringData) returns(Embassy.entEmbassyContacts);
+
+rpc CheckIfEmbassyEmailAlreadyExists(CommonTypes.entStringData) returns(CommonTypes.entStringData);
+
+rpc CheckIfEmbassyMobileAlreadyExists(CommonTypes.entStringData) returns(CommonTypes.entStringData);
+
+rpc CheckIfEmbassyTinNumberAlreadyExists(CommonTypes.entStringData) returns(CommonTypes.entStringData);
+
+rpc CheckIfEmbassyBRNNumberAlreadyExists(CommonTypes.entStringData) returns(CommonTypes.entStringData);
+
+rpc CheckIfEmbassyPrimaryContactEmailAlreadyExists(CommonTypes.entStringData) returns(CommonTypes.entStringData);
+
+rpc CheckIfEmbassyPrimaryContactMobileAlreadyExists(CommonTypes.entStringData) returns(CommonTypes.entStringData);
+
+rpc LoadAllDocumentsForEmbassyRegistration(google.protobuf.Empty) returns(CommonTypes.entDDL);
+
+rpc ApplyForEmbassyRegistrationVerification(EmbassyRegistration.entEmbassyRegistration) returns(EmbassyRegistration.entEmbassyRegistration);
+
+rpc PrintAppliedEmbassyRegistrationApplication(CommonTypes.entLongData) returns(CommonTypes.entByteData);
+
+rpc AuthenticateEmbassywithCaptcha(CommonProtos.entPortalLogin) returns(Embassy.entEmbassyContacts);
+
+rpc SentOTPforEmbassyForgetPassword(CommonTypes.entStringData3) returns(CommonTypes.entLongData);
+
+rpc EmbassyForgetPasswordCreation(CommonTypes.entLongStringData) returns(Embassy.entEmbassyContacts);
+
+rpc ValidateOTPforEmbassyForgetPassword(CommonTypes.entLongStringData) returns(Embassy.entEmbassyContacts);
+
+rpc ResentOTPforEmbassyLogin(CommonTypes.entLongData) returns(CommonTypes.entLongData);
+
+rpc Resent2FACodeforEmbassyLogin(CommonTypes.entLongData) returns(CommonTypes.entLongData);
+
+  rpc ResendLinkForEmbassyRegistrationPassword (CommonTypes.entLongData) returns (Embassy.entEmbassyContacts);  
+
+  rpc VerifyOTPForEmbassyLogin(CommonTypes.entStringData3 ) returns(Embassy.entEmbassyContacts);
+
+  rpc ResentOTPforEmbassyContactLogin(CommonTypes.entStringData3 ) returns(CommonTypes.entLongData);
+
+  rpc SendMailForEmbassyForgetReferenceNUmber(CommonTypes.entStringData3) returns(CommonTypes.entStringData);
+}

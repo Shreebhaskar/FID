@@ -1,0 +1,31 @@
+﻿syntax = "proto3";
+import "google/protobuf/any.proto";
+import "google/protobuf/Empty.proto";
+import "DMS.proto";
+option csharp_namespace = "ExternalEntity";
+
+package DMSService;
+
+service DMSService {
+	
+	rpc GetLoginSessionID(google.protobuf.Empty) returns(DMS.entStringDataDMS);
+	rpc GetTheFolderDetailsByFolderName(DMS.entPassingParamsDMS) returns(DMS.entStringDataDMS);
+	rpc CheckWhetherPermissionsForUserInFolder(DMS.entPassingParamsDMS) returns(DMS.entStringDataDMS);
+	rpc GetAllDocumentTypes(DMS.entPassingParamsDMS) returns(DMS.entStringDataDMS);
+	rpc GetAllIndicesOfDocumentType(DMS.entPassingParamsDMS) returns(DMS.entStringDataDMS);
+	rpc LogOutTheLoggedInUserBySessionId(DMS.entPassingParamsDMS) returns(DMS.entStringDataDMS);
+	rpc SaveDocumentInContentVerse(DMS.entPassingParamsDMS) returns(DMS.entStringDataDMS);
+	rpc SaveDocumentInContentVerseInSingleMethod(DMS.entPassingParamsDMS) returns(DMS.entStringDataDMS);
+	rpc DownloadDocumentFromContentVerse(DMS.entPassingParamsDMS) returns(DMS.entStringDataDMS);
+	rpc CreateNewNode(DMS.entPassingParamsDMS) returns(DMS.entStringDataDMS);
+	rpc RenameNode(DMS.entPassingParamsDMS) returns(DMS.entStringDataDMS);
+	rpc UpdateDocumentMetaDataValues(DMS.entPassingParamsDMS) returns(DMS.entStringDataDMS);
+	rpc DeleteDocument(DMS.entPassingParamsDMS) returns(DMS.entStringDataDMS);
+	rpc DeleteNode(DMS.entPassingParamsDMS) returns(DMS.entStringDataDMS);
+	rpc MoveDocumentToAnotherFolder(DMS.entPassingParamsDMS) returns(DMS.entStringDataDMS);
+	rpc CopyDocumentandFoldertoAnotherFolder(DMS.entPassingParamsDMS) returns(DMS.entStringDataDMS);
+	rpc MoveFolderToAnotherFolder(DMS.entPassingParamsDMS) returns(DMS.entStringDataDMS);
+	rpc GetNodeData(DMS.entPassingParamsDMS) returns(DMS.entStringDataDMS);
+}
+
+

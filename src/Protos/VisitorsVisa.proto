@@ -1,0 +1,808 @@
+syntax = "proto3";
+option csharp_namespace = "ApplicationEntity";
+import "google/protobuf/Empty.proto";
+import "CommonTypes.proto";
+import "Master.proto";
+
+
+package VisitorsVisa;
+
+
+
+message entVisitorsVisaApplicationSearch
+{
+    string permit_application_no = 1 ;
+    string applied_by_value = 2 ;
+    string applied_by_ref_no = 3 ;
+    int64 applied_for_employer_id = 4 ;
+    string application_type_value = 5 ;
+    string permit_type_value = 6 ;
+    string permit_category_value = 7 ;
+    string payment_date_from = 8;
+    string payment_date_to = 9;
+    string payment_receipt_no = 10;
+    string payment_amount_from = 11;
+    string payment_amount_to = 12;
+    string payment_status_value = 13;
+    string status_value = 14;
+    int32 completed_tat_in_days_from = 15;
+    int32 completed_tat_in_days_to = 16;
+    string applicant_name = 17;
+    string isortcolumn = 18;
+    bool isortorder = 19;
+    int64 TotalCount = 20;
+    int32 PageSize = 21;
+    int32 PageNumber = 22;
+    string start_date_from = 23;
+    string start_date_to = 24;
+    string end_date_from = 25;
+    string end_date_to = 26;
+    string permit_number = 27;
+    string passport_number = 28;
+    string application_category_value =29;
+    string approved_date_from=30;
+    string approved_date_to=31;
+    string registration_ref_no =32;
+    int64 applied_by_source_id=33;
+    string assigned_date_from = 34;
+    string payment_status=35;
+    string entry_type_value =36;
+    string assigned_date_to =37;
+    string assigned_to=38;
+    string visitors_visa_group_ref_no=39;
+    string permit_status_value =40;
+    string recommended_for_value=41;
+    string ibms_permit_ref_no=42;
+
+}
+
+
+
+message entVisitorsVisaApplicationSearchResultset{
+    int64 permit_application_id = 1 ;
+    string permit_application_no = 2 ;
+    string applicant_name = 3 ;
+    string application_type_description = 4 ;
+    string permit_type_description = 5 ;
+    string permit_category_description = 6 ;
+    string status_description = 7 ;
+    string payment_status_description = 8 ;
+    string payment_date = 9;
+    string payment_receipt_no = 10;
+    string payment_amount = 11;
+    int32 completed_tat_in_days = 12;
+    int32 total_tat_in_days = 13;
+    string application_type = 14;
+    string tat = 15;
+    string applied_date = 16;
+    string passport_number = 17;
+    string permit_number = 18;
+    string end_date = 19;
+    string start_date = 20;
+    string application_category_description = 21;
+    int64 payment_receipt_id=22;
+    string payment_receipt_date=23;
+    int64 offline_payment_transaction_id=24;
+    string total_tat=25;
+    string completed_tat=26;
+    string assigned_to_full_name = 27;
+    int64 work_flow_id = 28 ;   
+    string status_value=30;
+    string is_payment_btn_show = 31;
+    string permit_category_value =32;  
+    string assigned_to = 33;
+    string entry_type_description =34;
+    string entry_type_value =35;
+    string assigned_date=36;
+    string permit_status_value =37;
+    string permit_status_description =38;     
+    string visitors_visa_group_ref_no =39;
+    string ibms_permit_ref_no=40;
+} 
+
+
+message entVisitorsVisaApplicationSearchResult { 
+        repeated entVisitorsVisaApplicationSearchResultset plstentVisitorsVisaApplicationSearchResultset=1;
+        int64 TotalCount =2;
+        int32 PageSize =3;
+        int32 PageNumber =4;    
+}
+
+
+message entVisitorsVisaApplication { 
+        int64 visitors_visa_application_id = 1 ;
+        int64 permit_application_id = 2 ;
+        string currently_outside_of_fiji = 3 ;
+        string indented_arraival_date = 4 ;
+        string is_including_dependent = 5 ;
+        string entry_type_questioner = 6 ;
+        string applicant_employed_with_organiaztion_questioner = 7 ;
+        int32 entry_type_id = 8 ;
+        string entry_type_value = 9 ;
+        string industry_type_questioner = 10 ;
+        string applicant_type_questioner = 11 ;
+        int32 applicant_industry_type_id = 12 ;
+        string applicant_industry_type_value = 13 ;
+        int32 skill_set_type_id = 14 ;
+        string skill_set_type_value = 15 ;
+        int32 purpose_of_visit_id = 16 ;
+        string purpose_of_visit_value = 17 ;
+        string other_purpose = 18 ;
+        int32 visa_application_type_id = 19 ;
+        string visa_application_type_value = 20 ;
+        int64 visitors_visa_application_group_id = 21;
+        int32 sponsorship_id=22;
+        string sponsorship_value=23;
+        int32 permit_subtype_category_id=24;
+        string permit_subtype_category_value=25;
+        string is_travel_as_group =32;
+        int64 reference_id = 28 ;
+        entVisitorsVisaApplicationPrimaryApplicantDetail pentVisitorsVisaApplicationPrimaryApplicantDetail =29;
+        repeated entVisitorsVisaApplicationDocuments plstentVisitorsVisaApplicationDocuments=30;
+        repeated entVisitorsVisaApplicationFees plstentVisitorsVisaApplicationFees=31;
+        string group_ref_no =33;
+        entVisitorsVisaApplicationGroup pentVisitorsVisaApplicationGroup =34;
+        string visa_application_type_description =35;
+        string purpose_of_visit_description =37;
+        string sponsorship_description =36;
+        CommonTypes.entIEMessage Msg=95;
+        string idoObjState=96;
+        int64 update_seq=97;
+        string entry_type_description =98;
+        string edited_by=99;
+        string assgined_to=100;
+        int64 permit_valid_period =110;
+        string old_value =101;
+        string assigned_to_officer=102;
+        string comments=103;
+        string other_sponsorship_value=105;
+        string is_ship_crew_member=106;
+        entVisitorsVisaApplicationDocuments pentVisitorsVisaApplicationDocuments=104;
+        entVisitorsVisaApplicationDocuments pentVisitorsPermitRequiredInfoDocuments =107;
+        string is_additional_info_include =108;
+        entVisitorsVisaApplicationDocuments pentPIUpliftDocuments =109;
+}
+
+message entVisitorsVisaApplicationDocumentsList{
+     repeated entVisitorsVisaApplicationDocuments plstentVisitorsVisaApplicationDocuments =1;
+}
+
+
+
+message entVisitorsVisaApplicationDocuments { 
+        int64 visitors_visa_application_documents_id = 1 ;
+        int64 visitors_visa_application_id = 2 ;
+        int32 document_for_id = 3 ;
+        string document_for_value = 4 ;
+        int64 document_for_source_id = 5 ;
+        int32 document_type_id = 6 ;
+        string document_type_value = 7 ;
+        string is_mandatory = 8 ;
+        int64 permit_master_document_id = 9 ;
+        string document_for_description=10;
+        string document_type_description =17;
+        int64 reference_id = 16 ;
+        repeated entVisitorsVisaApplicationDocumentDetail plstentVisitorsVisaApplicationDocumentDetail=19;
+        CommonTypes.entDDLClass ientDDLClass =20;
+        int64 police_portal_document_id = 21 ;
+        string is_uploaded_from_pcc = 22 ;
+        CommonTypes.entIEMessage Msg=95;
+        string idoObjState=96;
+        int64 update_seq=97;
+}
+message entVisitorsVisaApplicationDocumentDetail { 
+        int64 visitors_visa_application_document_detail_id = 1 ;
+        int64 visitors_visa_application_documents_id = 2 ;
+        int64 document_file_id = 3 ;
+        string dms_ref_no = 4 ;
+        string document_ref_no = 5 ;
+        string expiry_date = 6 ;
+        string document_date = 7 ;
+        string issued_date = 8 ;
+        int32 document_status_id = 9 ;
+        string document_status_value = 10 ;
+        string comments = 11 ;
+        Master.entDocumentFile pentDocumentFile =13;
+        repeated entVisitorsVisaApplicationDocumentDetailRejectionReason pentVisitorsVisaApplicationDocumentDetailRejectionReason=12;
+        string document_status_description=14;
+        int64 reference_id = 15 ;
+        CommonTypes.entIEMessage Msg=16;
+        string idoObjState=17;
+        int64 update_seq=18;
+        string old_value = 19;        
+        string changed_by_full_name = 21;
+        string days_to_expire = 22;
+        string changed_by = 23 ;
+        string created_date = 24 ;
+        string str_expiry_comment = 25 ;
+
+}
+message entVisitorsVisaApplicationDocumentDetailRejectionReason { 
+        int64 visitors_visa_application_document_detail_rejection_reason_id = 1 ;
+        int64 visitors_visa_application_document_detail_id = 2 ;
+        int32 reason_id = 3 ;
+        string reason_value = 4 ;
+        string is_checked = 5 ;
+       // int64 reference_id = 12 ;
+        CommonTypes.entIEMessage Msg=95;
+        string idoObjState=96;
+        int64 update_seq=97;
+        string reason_description = 98;
+}
+message entVisitorsVisaApplicationPrimaryApplicantDetail { 
+        int64 visitors_visa_application_primary_applicant_detail_id = 1 ;
+        int64 visitors_visa_application_id = 2 ;
+        int32 preferred_title_id = 3 ;
+        string preferred_title_value = 4 ;
+        string other_preferred_title = 5 ;
+        string other_title = 6 ;
+        string surname = 7 ;
+        string given_names =83;
+        string email_id = 9 ;
+        string mobile_no = 10 ;
+        string is_any_other_name = 11 ;
+        string other_given_names = 12 ;
+        string other_surname = 13 ;
+        int32 gender_id = 14 ;
+        string gender_value = 15 ;
+        string date_of_birth = 16 ;
+        int32 nationality_id = 17 ;
+        string nationality_value = 18 ;
+        string other_nationality = 19 ;
+        string passport_number = 20 ;
+        int32 country_of_passport_id = 21 ;
+        string country_of_passport_value = 22 ;
+        string other_country = 23 ;
+        string date_of_issue = 24 ;
+        string date_of_expiry = 25 ;
+        string place_of_issue = 26 ;
+        string is_any_other_passport = 27 ;
+        string is_any_previous_passports = 28 ;
+        int64 current_residential_address_id = 29 ;
+        int64 occupation_address_id = 30 ;
+        int32 marital_status_id = 31 ;
+        string marital_status_value = 32 ;
+        string existing_date_of_entry = 33 ;
+        string existing_port_of_entry = 34 ;
+        int32 type_of_existing_permit_id = 35 ;
+        string type_of_existing_permit_value = 36 ;
+        string existing_permit_expiry_date = 37 ;
+        string is_previous_visit_to_fiji = 38 ;
+        string is_any_criminal_offence = 39 ;
+        int64 current_residential_postal_address_id = 40 ;
+        int64 extension_fiji_residential_address_id = 41 ;
+        int32 place_of_birth_id = 43 ;
+        string place_of_birth_value = 44 ;
+        repeated entVisitorsVisaApplicationPrimaryApplicantDependentsDetail plstentVisitorsVisaApplicationPrimaryApplicantDependentsDetail =45;
+        entVisitorsVisaApplicationPrimaryApplicantStayDetail pentVisitorsVisaApplicationPrimaryApplicantStayDetail =46;
+        repeated entVisitorsVisaApplicationPrimaryApplicantPreviousTravelDetail pentVisitorsVisaApplicationPrimaryApplicantPreviousTravelDetail =47;
+        repeated entVisitorsVisaApplicationPrimaryApplicantContactDetailInFiji pslstentVisitorsVisaApplicationPrimaryApplicantContactDetailInFiji =48;
+        Master.entAddress ientHomeAddress =49;
+        Master.entAddress ientPostalHomeAddress =50;
+        int64 reference_id = 53 ;
+        entVisitorsPermitEntensionApplicationDetail pentVisitorsPermitEntensionApplicationDetail =54;
+        entVisitorsPermitEntensionFinancialDetail pentVisitorsPermitEntensionFinancialDetail =55;
+        entVisitorsVisaApplicationPrimaryApplicantPreviousPassports pentVisitorsVisaApplicationPrimaryApplicantPreviousPassports =56;
+        entVisitorsVisaApplicationPrimaryApplicantOtherPassports pentVisitorsVisaApplicationPrimaryApplicantOtherPassports =57;
+        int64 intended_extension_fiji_residential_address_id =58;
+        int64 intended_extension_fiji_postal_address_id =59;
+        string is_same_as_residential_address =60;
+        string is_same_as_intended_residential_address_fiji =61;
+        string is_same_as_extension_intended_residential_address_fiji=62;
+        string existing_permit_number =63;
+        string preferred_title_description=64;
+        string gender_description =65;
+        string nationality_description =66;
+        string country_of_passport_description=67;
+        string marital_status_description =68;
+        string type_of_existing_permit_description =69;
+        string last_edited_by_full_name=70;
+        string is_family_member_included=71;
+        string is_any_contact_family_in_fiji=72;
+        repeated entVisitorsVisaApplicationCharactorDeclaration plstentVisitorsVisaApplicationCharactorDeclaration =73;
+        repeated entVisitorsVisaApplicationDeclaration plstentVisitorsVisaApplicationDeclaration=74;
+        entVisitorsVisaApplicationCharactorDeclarationComments pentVisitorsVisaApplicationCharactorDeclarationComments=75;
+        Master.entAddress ientOccupaionAddress =76;
+        Master.entAddress ientIntendedEntensionResidentialFijiAddress =78;
+        string occupation =79;
+        string employer_name =80;
+        string employer_contact_no =81;
+        string place_of_birth_description =82;
+        string existing_permit_no_for_extension=84;
+        string employer_type_id =85;
+        string employer_type_value=86;
+        string employer_type_description =87;
+        string is_major_applicant =88;
+        string old_value =89;
+        string is_residing_in_other_country =90;
+        string is_same_as_residing_residential_address=91;
+        int64 residing_residential_address_id=92;
+        int64 residing_postal_address_id=93;
+        string are_u_travel_with_spouse=94;
+        string are_u_travel_with_parents=95;
+        CommonTypes.entIEMessage Msg=96;
+        string idoObjState=97;
+        int64 update_seq=98;
+        Master.entAddress iresidingResidentialAddress =100;
+        Master.entAddress iresidingPostalAddress =101;
+        entVisitorsPermitEntensionMedicalDetail pentVisitorsPermitEntensionMedicalDetail=102;
+}
+message entVisitorsVisaApplicationPrimaryApplicantDependentsDetailList{
+    repeated entVisitorsVisaApplicationPrimaryApplicantDependentsDetail plstentVisitorsVisaApplicationPrimaryApplicantDependentsDetail=1;
+    CommonTypes.entIEMessage Msg=2;
+}
+
+
+message entVisitorsVisaApplicationPrimaryApplicantDependentsDetail 
+{ 
+        int64 visitors_visa_application_primary_applicant_dependents_detail_id = 1 ;
+        int64 visitors_visa_application_primary_applicant_detail_id = 2 ;
+        string given_name = 3 ;
+        string date_of_birth = 5 ;
+        int32 country_of_birth_id = 6 ;
+        string country_of_birth_value = 7 ;
+        string other_country_of_birth = 8 ;
+        string passport_number = 9 ;
+        int32 country_of_passport_id = 10 ;
+        string country_of_passport_value = 11 ;
+        string other_country_of_passport = 12 ;
+        int32 gender_id = 13 ;
+        string gender_value = 14 ;
+        int32 relationship_id = 15 ;
+        string relationship_value = 16 ;
+        string gender_description=17;
+        string country_of_birth_description=18;
+        string country_of_passport_description=19;
+        string relationship_description=20;
+        string surname=21;
+        int64 reference_id = 23 ;
+        CommonTypes.entIEMessage Msg=95;
+        string idoObjState=96;
+        int64 update_seq=97;
+        string last_edited_by_full_name=98;
+        string old_value =101; 
+}
+message entVisitorsVisaApplicationPrimaryApplicantStayDetail { 
+        int64 visitors_visa_application_primary_applicant_stay_detail_id = 1 ;
+        int64 visitors_visa_application_primary_applicant_detail_id = 2 ;
+        int64 stay_address_id = 3 ;
+        string date_of_arrival_in_fiji = 4 ;
+        string duration_of_stay = 5 ;
+        int32 source_of_financial_support_id=21;
+        string source_of_financial_support_value = 6 ;
+        int32 arrival_from_id = 7 ;
+        string arrival_from_value = 8 ;
+        int32 next_country_to_visit_id = 9 ;
+        string next_country_to_visit_value = 10 ;
+        int64 reference_id = 17 ;
+        string arrival_from_description =18;
+        string next_country_to_visit_description =19;
+        string source_of_financial_support_description=22;
+        Master.entAddress ientStayAddressInFiji =20;
+        int32 duration_of_stay_id =23;
+        string duration_of_stay_value=24;
+        string duration_of_stay_description=25;
+        string is_visa_or_permit_for_next_destination=26;
+        string is_next_destination_is_exempted=27;
+        string details_of_onward_and_return_ticket=28;
+        string is_applied_for_permit_before=29;
+        int32 stay_type_in_fiji_id =30;
+        string stay_type_in_fiji_value=31;
+        string other_stay_type_in_fiji =32;
+        string duration_of_stay_in_time =33;
+        string stay_type_in_fiji_description =34;
+        string accommodation=35;
+        string are_planned_to_stay_in_fiji=36;
+        string hotel_name=37;
+        string other_source_of_financial_support=38;
+        CommonTypes.entIEMessage Msg=95;
+        string idoObjState=96;
+        int64 update_seq=97;
+}
+
+message entVisitorsVisaApplicationPrimaryApplicantPreviousTravelDetailList{
+     repeated entVisitorsVisaApplicationPrimaryApplicantPreviousTravelDetail plstentVisitorsVisaApplicationPrimaryApplicantPreviousTravelDetail =1;
+}
+
+
+message entVisitorsVisaApplicationPrimaryApplicantPreviousTravelDetail { 
+        int64 visitors_visa_application_primary_applicant_previous_travel_detail_id = 1 ;
+        int64 visitors_visa_application_primary_applicant_detail_id = 2 ;
+        string full_name = 3 ;
+        string dependent_name = 4 ;
+        string date_of_application = 5 ;
+        string place_of_application = 6 ;
+        int32 result_of_application_id = 7 ;
+        string result_of_application_value = 8 ;
+        string visa_no_or_permit_no = 9 ;
+        string result_of_application_description =10;
+        int64 reference_id = 16 ;
+        CommonTypes.entIEMessage Msg=95;
+        string idoObjState=96;
+        int64 update_seq=97;
+}
+
+
+
+message entVisitorsVisaApplicationPrimaryApplicantContactDetailInFijiList{
+    repeated entVisitorsVisaApplicationPrimaryApplicantContactDetailInFiji plstentVisitorsVisaApplicationPrimaryApplicantContactDetailInFiji=1;
+     CommonTypes.entIEMessage Msg=95;
+}
+
+message entVisitorsVisaApplicationPrimaryApplicantContactDetailInFiji { 
+        int64 visitors_visa_application_primary_applicant_contact_detail_in_fiji_id = 1 ;
+        int64 visitors_visa_application_primary_applicant_detail_id = 2 ;
+        string name = 3 ;
+        int32 relationship_type_id = 4 ;
+        string relationship_type_value = 5 ;
+        string contact_person_residential_address_id = 6 ;
+        string relationship_type_description =8;
+        int64 reference_id = 13 ;
+        Master.entAddress icontact_person_residential_address =9;
+        string contact_no =10;
+        CommonTypes.entIEMessage Msg=95;
+        string idoObjState=96;
+        int64 update_seq=97;
+}
+message entVisitorsVisaApplicationGroup { 
+        int64 visitors_visa_application_group_id = 1 ;
+        string visitors_visa_group_ref_no = 2 ;
+        string visitors_visa_group_name = 3 ;
+        int32 status_id = 4 ;
+        string status_value = 5 ;
+        int32 natue_of_group_id=6;
+        string natue_of_group_value=7;
+        string natue_of_group_description=8;
+        string status_description=9;
+        int64 reference_id = 12 ;
+        CommonTypes.entIEMessage Msg=95;
+        string idoObjState=96;
+        int64 update_seq=97;
+}
+message entVisitorsVisaApplicationFees { 
+        int64 visitors_visa_application_fees_id = 1 ;
+        int64 visitors_visa_application_id = 2 ;
+        int64 permit_master_fees_detail_id = 3 ;
+        string fee_amount = 4 ;
+        string tax_percentage = 5 ;
+        string tax_amount = 6 ;
+        string total_fee = 7 ;
+        string Fee_Type =8;
+        string Mandatory =9;
+        CommonTypes.entIEMessage Msg=95;
+        string idoObjState=96;
+        int64 update_seq=97;
+}
+
+message entVisitorsPermitEntensionApplicationDetail { 
+        int64 visitors_permit_entension_application_detail_id = 1 ;
+        int64 visitors_visa_application_primary_applicant_detail_id = 2 ;
+        string date_of_arrived_in_fiji = 3 ;
+        int64 existing_visitors_visa_application_no = 4 ;
+        string expiry_date_of_exisiting_visitors_visa = 5 ;
+        string date_of_departure = 6 ;
+        int32 reason_of_extension_id = 7 ;
+        string reason_of_extension_value = 8 ;
+        int32 destination_country_after_leaving_fiji_id = 9 ;
+        string destination_country_after_leaving_fiji_value = 10 ;
+        string expiration_date_of_flight_ticket = 11 ;
+        string destination_country_after_leaving_fiji_description=12;
+        string reason_of_extension_description=13; 
+        int64 reference_id = 18 ;
+        string is_next_destination_country_is_exempted =19;
+        string details_of_onword_or_return_ticket_no=20;
+        string is_visa_or_permit_for_next_destination =21;
+        string existing_permit_no =22;
+        string other_reason_of_extension=23;
+        int64 duration_of_stay =24;
+        int32 duration_of_stay_id =25;
+        string duration_of_stay_value =26;
+        string duration_of_stay_description=27;
+        CommonTypes.entIEMessage Msg=95;
+        string idoObjState=96;
+        int64 update_seq=97;
+}
+message entVisitorsPermitEntensionFinancialDetail { 
+        int64 visitors_permit_entension_financial_detail_id = 1 ;
+        int64 visitors_visa_application_primary_applicant_detail_id = 2 ;
+        int32 financial_datails_id = 3 ;
+        string financial_datails_value = 4 ;
+        string is_support_by_someone = 5 ;
+        string person_name = 6 ;
+        string family_name = 7 ;
+        int32 relationship_id = 8 ;
+        string relationship_value = 9 ;
+        int32 type_of_financial_support_id = 10 ;
+        string type_of_financial_support_value = 11 ;
+        string type_of_financial_support_description  =12;
+        string financial_datails_description =13;
+        string relationship_description=14;
+        int64 reference_id = 18 ;
+        string other_relationship=19;
+        string other_financial_datails=20;
+        string valid_sponser_id=21;
+        CommonTypes.entIEMessage Msg=95;
+        string idoObjState=96;
+        int64 update_seq=97;
+}
+
+message entVisitorsVisaApplicationPrimaryApplicantPreviousPassports { 
+        int64 visitors_visa_application_primary_applicant_previous_passports_id = 1 ;
+        int64 visitors_visa_application_primary_applicant_detail_id = 2 ;
+        string passport_number = 3 ;
+        int32 country_of_passport_id = 4 ;
+        string country_of_passport_value = 5 ;
+        string other_country = 6 ;
+        string date_of_issue = 7 ;
+        string date_of_expiry = 8 ;
+        string place_of_issue = 9 ;
+        string old_value = 10 ;
+         CommonTypes.entIEMessage Msg=95;
+        string idoObjState=96;
+        int64 update_seq=97;
+}
+
+message entVisitorsVisaApplicationPrimaryApplicantOtherPassports { 
+        int64 visitors_visa_application_primary_applicant_other_passports_id = 1 ;
+        int64 visitors_visa_application_primary_applicant_detail_id = 2 ;
+        string passport_number = 3 ;
+        int32 country_of_passport_id = 4 ;
+        string country_of_passport_value = 5 ;
+        string other_country = 6 ;
+        string date_of_issue = 7 ;
+        string date_of_expiry = 8 ;
+        string place_of_issue = 9 ;
+        string old_value = 10 ;
+         CommonTypes.entIEMessage Msg=95;
+        string idoObjState=96;
+        int64 update_seq=97;
+}
+
+message entVisitorsVisaApplicationCharactorDeclarationList{
+    repeated entVisitorsVisaApplicationCharactorDeclaration plstentVisitorsVisaApplicationCharactorDeclaration =1;
+}
+
+
+message entVisitorsVisaApplicationCharactorDeclaration { 
+        int64 visitors_visa_application_charactor_declaration_id = 1 ;
+        int64 visitors_visa_application_primary_applicant_detail_id = 2 ;
+        int64 permit_master_character_declaration_id = 3 ;
+        string declaration = 4 ;
+        string is_mandatory = 5 ;
+        string is_checked = 6 ;
+        int32 declaration_for_id = 7 ;
+        string declaration_for_value = 8 ;
+        int64 reference_id = 15 ;
+        CommonTypes.entIEMessage Msg=95;
+        string idoObjState=96;
+        int64 update_seq=97;
+}
+message entVisitorsVisaApplicationCharactorDeclarationComments { 
+        int64 visitors_visa_application_charactor_declaration_comments_id = 1 ;
+        int64 visitors_visa_application_primary_applicant_detail_id = 2 ;
+        string comments = 3 ;
+        int64 reference_id = 10 ;
+        CommonTypes.entIEMessage Msg=95;
+        string idoObjState=96;
+        int64 update_seq=97;
+}
+
+message entVisitorsVisaApplicationDeclarationList{
+    repeated entVisitorsVisaApplicationDeclaration pentVisitorsVisaApplicationDeclaration =1;
+}
+
+message entVisitorsVisaApplicationDeclaration { 
+        int64 visitors_visa_application_declaration_id = 1 ;
+        int64 visitors_visa_application_primary_applicant_detail_id = 2 ;
+        int64 permit_master_application_declaration_id = 3 ;
+        string declaration = 4 ;
+        string is_mandatory = 5 ;
+        string is_checked = 6 ;
+        int32 declaration_for_id=7;
+        string declaration_for_value=8;
+        int64 reference_id = 13 ;
+        CommonTypes.entIEMessage Msg=95;
+        string idoObjState=96;
+        int64 update_seq=97;
+}
+
+message entVisitorsVisaDocumentDelete{
+    int64 docment_detail_id = 1 ;
+    int64 Visitors_visa_application_id = 2 ;
+    int64 source_id = 3 ;
+    string source_value = 4 ;
+    string date_of_birth = 5 ;
+}
+message entVisitorsVisaApplicationDocumentDetailList
+{
+        repeated entVisitorsVisaApplicationDocumentDetail pententVisitorsVisaApplicationDocumentDetail=1;
+        CommonTypes.entIEMessage Msg=2;
+}
+
+message entVisa { 
+        int64 visa_id = 1 ;
+        int64 permit_application_id = 2 ;
+        string passport_no = 3 ;
+        int32 natioanlity_id = 4 ;
+        string nationality_value = 5 ;
+        string issued_date = 6 ;
+        string valid_from_date = 7 ;
+        string valid_to_date = 8 ;
+        int32 permit_category_id = 9 ;
+        string permit_category_value = 10 ;
+        int32 permit_type_id = 11 ;
+        string permit_type_value = 12 ;
+        int32 permit_status_id = 13 ;
+        string permit_status_value = 14 ;
+        string ibms_permit_ref_no = 21 ;
+        string is_status_updated = 22 ;
+        string passport_expiry_date = 23 ;
+        string first_name = 24 ;
+        string last_name = 25 ;
+        string date_of_birth = 26 ;
+        int32 gender_id = 27 ;
+        string gender_value = 28 ;
+        int32 application_type_id = 29 ;
+        string application_type_value = 30 ;
+        string permit_category = 31 ;
+        string location_code = 32 ;
+        int32 applicant_type_id = 33 ;
+        string applicant_type_value = 34 ;
+        string permit_number = 35 ;
+        int64 source_primary_id = 36 ;
+         entVisaChangeRequest ientVisaChangeRequest = 15;
+    repeated entVisaChangeRequest ilstentVisaChangeRequest = 16;
+    string natioanlity_description =17;
+    string permit_status_description =18;
+    string permit_category_description =19;
+    string permit_type_description = 20;
+    string organization =37;
+    string employed_as = 38;
+    string gender_description =39;
+    string application_type_description =40;
+    string applicant_type_description =41;
+    string permit_application_no = 42;
+    string permit_application_status =43;
+    string no_of_days_valid =44;
+
+    CommonTypes.entIEMessage Msg = 51;
+    string idoObjState = 52;
+    int64 update_seq = 53;
+}
+
+ 
+message entVisaChangeRequest
+{
+	int64 visa_change_request_id =1;
+    string visa_change_request_no =2;
+    string request_by = 3;
+    string request_date =4;
+    int64 visa_id =5;
+    int64 permit_application_id =6;
+    string passport_no =7; 
+    int32 natioanlity_id =8;
+    string nationality_value =9;
+    string issued_date = 10;
+    string valid_from_date =11;
+    string valid_to_date =12;
+    int32 permit_category_id =13;
+    string permit_category_value =14;
+    int32 permit_type_id =15;
+    string permit_type_value =16;
+    int32 permit_status_id =17;
+    string permit_status_value =18;
+    string ibms_permit_ref_no =19;
+    string is_status_updated =20;
+    string passport_expiry_date =21;
+    string first_name =22;
+    string last_name =23;
+    string date_of_birth =24;
+    int32 gender_id =25;
+    string gender_value =26;
+    int32 application_type_id =27;
+    string application_type_value =28;
+    string permit_category =29;
+    string location_code =30;
+    int32 applicant_type_id =31;
+    string applicant_type_value =32;
+    string permit_number =33;
+    int64 source_primary_id =34;
+    string previous_permit = 35;
+    int32 request_status_id =36;
+    string request_status_value = 37;
+    string comments = 38;
+
+    string natioanlity_description =39;
+    string permit_status_description =40;
+    string permit_category_description =41;
+    string permit_type_description =42;
+
+    string organization =43;
+    string employed_as = 44;
+
+    string gender_description =45;
+    string application_type_description =46;
+    string applicant_type_description =47;
+    string permit_application_no = 48;
+    string request_status_description = 49;
+    string permit_application_status  = 50;
+    string request_by_full_name = 60;
+    string no_of_days_valid =61;
+    CommonTypes.entIEMessage Msg = 51;
+    string idoObjState = 52;
+    int64 update_seq = 53;
+    string is_remark_to_be_in_letter=67;
+    string letter_remarks=68;
+     //repeated PermitApplication.entPermitApplicationRecommendationRemark plstentPermitApplicationRecommendationRemark=69;
+}
+// Search
+message entVisaSearch
+{ 
+    string permit_no = 1;
+    string permit_ref_no =2;
+    string permit_application_no =3;
+    string first_name = 4;
+    string passport_no =5;
+    string permit_type_value =6;
+    string applicant_type_value =7;
+    string payment_date_from =8;
+    string payment_date_to =9;
+    string valid_from_date =10;
+    string valid_to_date =11;
+    string permit_status_value =12;
+    string app_status_value =13;
+    string permit_category_value =14;
+    string application_type_value = 15;
+
+	string isortcolumn =51;
+    int32 TotalCount =52;
+    int32 PageSize=53;
+    int32 PageNumber=54;
+    string OrderByColumnName=55;
+    bool Ascending=56;
+}
+message entVisaSearchResultSet
+{ 
+    int64 visa_id = 1;
+    string permit_no= 2;
+    string permit_ref_no =3;
+    string permit_application_no =4;
+    string applicant_name =5;
+    string passport_no  =6;
+    string permit_type =7;
+    string application_type =8;
+    string start_date =9;
+    string end_date =10;
+    string payment_date =11;
+    string receipt_no =12;
+    string permit_status =13;
+    string permit_application_status  =14;
+    string applicant_type = 15;
+    int64 permit_application_id =16;
+    string permit_status_value=17;
+    string status_value=18;
+	
+}
+message entVisaSearchResult
+{ 
+	repeated entVisaSearchResultSet SearchResult = 1;
+	int64 TotalCount =2;
+    int32 PageSize =3;
+    int32 PageNumber =4;
+}
+
+
+
+
+message entVisitorsPermitEntensionMedicalDetail { 
+        int64 visitors_permit_entension_application_detail_id = 1 ;
+        int64 visitors_visa_application_primary_applicant_detail_id = 2 ;
+        int64 hospital_address_id=3;
+        string hospital_name=4;
+        string name_of_practitioner =5;
+        string medical_condition_of_applicant=6;
+        Master.entAddress ihospitalAddress =9;
+        CommonTypes.entIEMessage Msg=95;
+        string idoObjState=96;
+        int64 update_seq=97;
+}

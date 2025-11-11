@@ -1,0 +1,26 @@
+﻿syntax = "proto3";
+option csharp_namespace = "AgentEntityService";
+import "google/protobuf/Empty.proto";
+import "Master.proto";
+import "CommonTypes.proto";
+import "Admin.proto";
+import "Agent.proto";
+
+package AgentContactService;
+
+service AgentContactService{
+
+//Agent Contatct
+	rpc GetAgentContactInitialData (google.protobuf.Empty) returns(CommonTypes.entDDLData);
+	rpc CreateNewAgentContactSearch (google.protobuf.Empty) returns(Agent.entAgentContactSearch);
+	rpc SearchAgentContact (Agent.entAgentContactSearch) returns(Agent.entAgentContactSearchResult);
+	rpc CreateNewAgentContact (google.protobuf.Empty) returns(Agent.entAgentContact);
+	rpc SaveAgentContact (Agent.entAgentContact) returns(Agent.entAgentContact);
+	rpc SaveAgentContactProfile (Agent.entAgentContact) returns(Agent.entAgentContact);
+	rpc OpenAgentContact (CommonTypes.entLongData) returns(Agent.entAgentContact);
+	rpc DeleteAgentContact (CommonTypes.entLongData) returns(Agent.entAgentContact);
+	rpc ChangeAgentContactPassword (Agent.entAgentContact) returns(Agent.entAgentContact);
+	rpc SendOTPToContactNo (Agent.entAgentContact) returns(Agent.entAgentContact);
+	rpc VerifyOTPforContactNO (Agent.entAgentContact) returns(Agent.entAgentContact);
+
+}

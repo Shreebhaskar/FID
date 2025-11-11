@@ -1,0 +1,102 @@
+<div class="w100" style="padding-top: 40px">
+  <div class="w100 bg-img" style="padding-top: 24px">
+    {% for tableData in data.Table %} 
+    <table class="w100">
+      <tr>
+        <td class="left">
+          App.No &nbsp;&nbsp;&nbsp;&nbsp; :&nbsp; {{tableData.PERMIT_APPLICATION_NO}}
+        </td>
+        <td class="right" style="padding-right: 12px">
+          Receipt No &nbsp;&nbsp; : &nbsp;&nbsp; {{tableData.RECEIPT_NO}}
+        </td>
+      </tr>
+      <tr>
+        <td class="left">App. Date&nbsp; :&nbsp; {{tableData.APPLIED_DATE |date('d-m-Y')}}</td>
+        <td class="right">Receipt Date&nbsp; :&nbsp; {{tableData.RECEIPT_DATE |date('d-m-Y')}}</td>
+      </tr>
+      <tr>
+        <td class="left">Token No&nbsp;&nbsp;&nbsp;:&nbsp; </td>
+        <td class="right"></td>
+      </tr>
+      <tr>
+        <td class="left">Pay Mode&nbsp;&nbsp; :&nbsp; {{tableData.PAYMENT_MODE}}</td>
+        <td class="right" style="padding-right: 18px">
+          Cheque No &nbsp;&nbsp;: &nbsp;
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0670-35220
+        </td>
+      </tr>
+      <tr>
+        <td class="left">
+          Name &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; :&nbsp; {{tableData.APPLICANT_NAME}}
+        </td>
+        <td class="right"></td>
+      </tr>
+      <tr>
+        <td class="left">
+          Type &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; :&nbsp;
+          {{tableData.PERMIT_TYPE_DESCRIPTION}}
+        </td>
+      </tr>
+    </table>
+    <div
+      class="bb"
+      style="
+        border: 0.5px solid rgba(168, 168, 168, 1);
+        border-radius: 5px;
+        padding: 17px 31px;
+        margin-top: 10px;
+      "
+    >
+      <table class="w100">
+        <tr>
+          <th class="left">Description</th>
+          <th class="right">Amount</th>
+        </tr>
+      </table>
+      <hr />
+
+      <table class="w100">
+        <tr>
+          <td class="left">Permit Processing Fee</td>
+          <td class="right">{{tableData.APPICATION_FEES}}</td>
+        </tr>
+        <tr>
+          <td class="left">Permit Issuing Fee</td>
+          <td class="right">{{tableData.ISSUANCE_FEES}}</td>
+        </tr>
+        <tr>
+          <td class="left">Permit Processing Tax</td>
+          <td class="right">{{tableData.APPICATION_FEES_TAX}}</td>
+        </tr>
+        <tr>
+          <td class="left">Permit Issuing-Tax</td>
+          <td class="right">{{tableData.ISSUANCE_FEES_TAX}}</td>
+        </tr>
+      </table>
+
+      <table class="w100" style="padding-top: 20px">
+        <tr>
+          <th class="left" style="font-size: 16px">Total-FJD$</th>
+          <th class="right" style="font-size: 16px">{{tableData.TOTAL_AMOUNT}}</th>
+        </tr>
+      </table>
+    </div>
+    {% endfor %} 
+
+    
+  </div>
+  <div class="w100 center" style="margin-top: 20px; font-size: 14px">
+    {% for tableData in data.Table1 %} 
+    Received with thanks a sum of {{tableData.PAYMENT_AMOUNT_IN_WORDS}} Fiji Dollar.
+    {% endfor %} 
+  </div>
+  {% for tableData in data.Table %} 
+  <div style="margin-top: 24px">TIN : {{tableData.TIN_NO}}</div>
+  <div>{{tableData.CASHIER_NAME}}</div>
+  {% endfor %} 
+
+  <div style="margin-top: 24px">
+    Please quote above Application No when making inquiries. This is a computer
+    generated receipt & requires no signature.
+  </div>
+</div>

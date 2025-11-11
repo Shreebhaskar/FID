@@ -1,0 +1,21 @@
+syntax = "proto3";
+option csharp_namespace = "IndividualEntityService";
+import "google/protobuf/Empty.proto";
+import "CommonTypes.proto";
+import "IndividualRegistration.proto";
+
+
+package IndividualProfileService;
+
+service IndividualProfileService{
+	rpc GetIndividualUserInitialData (google.protobuf.Empty) returns(CommonTypes.entDDLData);
+	rpc SaveIndividualUser (IndividualUserRegistration.entIndividualUser) returns(IndividualUserRegistration.entIndividualUser);
+	rpc OpenIndividualUser (CommonTypes.entLongData) returns(IndividualUserRegistration.entIndividualUser);
+	rpc SendOTPToIndividualUserContactNo (IndividualUserRegistration.entIndividualUser) returns(CommonTypes.entLongData);
+	rpc ChangePasswordForIndividualUser (IndividualUserRegistration.entIndividualUser) returns(IndividualUserRegistration.entIndividualUser);
+	rpc VerifyOTPforIndividualUserContactNO(CommonTypes.entLongStringData) returns(IndividualUserRegistration.entIndividualUser);
+	rpc ResetPasswordForIndividualUser(IndividualUserRegistration.entIndividualUser) returns(IndividualUserRegistration.entIndividualUser);
+	rpc SaveIndividualUserProfile(IndividualUserRegistration.entIndividualUser) returns(IndividualUserRegistration.entIndividualUser);
+
+}
+  

@@ -1,0 +1,465 @@
+﻿syntax = "proto3";
+option csharp_namespace = "ApplicationEntity";
+import "CommonTypes.proto";
+import "Master.proto";
+package PIUplift;
+
+message entPIUpliftApplicationSearch
+{
+     string permit_application_no = 1 ;
+    string applied_by_value = 2 ;
+    string applied_by_ref_no = 3 ;
+    int64 applied_for_employer_id = 4 ;
+    string application_type_value = 5 ;
+    string permit_type_value = 6 ;
+    string permit_category_value = 7 ;
+    string payment_date_from = 8;
+    string payment_date_to = 9;
+    string payment_receipt_no = 10;
+    string payment_amount_from = 11;
+    string payment_amount_to = 12;
+    string payment_status_value = 13;
+    string status_value = 14;
+    int32 completed_tat_in_days_from = 15;
+    int32 completed_tat_in_days_to = 16;
+    string applicant_name = 17;
+    string isortcolumn = 18;
+    bool isortorder = 19;
+    int64 TotalCount = 20;
+    int32 PageSize = 21;
+    int32 PageNumber = 22;
+    string start_date_from = 23;
+    string start_date_to = 24;
+    string end_date_from = 25;
+    string end_date_to = 26;
+    string permit_number = 27;
+    string passport_number = 28;
+    string application_category_value =29;
+    string approved_date_from=30;
+    string approved_date_to=31;
+    string registration_ref_no =32;
+    int64 applied_by_source_id=33;
+    string assigned_date_from = 34;
+    string payment_status=35;
+    string entry_type_value =36;
+    string assigned_date_to =37;
+    string assigned_to=38;
+    string permit_status_value =40;
+    string recommended_for_value=41;
+    string ibms_permit_ref_no=42;
+}
+
+message entPIUpliftApplicationSearchResult { 
+        repeated entPIUpliftApplicationSearchResultset plstentPIUpliftApplicationSearchResultset=1;
+        int64 TotalCount =2;
+        int32 PageSize =3;
+        int32 PageNumber =4;    
+}
+
+message entPIUpliftApplicationSearchResultset{
+   int64 permit_application_id = 1 ;
+    string permit_application_no = 2 ;
+    string applicant_name = 3 ;
+    string application_type_description = 4 ;
+    string permit_type_description = 5 ;
+    string permit_category_description = 6 ;
+    string status_description = 7 ;
+    string payment_status_description = 8 ;
+    string payment_date = 9;
+    string payment_receipt_no = 10;
+    string payment_amount = 11;
+    int32 completed_tat_in_days = 12;
+    int32 total_tat_in_days = 13;
+    string application_type = 14;
+    string tat = 15;
+    string applied_date = 16;
+    string passport_number = 17;
+    string permit_number = 18;
+    string end_date = 19;
+    string start_date = 20;
+    string application_category_description = 21;
+    int64 payment_receipt_id=22;
+    string payment_receipt_date=23;
+    int64 offline_payment_transaction_id=24;
+    string total_tat=25;
+    string completed_tat=26;
+    string assigned_to_full_name = 27;
+    int64 work_flow_id = 28 ;   
+    string status_value=30;
+    string is_payment_btn_show = 31;
+    string permit_category_value =32;  
+    string assigned_to = 33;
+    string entry_type_description =34;
+    string entry_type_value =35;
+    string assigned_date=36;
+    string permit_status_value =37;
+    string permit_status_description =38; 
+    string ibms_permit_ref_no=39;
+} 
+
+
+message entPiUpliftApplication { 
+        int64 pi_uplift_application_id = 1 ;
+        int64 permit_application_id = 2 ;
+        string currently_outside_of_fiji = 3 ;
+        string indented_arraival_date = 4 ;
+        string is_including_dependent = 5 ;
+        string applying_period = 6 ;
+        string industry_type_questioner = 7 ;
+        string skill_set_type_value = 8 ;
+        int32 reason_for_pi_uplift_id = 9 ;
+        string reason_for_pi_uplift_value = 10 ;
+        string old_value = 11 ;
+        int32 breached_permit_id = 12 ;
+        string breached_permit_value = 13 ;
+        int32 granted_pi_uplift_status_id = 14 ;
+        string granted_pi_uplift_status_value = 15 ;
+        string is_additional_info_include = 16 ;
+        string comments = 17 ;
+        int64 reference_id = 24 ;
+        entPiUpliftApplicationPrimaryApplicantDetail pentPiUpliftApplicationPrimaryApplicantDetail=25;
+        repeated entPiUpliftApplicationDocuments plstentPiUpliftApplicationDocuments=26;
+        entPiUpliftApplicationDocuments pentPiUpliftApplicationDocuments=27;
+        entPiUpliftApplicationDocuments pentPiUpliftApplicationDocumentsRequiredInfo =28;
+        string reason_for_pi_uplift_description=18;
+        string breached_permit_description=19;
+        string granted_pi_uplift_status_description=20;
+        int32 applicant_nationality_id =30;
+        string applicant_nationality_value = 31 ;
+        int32 current_location_id=32;
+        string current_location_value=33;
+        string is_applicant_from_regional_country=34;
+        string applicant_nationality_description =35;
+        string current_location_description =36;
+        string outside_fiji_resident_purpose_description=37;
+        int32 outside_fiji_resident_purpose_id =38;
+        string outside_fiji_resident_purpose_value=39;
+        string controversial_list_start_date =40;
+        string controversial_list_end_date =41;
+        CommonTypes.entIEMessage Msg=95;
+        string idoObjState=96;
+        int64 update_seq=97;
+}
+message entPiUpliftApplicationPrimaryApplicantDetail { 
+        int64 pi_uplift_application_primary_applicant_detail_id = 1 ;
+        int64 pi_uplift_application_id = 2 ;
+        int32 preferred_title_id = 3 ;
+        string preferred_title_value = 4 ;
+        string other_preferred_title = 5 ;
+        string other_title = 6 ;
+        string surname = 7 ;
+        string given_names = 8 ;
+        string email_id = 9 ;
+        string mobile_no = 10 ;
+        string is_any_other_name = 11 ;
+        string other_given_names = 12 ;
+        string other_surname = 13 ;
+        int32 gender_id = 14 ;
+        string gender_value = 15 ;
+        string date_of_birth = 16 ;
+        int32 nationality_id = 17 ;
+        string nationality_value = 18 ;
+        string other_nationality = 19 ;
+        string passport_number = 20 ;
+        int32 country_of_passport_id = 21 ;
+        string country_of_passport_value = 22 ;
+        string other_country = 23 ;
+        string date_of_issue = 24 ;
+        string date_of_expiry = 25 ;
+        string place_of_issue = 26 ;
+        string is_any_other_passport = 27 ;
+        string is_any_previous_passports = 28 ;
+        int64 current_residential_address_id = 29 ;
+        int64 current_postal_address_id = 30 ;
+        int32 marital_status_id = 31 ;
+        string marital_status_value = 32 ;
+        string existing_date_of_entry = 33 ;
+        string existing_port_of_entry = 34 ;
+        int32 type_of_existing_permit_id = 35 ;
+        string type_of_existing_permit_value = 36 ;
+        string existing_permit_expiry_date = 37 ;
+        string is_previous_visit_to_fiji = 38 ;
+        string is_any_criminal_offence = 39 ;
+        int64 intended_fiji_residential_address_id = 40 ;
+        int64 intended_fiji_postal_address_id = 41 ;
+        string is_family_member_included_in_application = 42 ;
+        string is_other_current_passport_details_included = 43 ;
+        string is_other_previous_passport_details_included = 44 ;
+        string is_any_contant_person_in_fiji = 45 ;
+        string is_committed_in_any_criminal_offence = 46 ;
+        string is_someone_helped_to_complete_application = 47 ;
+        string old_value = 48 ;
+        string is_same_as_residential_address = 55 ;
+        string is_same_as_intended_address = 56 ;
+        int32 country_of_citizenship_id = 57 ;
+        string country_of_citizenship_value = 58 ;
+        string occupation = 59 ;
+        string is_your_parents_holding_fiji_citizenship = 60 ;
+        string are_you_staying_in_fiji_with_parents = 61 ;
+        string is_anyone_assist_you_to_complete_this_application = 62 ;
+        string is_parent_holds_fiji_citizen_during_child_birth = 63 ;
+        string is_parent_holds_other_country_citizen_during_child_birth = 64 ;
+        string is_foreign_applicant_is_adopted_by_fiji_ctizen = 65 ;
+        string is_foreign_applicant_is_legally_adopted_by_fiji_ctizen = 66 ;
+        string are_you_in_fiji_now = 67 ;
+        string are_u_hoild_valid_permit = 68 ;
+        int32 country_of_birth_id = 69 ;
+        string country_of_birth_value = 70 ;
+        string place_of_birth = 71 ;
+        string telephone_no = 72 ;
+        string have_previous_entry_fiji = 73 ;
+        int32 name_of_country_id = 74 ;
+        string name_of_country_value = 75 ;
+        string are_you_a_commonwealth_citizen = 76 ;
+        string is_above_21 = 77 ;
+        Master.entAddress ientResidentialAddress =78;
+        Master.entAddress ientPostalAddress =79;
+        Master.entAddress ientIntendedResidentialAddress =80;
+        Master.entAddress ientIntendedPostalAddress =81;
+        entPiUpliftApplicationPrimaryApplicantOtherCurrentPassport pentPiUpliftApplicationPrimaryApplicantOtherCurrentPassport=82;
+        entPiUpliftApplicationPrimaryApplicantOtherPreviousPassport pentPiUpliftApplicationPrimaryApplicantOtherPreviousPassport=83;
+        entPiUpliftApplicationPrimaryApplicantDetailsOfInvalidPermit pentPiUpliftApplicationPrimaryApplicantDetailsOfInvalidPermit=84;
+        repeated entPiUpliftApplicationDeclaration plstentPiUpliftApplicationDeclaration=85;
+        entPiUpliftApplicationFees pentPiUpliftApplicationFees =86;
+        entPiUpliftApplicationAuthorizedRecipientsInformation pentPiUpliftApplicationAuthorizedRecipientsInformation=87;
+        entPiUpliftApplicationAssistingPersonDetail pentPiUpliftApplicationAssistingPersonDetail=88;
+        string preferred_title_description =89;
+        string gender_description=90;
+        string nationality_description=91;
+        string country_of_passport_description=92;
+        string country_of_citizenship_description=93;
+        string marital_status_description =94;
+        string type_of_existing_permit_description=95;
+        string last_edited_by_full_name =96;
+        string country_of_birth_description =97;
+        string name_of_country_description =98;
+        CommonTypes.entIEMessage Msg=99;
+        string idoObjState=100;
+        int64 update_seq=101;
+        repeated entPiUpliftApplicationDocuments plstentPiUpliftApplicationDocuments=102;
+}
+message entPiUpliftApplicationPrimaryApplicantOtherCurrentPassport { 
+        int64 pi_uplift_application_primary_applicant_other_current_passport_id = 1 ;
+        int64 pi_uplift_application_primary_applicant_detail_id = 2 ;
+        string passport_number = 3 ;
+        int32 country_of_passport_id = 4 ;
+        string country_of_passport_value = 5 ;
+        string other_country = 6 ;
+        string date_of_issue = 7 ;
+        string date_of_expiry = 8 ;
+        string place_of_issue = 9 ;
+        string old_value = 10 ;
+        int64 pi_uplift_application_id = 11 ;
+         string country_of_passport_description=12;
+        CommonTypes.entIEMessage Msg=95;
+        string idoObjState=96;
+        int64 update_seq=97;
+}
+message entPiUpliftApplicationPrimaryApplicantOtherPreviousPassport { 
+        int64 pi_uplift_application_primary_applicant_other_previous_passport_id = 1 ;
+        int64 pi_uplift_application_primary_applicant_detail_id = 2 ;
+        string passport_number = 3 ;
+        int32 country_of_passport_id = 4 ;
+        string country_of_passport_value = 5 ;
+        string other_country = 6 ;
+        string date_of_issue = 7 ;
+        string date_of_expiry = 8 ;
+        string place_of_issue = 9 ;
+        string old_value = 10 ;
+        int64 pi_uplift_application_id = 11 ;
+        string country_of_passport_description=12;
+        CommonTypes.entIEMessage Msg=95;
+        string idoObjState=96;
+        int64 update_seq=97;
+}
+message entPiUpliftApplicationPrimaryApplicantDetailsOfInvalidPermit { 
+        int64 pi_uplift_application_primary_applicant_details_of_invalid_permit_id = 1 ;
+        int64 pi_uplift_application_primary_applicant_detail_id = 2 ;
+        string permit_no = 3 ;
+        string permit_issue_or_granted_date = 4 ;
+        string permit_expiry_date = 5 ;
+        string reason_for_breach_permit = 6 ;
+        string explanation_for_pi_uplift = 7 ;
+        CommonTypes.entIEMessage Msg=95;
+        string idoObjState=96;
+        int64 update_seq=97;
+}
+
+message entPiUpliftApplicationDocumentsList{
+    repeated entPiUpliftApplicationDocuments plstentPiUpliftApplicationDocuments=1;
+     CommonTypes.entIEMessage Msg=2;
+}
+
+message entPiUpliftApplicationDocuments { 
+        int64 pi_uplift_application_documents_id = 1 ;
+        int64 pi_uplift_application_id = 2 ;
+        int32 document_for_id = 3 ;
+        string document_for_value = 4 ;
+        int64 document_for_source_id = 5 ;
+        int32 document_type_id = 6 ;
+        string document_type_value = 7 ;
+        string is_mandatory = 8 ;
+        int64 permit_master_document_id = 9 ;
+        string document_for_description=10;
+        string document_type_description=11;
+        int64 police_portal_document_id = 16 ;
+        string is_uploaded_from_pcc = 17 ;
+        repeated entPiUpliftApplicationDocumentDetail plstentPiUpliftApplicationDocumentDetail=18;
+        CommonTypes.entDDLClass ientDDLClass =12;
+        CommonTypes.entIEMessage Msg=95;
+        string idoObjState=96;
+        int64 update_seq=97;
+}
+
+message entPiUpliftApplicationDocumentDetailList{
+    repeated entPiUpliftApplicationDocumentDetail plstentPiUpliftApplicationDocumentDetail=1;
+    CommonTypes.entIEMessage Msg=2;
+}
+
+message entPiUpliftApplicationDocumentDetail { 
+        int64 pi_uplift_application_document_detail_id = 1 ;
+        int64 pi_uplift_application_documents_id = 2 ;
+        int64 document_file_id = 3 ;
+        string dms_ref_no = 4 ;
+        string document_ref_no = 5 ;
+        string expiry_date = 6 ;
+        string document_date = 7 ;
+        string issued_date = 8 ;
+        int32 document_status_id = 9 ;
+        string document_status_value = 10 ;
+        string comments = 11 ;
+        string document_status_description=12;
+        string changed_by_full_name =13;
+        string str_expiry_comment=14;
+        string changed_by = 18 ;
+        repeated entPiUpliftApplicationDocumentDetailRejectionReason plstentPiUpliftApplicationDocumentDetailRejectionReason=19;
+        Master.entDocumentFile pentDocumentFile =20;
+        CommonTypes.entIEMessage Msg=95;
+        string idoObjState=96;
+        int64 update_seq=97;
+}
+message entPiUpliftApplicationDocumentDetailRejectionReason { 
+        int64 pi_uplift_application_document_detail_rejection_reason_id = 1 ;
+        int64 pi_uplift_application_document_detail_id = 2 ;
+        int32 reason_id = 3 ;
+        string reason_value = 4 ;
+        string is_checked = 5 ;
+        string other_reason = 12 ;
+        string reason_description=6;
+        CommonTypes.entIEMessage Msg=95;
+        string idoObjState=96;
+        int64 update_seq=97;
+}
+message entPiUpliftApplicationAuthorizedRecipientsInformation { 
+        int64 pi_uplift_application_authorized_recipients_information_id = 1 ;
+        int64 pi_uplift_application_primary_applicant_detail_id = 2 ;
+        string is_application_authorzed_by_myself = 3 ;
+        string surname = 4 ;
+        string given_names = 5 ;
+        string organisation_name = 6 ;
+        int64 address_of_correspondence_id = 7 ;
+        string email_id = 8 ;
+        string contact_number = 9 ;
+        string consent_from_authorized_person = 10 ;
+        int64 business_or_residential_address_id = 11 ;
+        string is_same_as_business_residential_address_fiji = 18 ;
+        string telephone_no = 19 ;
+        Master.entAddress ientbussinessAddress =20;
+        Master.entAddress ientBusinessorResidentialAddress =21;
+         CommonTypes.entIEMessage Msg=95;
+        string idoObjState=96;
+        int64 update_seq=97;
+}
+message entPiUpliftApplicationAssistingPersonDetail { 
+        int64 pi_uplift_application_assisting_person_detail_id = 1 ;
+        int64 pi_uplift_application_primary_applicant_detail_id = 2 ;
+        int32 type_of_assisting_id = 3 ;
+        string type_of_assisting_value = 4 ;
+        string registered_bussiness_name = 5 ;
+        string full_name = 6 ;
+        string email_id = 7 ;
+        string contact_number = 8 ;
+        int64 bussiness_address_id = 9 ;
+        Master.entAddress ientbussinessAddress =10;
+        string type_of_assisting_description=11;
+        repeated entPiUpliftApplicationDocuments plstentPiUpliftApplicationAssistingPersonDocuments=12;   
+        CommonTypes.entIEMessage Msg=95;
+        string idoObjState=96;
+        int64 update_seq=97;
+}
+
+message entPiUpliftApplicationDeclarationList{
+    repeated entPiUpliftApplicationDeclaration plstentPiUpliftApplicationDeclaration=1;
+    CommonTypes.entIEMessage Msg=95;
+}
+
+message entPiUpliftApplicationDeclaration { 
+        int64 pi_uplift_application_declaration_id = 1 ;
+        int64 pi_uplift_application_primary_applicant_detail_id = 2 ;
+        int64 permit_master_application_declaration_id = 3 ;
+        string declaration = 4 ;
+        string is_mandatory = 5 ;
+        string is_checked = 6 ;
+        string declaration_for_value = 13 ;
+        int64 reference_id = 14 ;
+        int32 declaration_for_id = 15 ;
+        string is_application_declaration = 16 ;
+        string is_document_required = 17 ;
+        CommonTypes.entIEMessage Msg=95;
+        string idoObjState=96;
+        int64 update_seq=97;
+}
+message entPiUplift { 
+        int64 pi_uplift_id = 1 ;
+        int64 permit_application_id = 2 ;
+        string passport_no = 3 ;
+        int32 natioanlity_id = 4 ;
+        string nationality_value = 5 ;
+        string issued_date = 6 ;
+        string valid_from_date = 7 ;
+        string valid_to_date = 8 ;
+        int32 permit_category_id = 9 ;
+        string permit_category_value = 10 ;
+        int32 permit_type_id = 11 ;
+        string permit_type_value = 12 ;
+        int32 permit_status_id = 13 ;
+        string permit_status_value = 14 ;
+        string ibms_permit_ref_no = 21 ;
+        string is_status_updated = 22 ;
+        string passport_expiry_date = 23 ;
+        string first_name = 24 ;
+        string last_name = 25 ;
+        string date_of_birth = 26 ;
+        int32 gender_id = 27 ;
+        string gender_value = 28 ;
+        int32 application_type_id = 29 ;
+        string application_type_value = 30 ;
+        string permit_category = 31 ;
+        string location_code = 32 ;
+        int32 applicant_type_id = 33 ;
+        string applicant_type_value = 34 ;
+        string permit_number = 35 ;
+        int64 source_primary_id = 36 ;
+        string organization = 37 ;
+        string employed_as = 38 ;
+        string is_remark_to_be_in_letter = 39 ;
+        string letter_remarks = 40 ;
+        string approved_from_date = 41 ;
+        string approved_to_date = 42 ;
+                CommonTypes.entIEMessage Msg=95;
+        string idoObjState=96;
+        int64 update_seq=97;
+}
+message entPiUpliftApplicationFees { 
+        int64 pi_uplift_application_fees_id = 1 ;
+        int64 pi_uplift_application_id = 2 ;
+        int64 permit_master_fees_detail_id = 3 ;
+        string fee_amount = 4 ;
+        string tax_percentage = 5 ;
+        string tax_amount = 6 ;
+        string total_fee = 7 ;
+        CommonTypes.entIEMessage Msg=95;
+        string idoObjState=96;
+        int64 update_seq=97;
+}
+

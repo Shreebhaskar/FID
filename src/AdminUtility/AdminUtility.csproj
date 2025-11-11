@@ -1,0 +1,58 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Google.Protobuf" Version="3.21.5" />
+		<PackageReference Include="Grpc.AspNetCore.Server" Version="2.49.0" />
+		<PackageReference Include="Grpc.Net.ClientFactory" Version="2.49.0" />
+		<PackageReference Include="Grpc.Tools" Version="2.49.0">
+			<PrivateAssets>all</PrivateAssets>
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+		</PackageReference>
+		<PackageReference Include="Microsoft.AspNetCore.Http.Abstractions" Version="2.2.0" />
+		<PackageReference Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson" Version="3.1.9" />
+		<PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" Version="3.1.5" />
+		<PackageReference Include="Microsoft.Extensions.PlatformAbstractions" Version="1.1.0" />
+		<PackageReference Include="Swashbuckle.AspNetCore" Version="5.6.1" />
+		<PackageReference Include="Swashbuckle.AspNetCore.Annotations" Version="5.6.3" />
+		<PackageReference Include="System.ServiceModel.Primitives" Version="4.9.0" />
+		<PackageReference Include="Newtonsoft.Json" Version="13.0.1" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <ProjectReference Include="..\Application\ApplicationConstants\ApplicationConstants.csproj" />
+	</ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="Galaxy.APIUtility">
+      <HintPath>..\..\..\..\Platform\Galaxy.APIUtility.dll</HintPath>
+    </Reference>
+    <Reference Include="Galaxy.BaseModules">
+      <HintPath>..\..\..\..\Platform\Galaxy.BaseModules.dll</HintPath>
+    </Reference>
+    <Reference Include="Galaxy.BaseObjectLogics">
+      <HintPath>..\..\..\..\Platform\Galaxy.BaseObjectLogics.dll</HintPath>
+    </Reference>
+    <Reference Include="Galaxy.Common">
+      <HintPath>..\..\..\..\Platform\Galaxy.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="Galaxy.DBUtility">
+      <HintPath>..\..\..\..\Platform\Galaxy.DBUtility.dll</HintPath>
+    </Reference>
+    <Reference Include="Galaxy.SecurityServices">
+      <HintPath>..\..\..\..\Platform\Galaxy.SecurityServices.dll</HintPath>
+    </Reference>
+    <Reference Include="ITGAdminServiceContract">
+      <HintPath>..\..\..\..\Dependencies\ITGAdmin\ITGAdmin\Service\ITGAdminServiceContract.dll</HintPath>
+    </Reference>
+    <Reference Include="ITGCommonServiceContract">
+      <HintPath>..\..\..\..\Dependencies\ITGAdmin\ITGAdmin\Service\ITGCommonServiceContract.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,51 @@
+﻿syntax = "proto3";
+import "google/protobuf/any.proto";
+option csharp_namespace = "ExternalEntity";
+
+package DMS;
+
+message entLongDataDMS {
+	
+	int64 data = 1;
+}
+
+message entStringDataDMS {
+	string data =1;
+}
+
+message entMessageDMS {
+	string Msg =1;
+}
+
+message entLoginCredentialsDMS {
+	string user_login_id = 1;
+	string password = 2;
+	string dms_room_name = 3;
+}
+
+message entPassingParamsDMS {
+	string str_data1 =1;
+	string str_data2 =2;
+	string str_data3 =3;
+	string str_data4 =4;
+	string str_data5 =5;
+	int64 lng_data1 =6;
+	int64 lng_data2 =7;
+	int64 lng_data3 =8;
+	int64 lng_data4 =9;
+	int64 lng_data5 =10;
+	int32 int_data1 =11;
+	int32 int_data2 =12;
+	int32 int_data3 =13;
+	int32 int_data4 =14;
+	int32 int_data5 =15;
+	bool bol_data1 =16;
+	bool bol_data2 =17;
+	bool bol_data3 =18;
+	bool bol_data4 =19;
+	bool bol_data5 =20;
+	repeated string str_arr_data1 = 21;
+}
+
+
+

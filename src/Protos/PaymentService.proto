@@ -1,0 +1,45 @@
+﻿syntax = "proto3";
+option csharp_namespace = "PaymentEntityService";
+import "google/protobuf/Empty.proto";
+import "CommonTypes.proto";
+import "Payment.proto";
+import "PermitApplication.proto";
+
+package PaymentService;
+
+service PaymentService
+{
+	rpc CreateImmiPaymentGatewayUrl(Payment.entPaymentRequestData) returns (CommonTypes.entStringData);
+	rpc GetPaymentInitialData(google.protobuf.Empty) returns (CommonTypes.entDDLData);
+	rpc LoadOnlinePaymentResponseFromURL(CommonTypes.entStringData) returns (PermitApplication.entPermitApplicationPaymentDetails);
+
+	rpc CreateOfflinePaymentTransaction(google.protobuf.Empty) returns (Payment.entOfflinePaymentTransaction);
+	rpc OpenOfflinePaymentTransaction(CommonTypes.entLongData) returns (Payment.entOfflinePaymentTransaction);
+	rpc SaveOfflinePaymentTransaction(Payment.entOfflinePaymentTransaction) returns (Payment.entOfflinePaymentTransaction);
+
+
+
+	rpc CreatePaymentVerificationSearch(google.protobuf.Empty) returns(Payment.entSearchPaymentVerification);
+    rpc SearchPaymentVerification(Payment.entSearchPaymentVerification) returns(Payment.entPaymentVerificationResultSet);
+	rpc GeneratePaymentTransactionReceipt(CommonTypes.entLongStringData) returns (CommonTypes.entByteData);
+
+	rpc CreatePermitApplicationPaymentReceiptSearch(google.protobuf.Empty) returns(Payment.entSearchPermitApplicationPaymentReceipt);
+    rpc SearchPermitApplicationPaymentReceipt(Payment.entSearchPermitApplicationPaymentReceipt) returns(Payment.entPermitApplicationPaymentReceiptResultSet);
+
+	rpc LoadPermitApplicationPaymentDetails(CommonTypes.entLongData) returns (PermitApplication.entPermitApplicationPaymentDetails);
+
+
+	rpc OpenReceipt(CommonTypes.entLongData) returns(Payment.entReceipt);
+	rpc LoadPaymentReceiptForAlter(CommonTypes.entLongData) returns(Payment.entReceipt);
+	rpc GetListOfPermitApplicationNo (google.protobuf.Empty) returns(CommonTypes.entDDL);
+	rpc AlterPermitApplicationPaymentReceipt (Payment.entReceipt) returns(Payment.entReceipt);
+
+	// Online Payment Transaction Verification
+	rpc CreateNewOnlinePaymentVerificationSearch(google.protobuf.Empty) returns(Payment.entOnlinePaymentVerificationSearch);
+	rpc SearchOnlinePaymentVerification(Payment.entOnlinePaymentVerificationSearch) returns(Payment.entOnlinePaymentVerificationSearchResult);
+
+	rpc VerifyOnlinePaymentTransaction(CommonTypes.entLongStringData) returns(CommonTypes.entStringData);
+
+
+
+}

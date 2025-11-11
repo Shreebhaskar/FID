@@ -1,0 +1,21 @@
+syntax = "proto3";
+option csharp_namespace = "Workflow.Entity";
+import "google/protobuf/Empty.proto";
+import "CommonTypes.proto";
+import "Workflow.proto";
+import "Admin.proto";
+
+package WorkflowService;
+
+service WorkflowService{    
+
+  //JWT Token
+  rpc GetJwt(Admin.entCredential) returns(CommonTypes.entStringData);
+
+  //WorkFlow Step Search
+  rpc GetWorkFlowStepSearchInitialData (google.protobuf.Empty) returns (CommonTypes.entDDLData);
+  rpc CreateWorkFlowStepSearch (google.protobuf.Empty) returns (Workflow.entWorkflowStepSearch);
+  rpc SearchWorkFlowStep  (Workflow.entWorkflowStepSearch) returns (Workflow.entWorkflowStepSearchResult); 
+  
+}
+  

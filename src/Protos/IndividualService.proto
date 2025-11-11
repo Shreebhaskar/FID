@@ -1,0 +1,21 @@
+syntax = "proto3";
+option csharp_namespace = "IndividualEntityService";
+import "google/protobuf/Empty.proto";
+import "CommonTypes.proto";
+import "IndividualRegistration.proto";
+
+
+package IndividualService;
+
+service IndividualService{
+	rpc GetIndividualUserInitialData (google.protobuf.Empty) returns(CommonTypes.entDDLData);
+	rpc CreateNewIndividualUserSearch (google.protobuf.Empty) returns(IndividualUserRegistration.entIndividualUserSearch);
+	rpc SearchIndividualUser (IndividualUserRegistration.entIndividualUserSearch) returns(IndividualUserRegistration.entIndividualUserSearchResult);
+	rpc OpenIndividualUserWithChilds (CommonTypes.entLongData) returns(IndividualUserRegistration.entIndividualUser);
+
+		//DownloadViewIndividualScreenResultData
+	rpc DownloadViewIndividualScreenResultData (IndividualUserRegistration.entIndividualUserSearch) returns(CommonTypes.entByteData);
+
+
+}
+  

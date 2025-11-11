@@ -1,0 +1,152 @@
+syntax = "proto3";
+option csharp_namespace = "PolicePortal.Entity";
+import "CommonTypes.proto";
+import "Master.proto";
+package PolicePortal;
+
+// PolicePortal Search
+message entPolicePortalSearch {
+        string police_document_upload_ref_no=1;
+        string applicant_name=2;
+        string applicant_passport_no=3;
+        string applicant_date_of_birth_from=4;           
+        string applicant_date_of_birth_to=5;           
+        string nationality_value=6;           
+        string uploaded_document_status_value=7;           
+        string isortcolumn = 8;
+        bool   isortorder = 9;
+        int64  TotalCount = 10;
+        int32  PageSize = 11;
+        int32  PageNumber = 12;
+}
+
+message entPolicePortalSearchResult {
+       repeated entPolicePortalSearchResultSet plstentPolicePortalSearchResultSet=1;
+       int64 TotalCount =2;
+       int32 PageSize =3;
+       int32 PageNumber =4;
+}
+
+message entPolicePortalSearchResultSet {
+        int64  police_portal_upload_document_id = 1;
+        string applicant_name = 3;
+        string applicant_passport_no = 4;
+        string applicant_date_of_birth = 5;        
+        string uploaded_date = 6;        
+        string nationality_description = 7;        
+        string document_status_description = 8;        
+        string uploade_by_full_name = 9;        
+}
+
+message entPolicePortalUploadDocument { 
+        int64 police_portal_upload_document_id = 1 ;
+        string police_document_upload_ref_no = 2 ;
+        string applicant_name = 3 ;
+        string applicant_passport_no = 4 ;
+        string applicant_date_of_birth = 5 ;
+        string receipt_number=6;
+        string date_of_police_report=7;
+        int64  document_file_id = 8 ;
+        string dms_ref_no = 9 ;
+        string certificate_ref_no = 10 ;
+        string uploaded_by=11;
+        string uploaded_date=12;
+        int32    report_type_id=13;
+        string report_type_value=14;
+        int32    uploaded_document_status_id=15;
+        string uploaded_document_status_value=16;
+        string permit_category=17;
+        string requested_by=18;
+        string requested_date=19;
+        int64  reference_id = 20 ;
+        Master.entDocumentFile ientDocumentFile =21;
+        string idoObjState=22;
+        int64  update_seq=23;
+        CommonTypes.entIEMessage Msg=24;
+        repeated entPolicePortalUploadHistory plstentPolicePortalUploadHistory=25;
+        string report_type_description=26;
+        string uploaded_document_status_description=27;
+        string uploaded_by_fullname=28;
+        string request_by_full_name=29;
+        int32    nationality_id=30;
+        string nationality_value=31;
+        string nationality_description=32;
+        string is_document_uploaded =33;
+}
+
+message entPolicePortalUrgentRequest { 
+        int64 police_portal_urgent_request_id = 1 ;
+        string applicant_name = 2 ;
+        string applicant_passport_no = 3 ;
+        string applicant_date_of_birth = 4 ;
+        int64 document_file_id = 6 ;
+        string dms_ref_no = 7 ;
+        string document_ref_no = 8 ;
+        string expiry_date = 9 ;
+        int64 reference_id = 12 ;
+        Master.entDocumentFile ientDocumentFile =14;
+        string idoObjState=38;
+        int64 update_seq=39;
+        CommonTypes.entIEMessage Msg=40;
+        string uploaded_date = 18;
+}
+
+message entPolicePortalUploadHistory { 
+        int64  police_portal_upload_history_id = 1 ;
+        int64  police_portal_upload_document_id = 2 ;
+        string applicant_name = 3 ;
+        string applicant_passport_no = 4 ;
+        string applicant_date_of_birth = 5 ;
+        string receipt_number=6;
+        string date_of_police_report=7;
+        int64  document_file_id = 8 ;
+        string dms_ref_no = 9 ;
+        string certificate_ref_no = 10 ;
+        string uploaded_by=11;
+        string uploaded_date=12;
+        int32  report_type_id=13;
+        string report_type_value=14;
+        int32  uploaded_document_status_id=15;
+        string uploaded_document_status_value=16;
+        string permit_category=17;
+        string requested_by=18;
+        string requested_date=19;
+        int64  reference_id = 20 ;
+        string idoObjState=22;
+        int64  update_seq=23;
+        CommonTypes.entIEMessage Msg=24;
+        string report_type_description=25;
+        string uploaded_document_status_description=26;
+        string uploaded_by_fullname=27;
+        string request_by_full_name=28;
+        int32    nationality_id=30;
+        string nationality_value=31;
+        string nationality_description=32;
+         string editted_date=33;
+}
+message entPolicePortalCredential {
+       string clientcode =4;
+       int32 confirm_m_pin=10;
+       string confirm_password=8;
+       string email_id=6;
+       string is_password_validation =15;
+       string is_pin_validation =14; 
+       string language_preference = 16;
+       string m_pin=5;
+       string new_password=7;
+       string password =2;
+       string pin =13;
+       string screen_name=17;
+       repeated string token=3;
+       string url_date=9;    
+       string user_login_id = 11 ;
+       int64 user_serial_id = 12 ;
+       CommonTypes.entIEMessage Msg =55;
+       string Old_password =18;
+       string clinet_name =19;
+       int64 org_id=20;
+       int64 company_id=1;
+}
+ 
+	
+

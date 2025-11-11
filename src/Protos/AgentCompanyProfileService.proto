@@ -1,0 +1,30 @@
+﻿syntax = "proto3";
+option csharp_namespace = "AgentEntityService";
+import "google/protobuf/Empty.proto";
+import "Master.proto";
+import "CommonTypes.proto";
+import "Admin.proto";
+import "Agent.proto";
+
+package AgentCompanyProfileService;
+
+service AgentCompanyProfileService{
+
+    //Agent
+	rpc GetAgentInitialData (google.protobuf.Empty) returns(CommonTypes.entDDLData);
+	rpc CreateNewAgentSearch (google.protobuf.Empty) returns(Agent.entAgentSearch);
+	rpc SearchAgent (Agent.entAgentSearch) returns(Agent.entAgentSearchResult);
+	rpc SaveAgent (Agent.entAgent) returns(Agent.entAgent);
+	rpc UploadAgentLogo (Agent.entAgent) returns(Agent.entAgent);
+	rpc SaveAgentAddress (Agent.entAgent) returns(Agent.entAgent);
+	rpc OpenAgentWithChilds (CommonTypes.entLongData) returns(Agent.entAgent);
+	rpc LoadAgentWithChildsByRefNo (CommonTypes.entStringData) returns(Agent.entAgent);	
+	rpc ViewAgentDocument (CommonTypes.entLongData) returns(CommonTypes.entByteData);
+
+	rpc UploadSingleDocument (Agent.entAgentDocuments) returns(Agent.entAgentDocuments);
+	rpc LoadAgentDocument (CommonTypes.entLongData) returns(Agent.entAgentDocuments);
+
+
+	
+
+}

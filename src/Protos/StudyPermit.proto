@@ -1,0 +1,633 @@
+syntax = "proto3";
+option csharp_namespace = "ApplicationEntity";
+import "CommonTypes.proto";
+import "Master.proto";
+package StudyPermit;
+
+
+
+message entStudyPermitApplicationSearch
+{
+     string permit_application_no = 1 ;
+    string applied_by_value = 2 ;
+    string applied_by_ref_no = 3 ;
+    int64 applied_for_employer_id = 4 ;
+    string application_type_value = 5 ;
+    string permit_type_value = 6 ;
+    string permit_category_value = 7 ;
+    string payment_date_from = 8;
+    string payment_date_to = 9;
+    string payment_receipt_no = 10;
+    string payment_amount_from = 11;
+    string payment_amount_to = 12;
+    string payment_status_value = 13;
+    string status_value = 14;
+    int32 completed_tat_in_days_from = 15;
+    int32 completed_tat_in_days_to = 16;
+    string applicant_name = 17;
+    string isortcolumn = 18;
+    bool isortorder = 19;
+    int64 TotalCount = 20;
+    int32 PageSize = 21;
+    int32 PageNumber = 22;
+    string start_date_from = 23;
+    string start_date_to = 24;
+    string end_date_from = 25;
+    string end_date_to = 26;
+    string permit_number = 27;
+    string passport_number = 28;
+    string application_category_value =29;
+    string approved_date_from=30;
+    string approved_date_to=31;
+    string registration_ref_no =32;
+    int64 applied_by_source_id=33;
+    string assigned_date_from = 34;
+    string payment_status=35;
+    string entry_type_value =36;
+    string assigned_date_to =37;
+    string assigned_to=38;
+    string permit_status_value =40;
+    string recommended_for_value=41;
+    string ibms_permit_ref_no=42;
+}
+
+message entStudyPermitApplicationSearchResult { 
+        repeated entStudyPermitApplicationSearchResultset plstentStudyPermitApplicationSearchResultset=1;
+        int64 TotalCount =2;
+        int32 PageSize =3;
+        int32 PageNumber =4;    
+}
+
+message entStudyPermitApplicationSearchResultset{
+   int64 permit_application_id = 1 ;
+    string permit_application_no = 2 ;
+    string applicant_name = 3 ;
+    string application_type_description = 4 ;
+    string permit_type_description = 5 ;
+    string permit_category_description = 6 ;
+    string status_description = 7 ;
+    string payment_status_description = 8 ;
+    string payment_date = 9;
+    string payment_receipt_no = 10;
+    string payment_amount = 11;
+    int32 completed_tat_in_days = 12;
+    int32 total_tat_in_days = 13;
+    string application_type = 14;
+    string tat = 15;
+    string applied_date = 16;
+    string passport_number = 17;
+    string permit_number = 18;
+    string end_date = 19;
+    string start_date = 20;
+    string application_category_description = 21;
+    int64 payment_receipt_id=22;
+    string payment_receipt_date=23;
+    int64 offline_payment_transaction_id=24;
+    string total_tat=25;
+    string completed_tat=26;
+    string assigned_to_full_name = 27;
+    int64 work_flow_id = 28 ;   
+    string status_value=30;
+    string is_payment_btn_show = 31;
+    string permit_category_value =32;  
+    string assigned_to = 33;
+    string entry_type_description =34;
+    string entry_type_value =35;
+    string assigned_date=36;
+    string permit_status_value =37;
+    string permit_status_description =38; 
+    string ibms_permit_ref_no=39;
+} 
+
+message entStudyPermitApplication { 
+        int64 study_permit_application_id = 1 ;
+        int64 permit_application_id = 2 ;
+        string currently_outside_of_fiji = 3 ;
+        string indented_arraival_date = 4 ;
+        string is_including_dependent = 5 ;
+        string entry_type_questioner = 6 ;
+        string applicant_employed_with_organiaztion_questioner = 7 ;
+        int32 entry_type_id = 8 ;
+        string entry_type_value = 9 ;
+        string industry_type_questioner = 10 ;
+        string applicant_type_questioner = 11 ;
+        int32 applicant_industry_type_id = 12 ;
+        string applicant_industry_type_value = 13 ;
+        int32 skill_set_type_id = 14 ;
+        string skill_set_type_value = 15 ;
+        int32 purpose_of_visit_id = 16 ;
+        string purpose_of_visit_value = 17 ;
+        string other_purpose = 18 ;
+        int64 reference_id = 25 ;
+        int64 permit_valid_period = 26 ;
+        string old_value = 27 ;
+        entStudyPermitApplicationPrimaryApplicantDetail pentStudyPermitApplicationPrimaryApplicantDetail =28;
+        repeated entStudyPermitApplicationDocuments plstentStudyPermitApplicationDocuments =29;
+        int32 study_institute_type_id =30;
+        string study_institute_type_value =31;
+        string study_institute_type_description=32;
+        string is_exempted_for_payment=33;
+        CommonTypes.entIEMessage Msg=95;
+        string idoObjState=96;
+        int64 update_seq=97;
+        string applicant_industry_type_description = 98 ;
+        entStudyPermitApplicationDocuments PentStudyPermitApplicationDocuments =99;
+         entStudyPermitApplicationDocuments pentStudyPermitRequiredInfoDocuments =101;
+        string comments=100;
+        entStudyPermitApplicationDocuments pentPIUpliftDocuments =102;
+         string is_additional_info_include =103;
+}
+message entStudyPermitApplicationPrimaryApplicantDetail { 
+        int64 study_permit_application_primary_applicant_detail_id = 1 ;
+        int64 study_permit_application_id = 2 ;
+        int32 preferred_title_id = 3 ;
+        string preferred_title_value = 4 ;
+        string other_preferred_title = 5 ;
+        string other_title = 6 ;
+        string surname = 7 ;
+        string given_names = 8 ;
+        string email_id = 9 ;
+        string mobile_no = 10 ;
+        string is_any_other_name = 11 ;
+        string other_given_names = 12 ;
+        string other_surname = 13 ;
+        int32 gender_id = 14 ;
+        string gender_value = 15 ;
+        string date_of_birth = 16 ;
+        int32 nationality_id = 17 ;
+        string nationality_value = 18 ;
+        string other_nationality = 19 ;
+        string passport_number = 20 ;
+        int32 country_of_passport_id = 21 ;
+        string country_of_passport_value = 22 ;
+        string other_country = 23 ;
+        string date_of_issue = 24 ;
+        string date_of_expiry = 25 ;
+        string place_of_issue = 26 ;
+        string is_any_other_passport = 27 ;
+        string is_any_previous_passports = 28 ;
+        int64 current_residential_address_id = 29 ;
+        int64 current_postal_address_id = 30 ;
+        int32 marital_status_id = 31 ;
+        string marital_status_value = 32 ;
+        string existing_date_of_entry = 33 ;
+        string existing_port_of_entry = 34 ;
+        int32 type_of_existing_permit_id = 35 ;
+        string type_of_existing_permit_value = 36 ;
+        string existing_permit_expiry_date = 37 ;
+        string is_previous_visit_to_fiji = 38 ;
+        string is_any_criminal_offence = 39 ;
+        int64 intended_fiji_residential_address_id = 40 ;
+        int64 intended_fiji_postal_address_id = 41 ;
+        int32 place_of_birth_id = 42 ;
+        string place_of_birth_value = 43 ;
+        int64 reference_id = 50 ;
+        string is_same_as_residential_address = 51 ;
+        string is_same_as_intended_address = 52 ;
+        string is_family_member_included_in_application = 53 ;
+        string is_other_passport_details_included = 54 ;
+        string is_any_contant_person_in_fiji = 55 ;
+        string is_committed_in_any_criminal_offence = 56 ;
+        string is_someone_helped_to_complete_application = 57 ;
+        string old_value =77;
+        entStudyPermitApplicationPrimaryApplicantInstitutionDetails pentStudyPermitApplicationPrimaryApplicantInstitutionDetails=69;
+        repeated entStudyPermitApplicationPrimaryApplicantDependentDetails plstentStudyPermitApplicationPrimaryApplicantDependentDetails =59;
+         Master.entAddress ientResidentialAddress =60;
+        Master.entAddress ientPostalAddress =61;
+         Master.entAddress ientIntendedResidentialAddress =62;
+        Master.entAddress ientIntendedPostalAddress =63;
+        entStudyPermitApplicationPrimaryApplicantOtherPassports pentStudyPermitApplicationPrimaryApplicantOtherPassports =64;
+        repeated entStudyPermitApplicationPrimaryApplicantPreviousVisitToFiji plstentStudyPermitApplicationPrimaryApplicantPreviousVisitToFiji=65;
+        repeated entStudyPermitApplicationPrimaryApplicantResidentialAddressOfDecade plstentStudyPermitApplicationPrimaryApplicantResidentialAddressOfDecade=66;
+        repeated entStudyPermitApplicationPrimaryApplicantDetailsToCompleteApplication plstentStudyPermitApplicationPrimaryApplicantDetailsToCompleteApplication=67;
+        repeated entStudyPermitApplicationPrimaryApplicantContactDetailInFiji plstentStudyPermitApplicationPrimaryApplicantContactDetailInFiji=68;
+        repeated entStudyPermitApplicationCharactorDeclaration plstentStudyPermitApplicationCharactorDeclaration=70;
+        repeated entStudyPermitApplicationTermsAndConditions plstentStudyPermitApplicationTermsAndConditions=71;
+        entStudyPermitApplicationCharactorDeclarationComments pentStudyPermitApplicationCharactorDeclarationComments =72;
+        repeated entStudyPermitApplicationDeclaration pstentStudyPermitApplicationDeclaration=73;
+        repeated entStudyPermitApplicationPrimaryApplicantCriminalOffenceDetails plstentStudyPermitApplicationPrimaryApplicantCriminalOffenceDetails=74;
+        entStudyPermitApplicationPrimaryApplicantDetailsForInternshipStudies pentStudyPermitApplicationPrimaryApplicantDetailsForInternshipStudies=76;     
+        entStudyPermitApplicationPrimaryApplicantDetailsForResearchStudies pentStudyPermitApplicationPrimaryApplicantDetailsForResearchStudies=78;
+        int64 sponsership_type_id=79;
+        string sponsership_type_value=80;
+        string sponsership_type_description=81;
+        CommonTypes.entIEMessage Msg=95;
+        string idoObjState=96;
+        int64 update_seq=97;
+        string gender_description =100;       
+        string country_of_passport_description=101;
+        string marital_status_description =102;
+        string nationality_description =103;
+        string last_edited_by_full_name=104;
+        string is_major_applicant =105;
+        string is_currently_outside_fiji =106;
+}
+message entStudyPermitApplicationDocumentsList{
+    repeated entStudyPermitApplicationDocuments plstentStudyPermitApplicationDocuments=1;
+    CommonTypes.entIEMessage Msg=2;
+}
+message entStudyPermitApplicationDocumentDetailList{
+    repeated entStudyPermitApplicationDocumentDetail plstentStudyPermitApplicationDocumentDetail=1;
+    CommonTypes.entIEMessage Msg=2;
+
+}
+
+
+message entStudyPermitApplicationDocuments { 
+        int64 study_permit_application_document_id = 1 ;
+        int64 study_permit_application_id = 2 ;
+        int32 document_for_id = 3 ;
+        string document_for_value = 4 ;
+        int64 document_for_source_id = 5 ;
+        int32 document_type_id = 6 ;
+        string document_type_value = 7 ;
+        string is_mandatory = 8 ;
+        int64 permit_master_document_id = 9 ;
+        repeated entStudyPermitApplicationDocumentDetail plstentStudyPermitApplicationDocumentDetail=10;
+        CommonTypes.entDDLClass ientDDLClass =11;
+        string document_type_description =12;
+        int64 reference_id = 16 ;
+        int64 police_portal_document_id = 21 ;
+        string is_uploaded_from_pcc = 22 ;
+        CommonTypes.entIEMessage Msg=95;
+        string idoObjState=96;
+        int64 update_seq=97;
+}
+message entStudyPermitApplicationDocumentDetail { 
+        int64 study_permit_application_document_detail_id = 1 ;
+        int64 study_permit_application_document_id = 2 ;
+        int64 document_file_id = 3 ;
+        string dms_ref_no = 4 ;
+        string document_ref_no = 5 ;
+        string expiry_date = 6 ;
+        string document_date = 7 ;
+        string issued_date = 8 ;
+        int32 document_status_id = 9 ;
+        string document_status_value = 10 ;
+        string comments = 11 ;
+        int64 reference_id = 18 ;
+        string changed_by = 19 ;
+        Master.entDocumentFile pentDocumentFile =20;
+        repeated entStudyPermitApplicationDocumentDetailRejectionReason plstentStudyPermitApplicationDocumentDetailRejectionReason=21;
+        string changed_by_full_name=22;
+        string document_status_description=23;
+        string days_to_expire = 24;
+        string str_expiry_comment = 31 ;
+        CommonTypes.entIEMessage Msg=95;
+        string idoObjState=96;
+        int64 update_seq=97;
+}
+message entStudyPermitApplicationDocumentDetailRejectionReason { 
+        int64 study_permit_application_document_detail_rejection_reason_id = 1 ;
+        int64 study_permit_application_document_detail_id = 2 ;
+        int32 reason_id = 3 ;
+        string reason_value = 4 ;
+        string is_checked = 5 ;
+        string reason_description=6;
+        string other_reason = 12 ;
+        CommonTypes.entIEMessage Msg=95;
+        string idoObjState=96;
+        int64 update_seq=97;
+}
+message entStudyPermitApplicationPrimaryApplicantInstitutionDetails { 
+        int64 study_permit_application_primary_applicant_institution_details_id = 1 ;
+        int64 study_permit_application_primary_applicant_detail_id = 2 ;
+        int32 name_of_school_id = 3 ;
+        string classs = 4 ;
+        string date_you_intend_to_start_school = 5 ;
+        string guardian_in_fiji = 6 ;
+        string reason_to_study_in_fiji = 7 ;
+        int32 name_of_institution_id = 8 ;
+        string name_of_institution_value = 9 ;
+        string is_other_institution = 10 ;
+        string name_of_other_institution = 11 ;
+        string name_of_course_or_study = 12 ;
+        int64 guardian_address_id_in_fiji =13;
+        Master.entAddress ientGuardianAddress =14;
+        string is_any_guardian_in_fiji=15;
+        string is_sponsor_by_individual_and_organization=16;
+        string sponsor_duration=17;
+        string sponsored_details=18;
+        int64 reference_id = 19 ;
+        string name_of_institution_description =20;
+        int32 name_of_sponsor_id=21;
+        string is_fully_sponsered=22;
+        int32 sponsor_duration_id=23;
+        string sponsor_duration_value=24;
+        string sponsor_duration_description=25;
+        string institution_or_school_email_id =26;
+        string name_of_school_value=27;
+        string name_of_school_description=28;
+        string name_of_sponsor_value=29;
+        string name_of_sponsor_description=30;
+        string other_sponsor=31;
+        string sponsor_email_id=32;
+        string other_school=33;
+        entStudyPermitApplicationPrimaryApplicantInstitutionCourseDetails pentStudyPermitApplicationPrimaryApplicantInstitutionCourseDetails=75;
+        CommonTypes.entIEMessage Msg=95;
+        string idoObjState=96;
+        int64 update_seq=97;
+}
+message entStudyPermitApplicationPrimaryApplicantDetailsForResearchStudies { 
+        int64 study_permit_application_primary_applicant_details_for_research_studies_id = 1 ;
+        int64 study_permit_application_primary_applicant_detail_id = 2 ;
+        string title_of_research = 3 ;
+        string details_of_research_project = 4 ;
+        string sponsor_name = 5 ;
+        string research_project_assit_details = 6 ;
+        int64 research_conducted_place_address_id = 7 ;
+        string research_conducted_place = 8 ;
+        string thesis_details_to_immigration_department = 9 ;
+        string assist_details =11;
+        string is_sponsor_by_individual_and_organization=12;
+        string sponsor_duration=13;
+        string sponsored_details=14;
+        string name_of_sponsor=15;
+        int64 reference_id = 16 ;
+        string is_fully_sponsered=17;
+        int32 sponsor_duration_id=18;
+        string sponsor_duration_value=19;
+        string sponsor_duration_description=20;
+        Master.entAddress ientResearchConductedAddress =21;
+        CommonTypes.entIEMessage Msg=95;
+        string idoObjState=96;
+        int64 update_seq=97;
+}
+message entStudyPermitApplicationPrimaryApplicantDetailsForInternshipStudies { 
+        int64 study_permit_application_primary_applicant_details_for_internship_studies_id = 1 ;
+        int64 study_permit_application_primary_applicant_detail_id = 2 ;
+        string name_of_internship_program = 3 ;
+        string start_date = 4 ;
+        string end_date = 5 ;
+        string name_of_conducted_organization_or_institution = 6 ;
+        string details_of_internship_program = 7 ;
+        string is_support_by_someone = 8 ;
+        int32 financial_support_type_id = 9 ;
+        string financial_support_type_value = 10 ;
+        string financial_support_type_description=11;
+         string is_sponsor_by_individual_and_organization=12;
+        string sponsor_duration=13;
+        string sponsored_details=14;
+        string name_of_sponsor=15;
+        int64 reference_id = 16 ;
+        string is_fully_sponsered=17;
+        int32 sponsor_duration_id=18;
+        string sponsor_duration_value=19;
+        string sponsor_duration_description=20;
+        CommonTypes.entIEMessage Msg=22;
+        string idoObjState=23;
+        int64 update_seq=24;
+}
+
+message entStudyPermitApplicationPrimaryApplicantDependentDetailsList{
+     repeated entStudyPermitApplicationPrimaryApplicantDependentDetails plstentStudyPermitApplicationPrimaryApplicantDependentDetails =1;
+     CommonTypes.entIEMessage Msg=2;
+}
+
+
+message entStudyPermitApplicationPrimaryApplicantDependentDetails { 
+        int64 study_permit_application_primary_applicant_dependent_details_id = 1 ;
+        int64 study_permit_application_primary_applicant_detail_id = 2 ;
+        string given_name = 3 ;
+        string surname = 4 ;
+        string date_of_birth = 5 ;
+        int32 country_of_birth_id = 6 ;
+        string country_of_birth_value = 7 ;
+        int32 gender_id = 8 ;
+        string gender_value = 9 ;
+        int32 relationship_id = 10 ;
+        string relationship_value = 11 ;
+        string gender_description=12;
+        string relationship_description=13;
+        string country_of_birth_description=14;
+        int64 reference_id = 18 ;
+        string old_value =19;
+        string passport_no=20;
+        CommonTypes.entIEMessage Msg=95;
+        string idoObjState=96;
+        int64 update_seq=97;
+}
+
+message entStudyPermitApplicationPrimaryApplicantContactDetailInFijiList{
+    repeated entStudyPermitApplicationPrimaryApplicantContactDetailInFiji plstentStudyPermitApplicationPrimaryApplicantContactDetailInFiji=1;
+    CommonTypes.entIEMessage Msg=2;
+}
+
+message entStudyPermitApplicationPrimaryApplicantContactDetailInFiji { 
+        int64 study_permit_application_primary_applicant_contact_detail_in_fiji_id = 1 ;
+        int64 study_permit_application_primary_applicant_detail_id = 2 ;
+        string name = 3 ;
+        int32 relationship_type_id = 4 ;
+        string relationship_type_value = 5 ;
+        string contact_no = 6 ;
+        int64 contact_person_residential_address_id = 7 ;
+        Master.entAddress ientResidentialAddress =8;
+        string relationship_type_description =9;
+        int64 reference_id = 14 ;
+        CommonTypes.entIEMessage Msg=95;
+        string idoObjState=96;
+        int64 update_seq=97;
+}
+
+message entStudyPermitApplicationPrimaryApplicantResidentialAddressOfDecadelist{
+      repeated entStudyPermitApplicationPrimaryApplicantResidentialAddressOfDecade pstentStudyPermitApplicationPrimaryApplicantResidentialAddressOfDecade=1;
+      CommonTypes.entIEMessage Msg=2;
+}
+
+message entStudyPermitApplicationPrimaryApplicantResidentialAddressOfDecade { 
+        int64 study_permit_application_primary_applicant_residential_address_of_decade_id = 1 ;
+        int64 study_permit_application_primary_applicant_detail_id = 2 ;
+        string from_date = 3 ;
+        string to_date = 4 ;
+        int32 applicant_type_id = 5 ;
+        string applicant_type_value = 6 ;
+        int64 residential_address_id = 7 ;
+        Master.entAddress ientResidentialAddress =8;
+        Master.entAddress ientSpouseAddress =9;
+        int64 spouse_address_id=10;
+        string spouse_from_date =11;
+         string spouse_to_date =12;
+        int64 reference_id = 14 ;
+        CommonTypes.entIEMessage Msg=95;
+        string idoObjState=96;
+        int64 update_seq=97;
+}
+message entStudyPermitApplicationPrimaryApplicantOtherPassports { 
+        int64 study_permit_application_primary_applicant_other_passports_id = 1 ;
+        int64 study_permit_application_primary_applicant_detail_id = 2 ;
+        string passport_number = 3 ;
+        int32 country_of_passport_id = 4 ;
+        string country_of_passport_value = 5 ;
+        string other_country = 6 ;
+        string date_of_issue = 7 ;
+        string date_of_expiry = 8 ;
+        string place_of_issue = 9 ;
+        string old_value = 10 ;
+        int64 reference_id = 17 ;
+        CommonTypes.entIEMessage Msg=95;
+        string idoObjState=96;
+        int64 update_seq=97;
+        string country_of_passport_description=98;
+}
+
+message entStudyPermitApplicationPrimaryApplicantPreviousVisitToFijiList{
+    repeated entStudyPermitApplicationPrimaryApplicantPreviousVisitToFiji plstentStudyPermitApplicationPrimaryApplicantPreviousVisitToFiji =1;
+    CommonTypes.entIEMessage Msg=2;
+}
+
+message entStudyPermitApplicationPrimaryApplicantPreviousVisitToFiji { 
+        int64 study_permit_application_primary_applicant_previous_visit_to_fiji_id = 1 ;
+        int64 study_permit_application_primary_applicant_detail_id = 2 ;
+        string from_date = 3 ;
+        string to_date = 4 ;
+        int32 permit_type_id = 5 ;
+        string permit_type_value = 6 ;
+        string permit_no = 7 ;
+        string permit_type_description =8;
+        int64 reference_id = 14 ;
+        CommonTypes.entIEMessage Msg=95;
+        string idoObjState=96;
+        int64 update_seq=97;
+}
+message entStudyPermitApplicationPrimaryApplicantInstitutionCourseDetails { 
+        int64 study_permit_application_primary_applicant_institution_course_details_id = 1 ;
+        int64 study_permit_application_primary_applicant_institution_details_id = 2 ;
+        string course_start_date = 3 ;
+        string course_end_date = 4 ;
+        string duration_of_course = 5 ;
+        int32 duration_of_course_id = 6 ;
+        string duration_of_course_value = 7 ;
+        string duration_of_course_description  =8;
+        int64 reference_id = 14 ;
+        CommonTypes.entIEMessage Msg=95;
+        string idoObjState=96;
+        int64 update_seq=97;
+}
+
+message entStudyPermitApplicationPrimaryApplicantCriminalOffenceDetailsList{
+     repeated entStudyPermitApplicationPrimaryApplicantCriminalOffenceDetails plstentStudyPermitApplicationPrimaryApplicantCriminalOffenceDetails=1;
+     CommonTypes.entIEMessage Msg=2;
+}
+
+
+message entStudyPermitApplicationPrimaryApplicantCriminalOffenceDetails { 
+        int64 study_permit_application_primary_applicant_criminal_offence_details_id = 1 ;
+        int64 study_permit_application_primary_applicant_detail_id = 2 ;
+        string date = 3 ;
+        string offence = 4 ;
+        string sentence = 5 ;
+        int64 reference_id = 12 ;
+        CommonTypes.entIEMessage Msg=95;
+        string idoObjState=96;
+        int64 update_seq=97;
+}
+
+message entStudyPermitApplicationPrimaryApplicantDetailsToCompleteApplicationList{
+    repeated entStudyPermitApplicationPrimaryApplicantDetailsToCompleteApplication plstentStudyPermitApplicationPrimaryApplicantDetailsToCompleteApplication =1;
+    CommonTypes.entIEMessage Msg=2;
+}
+
+message entStudyPermitApplicationPrimaryApplicantDetailsToCompleteApplication { 
+        int64 study_permit_application_primary_applicant_details_to_complete_application_id = 1 ;
+        int64 study_permit_application_primary_applicant_detail_id = 2 ;
+        string name = 3 ;
+        int64 address_id = 4 ;
+        Master.entAddress ientAddress =5;
+        int64 reference_id = 10 ;
+        CommonTypes.entIEMessage Msg=95;
+        string idoObjState=96;
+        int64 update_seq=97;
+}
+
+message entStudyPermitApplicationCharactorDeclarationList{
+    repeated entStudyPermitApplicationCharactorDeclaration pstentStudyPermitApplicationCharactorDeclaration=1;
+    CommonTypes.entIEMessage Msg=2;
+}
+
+message entStudyPermitApplicationCharactorDeclaration { 
+        int64 study_permit_application_charactor_declaration_id = 1 ;
+        int64 study_permit_application_primary_applicant_detail_id = 2 ;
+        int64 permit_master_character_declaration_id = 3 ;
+        string declaration = 4 ;
+        string is_mandatory = 5 ;
+        string is_checked = 6 ;
+        int32 declaration_for_id = 7 ;
+        string declaration_for_value = 8 ;
+        int64 reference_id = 15 ;
+        int32 declaration_type_id = 16 ;
+        string declaration_type_value = 17 ;
+        CommonTypes.entIEMessage Msg=95;
+        string idoObjState=96;
+        int64 update_seq=97;
+}
+message entStudyPermitApplicationCharactorDeclarationComments { 
+        int64 study_permit_application_charactor_declaration_comments_id = 1 ;
+        int64 study_permit_application_primary_applicant_detail_id = 2 ;
+        string comments = 3 ;
+        int64 reference_id = 10 ;
+        CommonTypes.entIEMessage Msg=95;
+        string idoObjState=96;
+        int64 update_seq=97;
+}
+
+message entStudyPermitApplicationDeclarationList{
+    repeated entStudyPermitApplicationDeclaration plstentStudyPermitApplicationDeclaration =1;
+    CommonTypes.entIEMessage Msg=2;
+}
+
+message entStudyPermitApplicationDeclaration { 
+        int64 study_permit_application_declaration_id = 1 ;
+        int64 study_permit_application_primary_applicant_detail_id = 2 ;
+        int64 permit_master_application_declaration_id = 3 ;
+        string declaration = 4 ;
+        string is_mandatory = 5 ;
+        string is_checked = 6 ;
+        int64 reference_id = 13 ;
+        int32 declaration_for_id = 14 ;
+        string declaration_for_value = 15 ;
+        CommonTypes.entIEMessage Msg=95;
+        string idoObjState=96;
+        int64 update_seq=97;
+        string is_application_declaration = 16 ;
+        string is_document_required = 17 ;
+}
+message entStudyPermitApplicationTermsAndConditionsList{
+     repeated entStudyPermitApplicationTermsAndConditions plstentStudyPermitApplicationTermsAndConditions=1;
+     CommonTypes.entIEMessage Msg=2;
+}
+
+message entStudyPermitApplicationTermsAndConditions { 
+        int64 study_permit_application_declaration_id = 1 ;
+        int64 study_permit_application_primary_applicant_detail_id = 2 ;
+        int64 permit_master_application_terms_and_conditions_id = 3 ;
+        string declaration = 4 ;
+        string is_mandatory = 5 ;
+        string is_checked = 6 ;
+        int64 reference_id = 13 ;
+        int32 declaration_for_id = 14 ;
+        string declaration_for_value = 15 ;
+        CommonTypes.entIEMessage Msg=95;
+        string idoObjState=96;
+        int64 update_seq=97;
+}
+message StudyPermitApplicationFees { 
+        int64 study_permit_application_id_fees_id = 1 ;
+        int64 study_permit_application_id = 2 ;
+        int64 permit_master_fees_detail_id = 3 ;
+        string fee_amount = 4 ;
+        string tax_percentage = 5 ;
+        string tax_amount = 6 ;
+        string total_fee = 7 ;
+        CommonTypes.entIEMessage Msg=95;
+        string idoObjState=96;
+        int64 update_seq=97;
+}
+
+
+message entStudyPermitDocumentDelete{
+    int64 docment_detail_id = 1 ;
+    int64 Study_permit_application_id = 2 ;
+    int64 source_id = 3 ;
+    string source_value = 4 ;
+    string date_of_birth = 5 ;
+}

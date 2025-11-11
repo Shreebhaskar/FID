@@ -1,0 +1,71 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Threading.Tasks;
+using Galaxy.BaseObjectLogics;
+using Galaxy.Common;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Hosting;
+
+namespace BatchService
+{
+    public class Program
+    {
+        public static IConfigurationRoot configuration = new ConfigurationBuilder().SetBasePath(Environment.CurrentDirectory)
+         .AddJsonFile("appSettings.json", optional: true, reloadOnChange: true).Build();
+        public static void Main(string[] args)
+        {
+            InitializeFrameworks(args);
+        }
+        private static void InitializeFrameworks(string[] args)
+        {
+            try
+            {
+                Console.WriteLine("Initializing Framework. Please wait ......");
+                bool IsFrameworkInitialized = StorageService.InitializeFramework();
+                if (IsFrameworkInitialized == true)
+                {
+                    Console.WriteLine("Framework Initialization successfull.");
+                    CreateHostBuilder(args).Build().Run();
+                }
+                else
+                {
+                    Console.Beep();
+                    Console.Beep();
+                    Console.BackgroundColor = ConsoleColor.Red;
+                    Console.WriteLine("Unable to initialize framework");
+                    Console.WriteLine("Please press Ctrl+C key or enter exit to exit.");
+                    Console.ResetColor();
+                    Console.ReadLine();
+                }
+            }
+            catch (Exception ex)
+            {
+
+                Console.Beep();
+                Console.Beep();
+                Console.BackgroundColor = ConsoleColor.Red;
+                Console.WriteLine(ex.Message);
+                Console.WriteLine("Please press Ctrl+C key or enter exit to exit.");
+                Console.ResetColor();
+                Console.ReadLine();
+                ErrorLog.Instance.WriteErrorLog(ex);
+            }
+
+        }
+
+        // Additional configuration is required to successfully run gRPC on macOS.
+        // For instructions on how to configure Kestrel and gRPC clients on macOS, visit https://go.microsoft.com/fwlink/?linkid=2099682
+        public static IHostBuilder CreateHostBuilder(string[] args) =>
+            Host.CreateDefaultBuilder(args)
+                .ConfigureWebHostDefaults(webBuilder =>
+                {
+                    webBuilder.UseStartup<Startup>();
+                });
+    }
+
+}
+
+

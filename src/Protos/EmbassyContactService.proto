@@ -1,0 +1,26 @@
+﻿syntax = "proto3";
+option csharp_namespace = "EmbassyEntityService";
+import "google/protobuf/Empty.proto";
+import "Master.proto";
+import "CommonTypes.proto";
+import "Admin.proto";
+import "Embassy.proto";
+
+package EmbassyContactService;
+
+service EmbassyContactService{
+
+//Embassy Contatct
+	rpc GetEmbassyContactInitialData (google.protobuf.Empty) returns(CommonTypes.entDDLData);
+	rpc CreateNewEmbassyContactSearch (google.protobuf.Empty) returns(Embassy.entEmbassyContactsSearch);
+	rpc SearchEmbassyContact (Embassy.entEmbassyContactsSearch) returns(Embassy.entEmbassyContactsSearchResult);
+	rpc CreateNewEmbassyContact (google.protobuf.Empty) returns(Embassy.entEmbassyContacts);
+	rpc SaveEmbassyContact (Embassy.entEmbassyContacts) returns(Embassy.entEmbassyContacts);
+	rpc SaveEmbassyContactProfile (Embassy.entEmbassyContacts) returns(Embassy.entEmbassyContacts);
+	rpc OpenEmbassyContact (CommonTypes.entLongData) returns(Embassy.entEmbassyContacts);
+	rpc DeleteEmbassyContact (CommonTypes.entLongData) returns(Embassy.entEmbassyContacts);
+	rpc ChangeEmbassyContactPassword (Embassy.entEmbassyContacts) returns(Embassy.entEmbassyContacts);
+	rpc SendOTPToContactNo (Embassy.entEmbassyContacts) returns(Embassy.entEmbassyContacts);
+	rpc VerifyOTPforContactNO (Embassy.entEmbassyContacts) returns(Embassy.entEmbassyContacts);
+
+}

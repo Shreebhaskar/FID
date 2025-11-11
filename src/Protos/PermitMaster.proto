@@ -1,0 +1,154 @@
+syntax = "proto3";
+option csharp_namespace = "PermitMasterServiceContract";
+package PermitMaster;
+message PermitMaster { 
+        int32 permit_master_id = 1 ;
+        int32 permit_type_id = 2 ;
+        string permit_type_value = 3 ;
+        int64 reference_id = 10 ;
+}
+message PermitMasterDocument { 
+        int64 permit_master_document_id = 1 ;
+        int64 permit_master_id = 2 ;
+        int32 document_type_id = 3 ;
+        string document_type_value = 4 ;
+        int32 application_type_id = 5 ;
+        string application_type_value = 6 ;
+        string expempted_for_qualified_employer = 7 ;
+        string is_mandatory = 8 ;
+        int32 document_for_id = 9 ;
+        string document_for_value = 10 ;
+        string is_default = 11 ;
+        string start_date = 12 ;
+        string end_date = 13 ;
+        int64 reference_id = 20 ;
+}
+message PermitMasterDocumentEntity { 
+        int64 permit_master_document_entity_id = 1 ;
+        int64 permit_master_id = 2 ;
+        int32 entity_type_id = 3 ;
+        string entity_type_value = 4 ;
+        string addd = 5 ;
+        string remove = 6 ;
+        int64 reference_id = 13 ;
+}
+message PermitMasterQuestions { 
+        int64 permit_master_questions_id = 1 ;
+        int64 permit_master_id = 2 ;
+        string questions = 3 ;
+        int32 application_type_id = 4 ;
+        string application_type_value = 5 ;
+        string expempted_for_qualified_employer = 6 ;
+        string is_mandatory = 7 ;
+        string is_default = 8 ;
+        string start_date = 9 ;
+        string end_date = 10 ;
+        int64 reference_id = 17 ;
+}
+message PermitMasterQuestionEntity { 
+        int64 permit_master_question_entity_id = 1 ;
+        int64 permit_master_question_id = 2 ;
+        int32 entity_type_id = 3 ;
+        string entity_type_value = 4 ;
+        string addd = 5 ;
+        string remove = 6 ;
+        int64 reference_id = 13 ;
+}
+message PermitMasterCharacterDeclaration { 
+        int64 permit_master_character_declaration_id = 1 ;
+        int64 permit_master_id = 2 ;
+        string declaration = 3 ;
+        int32 application_type_id = 4 ;
+        string application_type_value = 5 ;
+        string expempted_for_qualified_employer = 6 ;
+        string is_mandatory = 7 ;
+        string is_default = 8 ;
+        string start_date = 9 ;
+        string end_date = 10 ;
+        int64 reference_id = 17 ;
+}
+message PermitMasterCharacterDeclarationEntity { 
+        int64 permit_master_character_declaration_entity_id = 1 ;
+        int64 permit_master_character_declaration_id = 2 ;
+        int32 entity_type_id = 3 ;
+        string entity_type_value = 4 ;
+        string addd = 5 ;
+        string remove = 6 ;
+        int64 reference_id = 13 ;
+}
+message PermitMasterApplicationDeclaration { 
+        int64 permit_master_character_declaration_id = 1 ;
+        int64 permit_master_id = 2 ;
+        string declaration = 3 ;
+        int32 application_type_id = 4 ;
+        string application_type_value = 5 ;
+        string expempted_for_qualified_employer = 6 ;
+        int32 declaration_by_id = 7 ;
+        string declaration_by_value = 8 ;
+        string is_mandatory = 9 ;
+        string is_default = 10 ;
+        string start_date = 11 ;
+        string end_date = 12 ;
+        int64 reference_id = 19 ;
+}
+message PermitMasterApplicationDeclarationEntity { 
+        int64 permit_master_application_declaration_entity_id = 1 ;
+        int64 permit_master_application_declaration_id = 2 ;
+        int32 entity_type_id = 3 ;
+        string entity_type_value = 4 ;
+        string addd = 5 ;
+        string remove = 6 ;
+        int64 reference_id = 13 ;
+}
+message PermitMasterChecklist { 
+        int64 permit_master_checklist_id = 1 ;
+        int64 permit_master_id = 2 ;
+        int64 group_id = 3 ;
+        string checklist = 4 ;
+        int32 application_type_id = 5 ;
+        string application_type_value = 6 ;
+        string expempted_for_qualified_employer = 7 ;
+        string is_mandatory = 8 ;
+        string is_default = 9 ;
+        string start_date = 10 ;
+        string end_date = 11 ;
+        int64 reference_id = 18 ;
+}
+message PermitMasterChecklistEntity { 
+        int64 permit_master_checklist_entity_id = 1 ;
+        int64 permit_master_checklist_id = 2 ;
+        int32 entity_type_id = 3 ;
+        string entity_type_value = 4 ;
+        string addd = 5 ;
+        string remove = 6 ;
+        int64 reference_id = 13 ;
+}
+message PermitMasterFees { 
+        int64 permit_master_fees_id = 1 ;
+        int64 permit_master_id = 2 ;
+        int32 application_type_id = 3 ;
+        string application_type_value = 4 ;
+        string is_mandatory = 5 ;
+        string is_default = 6 ;
+        string start_date = 7 ;
+        string end_date = 8 ;
+        int64 reference_id = 15 ;
+}
+message PermitMasterFeesDetail { 
+        int64 permit_master_fees_detail_id = 1 ;
+        int64 permit_master_fees_id = 2 ;
+        int32 fees_type_id = 3 ;
+        string fees_type_value = 4 ;
+        string fees_amount = 5 ;
+        string expempted_for_qualified_employer = 6 ;
+        int64 reference_id = 13 ;
+}
+message PermitMasterFeesEntity { 
+        int64 permit_master_fees_entity_id = 1 ;
+        int64 permit_master_fees_detail_id = 2 ;
+        int32 entity_type_id = 3 ;
+        string entity_type_value = 4 ;
+        string addd = 5 ;
+        string remove = 6 ;
+        int64 reference_id = 13 ;
+}

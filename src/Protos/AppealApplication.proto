@@ -1,0 +1,222 @@
+syntax = "proto3";
+option csharp_namespace = "ApplicationEntity";
+import "CommonTypes.proto";
+import "Master.proto";
+import "Admin.proto";
+import "PermitApplication.proto";
+package AppealApplication;
+
+message entAppealApplicationSearch  { 
+        string registration_ref_no = 1;
+        string applied_by_value = 2;
+        string application_status_value = 3;
+        string applied_date_from = 4;
+        string applied_date_to = 5;
+
+        string isortcolumn = 19;
+        bool   isortorder = 20;
+        int64 TotalCount = 21;
+        int32 PageSize = 22;
+        int32 PageNumber = 23;
+}
+
+message entAppealApplicationSearchResults { 
+        repeated entAppealApplicationSearchResultset plstentAppealApplicationSearchResultset=1;
+        int64 TotalCount =2;
+        int32 PageSize =3;
+        int32 PageNumber =4;
+        string modified_by = 39;     
+}
+
+message entAppealApplicationSearchResultset {
+        int64 appeal_application_id = 1;
+        string appeal_application_ref_no = 2;
+        string applied_by_value = 3;
+        string application_status_value = 4;
+        string application_type_value = 5;
+        string permit_type_value = 6;
+        string applied_date = 7;      
+}
+
+message entAppealApplication { 
+        int64 appeal_application_id = 1 ;
+        string appeal_application_ref_no = 2 ;
+        int32 applied_by_id = 3 ;
+        string applied_by_value = 4 ;
+        int64 applied_by_source_id = 5 ;
+        int64 peremit_application_id = 6 ;
+        int32 application_status_id = 7 ;
+        string application_status_value = 8 ;
+        string applied_date = 9 ;
+        int64 reference_id = 10 ;
+
+        PermitApplication.entPermitApplication pentPermitApplication =12;
+        repeated entAppealApplicationRecommendation plstentAppealApplicationRecommendation =13;
+        repeated entAppealApplicationAssignedOfficerHistory plstentAppealApplicationAssignedOfficerHistory =14;
+        repeated entAppealApplicationStatusHistory plstentAppealApplicationStatusHistory =15;
+        repeated entAppealApplicationEmailHistory plstentAppealApplicationEmailHistory =16;
+        repeated entAppealApplicationDocuments plstentAppealApplicationDocuments =17;
+        repeated entAppealApplicationCheckList plstentAppealApplicationCheckList =18;
+
+        string applied_by_description = 19;
+        string application_status_description = 20;
+
+        CommonTypes.entIEMessage Msg=49;
+        string idoObjState=50;
+        int64 update_seq=51;
+}
+message entAppealApplicationRecommendation { 
+        int64 appeal_application_recommendation_id = 1 ;
+        int64 appeal_application_id = 2 ;
+        string comments = 3 ;
+        int32 stage_id = 4 ;
+        string stage_value = 5 ;
+        int32 status_id = 6 ;
+        string status_value = 7 ;
+        int32 current_action_id = 8 ;
+        string current_action_value = 9 ;
+        string current_officer = 10 ;
+        int32 recommendation_id = 11 ;
+        string recommendation_value = 12 ;
+        int32 next_action_id = 13 ;
+        string next_action_value = 14 ;
+        string next_officer = 15 ;
+        string entered_by = 16 ;
+        string entered_date = 17 ;
+        int64 reference_id = 18 ;
+
+        string stage_description = 19;
+        string status_description = 20;
+        string current_action_description = 21;
+        string recommendation_description = 22;
+        string next_action_description = 23;
+
+        CommonTypes.entIEMessage Msg=49;
+        string idoObjState=50;
+        int64 update_seq=51;
+}
+
+message entAppealApplicationRecommendationList {
+    repeated entAppealApplicationRecommendation plstentAppealApplicationRecommendation = 1;
+    CommonTypes.entIEMessage Msg = 20 ;
+}
+
+message entAppealApplicationAssignedOfficerHistory { 
+        int64 appeal_application_assigned_officer_history_id = 1 ;
+        int64 appeal_application_id = 2 ;
+        string assigned_by = 3 ;
+        string assigned_date = 4 ;
+        string assigned_to = 5 ;
+        int32 status_id = 6 ;
+        string status_value = 7 ;
+        string tat_in_hours = 8 ;
+        int64 reference_id = 9 ;
+
+        string status_description = 10;
+
+
+        CommonTypes.entIEMessage Msg=49;
+        string idoObjState=50;
+        int64 update_seq=51;
+}
+
+
+message entAppealApplicationAssignedOfficerHistoryList {
+    repeated entAppealApplicationAssignedOfficerHistory plstentAppealApplicationAssignedOfficerHistory = 1;
+    CommonTypes.entIEMessage Msg = 20 ;
+}
+
+message entAppealApplicationStatusHistory { 
+        int64 appeal_application_status_history_id = 1 ;
+        int64 appeal_application_id = 2 ;
+        int32 status_id = 3 ;
+        string status_value = 4 ;
+        string changed_by = 5 ;
+        string changed_date = 6 ;
+        string tat_in_hours = 7 ;
+        int64 reference_id = 8 ;
+
+        string status_description = 9;
+
+        CommonTypes.entIEMessage Msg=49;
+        string idoObjState=50;
+        int64 update_seq=51;
+}
+message entAppealApplicationEmailHistory { 
+        int64 appeal_application_email_history_id = 1 ;
+        int64 appeal_application_id = 2 ;
+        int64 email_tracking_id = 3 ;
+        int32 status_id = 4 ;
+        string status_value = 5 ;
+        int64 reference_id = 6 ;
+
+        string status_description = 7;
+        string sent_by_full_name=8;
+
+        Admin.entCommunicationTracking pentCommunicationTracking=9;
+
+        CommonTypes.entIEMessage Msg=49;
+        string idoObjState=50;
+        int64 update_seq=51;
+        
+        
+}
+message entAppealApplicationDocuments { 
+        int64 app_appeal_application_documents_id = 1 ;
+        int64 appeal_application_id = 2 ;
+        int32 document_for_id = 3 ;
+        string document_for_value = 4 ;
+        int64 document_for_source_id = 5 ;
+        int32 document_type_id = 6 ;
+        string document_type_value = 7 ;
+        string is_mandatory = 8 ;
+        int64 document_file_id = 9 ;
+        string dms_ref_no = 10 ;
+        string document_ref_no = 11 ;
+        string expiry_date = 12 ;
+        string document_date = 13 ;
+        string issued_date = 14 ;
+        string old_value = 15 ;
+        int32 document_status_id = 16 ;
+        string document_status_value = 17 ;
+        int64 reference_id = 18 ;
+
+        string document_type_description = 19;
+        string document_status_description = 20;
+
+        Master.entDocumentFile ientDocumentFile =21;
+
+
+        CommonTypes.entIEMessage Msg=49;
+        string idoObjState=50;
+        int64 update_seq=51;
+}
+
+message entAppealApplicationDocumentsList {
+    repeated entAppealApplicationDocuments plstentAppealApplicationDocuments = 1;
+    CommonTypes.entIEMessage Msg = 20 ;
+}
+
+message entAppealApplicationCheckList { 
+        int64 appeal_application_checklist_id = 1 ;
+        int64 appeal_application_id = 2 ;
+        int32 checklist_for_id = 3 ;
+        string checklist_for_value = 4 ;
+        int64 checklist_for_source_id = 5 ;
+        int32 checklist_type_id = 6 ;
+        string checklist_type_value = 7 ;
+        string is_mandatory = 8 ;
+        string checked_time = 9 ;
+        string is_checked = 10 ;
+        int64 reference_id = 11 ;
+        string checklist_type_description = 12;
+
+        CommonTypes.entIEMessage Msg=49;
+        string idoObjState=50;
+        int64 update_seq=51;        
+}
+
+message entAppealApplicationCheckListList {
+    repeated entAppealApplicationCheckList plstentAppealApplicationCheckList = 1;
+    CommonTypes.entIEMessage Msg = 20 ;
+}

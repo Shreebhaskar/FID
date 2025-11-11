@@ -1,0 +1,16 @@
+syntax = "proto3";
+option csharp_namespace = "ApplicationEntity";
+import "google/protobuf/Empty.proto";
+import "CommonTypes.proto";
+import "PermitApplication.proto";
+
+package PermitApplicationService;
+
+service PermitApplicationService{
+	// PermitApplication
+	rpc GetPermitApplicationInitialData (google.protobuf.Empty) returns (CommonTypes.entDDLData);
+	rpc CreateNewPermitApplication (CommonTypes.entPassingParam) returns (PermitApplication.entPermitApplication);
+	rpc SavePermitApplicationBasedOnStepNumber (PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+	rpc OpenPermitApplication (CommonTypes.entLongData) returns (PermitApplication.entPermitApplication);
+}
+  

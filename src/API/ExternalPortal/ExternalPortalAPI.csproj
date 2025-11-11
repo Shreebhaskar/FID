@@ -1,0 +1,107 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="Controllers\DMSContentVerseIntegration.cs" />
+  </ItemGroup>
+
+
+	<ItemGroup>
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.2.3" />
+  </ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+		<PackageReference Include="Swashbuckle.AspNetCore" Version="6.3.1" />
+		<PackageReference Include="Swashbuckle.AspNetCore.Annotations" Version="6.3.1" />
+		<PackageReference Include="Google.Protobuf" Version="3.21.12" />
+		<PackageReference Include="Grpc.Net.Client" Version="2.67.0" />
+		<PackageReference Include="Grpc.Tools" Version="2.51.0">
+			<PrivateAssets>all</PrivateAssets>
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+		</PackageReference>
+		<PackageReference Include="Microsoft.AspNetCore.Http.Abstractions" Version="2.2.0" />
+		<PackageReference Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson" Version="6.0.14" />
+		<PackageReference Include="Swashbuckle.AspNetCore" Version="6.5.0" />
+		<PackageReference Include="Swashbuckle.AspNetCore.Annotations" Version="6.5.0" />
+		<PackageReference Include="Swashbuckle.AspNetCore.SwaggerGen" Version="6.5.0" />
+		<PackageReference Include="System.Net.Http" Version="4.3.4" />
+		<PackageReference Include="System.Text.Json" Version="7.0.2" />
+		<ProjectReference Include="..\..\Application\ApplicationEntity\ApplicationEntity.csproj" />
+		<ProjectReference Include="..\..\Application\EntityService\EmployerAgentApplicationEntityService\EmployerAgentApplicationEntityService.csproj" />
+		<ProjectReference Include="..\..\Application\EntityService\EmployerAgentProfileEntityService\EmployerAgentProfileEntityService.csproj" />
+		<ProjectReference Include="..\..\Application\EntityService\EmployerRegistrationLoginEntityService\EmployerRegistrationLoginEntityService.csproj" />
+		<ProjectReference Include="..\..\Application\EntityService\AgentLinkEntityService\AgentLinkEntityService.csproj" />
+		<ProjectReference Include="..\..\Application\EntityService\EmployerAgentAppealEntityService\EmployerAgentAppealEntityService.csproj" />
+		<ProjectReference Include="..\..\Application\EntityService\IndividualAppealEntityService\IndividualAppealEntityService.csproj" />
+		<ProjectReference Include="..\..\Application\EntityService\EmployerAgentApplicationEntityService\EmployerAgentApplicationEntityService.csproj" />
+		<ProjectReference Include="..\..\Application\EntityService\IndividualApplicationEntityService\IndividualApplicationEntityService.csproj" />
+		<ProjectReference Include="..\..\Application\EntityService\EmployerAgentCompanyProfileEntityService\EmployerAgentCompanyProfileEntityService.csproj" />
+		<ProjectReference Include="..\..\Application\EntityService\EmployerAgentContactEntityService\EmployerAgentContactEntityService.csproj" />
+		<ProjectReference Include="..\..\Application\EntityService\IndividualCorrespondenceEntityService\IndividualCorrespondenceEntityService.csproj" />
+		<ProjectReference Include="..\..\Application\EntityService\DashboardEntityService\DashboardEntityService.csproj" />
+		<ProjectReference Include="..\..\Application\EntityService\EmployerAgentProfileEntityService\EmployerAgentProfileEntityService.csproj" />
+		<ProjectReference Include="..\..\Application\EntityService\IndividualEntityService\IndividualEntityService.csproj" />
+		<ProjectReference Include="..\..\Application\EntityService\DashboardEntityService\DashboardEntityService.csproj" />
+		<ProjectReference Include="..\..\Application\EntityService\PaymentEntityService\PaymentEntityService.csproj" />
+		<ProjectReference Include="..\..\Application\EntityService\EmployerAgentPermit\EmployerAgentPermitEntityService.csproj" />
+		<ProjectReference Include="..\..\Application\EntityService\IndividualPermitEntityService\IndividualPermitEntityService.csproj" />
+		<ProjectReference Include="..\..\Application\EntityService\AgentRegistrationLoginEntityService\AgentRegistrationLoginEntityService.csproj" />
+		<ProjectReference Include="..\..\Application\EntityService\EmployerRegistrationLoginEntityService\EmployerRegistrationLoginEntityService.csproj" />
+		<ProjectReference Include="..\..\Application\EntityService\IndividualRegistrionLoginEntityService\IndividualRegistrionLoginEntityService.csproj" />
+		<ProjectReference Include="..\..\Application\EntityService\ReportEntityService\ReportEntityService.csproj" />
+		<ProjectReference Include="..\..\Application\EntityService\VisitorsVisaEntityService\VisitorsVisaEntityService.csproj" />
+		<ProjectReference Include="..\..\CitizenshipApplicationEntityService\CitizenshipApplicationEntityService.csproj" />
+		<ProjectReference Include="..\..\EmbassyCompanyProfileEntityService\EmbassyCompanyProfileEntityService.csproj" />
+		<ProjectReference Include="..\..\EmbassyContactEntityService\EmbassyContactEntityService.csproj" />
+		<ProjectReference Include="..\..\EmbassyEntityService\EmbassyEntityService.csproj" />
+		<ProjectReference Include="..\..\EmbassyRegistrationLoginEntityService\EmbassyRegistrationLoginEntityService.csproj" />
+		<ProjectReference Include="..\..\ExemptionApplicationEntityService\ExemptionApplicationEntityService.csproj" />
+		<ProjectReference Include="..\..\ExternalPortal\ExternalEntity\ExternalEntity.csproj" />
+		<ProjectReference Include="..\..\InstitutionCompanyProfileEntityService\InstitutionCompanyProfileEntityService.csproj" />
+		<ProjectReference Include="..\..\InstitutionContactEntityService\InstitutionContactEntityService.csproj" />
+		<ProjectReference Include="..\..\InstitutionEntityService\InstitutionEntityService.csproj" />
+		<ProjectReference Include="..\..\InstitutionProfileEntityService\InstitutionProfileEntityService.csproj" />
+		<ProjectReference Include="..\..\InstitutionRegistrationLoginEntityService\InstitutionRegistrationLoginEntityService.csproj" />
+		<ProjectReference Include="..\..\InternalPortal\InternalEntity\InternalEntity.csproj" />
+		<ProjectReference Include="..\..\Master\Master.Entity\Master.Entity.csproj" />
+		<ProjectReference Include="..\..\ResidencePermitEntityService\ResidencePermitEntityService.csproj" />
+		<ProjectReference Include="..\..\StudyApplicationEntutyService\StudyApplicationEntityService.csproj" />
+		
+		<RuntimeHostConfigurationOption Include="System.Net.SocketsHttpHandler.Http3Support" Value="true" />
+	</ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="Galaxy.APIUtility">
+      <HintPath>..\..\..\..\..\Platform\Galaxy.APIUtility.dll</HintPath>
+    </Reference>
+    <Reference Include="Galaxy.Common">
+      <HintPath>..\..\..\..\..\Platform\Galaxy.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="ImmigrationSearchExternalEntityService">
+      <HintPath>..\..\Application\EntityService\ImmigrationSearchExternalEntityService\bin\Debug\net8.0\ImmigrationSearchExternalEntityService.dll</HintPath>
+    </Reference>
+    <Reference Include="ITGAdminServiceContract">
+      <HintPath>..\..\..\..\..\Dependencies\ITGAdmin\ITGAdmin\Service\ITGAdminServiceContract.dll</HintPath>
+    </Reference>
+    <Reference Include="ITGCommonServiceContract">
+      <HintPath>..\..\..\..\..\Dependencies\ITGAdmin\ITGAdmin\Service\ITGCommonServiceContract.dll</HintPath>
+    </Reference>
+    <Reference Include="PIUpliftEntityService">
+      <HintPath>..\..\PIUpliftEntityService\bin\Debug\net8.0\PIUpliftEntityService.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Controllers\Correspondence\" />
+    <Folder Include="Properties\PublishProfiles\" />
+  </ItemGroup>
+
+</Project>

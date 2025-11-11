@@ -1,0 +1,28 @@
+﻿syntax = "proto3";
+option csharp_namespace = "EmployerEntityService";
+import "google/protobuf/Empty.proto";
+import "Master.proto";
+import "CommonTypes.proto";
+import "Admin.proto";
+import "Agent.proto";
+import "Employer.proto";
+
+package EmployerAgentLinkService;
+
+service EmployerAgentLinkService{
+
+	//Employer Agent Link
+	rpc GetEmployerAgentLinkInitialData (google.protobuf.Empty) returns(CommonTypes.entDDLData);
+	rpc CreateNewEmployerAgentLinkSearch (google.protobuf.Empty) returns(Employer.entEmployerAgentLinkSearch);
+	rpc SearchEmployerAgentLink (Employer.entEmployerAgentLinkSearch) returns(Employer.entEmployerAgentLinkSearchResult);
+	rpc CreateNewEmployerAgentLink (CommonTypes.entLongData) returns(Employer.entEmployerAgentLink);
+	rpc GetAgentByAgentRefNo (CommonTypes.entStringData) returns(Agent.entAgent);
+	rpc SaveEmployerAgentLink (Employer.entEmployerAgentLink) returns(Employer.entEmployerAgentLink);
+	rpc OpenEmployerAgentLink (CommonTypes.entLongData) returns(Employer.entEmployerAgentLink);
+	rpc DeleteEmployerAgentLink (CommonTypes.entLongData) returns(Employer.entEmployerAgentLink);
+
+	rpc CreateNewEmployerAgentSearch (google.protobuf.Empty) returns(Employer.entEmployerAgentSearch);
+rpc SearchEmployerAgent (Employer.entEmployerAgentSearch) returns(Employer.entEmployerAgentSearchResult);
+
+
+}

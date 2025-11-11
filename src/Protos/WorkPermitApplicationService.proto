@@ -1,0 +1,201 @@
+﻿syntax = "proto3";
+option csharp_namespace = "PermitApplicationEntityService";
+import "google/protobuf/Empty.proto";
+import "Master.proto";
+import "CommonTypes.proto";
+import "Admin.proto";
+import "CommonProtos.proto";
+import "PermitApplication.proto";
+import "Permit.proto";
+
+package WorkPermitApplicationService;
+
+service WorkPermitApplicationService{
+	// PermitApplication
+	rpc GetPermitApplicationInitialData (CommonTypes.entStringData3) returns (CommonTypes.entDDLData);
+	rpc CreateNewPermitApplication (CommonProtos.entCreateApplicationBasedonQuestionaries) returns (PermitApplication.entPermitApplication);
+	rpc SavePermitApplicationBasedOnStepNumber (PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+	rpc OpenPermitApplication (CommonTypes.entLongData) returns (PermitApplication.entPermitApplication);
+	rpc UpdatePermitApplicationWhenClickingMakePayment (CommonTypes.entLongData) returns (PermitApplication.entPermitApplication);
+	rpc CreateNewPermitApplicationSearch (google.protobuf.Empty) returns (PermitApplication.entExternalPermitApplicationSearch);
+	rpc SearchPermitApplication (PermitApplication.entExternalPermitApplicationSearch) returns (PermitApplication.entPermitApplicationSearchResult);
+	
+	
+
+	rpc CreateNewWorkPermitApplicationLocalPersonAndPositionDetail (google.protobuf.Empty) returns (PermitApplication.entWorkPermitApplicationLocalPersonAndPositionDetail);
+	rpc DeleteWorkPermitApplicationLocalPersonAndPositionDetail (CommonTypes.entLongData) returns (PermitApplication.entWorkPermitApplicationLocalPersonAndPositionDetailList);
+
+		rpc DeleteLocalPersonAndPositionDetailDocument (CommonTypes.entLongData) returns (PermitApplication.entWorkPermitApplicationDocuments);
+
+		
+		rpc DeleteApplicationAdditonalInfoDocument (CommonTypes.entLongData) returns (PermitApplication.entWorkPermitApplicationDocuments);
+
+		
+
+
+	rpc CreateNewWorkPermitApplicationPositionAdvertisementDetail (google.protobuf.Empty) returns (PermitApplication.entWorkPermitApplicationPositionAdvertisementDetail);
+	rpc DeleteWorkPermitApplicationPositionAdvertisementDetail (CommonTypes.entLongData) returns (PermitApplication.entWorkPermitApplicationPositionAdvertisementDetailList);
+
+
+
+	
+	rpc CreateNewWorkPermitApplicationPreviousEmploymentDetail (google.protobuf.Empty) returns (PermitApplication.entWorkPermitApplicationPersonPreviousEmployment);
+	rpc DeleteWorkPermitApplicationPreviousEmploymentDetail (CommonTypes.entLongData) returns (PermitApplication.entWorkPermitApplicationPersonPreviousEmploymentList);
+
+
+
+	
+	rpc CreateNewWorkPermitApplicationPersonEducationDetail (google.protobuf.Empty) returns (PermitApplication.entWorkPermitApplicationPersonEducationDetails);
+	rpc DeleteWorkPermitApplicationPersonEducationDetail (CommonTypes.entLongData) returns (PermitApplication.entWorkPermitApplicationPersonEducationDetailsList);
+
+
+
+
+
+	rpc CreateNewWorkPermitApplicationPrimaryApplicantDependentsDetail (google.protobuf.Empty) returns (PermitApplication.entWorkPermitApplicationPrimaryApplicantDependentsDetail);
+	rpc DeleteWorkPermitApplicationPrimaryApplicantDependentsDetail (CommonTypes.entLongData) returns (PermitApplication.entWorkPermitApplicationPrimaryApplicantDependentsDetailList);
+
+	rpc CreateNewWorkPermitApplicationPrimaryApplicantSpouseResidentialDetail (google.protobuf.Empty) returns (PermitApplication.entWorkPermitApplicationPrimaryApplicantSpouseResidentialDetail);
+	rpc SaveWorkPermitApplicationPrimaryApplicantSpouseResidentialDetail (PermitApplication.entWorkPermitApplicationPrimaryApplicantSpouseResidentialDetail) returns (PermitApplication.entWorkPermitApplicationPrimaryApplicantSpouseResidentialDetail);
+	rpc DeleteWorkPermitApplicationPrimaryApplicantSpouseResidentialDetail (CommonTypes.entLongData) returns (PermitApplication.entWorkPermitApplicationPrimaryApplicantSpouseResidentialDetailList);
+
+	rpc CreateNewWorkPermitApplicationPrimaryApplicantCriminalOffenceDetail (google.protobuf.Empty) returns (PermitApplication.entWorkPermitApplicationPrimaryApplicantCriminalOffenceDetail);
+	rpc DeleteWorkPermitApplicationPrimaryApplicantCriminalOffenceDetail (CommonTypes.entLongData) returns (PermitApplication.entWorkPermitApplicationPrimaryApplicantCriminalOffenceDetailList);
+
+	rpc CreateNewWorkPermitApplicationPrimaryApplicantPreviousVisitDetail (google.protobuf.Empty) returns (PermitApplication.entWorkPermitApplicationPrimaryApplicantPreviousVisitDetail);
+	rpc DeleteWorkPermitApplicationPrimaryApplicantPreviousVisitDetail (CommonTypes.entLongData) returns (PermitApplication.entWorkPermitApplicationPrimaryApplicantPreviousVisitDetailList);
+
+
+
+	//EmployerPersonEmployedPosition
+	rpc DeleteEmployerPersonEmployedPositionDetail (CommonTypes.entLongData) returns (PermitApplication.entEmployerPersonEmployedPositionDetailList);
+	
+
+
+
+	//ApplicationBAsedon Questionaries
+	rpc CreateNewPermitApplicationBasedonQuestionaries (CommonProtos.entCreateApplicationBasedonQuestionaries) returns (PermitApplication.entPermitApplication);
+
+	//Dependent
+
+	rpc SaveWorkPermitApplicationPrimaryApplicantDependentsDetail (PermitApplication.entWorkPermitApplicationPrimaryApplicantDetail) returns (PermitApplication.entWorkPermitApplicationPrimaryApplicantDetail);	
+
+	//rpc SaveWorkPermitApplicationPrimaryApplicantDependentsDetail (PermitApplication.entWorkPermitApplicationPrimaryApplicantDetail) returns (PermitApplication.entWorkPermitApplicationPrimaryApplicantDetail);
+	rpc SaveWorkPermitApplicationDependentsDetail (PermitApplication.entWorkPermitApplicationPrimaryApplicantDependentsDetail) returns (PermitApplication.entWorkPermitApplicationPrimaryApplicantDependentsDetail);
+	
+
+
+	//Print
+	rpc PrintAppliedPermitApplication(CommonTypes.entLongData) returns(CommonTypes.entByteData);
+
+
+
+
+
+	//LoadMethod
+	rpc LoadDiclaimerDocumentsList (PermitApplication.entPermitApplication)  returns (CommonTypes.entDDLData);
+	rpc LoadDocumentBasedonReferenceType(PermitApplication.entPermitApplication) returns(PermitApplication.entWorkPermitApplicationDocumentsList);
+    rpc LoadQuestionsBasedonReferenceType(PermitApplication.entPermitApplication) returns(PermitApplication.entWorkPermitApplicationQuestionsList);
+    rpc LoadCharactorDeclarationBasedonReferenceType(PermitApplication.entPermitApplication) returns(PermitApplication.entWorkPermitApplicationCharactorDeclarationList);
+	rpc LoadApplicationDeclarationBasedonReferenceType(PermitApplication.entPermitApplication) returns(PermitApplication.entWorkPermitApplicationDeclarationList);
+
+
+	//SaveMethod
+	rpc SaveQuestionspermitApplication(PermitApplication.entPermitApplication) returns(PermitApplication.entPermitApplication);
+	rpc SaveCharactorDeclarationWithComments(PermitApplication.entPermitApplication) returns(PermitApplication.entPermitApplication);
+	rpc SaveApplicationDeclarationWithComments(PermitApplication.entPermitApplication) returns(PermitApplication.entPermitApplication);
+
+
+	 
+	rpc UploadDocumentusingReferenceType(PermitApplication.entWorkPermitApplicationDocuments) returns(PermitApplication.entWorkPermitApplicationDocuments);
+    rpc DeleteApplicationDocument (CommonTypes.entLongData) returns (PermitApplication.entWorkPermitApplicationDocumentsList);
+    rpc DeleteApplicationDocumentBasedOnParameter (PermitApplication.entDocumentDelete) returns (PermitApplication.entWorkPermitApplicationDocumentsList);
+
+	rpc SubmitPermitApplication(PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+
+
+	rpc LoadPermitApplicationforPreview(CommonTypes.entLongData) returns(PermitApplication.entPermitApplication);
+
+
+
+	//Customer Response
+	rpc LoadReasonForOnHold(PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplicationRecommendation);
+	rpc SaveCustomerResponse(PermitApplication.entPermitApplicationRecommendation) returns (PermitApplication.entPermitApplication);
+	rpc ViewCustomerResponses(CommonTypes.entLongData) returns (PermitApplication.entPermitApplicationRecommendation);
+
+		//Customer Response for Conditional Approval
+	rpc LoadReasonForConditionalApproval(PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplicationRecommendation);
+	rpc SaveCustomerResponseForConditionalApproval(PermitApplication.entPermitApplicationRecommendation) returns (PermitApplication.entPermitApplication);
+	rpc ViewCustomerResponsesForConditionalApproval(CommonTypes.entLongData) returns (PermitApplication.entPermitApplicationRecommendation);
+	
+
+
+
+
+	//Print
+    rpc PrintPermitLetter(CommonTypes.entLongData) returns(CommonTypes.entByteData);
+	rpc PrintRejectionLetter(CommonTypes.entLongData) returns(CommonTypes.entByteData);
+
+
+
+	//Dependent Detail	
+
+	rpc LoadDependentListByApplicantID(CommonTypes.entLongData) returns(PermitApplication.entWorkPermitApplicationPrimaryApplicantDependentsDetailList);
+
+	rpc LoadDependentInformation(PermitApplication.entPermitApplication) returns(PermitApplication.entWorkPermitApplicationPrimaryApplicantDependentsDetail);
+
+	
+	// Payment 
+
+	
+	rpc CreatePermitApplicationPaymentSearch(google.protobuf.Empty) returns(PermitApplication.entSearchPermitApplicationPayment);
+    rpc SearchPermitApplicationPayment(PermitApplication.entSearchPermitApplicationPayment) returns(PermitApplication.entPermitApplicationPaymentResultSet);
+	rpc UpdatePermitApplicationAfterPayment (CommonTypes.entLongData) returns (PermitApplication.entPermitApplication);
+
+
+    //File Content Load
+	rpc FileContentLoad(CommonTypes.entLongData) returns (CommonTypes.entStringData);
+
+	//OpenPermit
+
+    rpc OpenPermit (CommonTypes.entLongData) returns (Permit.entPermit);
+
+	rpc PrintCharacterDeclaration(PermitApplication.entPermitApplication) returns(CommonTypes.entByteData);
+  
+	rpc DeletePermitApplicationWithAllChilds(CommonTypes.entLongData) returns (PermitApplication.entPermitApplication);
+
+
+	//Dpendent Validation
+	rpc DependentValidation(CommonTypes.entLongData3) returns (PermitApplication.entWorkPermitApplicationPrimaryApplicantDetail);
+
+
+
+	//PrimaryApplicantQulafication&Experience
+	rpc CreateWorkPermitApplicationPrimaryApplicantQualification (google.protobuf.Empty) returns (PermitApplication.entWorkPermitApplicationPrimaryApplicantQualification);
+	rpc CreateWorkPermitApplicationPrimaryApplicantExperience (google.protobuf.Empty) returns (PermitApplication.entWorkPermitApplicationPrimaryApplicantExperience);
+	rpc DeleteWorkPermitApplicationPrimaryApplicantQualification (CommonTypes.entLongData) returns (PermitApplication.entWorkPermitApplicationPrimaryApplicantQualificationList);
+	rpc DeleteWorkPermitApplicationPrimaryApplicantExperience (CommonTypes.entLongData) returns (PermitApplication.entWorkPermitApplicationPrimaryApplicantExperienceList);
+
+
+	//Required Qualification & Experience
+	rpc DeleteWorkPermitApplicationRequiredQualification (CommonTypes.entLongData) returns (PermitApplication.entWorkPermitApplicationPrimaryApplicantQualificationList);
+	rpc DeleteWorkPermitApplicationRequiredExperience (CommonTypes.entLongData) returns (PermitApplication.entWorkPermitApplicationPrimaryApplicantExperienceList);
+
+	///// cancel Application
+
+	rpc CancelPermitApplication (CommonTypes.entLongData) returns (PermitApplication.entPermitApplication);
+
+
+	//Additional Info & Document
+	rpc SaveAdditionalInfoandDocument (PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+
+	//EMployee Contract Benefit Details
+	rpc LoadContratcBenifitDetail (PermitApplication.entWorkPermitApplicationEmployeeContractDetail) returns (PermitApplication.entWorkPermitApplicationEmployeeContractDetail);
+
+	//WorkPermitApplicationGroup
+	
+    rpc CreateWorkPermitApplicationGroup(google.protobuf.Empty)  returns(PermitApplication.entWorkPermitApplicationGroup);
+    rpc OpenWorkPermitApplicationGroup(CommonTypes.entStringData)  returns(PermitApplication.entWorkPermitApplicationGroup);
+    rpc SaveWorkPermitApplicationGroup(PermitApplication.entWorkPermitApplicationGroup) returns (PermitApplication.entWorkPermitApplicationGroup);
+	
+}

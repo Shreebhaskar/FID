@@ -1,0 +1,228 @@
+﻿syntax = "proto3";
+option csharp_namespace = "PaymentEntityService";
+import "google/protobuf/Empty.proto";
+import "CommonTypes.proto";
+import "Master.proto";
+
+package Payment;
+
+message entPaymentRequestData
+{
+    string source_ref_value = 1;
+    int64 source_primary_key = 2;
+    string return_url = 3;
+    string PayAmount = 4;
+string SourceRefNo =5;
+}
+
+message entPaymentByteData{
+	bytes byteData=1;
+    CommonTypes.entIEMessage Msg=2;
+	string content_type=3;
+	string file_name=4;
+    string Response =5;
+    int64 permit_application_id=6;
+}
+
+
+message entOfflinePaymentTransaction
+{
+    int64 offline_payment_transaction_id =1;
+    int32 source_ref_id =2;
+    string source_ref_value=3;
+    int64 source_primary_key=4;
+    string transaction_amount =5;
+    string account_number=6;
+    string account_name =7;
+    string bank_name=8;
+    string narration=9;
+    int64 document_id=10;
+    Master.entDocumentFile pentDocumentFile =11;
+    CommonTypes.entIEMessage Msg=12;
+    string idoObjState=13;
+    int64 update_seq=14;
+    string source_ref_description =15;
+    string is_payment_verified =16;
+    entReceipt pentReceipt=17;
+      string flag_is_internal=18;
+}
+
+
+message entSearchPaymentVerification
+{
+    string permit_application_no = 1;
+    string is_payment_verified =2;
+    string payment_from_Date =3;
+    string payment_to_Date = 4;
+    int64 permit_application_id =5;
+    string receipt_from_Date=6;
+    string receipt_to_Date=7;
+    string receipt_no=8;
+    string cashier_name =16;
+    string permit_type_value=9;
+    string applicant_name=18;
+    string isortcolumn =17;
+    bool isortorder =10;
+    int32 TotalCount =11;
+    int32 PageSize=12;
+    int32 PageNumber=13;
+    string OrderByColumnName=14;
+    bool Ascending=15;
+
+}
+
+message entPaymentVerificationSet
+{  
+     int64 permit_application_id =1;
+     string permit_application_no =2;
+     string applied_by_description =3;
+     string application_type_description =4;
+     string permit_type_description =5;
+     string permit_category_description =6;
+     string applicant_name =7;
+     //string given_names=8;
+     int64 transaction_amount =9;
+     string account_number=10;
+     string account_name=11;
+     string bank_name =12;
+     string narration =13;
+     string is_payment_verified =14;
+     string source_ref_description =15;
+     int64 offline_payment_transaction_id =16;
+     string status_description=17;
+     string receipt_no=18;
+     string cashier_name=19;
+     string receipt_date=20;
+}
+
+message entPaymentVerificationResultSet
+{
+    repeated entPaymentVerificationSet plstentPaymentVerificationSet=1;
+    int64 TotalCount =2;
+    int32 PageSize =3;
+    int32 PageNumber =4;
+}
+
+message entReceipt { 
+        int64 receipt_id = 1 ;
+        int64 permit_application_id = 2 ;
+        string receipt_no = 3 ;
+        string receipt_date = 4 ;
+        int32 payment_mode_id = 5 ;
+        string payment_mode_value = 6 ;
+        string transaction_no = 7 ;
+        string bank_name = 9 ;
+        int32 permit_type_id = 10 ;
+        string permit_type_value = 11 ;
+        string permit_processing_fee = 12 ;
+        string permit_issuing_fee = 13 ;
+        string permit_processing_tax_fee = 14 ;
+        string permit_issuing_tax_fee = 15 ;
+        string total_paid_amount = 16 ;
+        string cashier_name = 17 ;
+        string tin_no = 18 ;
+        int64 reference_id = 25 ;
+        string cheque_no =26;
+
+        string permit_application_no = 27;
+        string payment_mode_description = 28;
+        int64 busAdminMessages = 29;
+
+        CommonTypes.entDDL ientDDL = 30;
+        string permit_type_description = 31;
+        int64 new_permit_application_id = 32;
+
+
+        CommonTypes.entIEMessage Msg=50;
+        string idoObjState=51;
+        int64 update_seq=52;
+}
+
+
+
+
+message entSearchPermitApplicationPaymentReceipt
+{
+    string receipt_no=1;
+    string permit_application_no = 2;
+    string payment_mode_value =3;
+    string receipt_from_Date =4;
+    string receipt_to_Date = 5;
+    string applicant_name =6;
+    string cashier_name=7;
+    string permit_type_value=16;
+    string isortcolumn =9;
+    bool isortorder =10;
+    int32 TotalCount =11;
+    int32 PageSize=12;
+    int32 PageNumber=13;
+    string OrderByColumnName=14;
+    bool Ascending=15;
+
+}
+
+message entPermitApplicationPaymentReceiptSet
+{  
+     int64 permit_application_id =1;
+     int64 receipt_id =2;
+     string receipt_no =3;
+     string receipt_date =4;
+     string payment_description =5;
+     string permit_type_description =6;
+     string total_paid_amount =7;
+     string cashier_name=8;
+     string permit_application_no =9;
+     string applicant_name=10;
+     string is_changeable = 11;
+}
+
+message entPermitApplicationPaymentReceiptResultSet
+{
+    repeated entPermitApplicationPaymentReceiptSet plstentPermitApplicationPaymentReceiptSet=1;
+    int64 TotalCount =2;
+    int32 PageSize =3;
+    int32 PageNumber =4;
+}
+
+// Online Payment Verification
+
+message entOnlinePaymentVerificationSearch
+{
+    string source_ref_no =1;
+    string payment_transaction_no = 2;
+    string provider_type_value =3;
+    string payment_response_code_value = 4;
+
+    string isortcolumn =9;
+    bool isortorder =10;
+    int32 TotalCount =11;
+    int32 PageSize=12;
+    int32 PageNumber=13;
+    string OrderByColumnName=14;
+    bool Ascending=15;
+
+}
+
+message entOnlinePaymentVerificationSearchResultSet
+{  
+    string permit_application_no =1;
+    string applicant_name =2;
+    string employer_individual_name =3;
+    string payment_transaction_no =4;
+    string wallet_bank= 5;
+    string provider =6;
+    string transaction_amount =7;
+    string transaction_fees =8;
+    string total_transaction_amount =9;
+    string transaction_initiation_time = 10;
+    int64 payment_immigration_transaction_id = 11;
+    string payment_response_code = 12;
+}
+
+message entOnlinePaymentVerificationSearchResult
+{
+    repeated entOnlinePaymentVerificationSearchResultSet SearchResult =1;
+    int64 TotalCount =2;
+    int32 PageSize =3;
+    int32 PageNumber =4;
+}

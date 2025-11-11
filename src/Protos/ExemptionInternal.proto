@@ -1,0 +1,185 @@
+﻿syntax = "proto3";
+option csharp_namespace = "ApplicationEntity";
+import "CommonTypes.proto";
+
+package ExemptionInternal;
+
+message entExemption { 
+        int64 exemption_id = 1 ;
+        int64 permit_application_id = 2 ;
+        string passport_no = 3 ;
+        int32 natioanlity_id = 4 ;
+        string nationality_value = 5 ;
+        string issued_date = 6 ;
+        string valid_from_date = 7 ;
+        string valid_to_date = 8 ;
+        int32 exemption_category_id = 9 ;
+        string exemption_category_value = 10 ;
+        int32 exemption_type_id = 11 ;
+        string exemption_type_value = 12 ;
+        int32 exemption_status_id = 13 ;
+        string exemption_status_value = 14 ;
+        string ibms_exemption_ref_no = 21 ;
+        string is_status_updated = 22 ;
+        string passport_expiry_date = 23 ;
+        string first_name = 24 ;
+        string last_name = 25 ;
+        string date_of_birth = 26 ;
+        int32 gender_id = 27 ;
+        string gender_value = 28 ;
+        int32 application_type_id = 29 ;
+        string application_type_value = 30 ;
+        string exemption_category = 31 ;
+        string location_code = 32 ;
+        int32 applicant_type_id = 33 ;
+        string applicant_type_value = 34 ;
+        string exemption_number = 35 ;
+        int64 source_primary_id = 36 ;
+        string organization = 37 ;
+        string employed_as = 38 ;
+        string is_remark_to_be_in_letter = 39 ;
+        string letter_remarks = 40 ;
+        string approved_from_date = 41 ;
+        string approved_to_date = 42 ;
+        int64 no_of_days_valid = 43 ;
+        int32 applied_by_source_id = 44 ;
+        string applied_by_source_value = 45 ;
+        int32 applied_by_employer_id = 46 ;
+        
+    CommonTypes.entIEMessage Msg = 47;
+    string idoObjState = 48;
+    int64 update_seq = 49;
+    repeated entExemptionChangeRequest plstentExemptionChangeRequest=50;
+    string permit_application_status  = 51;
+    string natioanlity_description =52;
+    string exemption_status_description =53;
+    string exemption_category_description =54;
+    string exemption_type_description =55;
+    string gender_description =56;
+    string application_type_description =57;
+    string applicant_type_description =58;
+    string permit_application_no = 59;
+    string request_status_description = 60;
+    string applied_by_source_description = 61 ;
+     string already_having_permit = 62;
+
+}
+message entExemptionChangeRequest
+{
+	int64 exemption_change_request_id =1;
+    string exemption_change_request_no =2;
+    string request_by = 3;
+    string request_date =4;
+    int64 exemption_id =5;
+    int64 permit_application_id =6;
+    string passport_no =7;
+    int32 natioanlity_id =8;
+    string nationality_value =9;
+    string issued_date = 10;
+    string valid_from_date =11;
+    string valid_to_date =12;
+    int32 exemption_category_id =13;
+    string exemption_category_value =14;
+    int32 exemption_type_id =15;
+    string exemption_type_value =16;
+    int32 exemption_status_id =17;
+    string exemption_status_value =18;
+    string ibms_exemption_ref_no =19;
+    string is_status_updated =20;
+    string passport_expiry_date =21;
+    string first_name =22;
+    string last_name =23;
+    string date_of_birth =24;
+    int32 gender_id =25;
+    string gender_value =26;
+    int32 application_type_id =27;
+    string application_type_value =28;
+    string exemption_category =29;
+    string location_code =30;
+    int32 applicant_type_id =31;
+    string applicant_type_value =32;
+    string exemption_number =33;
+    int64 source_primary_id =34;
+    string previous_exemption = 35;
+    int32 request_status_id =36;
+    string request_status_value = 37;
+    string comments = 38;
+    string natioanlity_description =39;
+    string exemption_status_description =40;
+    string exemption_category_description =41;
+    string exemption_type_description =42;
+    string organization =43;
+    string employed_as = 44;
+    string gender_description =45;
+    string application_type_description =46;
+    string applicant_type_description =47;
+    string permit_application_no = 48;
+    string request_status_description = 49;
+    string permit_application_status  = 50;
+    string request_by_full_name = 60;
+    int64 no_of_days_valid =61;
+    CommonTypes.entIEMessage Msg = 51;
+    string idoObjState = 52;
+    int64 update_seq = 53;
+    string is_remark_to_be_in_letter =54;
+    string letter_remarks =55;
+
+}
+/////Exemption Search
+message entExemptionSearch
+{
+    string ibms_exemption_ref_no = 1;
+    string exemption_number =2;
+    string permit_application_no =3;
+    string first_name = 4;
+    string passport_no =5;
+    string exemption_type_value =6;
+    string applicant_type_value =7;
+    string payment_date_from =8;
+    string payment_date_to =9;
+    string valid_from_date =10;
+    string valid_to_date =11;
+    string exemption_status_value =12;
+    string app_status_value =13;
+    string exemption_category_value =14;
+    string application_type_value = 15;
+
+	string isortcolumn =51;
+    int32 TotalCount =52;
+    int32 PageSize=53;
+    int32 PageNumber=54;
+    string OrderByColumnName=55;
+    bool Ascending=56;  
+    int64 applied_for_employer_id=57;
+    int64 applied_by_source_id=58;
+    string already_having_permit=59;
+}
+
+message entExemptionSearchResultSet{
+    int64 exemption_id = 1;
+    string exemption_number= 2;
+    string ibms_exemption_ref_no =3;
+    string permit_application_no =4;
+    string applicant_name =5;
+    string passport_no  =6;
+    string exemption_type =7;
+    string application_type =8;
+    string start_date =9;
+    string end_date =10;
+    string payment_date =11;
+    string receipt_no =12;
+    string exemption_status =13;
+    string permit_application_status  =14;
+    string applicant_type = 15;
+    int64 permit_application_id = 16;
+    string app_status_value = 17;
+    string permit_status_value=18;
+     string already_having_permit=19;
+}
+
+message entExemptionSearchResult { 
+    repeated entExemptionSearchResultSet SearchResult = 1;
+	int64 TotalCount =2;
+    int32 PageSize =3;
+    int32 PageNumber =4;  
+}

@@ -1,0 +1,50 @@
+syntax = "proto3";
+option csharp_namespace = "ApplicationEntity";
+import "CommonTypes.proto";
+import "IndividualRegistration.proto";
+import "CommonProtos.proto";
+import "google/protobuf/Empty.proto";
+
+package IndividualRegistrationService;
+
+service IndividualRegistrationService{
+
+rpc GetInitialDataIndividualUserRegistration(google.protobuf.Empty) returns(CommonTypes.entDDLData);
+
+rpc CreateNewIndividualUserRegistration(google.protobuf.Empty) returns(IndividualUserRegistration.entIndividualUser);
+
+rpc SaveIndividualUserRegistrationBasicInfo(IndividualUserRegistration.entIndividualRegistration) returns(IndividualUserRegistration.entIndividualRegistration);
+
+rpc SaveIndividualUserRegistrationContactInfo(IndividualUserRegistration.entIndividualRegistration) returns(IndividualUserRegistration.entIndividualRegistration);
+
+rpc LoadIndividualUserRegistration(CommonTypes.entLongData) returns(IndividualUserRegistration.entIndividualRegistration);
+
+rpc ValidateIndividualUserRegistrationOTP(CommonTypes.entLongStringData) returns(IndividualUserRegistration.entIndividualUser);
+
+rpc IndividualUserPasswordCreation(CommonProtos.entPasswordCreation) returns(CommonTypes.entStringData);
+
+rpc ValidateIndividualUserNameforLogin(CommonTypes.entStringData) returns(CommonTypes.entStringData);
+
+rpc ValidateIndividualUserNamePasswordforLogin(CommonTypes.entStringData3) returns(CommonTypes.entStringData);
+
+rpc ValidateIndividualCaptchaandLogin(CommonTypes.entStringData3) returns(CommonTypes.entStringData);
+
+rpc ValidateIndividual2FAOTP(CommonTypes.entLongStringData) returns(IndividualUserRegistration.entIndividualUser);
+
+
+rpc CheckIfUserEmailAlreadyExists(CommonTypes.entStringData) returns(CommonTypes.entStringData);
+
+rpc CheckIfUserMobileAlreadyExists(CommonTypes.entStringData) returns(CommonTypes.entStringData);
+
+rpc SubmitIndividualUserRegistration(IndividualUserRegistration.entIndividualUser) returns(IndividualUserRegistration.entIndividualUser);
+
+rpc AuthenticateIndividualUserwithCaptcha(CommonProtos.entPortalLogin) returns(IndividualUserRegistration.entIndividualUser);
+
+rpc SentForgetOTpforgetPassword(CommonTypes.entStringData) returns(CommonTypes.entLongData);
+
+rpc ResentOTPforIndividualUser(CommonTypes.entStringData) returns(CommonTypes.entLongData);
+
+rpc Resent2FACodeforIndividualUser(CommonTypes.entLongData) returns(CommonTypes.entLongData);
+
+}
+  

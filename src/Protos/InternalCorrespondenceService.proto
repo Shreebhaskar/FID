@@ -1,0 +1,28 @@
+syntax = "proto3";
+option csharp_namespace = "CorrespondenceServiceEntity";
+import "google/protobuf/Empty.proto";
+import "Master.proto";
+import "CommonTypes.proto";
+import "Admin.proto";
+import "Employer.proto";
+import "Correspondence.proto";
+
+package CorrespondenceService;
+
+service CorrespondenceService{
+	
+   //Internal	
+	rpc GetMessageInitialDataForAdmin (google.protobuf.Empty) returns (CommonTypes.entDDLData);
+	rpc GetMessageSearch (google.protobuf.Empty) returns (Correspondence.entAdminMessageSearch);
+	rpc GetAllSendMessages (Correspondence.entAdminMessageSearch) returns (Correspondence.entAdminMessageResult);
+	rpc GetAllReceivedMessagesForAdmin (Correspondence.entAdminMessageSearch) returns (Correspondence.entAdminMessageResult);
+	rpc CreateNewMessage (google.protobuf.Empty) returns (Correspondence.entAdminMessage);
+	rpc CreateNewMessageForReply (CommonTypes.entStringData) returns (Correspondence.entAdminMessage);
+	rpc ValidateMemberFNPFNo (Correspondence.entAdminMessage) returns (Correspondence.entAdminMessage);
+	rpc OpenSentMessage (CommonTypes.entLongData) returns (Correspondence.entAdminMessage);
+	rpc ReadReceivedMessage (Correspondence.entAdminMessage) returns (Correspondence.entAdminMessage);
+	rpc SendMessageToMember (Correspondence.entAdminMessage) returns (Correspondence.entAdminMessage);
+	rpc OpenReceivedMessage (CommonTypes.entLongData) returns (Correspondence.entAdminMessage);
+	rpc GetCountforUnreadMessages (google.protobuf.Empty) returns (CommonTypes.entLongData);
+
+}

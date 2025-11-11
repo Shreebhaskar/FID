@@ -1,0 +1,123 @@
+<div class="container">
+    <div style="padding-bottom: 15px;">
+        <table style="border-collapse: separate; width: 100%;">
+            <tr>
+                <td class="h"><b>Application number :</b></td>
+                <td class="c">{{data.idoBase.agent_registration_ref_no}}</td>
+                <td class="h"><b>Application Status :</b></td>
+                <td class="status">{{data.idoBase.status_description}}</td>
+            </tr>
+        </table>
+    </div>
+    <div class="lg-title">
+        Basic Information
+    </div>
+    <div class="text-gray-border-bottom"></div>
+
+    <div style="padding-top: 10px;">
+        <table class="w100">
+            <tr>
+                <td class="label-h w40">Name of Organization </td>
+                <td class="w60">{{data.idoBase.organization_name}}</td>
+            </tr>
+            <tr>
+                <td class="label-h w40">Nature of the Organization</td>
+                <td class="w60">{{data.idoBase.organization_type_description}}</td>
+            </tr>
+            <tr>
+                <td class="label-h w40">Industry</td>
+                <td class="w60">{{data.idoBase.industry_type_description}}</td>
+            </tr>
+            <tr>
+                <td class="label-h w40">Contact Number</td>
+                <td class="w60">+679 {{data.idoBase.contact_number}}</td>
+            </tr>
+            <tr>
+                <td class="label-h w40">Contact Email</td>
+                <td class="w60">{{data.idoBase.email_id}}</td>
+            </tr>
+            <tr>
+                <td class="label-h w40">Address</td>
+                <td class="w60">{{data.ientAddress.Line1}}, {{data.ientAddress.Line2}} <br>
+ {{data.ientAddress.ProvinceDescription}}, {{data.ientAddress.IslandDescription}}<br>
+                    {{data.ientAddress.TikinaDescription}}, {{data.ientAddress.CityVillageDescription}} 
+                   
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div class="lg-title" style="padding-top: 10px;">
+        Contact Person Information
+    </div>
+    <div class="text-gray-border-bottom"></div>
+
+    <div style="padding-top: 10px;">
+        {% for tableData in data.ilstbusAgentRegistrationContact %}
+        <table class="w100">
+            <tr>
+                <td class="label-h w40">Given Name</td>
+                <td class="w60">{{tableData.idoBase.contact_first_name}}</td>
+            </tr>
+            <tr>
+                <td class="label-h w40">SurName</td>
+                <td class="w60">{{tableData.idoBase.contact_sur_name}}</td>
+            </tr>
+            <tr>
+                <td class="label-h w40">Contact Number</td>
+                <td class="w60">+679 {{tableData.idoBase.contact_phone_number}}</td>
+            </tr>
+            <tr>
+                <td class="label-h w40">Contact Email</td>
+                <td class="w60">{{tableData.idoBase.contact_mail_id}}</td>
+            </tr>
+            <tr>
+                <td class="label-h w40">Designation</td>
+                <td class="w60">{{tableData.idoBase.contact_designation}}</td>
+            </tr>
+            <tr>
+                <td class="label-h w40">Address</td>
+                <td class="w60">{{data.ientAddress.Line1}},
+                    {{tableData.ientAddress.Line2}} <br> 
+{{tableData.ientAddress.ProvinceDescription}},
+                    {{tableData.ientAddress.IslandDescription}} <br>
+                    {{tableData.ientAddress.TikinaDescription}},
+                    {{tableData.ientAddress.CityVillageDescription}}
+                   
+                </td>
+            </tr>
+        </table>
+        {% endfor %}
+    </div>
+    <div class="lg-title" style="padding-top: 15px;">
+        Documents Uploaded
+    </div>
+    <div class="text-gray-border-bottom"></div>
+    <div class="table-reponsive" style="padding-top: 10px;">
+        <div class="w100">
+            <table class="report-table">
+                <tr>
+                    <th>Document Name</th>
+                    <th>Uploaded File Name</th>
+                    <th>Document Number</th>
+                    <th>Expiry Date</th>
+                </tr>
+                {% for tableData in data.ilstbusAgentRegistrationDocument %}
+                <tr>
+                    <td>{{tableData.idoBase.document_type_description}}</td>
+                    <td>{{tableData.ientDocumentFile.DocumentFileName}}</td>
+                    {% if tableData.idoBase.document_ref_no != "" %}
+                    <td>{{tableData.idoBase.document_ref_no}}</td>
+                    {% else %}
+                    <td class="text-center">NA</td>
+                    {% endif %}
+                    {% if tableData.idoBase.expiry_date != "" %}
+                    <td>{{tableData.idoBase.expiry_date | date('d-m-Y')}}</td>
+                    {% else %}
+                    <td class="text-center">NA</td>
+                    {% endif %}
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+    </div>
+</div>

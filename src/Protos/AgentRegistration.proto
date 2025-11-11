@@ -1,0 +1,306 @@
+syntax = "proto3";
+option csharp_namespace = "ApplicationEntity";
+import "CommonTypes.proto";
+import "Master.proto";
+import "Admin.proto";
+package AgentRegistration;
+
+message entAgentRegistrationSearchscreen  { 
+        string agent_registration_id = 1;
+        string registration_ref_no = 2;
+        string organization_name = 3;
+        string organization_type_value = 4;
+        string industry_type_value = 5;
+        string email_id = 6;
+        string contact_number = 7;
+        string contact_first_name = 8;
+        string contact_sur_name = 9;
+        string contact_mail_id = 10;
+        string status_value = 11;
+        string approved_date_from = 12;
+        string approved_date_to = 13;
+        string isortcolumn = 19;
+        bool   isortorder = 20;
+        int64 TotalCount = 21;
+        int32 PageSize = 22;
+        int32 PageNumber = 23;
+}
+
+message entAgentRegistrationSearchResults { 
+        repeated entAgentRegistrationSearchResultset plstentAgentRegistrationSearchResultset=1;
+        int64 TotalCount =2;
+        int32 PageSize =3;
+        int32 PageNumber =4;
+        string modified_by = 39;     
+}
+
+message entAgentRegistrationSearchResultset{
+        int64 agent_registration_id = 1;
+        string agent_registration_ref_no = 2;
+        string organization_name = 3;
+        string industry_type_value = 4;
+        string email_id = 5;
+        string contact_number = 6;
+        string status_value = 7;
+        string approved_date = 8;
+
+        //Primary Contact
+        string contact_first_name = 9;
+        string contact_sur_name = 10;
+        string contact_mail_id = 11;
+        string organization_type_value=12;
+        int32 completed_tat_minutes=37;
+        int32 total_tat_minutes=38;    
+        string color_code=39;  
+} 
+
+
+
+message entAgentRegistration { 
+        int64 agent_registration_id = 1 ;
+        string agent_registration_ref_no = 2 ;
+        string organization_name = 3 ;
+        int32 organization_type_id = 4 ;
+        string organization_type_value = 5 ;
+        int32 industry_type_id = 6 ;
+        string industry_type_value = 7 ;
+        string email_id = 8 ;
+        string contact_number = 9 ;
+        int32 status_id = 10 ;
+        string status_value = 11 ;
+        int64 address_id = 12 ;
+        string approved_date = 13 ;
+        int64 work_flow_id = 14 ;
+        string registration_printed = 15 ;
+        string old_value = 16 ;
+        int64 reference_id = 17 ;
+        int32 update_seq = 18 ;
+        string idoObjState = 19 ;
+        CommonTypes.entIEMessage Msg = 20 ;
+        string organization_type_description = 21;
+        string industry_type_description = 22;
+        string status_description = 23;
+        repeated entAgentRegistrationContact PlstentAgentRegistrationContact = 24;
+        repeated entAgentRegistrationNotes PlstentAgentRegistrationNotes = 25;
+        repeated entAgentRegistrationAssignedOfficerHistory PlstentAgentRegistrationAssignedOfficerHistory = 26;
+        repeated entAgentRegistrationStatusHistory PlstentAgentRegistrationStatusHistory = 27;
+        repeated entAgentRegistrationEmailHistory PlstentAgentRegistrationEmailHistory = 28;
+        repeated entAgentRegistrationChecklist PlstentAgentRegistrationChecklist = 29;
+        repeated entAgentRegistrationSearch PlstentAgentRegistrationSearch = 30;
+        Master.entAddress ientAddress =31;
+        entAgentRegistrationContact ientAgentRegistrationPrimaryContact = 32;
+        repeated entAgentRegistrationDocument plstentAgentRegistrationDocument = 33;
+        string other_industry_type = 34;
+        int64 Folder_Id = 35;
+
+        string str_expiry_comment=40;
+        string agent_no=41;
+        string registration_date=42;
+        string bln_show_self_assign_btn=43;
+        string bln_show_re_assign_btn=44;
+        string read_only=45;
+        string full_access=46;
+        string bln_is_assigned_officer=47;
+        string is_document_uploaded = 48;
+}
+message entAgentRegistrationContact { 
+        int64 agent_registration_contact_id = 1 ;
+        int64 agent_registration_id = 2 ;
+        string contact_first_name = 3 ;
+        string contact_sur_name = 4 ;
+        string contact_mail_id = 5 ;
+        string contact_phone_number = 6 ;
+        string contact_designation = 7 ;
+        int64 address_id = 8 ;
+        string old_value = 9 ;
+        int64 reference_id = 10 ;
+        int32 update_seq = 11 ;
+        string idoObjState = 12 ;
+        CommonTypes.entIEMessage Msg = 13 ;
+        Master.entAddress ientAddress =31;
+}
+message entAgentRegistrationNotes { 
+        int64 agent_registration_notes_id = 1 ;
+        int64 agent_registration_id = 2 ;
+        string notes = 3 ;
+        int32 status_id = 4 ;
+        string status_value = 5 ;
+        string entered_by = 6 ;
+        string entered_date = 7 ;
+        int64 reference_id = 8 ;
+
+        int32 update_seq = 9 ;
+        string idoObjState = 10 ;
+        CommonTypes.entIEMessage Msg = 11 ;
+
+        string status_description = 12;
+        string entered_by_full_name = 13;
+
+        repeated CommonTypes.entDDLClass plstApplicationStatus = 52;
+        repeated entAgentRegistrationNotesRejectionReason plstentAgentRegistrationNotesRejectionReason = 53;
+}
+message entAgentRegistrationDocumentRejectionReason { 
+        int64 agent_registration_document_rejection_reason_id = 1 ;
+        int64 agent_registration_document_id = 2 ;
+        int32 reason_id = 3 ;
+        string reason_value = 4 ;
+        string is_checked = 5 ;
+        string other_reason = 6;
+        string reason_description = 7;
+        int32 update_seq = 9 ;
+        string idoObjState = 10 ;
+        CommonTypes.entIEMessage Msg = 11 ;
+}
+message entAgentRegistrationNotesRejectionReason { 
+        int64 agent_registration_notes_rejection_reason_id = 1 ;
+        int64 agent_registration_notes_id = 2 ;
+        int32 reason_id = 3 ;
+        string reason_value = 4 ;
+        string is_checked = 5 ;
+        string other_reason = 6;
+        string reason_description = 7;
+        int32 update_seq = 9 ;
+        string idoObjState = 10 ;
+        CommonTypes.entIEMessage Msg = 11 ;
+}
+
+message entAgentRegistrationAssignedOfficerHistory { 
+        int64 agent_registration_assigned_officer_history_id = 1 ;
+        int64 agent_registration_id = 2 ;
+        string assigned_by = 3 ;
+        string assigned_date = 4 ;
+        string assigned_to = 5 ;
+        int32 status_id = 6 ;
+        string status_value = 7 ;
+        int64 reference_id = 8 ;
+        int32 update_seq = 9 ;
+        string idoObjState = 10 ;
+        CommonTypes.entIEMessage Msg = 11 ;
+        string status_description = 12;
+        string assigned_to_full_name = 13;
+        string assigned_by_full_name = 14;
+
+        Admin.entUserList plstuserlist=21;
+        string tat=22;
+        int32 worked_tat_in_days = 23;
+        int32 worked_tat_in_hours = 24;
+        int32 worked_tat_in_minutes = 25;
+}
+
+message entAgentRegistrationAssignedOfficerHistoryList {
+    repeated entAgentRegistrationAssignedOfficerHistory plstentAgentRegistrationAssignedOfficerHistory = 1;
+    CommonTypes.entIEMessage Msg = 20 ;
+}
+
+message entAgentRegistrationStatusHistory { 
+        int64 agent_registration_status_history_id = 1 ;
+        int64 agent_registration_id = 2 ;
+        int32 status_id = 3 ;
+        string status_value = 4 ;
+        string changed_by = 5 ;
+        string changed_date = 6 ;
+        string tat_in_hours = 7 ;
+        int64 reference_id = 8 ;
+        int32 update_seq = 9 ;
+        string idoObjState = 10 ;
+        CommonTypes.entIEMessage Msg = 11 ;
+        string status_description = 12;
+        string changed_by_full_name = 13;
+        int32 worked_tat_in_days = 14;
+        int32 worked_tat_in_hours = 15;
+        int32 worked_tat_in_minutes = 16;
+}
+message entAgentRegistrationEmailHistory { 
+        int64 agent_registration_email_history_id = 1 ;
+        int64 agent_registration_id = 2 ;
+        int64 email_tracking_id = 3 ;
+        int32 status_id = 4 ;
+        string status_value = 5 ;
+        int64 reference_id = 6 ;
+        int32 update_seq = 7 ;
+        string idoObjState = 8 ;
+        CommonTypes.entIEMessage Msg = 9 ;
+        string status_description = 10;
+        
+        Admin.entCommunicationTracking pentCommunicationTracking=12;
+        string sent_by_full_name=13;
+}
+message entAgentRegistrationChecklist { 
+        int64 agent_registration_checklist_id = 1 ;
+        int64 agent_registration_id = 2 ;
+        int32 checklist_type_id = 3 ;
+        string checklist_type_value = 4 ;
+        string comments = 5 ;
+        string is_checked = 6 ;
+        string checked_by = 7 ;
+        string checked_date = 8 ;
+        int64 reference_id = 9 ;
+        int32 update_seq = 10 ;
+        string idoObjState = 11 ;
+        CommonTypes.entIEMessage Msg = 12 ;
+        string checklist_type_description = 13;
+        string checked_by_full_name = 14;
+}
+message entAgentRegistrationSearch { 
+        int64 agent_registration_search_id = 1 ;
+        int64 agent_registration_id = 2 ;
+        string search_datetime = 3 ;
+        int32 status_id = 4 ;
+        string status_value = 5 ;
+        int32 internal_registration_status_id = 6 ;
+        string internal_registration_status_value = 7 ;
+        int64 reference_id = 8 ;
+        int32 update_seq = 9 ;
+        string idoObjState = 10 ;
+        CommonTypes.entIEMessage Msg = 11 ;
+        string status_description = 12;
+        string internal_registration_status_description = 13;
+}
+
+message entListDocumentforMultipleUploadforAgent{
+     repeated entAgentRegistrationDocument plstAgentRegistrationDocument = 1; 
+     CommonTypes.entIEMessage Msg =2;
+}
+
+message entAgentRegistrationDocument { 
+        int64 agent_registration_document_id = 1 ;
+        int64 agent_registration_id = 2 ;
+        int32 document_type_id = 3 ;
+        string document_type_value = 4 ;
+        string is_mandatory = 5 ;
+        int64 document_file_id = 6 ;
+        string dms_ref_no = 7 ;
+        string document_ref_no = 8 ;
+        string expiry_date = 9 ;
+        string is_verified = 10 ;
+        string comment = 11 ;
+        int64 reference_id = 12 ;
+        string document_type_description = 13 ;
+
+        Master.entDocumentFile ientDocumentFile =14;
+        bool isforForigner =15;
+        int64 DMSFolderID = 16;
+
+        string idoObjState=38;
+        int64 update_seq=39;
+        CommonTypes.entIEMessage Msg=40;
+        string str_expiry_comment=17;
+
+        string uploaded_date = 18;
+        repeated entAgentRegistrationDocumentRejectionReason plstentAgentRegistrationDocumentRejectionReason = 19;
+        int32 document_status_id = 20;
+        string document_status_value = 21;
+        string document_status_description = 22;
+        string verified_by = 23;
+        string verified_by_full_name = 24;
+        string verified_date = 25;
+
+        CommonTypes.entDDLClass pentDDLData = 27; 
+}
+
+message entAgentRegistrationDocumentList
+{
+    repeated entAgentRegistrationDocument plstentAgentRegistrationDocument = 1;
+    CommonTypes.entIEMessage Msg=2;
+}
+

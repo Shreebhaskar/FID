@@ -1,0 +1,90 @@
+syntax = "proto3";
+option csharp_namespace = "ApplicationEntity";
+import "google/protobuf/Empty.proto";
+import "CommonTypes.proto";
+import "AgentRegistration.proto";
+import "CommonProtos.proto";
+import "Agent.proto";
+import "Employer.proto";
+
+package AgentRegistrationService;
+
+service AgentRegistrationService{
+
+///////////////////////////////////////////// External Portal //////////////////////////////////////////////////////////////////////////
+
+rpc GetInitialDataAgentRegistration(google.protobuf.Empty) returns(CommonTypes.entDDLData);
+
+rpc CreateNewAgentRegistrationApplication(google.protobuf.Empty) returns(AgentRegistration.entAgentRegistration);
+
+rpc SaveAgentRegistrationBasicInformation(AgentRegistration.entAgentRegistration) returns(AgentRegistration.entAgentRegistration);
+
+rpc SaveAgentRegistrationPrimaryContact(AgentRegistration.entAgentRegistrationContact) returns(AgentRegistration.entAgentRegistration);
+
+rpc UploadSingleDocument(AgentRegistration.entAgentRegistrationDocument) returns(AgentRegistration.entAgentRegistrationDocument);
+
+rpc UploadMultipleDocument(AgentRegistration.entListDocumentforMultipleUploadforAgent) returns(AgentRegistration.entAgentRegistration);
+
+rpc LoadAgentRegistrationApplicationforPreview(CommonTypes.entLongData) returns(AgentRegistration.entAgentRegistration);
+
+rpc PreviewAgentRegistrationDocument(CommonTypes.entLongData) returns(CommonTypes.entByteData);
+
+rpc PrintAgentRegistrationApplication(CommonTypes.entLongData) returns(CommonTypes.entByteData);
+
+rpc DownloadPreviewAgentRegistrationApplication(CommonTypes.entLongData) returns(CommonProtos.entDownloadDocumentResult);
+
+rpc SubmitAgentRegistrationApplication(AgentRegistration.entAgentRegistration) returns(AgentRegistration.entAgentRegistration);
+
+rpc ValidateAgentRegistrationpasswordLinkExpiredorNot(CommonTypes.entLongData) returns(CommonTypes.entStringData);
+
+rpc ValidateAgentRegistrationOTP(CommonTypes.entLongStringData) returns(Agent.entAgentContact);
+
+rpc AuthenticateAgent(CommonTypes.entStringData) returns(Agent.entAgentContact);
+
+rpc AgentPasswordCreation(Agent.entAgentContact) returns(Agent.entAgentContact);
+
+rpc ValidateAgentNoforLogin(CommonTypes.entStringData) returns(CommonTypes.entStringData);
+
+rpc ValidateAgentNoandMailforLogin(CommonTypes.entStringData3) returns(CommonTypes.entStringData);
+
+rpc ValidateAgentNoandMailPasswordforLogin(CommonProtos.entPortalLogin) returns(Agent.entAgentContact);
+
+rpc ValidateAgentCaptchaandLogin(CommonTypes.entStringData3) returns(CommonTypes.entStringData);
+
+rpc ValidateAgent2FAOTP(CommonTypes.entLongStringData) returns(Agent.entAgent);
+
+rpc CheckAgentRegistrationStatusCheck(CommonTypes.entStringData) returns(CommonTypes.entStringData3);
+
+rpc LoadEmployersListforAgent(CommonTypes.entLongData) returns(Employer.entEmployerList);
+
+rpc CheckIfAgentEmailAlreadyExists(CommonTypes.entStringData) returns(CommonTypes.entStringData);
+
+rpc CheckIfAgentTinNumberAlreadyExists(CommonTypes.entStringData) returns(CommonTypes.entStringData);
+
+rpc CheckIfAgentMobileAlreadyExists(CommonTypes.entStringData) returns(CommonTypes.entStringData);
+		   
+rpc CheckIfAgentPrimaryContactEmailAlreadyExists(CommonTypes.entStringData) returns(CommonTypes.entStringData);
+		   
+rpc CheckIfAgentPrimaryContactMobileAlreadyExists(CommonTypes.entStringData) returns(CommonTypes.entStringData);
+
+rpc LoadAllDocumentsForAgentRegistration(google.protobuf.Empty) returns(CommonTypes.entDDL);
+
+rpc ApplyForAgentRegistrationVerification(AgentRegistration.entAgentRegistration) returns(AgentRegistration.entAgentRegistration);
+
+rpc PrintAppliedAgentRegistrationApplication(CommonTypes.entLongData) returns(CommonTypes.entByteData);
+
+rpc AuthenticateAgentwithCaptcha(CommonProtos.entPortalLogin) returns(Agent.entAgentContact);
+
+rpc AgentForgetPasswordCreation(Agent.entAgentContact) returns(Agent.entAgentContact);
+
+rpc ValidateOTPforAgentForgetPassword(CommonTypes.entLongStringData) returns(Agent.entAgentContact);
+
+rpc SentOTPforAgentForgetPassword(CommonTypes.entStringData3) returns(CommonTypes.entLongData);
+
+rpc ResentOTPforAgentLogin(CommonTypes.entLongData) returns(CommonTypes.entLongData);
+
+rpc Resent2FACodeforAgentLogin(CommonTypes.entLongData) returns(CommonTypes.entLongData);
+
+
+}
+  

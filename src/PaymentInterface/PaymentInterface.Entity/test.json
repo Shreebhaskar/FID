@@ -1,0 +1,14 @@
+﻿{
+  "PassportNo": "string(20)",
+  "PasportExpiryDate": "string(20)",
+  "FirstName": "string(250)",
+  "LastName": "string(250)",
+  "DateOfBirth": "string(20)",
+  "Nationality":"string(100)",
+  "PermitNo": "string(20)",
+  "PermitType": "string(5)",
+  "StartDate": "string(20)",
+  "EndDate": "string(20)",
+  "Gender": " string(5)",
+  "Status": "string(5)"
+}

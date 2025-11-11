@@ -1,0 +1,86 @@
+﻿syntax = "proto3";
+option csharp_namespace = "PaymentInterface.Entity";
+import "CommonTypes.proto";
+
+
+package PaymentProvider;
+
+message entProviderMaster
+{
+	int64 provider_master_id =1;
+    string provider_code =2;
+    int32 provider_category_id =3;
+    string provider_category_value =4;
+    int32 provider_type_id =5;
+    string provider_type_value =6;
+    string provider_name =7;
+    string provider_display_name =8;
+    string begin_date =9;
+    string url =10;
+    int32 status_id =11;
+    string status_value = 12;
+
+    entProviderMasterLogo ientProviderMasterLogo =13;
+    entImmigrationProviderAccount ientImmigrationProviderAccount = 14;
+    entProviderMasterCardType ientProviderMasterCardType  = 15;
+
+    //repeated entProviderMasterLogo ilstentProviderMasterLogo = 16;
+    repeated entProviderMasterCardType ilstentProviderMasterCardType = 17;
+    //repeated entImmigrationProviderAccount ilstentImmigrationProviderAccount = 18;
+    string provider_type_description = 19;
+    string provider_category_description = 20;
+    string status_description = 21;
+}
+message entProviderMasterLogo
+{
+    int64 provider_master_logo_id =1;
+    int64 provider_master_id =2;
+    string provider_payment_logo =3;
+    string file_name = 4;
+}
+message entProviderMasterCardType
+{
+    int64 provider_card_type_id  =1; 
+    int64 provider_master_id  =2;
+    string card_type_name =3;
+    string card_type_code  =4;
+    string card_type_logo =5;
+    int64 reference_id = 6;
+
+    entProviderCardTypeTransactionCharges ientProviderCardTypeTransactionCharges = 7;
+    repeated entProviderCardTypeTransactionCharges ilstentProviderCardTypeTransactionCharges = 8;
+    string card_type_name_description =9;
+    string card_type_description =10;
+
+    string provider_fees_amount =11;
+    string total_amount_to_pay = 12;
+}
+message entProviderCardTypeTransactionCharges
+{
+    int64 provider_card_type_transaction_charges_id =1;
+    int64 provider_card_type_id =2;
+    string provider_transaction_charge =3;
+    string effective_date = 4;
+    string flat_online_transaction_charge = 5;
+}
+message entImmigrationProviderAccount
+{
+    int64 immigration_provider_account_id =1;
+    int64 provider_master_id =2;
+    int64 provider_type_id =3;
+    string provider_type_value =4;
+    string merchant_id =5;
+    string merchant_secret_key =6;
+    string mersecure_key =7;
+    string transaction_id =8;
+    string api_key =9;
+    string username =10;
+    string password =11;
+    string product_id =12;
+    string mycash_mobile_no =13;
+    int32 status_id =14;
+    string status_value = 15;
+
+    string provider_type_description = 16;
+
+}

@@ -1,0 +1,90 @@
+syntax = "proto3";
+option csharp_namespace = "VisitorsVisaEntityService";
+import "google/protobuf/Empty.proto";
+import "VisitorsVisa.proto";
+import "CommonTypes.proto";
+import "CommonProtos.proto";
+import "PermitApplication.proto";
+
+package VisitorsVisaService;
+
+service VisitorsVisaService{
+
+
+	rpc GetVisitorVisaApplicationInitialData(google.protobuf.Empty) returns (CommonTypes.entDDLData);
+    rpc CreateNewVisitorVisaApplicationSearch (google.protobuf.Empty) returns (VisitorsVisa.entVisitorsVisaApplicationSearch);
+    rpc SearchVisitorVisaApplication(VisitorsVisa.entVisitorsVisaApplicationSearch) returns (VisitorsVisa.entVisitorsVisaApplicationSearchResult);
+    rpc GetConfiguredVisitorsVisaFeesAmount(CommonProtos.entCreateApplicationBasedonQuestionaries) returns(CommonTypes.entDDLData);
+
+
+	rpc CreateNewVisitorVisaApplication (CommonProtos.entCreateApplicationBasedonQuestionaries) returns (PermitApplication.entPermitApplication);
+    rpc SaveVisitorVisaApplicationBasedOnStepNumber (PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+    rpc OpenVisitorVisaApplication (CommonTypes.entLongData) returns (PermitApplication.entPermitApplication);
+
+    rpc LoadVisitorVisaDiclaimerDocumentsList(PermitApplication.entPermitApplication) returns(CommonTypes.entDDLData);
+    rpc LoadCharactorDeclarationBasedonReferenceType(PermitApplication.entPermitApplication) returns (VisitorsVisa.entVisitorsVisaApplicationCharactorDeclarationList);
+    rpc checktheNationalityIsExemptedforVisitorsVisa(CommonTypes.entStringData) returns(CommonTypes.entStringData);
+    rpc SaveCharactorDeclarationWithComments(PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+    rpc LoadApplicationDeclarationBasedonReferenceType(PermitApplication.entPermitApplication) returns(VisitorsVisa.entVisitorsVisaApplicationDeclarationList);
+    rpc UploadDocumentusingReferenceType (VisitorsVisa.entVisitorsVisaApplicationDocuments) returns (VisitorsVisa.entVisitorsVisaApplicationDocuments);
+    rpc LoadCharactorDeclarationComments(PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+    rpc LoadDocumentBasedonReferenceType(PermitApplication.entPermitApplication) returns (VisitorsVisa.entVisitorsVisaApplicationDocumentsList);
+    rpc SaveApplicationDeclaration(PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+
+    rpc SubmitVisitorsVisaPermitApplication(PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+    rpc DeleteApplicationDocumentBasedOnParameter(VisitorsVisa.entVisitorsVisaDocumentDelete)  returns (VisitorsVisa.entVisitorsVisaApplicationDocumentsList);
+
+	rpc CreateVisitorsVisaApplicationPrimaryApplicantDependentsDetail (google.protobuf.Empty) returns (VisitorsVisa.entVisitorsVisaApplicationPrimaryApplicantDependentsDetail);
+    rpc SaveVisitorsVisaApplicationPrimaryApplicantDependentsDetail (VisitorsVisa.entVisitorsVisaApplicationPrimaryApplicantDependentsDetail) returns (VisitorsVisa.entVisitorsVisaApplicationPrimaryApplicantDependentsDetailList);	
+    rpc LoadVisitorsVisaApplicationPrimaryApplicantDependentsDetail (CommonTypes.entLongData) returns (VisitorsVisa.entVisitorsVisaApplicationPrimaryApplicantDependentsDetailList);
+    rpc DeleteVisitorsVisaApplicationPrimaryApplicantDependentsDetail (CommonTypes.entLongData) returns (VisitorsVisa.entVisitorsVisaApplicationPrimaryApplicantDependentsDetailList);
+    rpc OpenVisitorsVisaApplicationPrimaryApplicantDependentsDetail (CommonTypes.entLongData) returns (VisitorsVisa.entVisitorsVisaApplicationPrimaryApplicantDependentsDetail);
+
+
+    rpc CreateVisitorsVisaGroup(google.protobuf.Empty)  returns(VisitorsVisa.entVisitorsVisaApplicationGroup);
+    rpc OpenVisitorsVisaGroup(CommonTypes.entStringData)  returns(VisitorsVisa.entVisitorsVisaApplicationGroup);
+    rpc SaveVisitorsVisaGroup(VisitorsVisa.entVisitorsVisaApplicationGroup) returns (VisitorsVisa.entVisitorsVisaApplicationGroup);
+
+    rpc CreateVisitorsVisaApplicantContactPersonDetailsInFiji (google.protobuf.Empty) returns (VisitorsVisa.entVisitorsVisaApplicationPrimaryApplicantContactDetailInFiji);
+    rpc SaveVisitorsVisaApplicantContactPersonDetailsInFiji (VisitorsVisa.entVisitorsVisaApplicationPrimaryApplicantContactDetailInFiji) returns (VisitorsVisa.entVisitorsVisaApplicationPrimaryApplicantContactDetailInFijiList);	
+    rpc LoadVisitorsVisaApplicantContactPersonDetailsInFiji (CommonTypes.entLongData) returns (VisitorsVisa.entVisitorsVisaApplicationPrimaryApplicantContactDetailInFijiList);
+    rpc DeleteVisitorsVisaApplicantContactPersonDetailsInFiji (CommonTypes.entLongData) returns (VisitorsVisa.entVisitorsVisaApplicationPrimaryApplicantContactDetailInFijiList);
+    rpc OpenVisitorsVisaApplicantContactPersonDetailsInFiji (CommonTypes.entLongData) returns (VisitorsVisa.entVisitorsVisaApplicationPrimaryApplicantContactDetailInFiji);
+
+
+    rpc PrintCharacterDeclarationPDF(PermitApplication.entPermitApplication) returns (CommonTypes.entByteData);
+
+
+    rpc LoadPermitDetailsForVisitorsVisaExtension(PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication); 
+    rpc LoadVisitorVisaDiclaimerEligibilityList(PermitApplication.entPermitApplication) returns (CommonTypes.entDDLData);
+
+
+    rpc CreateVisitorsVisaApplicationPrimaryApplicantPreviousTravelDetail(google.protobuf.Empty) returns (VisitorsVisa.entVisitorsVisaApplicationPrimaryApplicantPreviousTravelDetail);
+    rpc SaveVisitorsVisaApplicationPrimaryApplicantPreviousTravelDetail(VisitorsVisa.entVisitorsVisaApplicationPrimaryApplicantPreviousTravelDetail) returns (VisitorsVisa.entVisitorsVisaApplicationPrimaryApplicantPreviousTravelDetailList);	
+    rpc LoadVisitorsVisaApplicationPrimaryApplicantPreviousTravelDetail(CommonTypes.entLongData) returns (VisitorsVisa.entVisitorsVisaApplicationPrimaryApplicantPreviousTravelDetailList);
+    rpc DeleteVisitorsVisaApplicationPrimaryApplicantPreviousTravelDetail(CommonTypes.entLongData) returns (VisitorsVisa.entVisitorsVisaApplicationPrimaryApplicantPreviousTravelDetailList);
+    rpc OpenVisitorsVisaApplicationPrimaryApplicantPreviousTravelDetail(CommonTypes.entLongData) returns (VisitorsVisa.entVisitorsVisaApplicationPrimaryApplicantPreviousTravelDetail);
+
+
+
+    rpc LoadDDLNameOfApplicantNameAndDependentName(CommonTypes.entLongData) returns (CommonTypes.entDDLData);
+    rpc CheckPermitNoForVisitorsVisaExtension(CommonTypes.entStringData) returns(CommonTypes.entStringData);
+    rpc PrintAppliedPermitApplication(CommonTypes.entLongData) returns (CommonTypes.entByteData);
+
+
+    rpc PrintPermitLetterForVisitorsVisa(CommonTypes.entLongData) returns(CommonTypes.entByteData);
+    rpc PrintRejectionVisitorsVisa(CommonTypes.entLongData) returns(CommonTypes.entByteData);
+
+    rpc DeleteApplicationAdditonalInfoDocument(CommonTypes.entLongData) returns (VisitorsVisa.entVisitorsVisaApplicationDocuments);
+    rpc LoadSponsershipBasedOnPurpose(CommonTypes.entStringData) returns (CommonTypes.entDDLData);
+
+
+
+    // appeal
+
+    rpc ApplyAppealApplication(PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+    rpc LoadAppealApplication(CommonTypes.entLongData) returns (PermitApplication.entPermitApplication);
+    rpc LoadRejectionReason(CommonTypes.entLongData) returns (CommonTypes.entListString);
+
+}
+

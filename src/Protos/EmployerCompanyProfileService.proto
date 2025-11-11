@@ -1,0 +1,28 @@
+﻿syntax = "proto3";
+option csharp_namespace = "EmployerEntityService";
+import "google/protobuf/Empty.proto";
+import "Master.proto";
+import "CommonTypes.proto";
+import "Admin.proto";
+import "Employer.proto";
+
+package EmployerCompanyProfileService;
+
+service EmployerCompanyProfileService{
+
+//Employer
+	rpc GetEmployerInitialData (google.protobuf.Empty) returns(CommonTypes.entDDLData);
+	rpc CreateNewEmployerSearch (google.protobuf.Empty) returns(Employer.entEmployerSearch);
+	rpc SearchEmployer (Employer.entEmployerSearch) returns(Employer.entEmployerSearchResult);
+	rpc SaveEmployer (Employer.entEmployer) returns(Employer.entEmployer);
+	rpc UploadEmployerLogo (Employer.entEmployer) returns(Employer.entEmployer);
+	rpc SaveEmployerAddress (Employer.entEmployer) returns(Employer.entEmployer);
+	rpc OpenEmployerWithChilds (CommonTypes.entLongData) returns(Employer.entEmployer);
+	rpc LoadEmployerWithChildsByRefNo (CommonTypes.entStringData) returns(Employer.entEmployer);	
+	rpc ViewEmployerDocument (CommonTypes.entLongData) returns(CommonTypes.entByteData);
+
+    rpc UploadSingleDocument (Employer.entEmployerDocuments) returns(Employer.entEmployerDocuments);
+    rpc LoadEmployerDocument (CommonTypes.entLongData) returns(Employer.entEmployerDocuments);
+	
+
+}

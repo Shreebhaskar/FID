@@ -1,0 +1,96 @@
+@font-face {
+  font-family: "metropolis-thin";
+  src: url("../assets/metropolis-ttf/Metropolis-Thin.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "metropolis-light";
+  src: url("../assets/metropolis-ttf/Metropolis-Light.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "metropolis-regular";
+  src: url("../assets/metropolis-ttf/Metropolis-Regular.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "metropolis-medium";
+  src: url("../assets/metropolis-ttf/Metropolis-Medium.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "metropolis-semibold";
+  src: url("../assets/metropolis-ttf/Metropolis-SemiBold.ttf")
+    format("truetype");
+}
+
+@font-face {
+  font-family: "metropolis-bold";
+  src: url("../assets/metropolis-ttf/Metropolis-Bold.ttf") format("truetype");
+}
+
+body {
+  font-family: metropolis, sans-serif;
+}
+
+.center {
+  text-align: center;
+}
+
+.f10w600 {
+  font-size: 9.5px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  font-family: Times New Roman;
+  padding-top: 10px;
+}
+
+.w100 {
+  width: 100%;
+}
+
+.f12b {
+  font-size: 12px;
+  font-weight: 500;
+}
+.f16b {
+  font-size: 15px;
+  font-weight: bold;
+}
+table {
+  width: 100%;
+  margin-top: 20px;
+}
+
+table,
+th,
+td {
+  border: 1px solid black;
+  border-collapse: collapse;
+}
+th {
+  font-size: 11px;
+  font-weight: bold;
+}
+
+td {
+  font-size: 11px;
+  font-weight: semi-bold;
+  text-align: center;
+}
+
+.hyp-link {
+  color: rgb(51, 51, 80);
+  text-decoration: underline;
+}
+
+.blu {
+  color: rgb(51, 51, 80);
+}
+
+.header-name {
+  font-size: 16px;
+  font-weight: bold;
+  text-decoration: underline;
+  text-align: center;
+}

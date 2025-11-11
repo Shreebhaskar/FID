@@ -1,0 +1,87 @@
+syntax = "proto3";
+option csharp_namespace = "ApplicationEntity";
+import "google/protobuf/Empty.proto";
+import "CommonTypes.proto";
+import "CommonProtos.proto";
+import "EmployerRegistration.proto";
+import "Employer.proto";
+import "Admin.proto";
+
+package EmployerRegistrationService;
+
+service EmployerRegistrationService{   
+
+///////////////////////////////////////////// External Portal //////////////////////////////////////////////////////////////////////////
+
+rpc GetInitialDataEmployerRegistration(google.protobuf.Empty) returns(CommonTypes.entDDLData);
+
+rpc CreateNewEmployerRegistrationApplication(google.protobuf.Empty) returns(EmployerRegistration.entEmployerRegistration);
+
+rpc SaveEmployerRegistrationBasicInformation(EmployerRegistration.entEmployerRegistration) returns(EmployerRegistration.entEmployerRegistration);
+
+rpc SaveEmployerRegistrationPrimaryContact(EmployerRegistration.entEmployerRegistrationContacts) returns(EmployerRegistration.entEmployerRegistration);
+
+rpc UploadSingleDocument(EmployerRegistration.entEmployerRegistrationDocument) returns(EmployerRegistration.entEmployerRegistrationDocument);
+
+rpc UploadMultipleDocument(EmployerRegistration.entListDocumentforMultipleUpload) returns(EmployerRegistration.entEmployerRegistration);
+
+rpc LoadEmployerRegistrationApplicationforPreview(CommonTypes.entLongData) returns(EmployerRegistration.entEmployerRegistration);
+
+rpc PreviewEmployerRegistrationDocument(CommonTypes.entLongData) returns(CommonTypes.entByteData);
+
+rpc PrintEmployerRegistrationApplication(CommonTypes.entLongData) returns(CommonTypes.entByteData);
+
+rpc DownloadPreviewEmployerRegistrationApplication(CommonTypes.entLongData) returns(CommonProtos.entDownloadDocumentResult);
+
+rpc SubmitEmployerRegistrationApplication(EmployerRegistration.entEmployerRegistration) returns(EmployerRegistration.entEmployerRegistration);
+
+rpc ValidateEmployerRegistrationpasswordLinkExpiredorNot(CommonTypes.entLongData) returns(CommonTypes.entStringData);
+
+rpc ValidateEmployerRegistrationOTP(CommonTypes.entLongStringData) returns(Employer.entEmployerContacts);
+
+rpc EmployerPasswordCreation(Employer.entEmployerContacts) returns(Employer.entEmployerContacts);
+
+rpc ValidateEmployerNoforLogin(CommonTypes.entStringData) returns(CommonTypes.entStringData);
+
+rpc ValidateEmployerNoandMailforLogin(CommonTypes.entStringData3) returns(CommonTypes.entStringData);
+
+rpc ValidateEmployerNoandMailPasswordforLogin(CommonProtos.entPortalLogin) returns(CommonTypes.entStringData);
+
+rpc ValidateEmployerCaptchaandLogin(CommonTypes.entStringData3) returns(CommonTypes.entStringData);
+
+rpc ValidateEmployer2FAOTP(CommonTypes.entLongStringData) returns(Employer.entEmployer);
+
+rpc CheckEmployerRegistrationStatusCheck(CommonTypes.entStringData) returns(CommonTypes.entStringData3);
+
+rpc AuthenticateEmployer(CommonTypes.entStringData) returns(Employer.entEmployerContacts);
+
+rpc CheckIfEmployerEmailAlreadyExists(CommonTypes.entStringData) returns(CommonTypes.entStringData);
+
+rpc CheckIfEmployerMobileAlreadyExists(CommonTypes.entStringData) returns(CommonTypes.entStringData);
+
+rpc CheckIfEmployerTinNumberAlreadyExists(CommonTypes.entStringData) returns(CommonTypes.entStringData);
+
+rpc CheckIfEmployerPrimaryContactEmailAlreadyExists(CommonTypes.entStringData) returns(CommonTypes.entStringData);
+
+rpc CheckIfEmployerPrimaryContactMobileAlreadyExists(CommonTypes.entStringData) returns(CommonTypes.entStringData);
+
+rpc LoadAllDocumentsForEmployerRegistration(google.protobuf.Empty) returns(CommonTypes.entDDL);
+
+rpc ApplyForEmployerRegistrationVerification(EmployerRegistration.entEmployerRegistration) returns(EmployerRegistration.entEmployerRegistration);
+
+rpc PrintAppliedEmployerRegistrationApplication(CommonTypes.entLongData) returns(CommonTypes.entByteData);
+
+rpc AuthenticateEmployerwithCaptcha(CommonProtos.entPortalLogin) returns(Employer.entEmployerContacts);
+
+rpc SentOTPforEmployerForgetPassword(CommonTypes.entStringData3) returns(CommonTypes.entLongData);
+
+rpc EmployerForgetPasswordCreation(CommonTypes.entLongStringData) returns(Employer.entEmployerContacts);
+
+rpc ValidateOTPforEmployerForgetPassword(CommonTypes.entLongStringData) returns(Employer.entEmployerContacts);
+
+rpc ResentOTPforEmployerLogin(CommonTypes.entLongData) returns(CommonTypes.entLongData);
+
+rpc Resent2FACodeforEmployerLogin(CommonTypes.entLongData) returns(CommonTypes.entLongData);
+  
+}
+  

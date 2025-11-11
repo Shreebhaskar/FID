@@ -1,0 +1,193 @@
+﻿syntax = "proto3";
+option csharp_namespace = "Master.Entity";
+import "CommonTypes.proto";
+package Master;
+
+
+message entDocumentFile { 
+        int64 document_file_id = 1 ;
+        int32 reference_type_id = 2 ;
+        string reference_type_value = 3 ;
+        string relative_path = 4 ;
+        string file_content = 5 ;
+        string document_size = 6 ;
+        string document_type = 7 ;
+        string document_file_name = 8 ;
+        string idoObjState = 12;
+        int64 update_seq = 13;
+        string created_by = 14;
+        string created_date =15;
+        CommonTypes.entIEMessage Msg = 16;
+       
+
+
+        string PreviousDocumentFileName = 9 ;   
+        string dms_ref_no  = 10;
+        int64 dms_folder_id =11;
+        int64 source_id=17;
+        string source_reference_no=19;
+}
+message entAddress { 
+        int64 address_id = 1 ;
+        int32 reference_type_id = 2 ;
+        string reference_type_value = 3 ;
+        string post_box_no_location = 4 ;
+        string address = 5 ;
+        int32 country_id = 6 ;
+        string country_value = 7 ;
+        string country = 8 ;
+        int32 province_id = 9 ;
+        string province_value = 10 ;
+        string province_state = 11 ;
+        int32 island_id = 12 ;
+        string island_value = 13 ;
+        string island_district = 14 ;
+        int32 tikina_id = 15 ;
+        string tikina_value = 16 ;
+        string city_town = 17 ;
+        int32 city_village_id = 18 ;
+        string city_village_value = 19 ;
+        string line_1 = 20 ;
+        string line_2 = 21 ;
+        string latitude = 22 ;
+        string longitude = 23 ;
+        int64 reference_id = 24 ;
+         string island_description =25;
+         string province_description =26;
+         string country_description =27;
+         string tikina_description =28;
+         string city_village_description=29; 
+         int64 previous_update_seq =30;
+         string existing_data =31;
+         string country_type =32;
+         string _address_type =33;
+         string _full_address =34;
+          string idoObjState=35;
+        int64 update_seq=36;
+         CommonTypes.entIEMessage Msg = 37;
+         string line_3 = 38;
+         int64 m_island_id = 39;
+         int64 m_province_id = 40;
+         int64 m_tikina_id = 41;
+         int64 m_village_id = 42;
+         int64 m_division_id=43;
+         string division_description=44;
+         string city_name=45;
+}
+
+message entAddressList {
+        repeated entAddress plstentAddress = 1;
+        CommonTypes.entIEMessage Msg = 2;
+}
+
+
+message entDocumentFileList{
+    repeated entDocumentFile plstentDocumentFile = 1;
+    CommonTypes.entIEMessage Msg = 2;
+}
+
+message entDocumentFileLink { 
+        int64 document_file_id = 1 ;
+        int64 document_file_link_id = 2 ;
+        int64 linked_reference_id = 3 ;
+        string linked_table_name = 4 ;
+        CommonTypes.entIEMessage Msg=5;
+        string idoObjState=6;
+        int64 update_seq=7;}
+
+message entPhotoFile { 
+        int64 photo_file_id = 1;
+        string file_type = 2;
+        string file_size = 3;
+        string relative_path = 4;    
+        string file_name = 5;
+        string uploaded_by_fullname=6;
+        string base64_file_content = 7;
+        string previous_photo_file_name =9;
+        string is_new_file = 10;
+        string idoObjState = 12;
+        int64 update_seq = 13;
+        string created_by = 14;
+        string created_date =15;
+        string get_actual_file_type =17;
+        //CommonTypes.entByteData byte_file_content  = 8;
+        entPhotoFileLink pentPhotoFileLink = 11;
+        CommonTypes.entIEMessage Msg = 16;
+
+        }
+
+message entPhotoFileLink { 
+        int64 linked_reference_id = 1 ;
+        string linked_table_name = 2 ;
+        int64 photo_file_id = 3 ;
+        int64 photo_file_link_id = 4 ;
+        CommonTypes.entIEMessage Msg=5;
+        string idoObjState=6;
+        int64 update_seq=7;
+}
+ message entIslanddetails
+{
+        
+    int32 island_id=3;
+    string island_name=4;
+    
+    int32 province_id=5;
+    string province_name=6;
+    
+}
+message entIslanddetailsList
+{
+    repeated entIslanddetails plistentIslanddetails=1;
+ }
+
+ message entTikinadetails
+{
+    int32 tikina_id=1;
+    string tikina_name=2;
+    
+    int32 island_id=3;
+    string island_name=4;
+    
+    int32 province_id=5;
+    string province_name=6;
+    
+}
+
+message entTikinadetailsList
+{
+    repeated entTikinadetails plistentTikinadetails=1;
+ }
+ 
+message entInternalDocumentFile { 
+        int64 document_file_id = 1 ;
+        int32 reference_type_id = 2 ;
+        string reference_type_value = 3 ;
+        string relative_path = 4 ;
+        string file_content = 5 ;
+        string document_size = 6 ;
+        string document_type = 7 ;
+        string document_file_name = 8 ;
+        string idoObjState = 12;
+        int64 update_seq = 13;
+        string created_by = 14;
+        string created_date =15;
+        CommonTypes.entIEMessage Msg = 16;
+       
+
+
+        string PreviousDocumentFileName = 9 ;   
+        string dms_ref_no  = 10;
+        int64 dms_folder_id =11;
+        int64 source_id=17;
+        string source_reference_no=19;
+}
+
+
+
+
+
+
+ 
+
+
+

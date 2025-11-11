@@ -1,0 +1,113 @@
+syntax = "proto3";
+option csharp_namespace = "WorkPermitApprovalEntity";
+import "CommonTypes.proto";
+import "WorkflowRuntime.proto";
+import "google/protobuf/Empty.proto";
+import "PermitApplication.proto";
+import "IBMSIntegration.proto";
+import "Permit.proto";
+
+package WorkPermitApprovalService;
+
+service WorkPermitApprovalService{
+
+//  Common
+
+// PermitApplication
+
+    rpc SearchWorkFlowForApplication(WorkflowRuntime.entWorkflowSearch) returns (WorkflowRuntime.entWorkflowSearchResult);
+    rpc SearchWorkFlow(PermitApplication.entWorkflowSearchForApplication) returns (PermitApplication.entWorkflowSearchResultForApplication);
+
+	rpc GetPermitApplicationInitialData(google.protobuf.Empty) returns(CommonTypes.entDDLData);
+	rpc CreateNewPermitApplicationSearch(google.protobuf.Empty) returns(PermitApplication.entPermitApplicationSearch); 
+	rpc SearchPermitApplication(PermitApplication.entPermitApplicationSearch) returns (PermitApplication.entPermitApplicationSearchResult);
+	rpc OpenPermitApplicationWithAllChilds(CommonTypes.entLongData) returns (PermitApplication.entPermitApplication);
+	rpc LoadPermitApplicationPrimaryApplicantDetails(PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+	rpc LoadPermitApplicationPrimaryApplicantDocuments(PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+	rpc LoadPermitApplicationAdditonalInfoDetails(PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+	rpc LoadPermitApplicationDependentDetails(PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+	rpc LoadPermitApplicationEmploymentDetails(PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+	rpc LoadPermitApplicationEmployerDetails(PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+	rpc LoadPermitApplicationOverSeasEmployerDetails(PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+	rpc LoadPermitApplicationRecommendationDetails(PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+	rpc LoadPermitApplicationBorderInformationDetails(PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+	rpc LoadPermitApplicationRequiredInfoAppealDetails(PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+	rpc SaveWorkPermitApplicationDetails(PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+	rpc ChangeWorkPermitApplicationRecommendation(PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+    rpc PrintPermitLetter(CommonTypes.entLongData) returns(CommonTypes.entByteData);
+	rpc PrintRejectionLetter(CommonTypes.entLongData) returns(CommonTypes.entByteData);
+	
+// PermitApplicationRecommendation
+
+	rpc CreateNewPermitApplicationRecommendation (CommonTypes.entPassingParam) returns (PermitApplication.entPermitApplicationRecommendation);
+	rpc CreateNewPermitApplicationRecommendationOnhold (google.protobuf.Empty) returns (PermitApplication.entPermitApplicationRecommendationOnhold);
+
+	rpc CreateNewPermitApplicationRecommendationConditionalApprove (google.protobuf.Empty) returns (PermitApplication.entPermitApplicationRecommendationConditionalApprove);
+
+	rpc LoadNextActionAndOfficerByRecommendationValue (CommonTypes.entStringData) returns (CommonTypes.entPassingParam);
+	rpc SavePermitApplicationRecommendation (PermitApplication.entPermitApplicationRecommendation) returns (PermitApplication.entPermitApplication);  
+	rpc DeletePermitApplicationRecommendationDocument(CommonTypes.entLongData) returns (PermitApplication.entPermitApplicationRecommendationDocumentList);
+
+// PermitApplicationAssignedOfficerHistory
+
+	rpc CheckWhetherLoggedinUserisHigherOfficer (CommonTypes.entLongData) returns (PermitApplication.entPermitApplicationAssignedOfficerHistory);
+	rpc CreatePermitApplicationAssignedOfficerHistory (PermitApplication.entPermitApplicationAssignedOfficerHistory) returns (PermitApplication.entPermitApplicationAssignedOfficerHistory);
+	rpc SavePermitApplicationAssignedOfficerManualAssign (PermitApplication.entPermitApplicationAssignedOfficerHistory) returns (PermitApplication.entPermitApplication);
+	rpc SavePermitApplicationHigherOfficerManualAssign (PermitApplication.entPermitApplicationAssignedOfficerHistory) returns (PermitApplication.entPermitApplication);
+	rpc SavePermitApplicationAssignedOfficerSelfAssign (PermitApplication.entPermitApplicationAssignedOfficerHistory) returns (PermitApplication.entPermitApplication);
+
+// WorkPermit
+	
+// WorkPermitApplicationDocumentsDetail
+
+	rpc OpenWorkPermitApplicationDocumentsDetail(CommonTypes.entLongData) returns (PermitApplication.entWorkPermitApplicationDocumentsDetail);
+	rpc ViewWorkPermitApplicationDocument(CommonTypes.entLongData) returns (CommonTypes.entByteData);
+	rpc SaveWorkPermitApplicationDocumentsDetail(PermitApplication.entWorkPermitApplicationDocumentsDetail) returns (PermitApplication.entWorkPermitApplicationDocumentsDetailList);
+
+	rpc StatusChangeAfterOfflinePaymentComplete(CommonTypes.entLongStringData) returns(PermitApplication.entPermitApplication);
+
+	rpc UpdateStatusForPermitDetails(Permit.entPermit) returns (Permit.entPermit);
+
+		
+	rpc OpenPermitApplicationRecommendationCustomerResponseDocumentDetail(CommonTypes.entLongData) returns (PermitApplication.entPermitApplicationRecommendationCustomerResponseDocumentDetail);
+	rpc SavePermitApplicationRecommendationCustomerResponseDocumentDetail(PermitApplication.entPermitApplicationRecommendationCustomerResponseDocumentDetail) returns (PermitApplication.entPermitApplicationRecommendationCustomerResponseDocumentDetailList);
+
+
+
+// SaveWorkPermitPrimaryApplicantDetail
+
+	rpc SaveWorkPermitPrimaryApplicantDetail(PermitApplication.entWorkPermitApplicationPrimaryApplicantDetail) returns (PermitApplication.entWorkPermitApplicationPrimaryApplicantDetail);
+
+// WorkPermitApplicationPrimaryApplicantDependentsDetail
+	rpc SaveWorkPermitApplicationPrimaryApplicantDependentsDetail (PermitApplication.entWorkPermitApplicationPrimaryApplicantDependentsDetail) returns (PermitApplication.entPermitApplication);
+
+
+
+	// IBMSIntegration
+
+	rpc GetControversialList(IBMSIntegration.entGetActiveControversiallistInput) returns (IBMSIntegration.entGetActiveControversiallist);
+  rpc GetTravelHistory(IBMSIntegration.entTravelhistoryInput) returns (IBMSIntegration.entTravelhistory);
+
+rpc GetPermitDetails(IBMSIntegration.entPermitInfoInput) returns (IBMSIntegration.entPermitInfo);
+  rpc GetPassportList(IBMSIntegration.entGetListOfPassportInfoInput) returns (IBMSIntegration.entGetListOfPassportInfo);
+	rpc CheckifPersonLeftCountry(IBMSIntegration.entLastTravelRecordInput) returns (IBMSIntegration.entLastTravelRecord);
+	//rpc CreatePermit(IBMSIntegration.entCreatePermitInput) returns (IBMSIntegration.entCreatePermit);
+
+	rpc DownloadWorkPermitSearchScreenResultData (PermitApplication.entPermitApplicationSearch) returns (CommonTypes.entByteData);
+	rpc DownloadWorkPermitApplicationSearchScreenResultData (PermitApplication.entPermitApplicationSearch) returns (CommonTypes.entByteData);
+
+	rpc SearchScreenPermitApplication(PermitApplication.entPermitApplicationSearch) returns (PermitApplication.entPermitApplicationSearchResult);
+	rpc DeletePermitApplicationWithAllChilds(CommonTypes.entLongData) returns (PermitApplication.entPermitApplication);
+	rpc DownloadPermitApplicationSearchScreenResultData (PermitApplication.entPermitApplicationSearch) returns (CommonTypes.entByteData);
+
+	//EmploymentPositionDetail
+		rpc SaveEmployementPositionDetail (PermitApplication.entWorkPermitApplicationPrimaryApplicantPositionDetail) returns (PermitApplication.entWorkPermitApplicationPrimaryApplicantPositionDetail);
+
+	//LoadAdditonal Info and Document
+	//rpc LoadAdditonalInfoandDocument(CommonTypes.entLongData) returns (PermitApplication.entPermitApplicationAdditionalInformation);
+	
+	//Load Previous Application
+	rpc LoadPreviousApplication(PermitApplication.entPreviousApplicationInput) returns (PermitApplication.entPermitApplicationList);
+
+	rpc LoadPermitApplicationPIUpliftDocumentDetails(PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+}

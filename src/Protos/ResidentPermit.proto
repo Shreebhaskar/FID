@@ -1,0 +1,610 @@
+syntax = "proto3";
+option csharp_namespace = "ApplicationEntity";
+import "google/protobuf/Empty.proto";
+import "CommonTypes.proto";
+import "Master.proto";
+
+
+package ResidentPermit;
+
+message entResidentPermitApplicationSearch
+{
+    string permit_application_no = 1 ;
+    string applied_by_value = 2 ;
+    string applied_by_ref_no = 3 ;
+    int64 applied_for_employer_id = 4 ;
+    string application_type_value = 5 ;
+    string permit_type_value = 6 ;
+    string permit_category_value = 7 ;
+    string payment_date_from = 8;
+    string payment_date_to = 9;
+    string payment_receipt_no = 10;
+    string payment_amount_from = 11;
+    string payment_amount_to = 12;
+    string payment_status = 13;
+    string status_value = 14;
+    int32 completed_tat_in_days_from = 15;
+    int32 completed_tat_in_days_to = 16;
+    string applicant_name = 17;
+    string isortcolumn = 18;
+    bool isortorder = 19;
+    int64 TotalCount = 20;
+    int32 PageSize = 21;
+    int32 PageNumber = 22;
+    string start_date_from = 23;
+    string start_date_to = 24;
+    string end_date_from = 25;
+    string end_date_to = 26;
+    string permit_number = 27;
+    string passport_number = 28;
+    string application_category_value =29;
+    string approved_date_from=30;
+    string approved_date_to=31;
+    string registration_ref_no =32;
+    int64 applied_by_source_id=33;
+    string recommended_for_value=41;
+    string ibms_permit_ref_no=42;
+    string assigned_date_from=43;
+    string assigned_date_to=44;
+    string assigned_to=45;
+    int32 update_seq = 99 ;
+    string idoObjState = 100 ;
+    CommonTypes.entIEMessage Msg = 101 ;
+    string principal_applicant_application_number=102;
+    string principal_applicant_permit_number=103;
+     string principal_applicant_permit_type=104;
+}
+
+message entResidentPermitApplicationSearchResult { 
+        repeated entResidentPermitApplicationSearchResultset plstentResidentPermitApplicationSearchResultset=1;
+        int64 TotalCount =2;
+        int32 PageSize =3;
+        int32 PageNumber =4; 
+           int32 update_seq = 99 ;
+        string idoObjState = 100 ;
+        CommonTypes.entIEMessage Msg = 101 ;
+}
+
+message entResidentPermitApplicationSearchResultset{
+      int64 permit_application_id = 1 ;
+    string permit_application_no = 2 ;
+    string applicant_name = 3 ;
+    string application_type_description = 4 ;
+    string permit_type_description = 5 ;
+    string permit_category_description = 6 ;
+    string status_description = 7 ;
+    string payment_status_description = 8 ;
+    string payment_date = 9;
+    string payment_receipt_no = 10;
+    string payment_amount = 11;
+    int32 completed_tat_in_days = 12;
+    int32 total_tat_in_days = 13;
+    string application_type = 14;
+    string tat = 15;
+    string applied_date = 16;
+    string passport_number = 17;
+    string permit_number = 18;
+    string end_date = 19;
+    string start_date = 20;
+    string application_category_description = 21;
+    int64 payment_receipt_id=22;
+    string payment_receipt_date=23;
+    int64 offline_payment_transaction_id=24;
+    string total_tat=25;
+    string completed_tat=26;
+    string assigned_to_full_name = 27;
+    int64 work_flow_id = 28 ;   
+    string status_value=30;
+    string is_payment_btn_show = 31;
+    string permit_category_value =32;  
+    string assigned_to = 33;
+    string entry_type_description =34;
+    string entry_type_value =35;
+    string assigned_date=36;
+    string permit_status_value =37;
+    string permit_status_description =38;   
+    string ibms_permit_ref_no=39;
+} 
+
+message entResidentPermitApplication { 
+        int64 resident_permit_application_id = 1 ;
+        int64 permit_application_id = 2 ;
+        string currently_outside_of_fiji = 3 ;
+        string indented_arraival_date = 4 ;
+        string is_including_dependent = 5 ;
+        string applying_period = 6 ;
+        string industry_type_questioner = 7 ;
+        string skill_set_type_value = 8 ;
+        int32 special_purpose_id = 9 ;
+        string special_purpose_value = 10 ;
+        string old_value = 11 ;
+         string idoObjState=12;
+        int64 update_seq=13;
+        string special_purpose_description=14;
+        string is_regional_country=15;
+        entResidentPermitApplicationPrimaryApplicantDetail pentResidentPermitApplicationPrimaryApplicantDetail =28;
+        repeated entResidentPermitApplicationDocuments plstentResidentPermitApplicationDocuments =29;
+        entResidentPermitApplicationDocuments PentResidentPermitApplicationDocuments =99;
+        string applicant_type_questioner_description = 100 ;
+        string comments=16;
+        string primary_permit_number=17;
+        string primary_permit_application_number=18;
+        int32 primary_permit_type_id =19;
+        string primary_permit_type_value =20;
+        string primary_permit_type_description =21;
+        string is_applicant_included_in_principle_application=22;
+        string is_study_permit=23;
+        string is_current_citizen_of_fiji=24;
+        string principal_applicant_identity_proof_no=25;
+        entResidentPermitApplicationDocuments pentResidentPermitRequiredInfoDocuments =101;
+         string is_additional_info_include =102;
+         entResidentPermitApplicationDocuments pentPIUpliftDocuments =103;
+}
+message entResidentPermitApplicationFees { 
+        int64 resident_permit_application_fees_id = 1 ;
+        int64 resident_permit_application_id = 2 ;
+        int64 permit_master_fees_detail_id = 3 ;
+        string fee_amount = 4 ;
+        string tax_percentage = 5 ;
+        string tax_amount = 6 ;
+        string total_fee = 7 ;
+        string idoObjState=8;
+        int64 update_seq=9;
+        string Fee_Type=10;
+        string Mandatory=11;
+        CommonTypes.entIEMessage Msg = 101 ;
+}
+message entResidentPermitApplicationTermsAndConditions { 
+        int64 resident_permit_application_declaration_id = 1 ;
+        int64 resident_permit_application_primary_applicant_detail_id = 2 ;
+        int64 permit_master_application_terms_and_conditions_id = 3 ;
+        string declaration = 4 ;
+        string is_mandatory = 5 ;
+        string is_checked = 6 ;
+        int64 reference_id = 13 ;
+        int32 declaration_for_id = 14 ;
+        string declaration_for_value = 15 ;
+        string idoObjState=16;
+        int64 update_seq= 17;
+}
+
+
+message entResidentPermitApplicationPrimaryApplicantPreviousVisitToFiji { 
+        int64 resident_permit_application_primary_applicant_previous_visit_to_fiji_id = 1 ;
+        int64 resident_permit_application_primary_applicant_detail_id = 2 ;
+        string from_date = 3 ;
+        string to_date = 4 ;
+        int32 permit_type_id = 5 ;
+        string permit_type_value = 6 ;
+        string permit_no = 7 ;
+        string idoObjState=8;
+        int64 update_seq=9;
+        string permit_type_description=10;
+}
+message entResidentPermitApplicationDocumentDetail { 
+        int64 resident_permit_application_document_detail_id = 1 ;
+        int64 resident_permit_application_document_id = 2 ;
+        int64 document_file_id = 3 ;
+        string dms_ref_no = 4 ;
+        string document_ref_no = 5 ;
+        string expiry_date = 6 ;
+        string document_date = 7 ;
+        string issued_date = 8 ;
+        int32 document_status_id = 9 ;
+        string document_status_value = 10 ;
+        string comments = 11 ;
+        string idoObjState=12;
+        int64 update_seq=13;
+        string document_status_description=14;
+        string changed_by_full_name=15;
+        string str_expiry_comment=16;
+        Master.entDocumentFile pentDocumentFile =20;
+        repeated entResidentPermitApplicationDocumentDetailRejectionReason plstentResidentPermitApplicationDocumentDetailRejectionReason=21;
+          string created_date = 22 ;
+}
+message entResidentPermitApplicationDocumentDetailRejectionReason { 
+        int64 resident_permit_application_document_detail_rejection_reason_id = 1 ;
+        int64 resident_permit_application_document_detail_id = 2 ;
+        int32 reason_id = 3 ;
+        string reason_value = 4 ;
+        string is_checked = 5 ;
+        string idoObjState=6;
+        int64 update_seq=7;
+        string reason_description=8;
+}
+message entResidentPermitApplicationDocuments { 
+        int64 resident_permit_application_document_id = 1 ;
+        int64 resident_permit_application_id = 2 ;
+        int32 document_for_id = 3 ;
+        string document_for_value = 4 ;
+        int64 document_for_source_id = 5 ;
+        int32 document_type_id = 6 ;
+        string document_type_value = 7 ;
+        string is_mandatory = 8 ;
+        int64 permit_master_document_id = 9 ;
+        string idoObjState=10;
+        int64 update_seq=11;
+        repeated entResidentPermitApplicationDocumentDetail plstentResidentPermitApplicationDocumentsDetail=12;
+        CommonTypes.entDDLClass ientDDLClass =13;
+        string document_type_description =14;
+        int64 reference_id = 15;
+        CommonTypes.entIEMessage Msg=16;
+        int64 police_portal_document_id = 21 ;
+        string is_uploaded_from_pcc = 22 ;
+}
+message entResidentPermitApplicationPrimaryApplicantDetail { 
+        int64 resident_permit_application_primary_applicant_detail_id = 1 ;
+        int64 resident_permit_application_id = 2 ;
+        int32 preferred_title_id = 3 ;
+        string preferred_title_value = 4 ;
+        string other_preferred_title = 5 ;
+        string other_title = 6 ;
+        string surname = 7 ;
+        string given_names = 8 ;
+        string email_id = 9 ;
+        string mobile_no = 10 ;
+        string is_any_other_name = 11 ;
+        string other_given_names = 12 ;
+        string other_surname = 13 ;
+        int32 gender_id = 14 ;
+        string gender_value = 15 ;
+        string date_of_birth = 16 ;
+        int32 nationality_id = 17 ;
+        string nationality_value = 18 ;
+        string other_nationality = 19 ;
+        string passport_number = 20 ;
+        int32 country_of_passport_id = 21 ;
+        string country_of_passport_value = 22 ;
+        string other_country = 23 ;
+        string date_of_issue = 24 ;
+        string date_of_expiry = 25 ;
+        string place_of_issue = 26 ;
+        string is_any_other_passport = 27 ;
+        string is_any_previous_passports = 28 ;
+        int64 current_residential_address_id = 29 ;
+        int64 current_postal_address_id = 30 ;
+        int32 marital_status_id = 31 ;
+        string marital_status_value = 32 ;
+        string existing_date_of_entry = 33 ;
+        string existing_port_of_entry = 34 ;
+        int32 type_of_existing_permit_id = 35 ;
+        string type_of_existing_permit_value = 36 ;
+        string existing_permit_expiry_date = 37 ;
+        string is_previous_visit_to_fiji = 38 ;
+        string is_any_criminal_offence = 39 ;
+        int64 intended_fiji_residential_address_id = 40 ;
+        int64 intended_fiji_postal_address_id = 41 ;
+        string is_family_member_included_in_application = 42 ;
+        string is_other_passport_details_included = 43 ;
+        string is_any_contant_person_in_fiji = 44 ;
+        string is_committed_in_any_criminal_offence = 45 ;
+        string is_someone_helped_to_complete_application = 46 ;
+        string old_value = 47 ;
+        string idoObjState=48;
+        int64 update_seq=49;
+        entResidentPermitApplicationPrimaryApplicantOtherPassports pentResidentPermitApplicationPrimaryApplicantOtherPassports =64;
+        repeated entResidentPermitApplicationPrimaryApplicantPreviousVisitToFiji plstentResidentPermitApplicationPrimaryApplicantPreviousVisitToFiji=65;
+        repeated entResidentPermitApplicationPrimaryApplicantResidentialAddressOfDecade plstentResidentPermitApplicationPrimaryApplicantResidentialAddressOfDecade=66;
+        repeated entResidentPermitApplicationPrimaryApplicantDetailsToCompleteApplication plstentResidentPermitApplicationPrimaryApplicantDetailsToCompleteApplication=67;
+        repeated entResidentPermitApplicationPrimaryApplicantContactDetailInFiji plstentResidentPermitApplicationPrimaryApplicantContactDetailInFiji=68;
+        repeated entResidentPermitApplicationCharactorDeclaration plstentResidentPermitApplicationCharactorDeclaration=70;
+        repeated entResidentPermitApplicationTermsAndConditions plstentResidentPermitApplicationTermsAndConditions=71;
+        entResidentPermitApplicationCharactorDeclarationComments pentResidentPermitApplicationCharactorDeclarationComments =72;
+        repeated entResidentPermitApplicationDeclaration pstentResidentPermitApplicationDeclaration=73;
+        repeated entResidentPermitApplicationPrimaryApplicantDependentDetails plstentResidentPermitApplicationPrimaryApplicantDependentDetails =59;
+        Master.entAddress ientResidentialAddress =60;
+        Master.entAddress ientPostalAddress =61;
+        Master.entAddress ientIntendedResidentialAddress =62;
+        Master.entAddress ientIntendedPostalAddress =63;
+        string is_same_as_residential_address = 89;
+        string is_same_as_intended_address = 90 ;
+        repeated entResidentPermitApplicationPrimaryApplicantPurposeToResideInFiji plstentResidentPermitApplicationPrimaryApplicantPurposeToResideInFiji =91;
+        repeated entResidentPermitApplicationPrimaryApplicantCriminalOffenceDetails plstentResidentPermitApplicationPrimaryApplicantCriminalOffenceDetails =92;
+        repeated entResidentPermitApplicationPrimaryApplicantFamilyDetailsOutsideFiji plstentResidentPermitApplicationPrimaryApplicantFamilyDetailsOutsideFiji =93;
+        entResidentPermitApplicationPrimaryApplicantDependentDetails pentResidentPermitApplicationPrimaryApplicantDependentDetails=94;
+        string last_edited_by_full_name=104;
+        string gender_description = 105;
+        string nationality_description = 106;
+        string marital_status_description = 107;
+        repeated entResidentPermitApplicationPrimaryApplicantAssuredIncomeDetails plstentResidentPermitApplicationPrimaryApplicantAssuredIncomeDetails=95;
+        entResidentPermitApplicationPrimaryApplicantDetailsStayInFiji pentResidentPermitApplicationPrimaryApplicantDetailsStayInFiji=96;
+        entResidentPermitApplicationPrimaryApplicantSpecialPurposeDetails pentResidentPermitApplicationPrimaryApplicantSpecialPurposeDetails=97;
+        string country_of_passport_description =110;
+        repeated entResidentPermitApplicationDocuments plstentResidentPermitApplicationDocuments=111;
+        string institution_email_id=112;
+        string is_dependent_include_in_principal_applicant =113;
+        CommonTypes.entIEMessage Msg = 120;
+        string is_major_applicant=121;
+        string is_still_deponds_on_principal_applicant=122;
+         
+
+
+
+}
+
+message entResidentPermitApplicationPrimaryApplicantAssuredIncomeDetailsList{
+      repeated entResidentPermitApplicationPrimaryApplicantAssuredIncomeDetails plstentResidentPermitApplicationPrimaryApplicantAssuredIncomeDetails =1;
+}
+
+
+message entResidentPermitApplicationPrimaryApplicantAssuredIncomeDetails { 
+        int64 resident_permit_application_primary_applicant_assured_income_details_id = 1 ;
+        int64 resident_permit_application_primary_applicant_detail_id = 2 ;
+        string source_of_assured_income = 3 ;
+        string amount = 4 ;
+        int32 transfer_frequency_id = 5 ;
+        string transfer_frequency_value = 6 ;
+        string amount_to_be_transferred = 7 ;
+        string receiving_funds_in_fiji = 8 ;
+        string idoObjState=9;
+        int64 update_seq=10;
+        string transfer_frequency_description =11;
+}
+message entResidentPermitApplicationPrimaryApplicantSpecialPurposeDetails { 
+        int64 resident_permit_application_primary_applicant_special_purpose_details_id = 1 ;
+        int64 resident_permit_application_primary_applicant_detail_id = 2 ;
+        int32 duration_of_stay_in_fiji = 3 ;
+        int32 duration_of_stay_id = 4 ;
+        string duration_of_stay_value = 5 ;
+        string name_of_medical_institution = 6 ;
+        string financial_support_in_fiji = 7 ;
+        string other_reasons = 8 ;
+        string idoObjState=9;
+        int64 update_seq=10;
+        string duration_of_stay_description=11;
+}
+
+message entResidentPermitApplicationPrimaryApplicantDetailsStayInFijiDetails { 
+        int64 resident_permit_application_primary_applicant_details_stay_in_fiji_details_id = 1 ;
+        int64 resident_permit_application_primary_applicant_details_stay_in_fiji_id = 2 ;
+        string idoObjState=3;
+        int64 update_seq=4;
+}
+message entResidentPermitApplicationCharactorDeclaration { 
+        int64 resident_permit_application_charactor_declaration_id = 1 ;
+        int64 declaration_source_id = 2 ;
+        int64 permit_master_character_declaration_id = 3 ;
+        string declaration = 4 ;
+        string is_mandatory = 5 ;
+        string is_checked = 6 ;
+        int32 declaration_for_id = 7 ;
+        string declaration_for_value = 8 ;
+        int32 declaration_type_id = 9 ;
+        string declaration_type_value = 10 ;
+        string idoObjState=11;
+        int64 update_seq=12;
+}
+message entResidentPermitApplicationCharactorDeclarationComments { 
+        int64 resident_permit_application_charactor_declaration_comments_id = 1 ;
+        int64 resident_permit_application_primary_applicant_detail_id = 2 ;
+        string comments = 3 ;
+        string idoObjState=4;
+        int64 update_seq=5;
+        int64 declaration_source_id=6;
+}
+message entResidentPermitApplicationDeclaration { 
+        int64 resident_permit_application_declaration_id = 1 ;
+        int64 resident_permit_application_primary_applicant_detail_id = 2 ;
+        int64 permit_master_application_declaration_id = 3 ;
+        string declaration = 4 ;
+        string is_mandatory = 5 ;
+        string is_checked = 6 ;
+        string idoObjState=7;
+        int64 update_seq=8;
+
+        string is_application_declaration = 13 ;
+        string is_document_required = 14 ;
+}
+message entResidentPermitApplicationPrimaryApplicantDependentDetails { 
+        int64 resident_permit_application_primary_applicant_dependent_details_id = 1 ;
+        int64 resident_permit_application_primary_applicant_detail_id = 2 ;
+        string given_name = 3 ;
+        string surname = 4 ;
+        string date_of_birth = 5 ;
+        int32 country_of_birth_id = 6 ;
+        string country_of_birth_value = 7 ;
+        int32 gender_id = 8 ;
+        string gender_value = 9 ;
+        int32 relationship_id = 10 ;
+        string relationship_value = 11 ;
+        string passport_no = 12 ;
+        string old_value = 13 ;
+        string idoObjState=14;
+        int64 update_seq=15;
+        string date_of_issue =16;
+        string date_of_expiry=17;
+        repeated entResidentPermitApplicationDocuments plstentResidentPermitApplicationDocuments=18;
+        repeated entResidentPermitApplicationCharactorDeclaration plstentResidentPermitApplicationCharactorDeclaration=19;
+        entResidentPermitApplicationCharactorDeclarationComments pentResidentPermitApplicationCharactorDeclarationComments=20;
+        string last_edited_by_full_name=21;
+        string applied_date=22;
+        string country_of_birth_description =23;
+        string country_of_passport_description=24;
+        string gender_description=25;
+        string relationship_description=26;
+        string exisiting_permit_number=27;
+        int32 permit_application_id =28;
+        string is_qualified=29;
+         CommonTypes.entIEMessage Msg=30;
+
+}
+message entResidentPermitApplicationPrimaryApplicantOtherPassports { 
+        int64 resident_permit_application_primary_applicant_other_passports_id = 1 ;
+        int64 resident_permit_application_primary_applicant_detail_id = 2 ;
+        string passport_number = 3 ;
+        int32 country_of_passport_id = 4 ;
+        string country_of_passport_value = 5 ;
+        string other_country = 6 ;
+        string date_of_issue = 7 ;
+        string date_of_expiry = 8 ;
+        string place_of_issue = 9 ;
+        string old_value = 10 ;
+        string idoObjState=11;
+        int64 update_seq=12;
+        string country_of_passport_description=13;
+        
+
+}
+message entResidentPermitApplicationPrimaryApplicantResidentialAddressOfDecade { 
+        int64 resident_permit_application_primary_applicant_residential_address_of_decade_id = 1 ;
+        int64 resident_permit_application_primary_applicant_detail_id = 2 ;
+        string from_date = 3 ;
+        string to_date = 4 ;
+        int32 applicant_type_id = 5 ;
+        string applicant_type_value = 6 ;
+        string idoObjState=7;
+        int64 update_seq=8;
+        int64 residential_address_id = 100 ;
+        Master.entAddress ientResidentialAddress =101;
+        Master.entAddress ientSpouseAddress =9;
+        int64 spouse_address_id=10;
+        string spouse_from_date =11;
+         string spouse_to_date =12;
+        int64 reference_id = 14 ;
+        CommonTypes.entIEMessage Msg=95;
+
+
+}
+message entResidentPermitApplicationPrimaryApplicantContactDetailInFiji { 
+        int64 resident_permit_application_primary_applicant_contact_detail_in_fiji_id = 1 ;
+        int64 resident_permit_application_primary_applicant_detail_id = 2 ;
+        string name = 3 ;
+        int32 relationship_type_id = 4 ;
+        string relationship_type_value = 5 ;
+        int32 contact_person_residential_address_id = 6 ;
+        string idoObjState=7;
+        int64 update_seq=8;
+        Master.entAddress ientResidentialAddress =9;
+        string relationship_type_description=10;
+}
+message entResidentPermitApplicationPrimaryApplicantDetailsToCompleteApplication { 
+        int64 resident_permit_application_primary_applicant_details_to_complete_application_id = 1 ;
+        int64 resident_permit_application_primary_applicant_detail_id = 2 ;
+        string name = 3 ;
+        int32 address_id = 4 ;
+        string idoObjState=5;
+        int64 update_seq=6;
+        Master.entAddress ientAddress =7;
+}
+message entResidentPermitApplicationDocumentsList{
+    repeated entResidentPermitApplicationDocuments plstentResidentPermitApplicationDocuments=1;
+}
+message entResidentPermitApplicationCharactorDeclarationList{
+    repeated entResidentPermitApplicationCharactorDeclaration pstentResidentPermitApplicationCharactorDeclaration=1;
+}
+message entResidentPermitApplicationTermsAndConditionsList{
+     repeated entResidentPermitApplicationTermsAndConditions plstentResidentPermitApplicationTermsAndConditions=1;
+}
+message entResidentPermitApplicationDeclarationList{
+    repeated entResidentPermitApplicationDeclaration plstentResidentPermitApplicationDeclaration =1;
+}
+message entResidentPermitApplicationPrimaryApplicantPreviousVisitToFijiList{
+    repeated entResidentPermitApplicationPrimaryApplicantPreviousVisitToFiji plstentResidentPermitApplicationPrimaryApplicantPreviousVisitToFiji =1;
+    CommonTypes.entIEMessage Msg=2;
+}
+message entResidentPermitApplicationPrimaryApplicantResidentialAddressOfDecadelist{
+      repeated entResidentPermitApplicationPrimaryApplicantResidentialAddressOfDecade pstentResidentPermitApplicationPrimaryApplicantResidentialAddressOfDecade=1;
+      CommonTypes.entIEMessage Msg=2;
+}
+message entResidentPermitApplicationPrimaryApplicantContactDetailInFijiList{
+    repeated entResidentPermitApplicationPrimaryApplicantContactDetailInFiji plstentResidentPermitApplicationPrimaryApplicantContactDetailInFiji=1;
+    CommonTypes.entIEMessage Msg=2;
+}
+message entResidentPermitApplicationPrimaryApplicantDetailsToCompleteApplicationList{
+    repeated entResidentPermitApplicationPrimaryApplicantDetailsToCompleteApplication plstentResidentPermitApplicationPrimaryApplicantDetailsToCompleteApplication =1;
+    CommonTypes.entIEMessage Msg=2;
+}
+
+message entResidentPermitApplicationPrimaryApplicantDependentDetailsList{
+     repeated entResidentPermitApplicationPrimaryApplicantDependentDetails plstentResidentPermitApplicationPrimaryApplicantDependentDetails =1;
+     CommonTypes.entIEMessage Msg=2;
+}
+message entResidentPermitDocumentDelete{
+    int64 docment_detail_id = 1 ;
+    int64 Resident_permit_application_id = 2 ;
+    int64 source_id = 3 ;
+    string source_value = 4 ;
+    string date_of_birth = 5 ;
+}
+message entResidentPermitApplicationDocumentDetailList{
+    repeated entResidentPermitApplicationDocumentDetail plstentResidentPermitApplicationDocumentDetail=1;
+    CommonTypes.entIEMessage Msg=2;
+
+}
+
+message entResidentPermitApplicationPrimaryApplicantPurposeToResideInFijiList{
+      repeated entResidentPermitApplicationPrimaryApplicantPurposeToResideInFiji pstentResidentPermitApplicationPrimaryApplicantPurposeToResideInFiji=1;
+}
+
+message entResidentPermitApplicationPrimaryApplicantPurposeToResideInFiji { 
+        int64 resident_permit_application_primary_applicant_purpose_to_reside_in_fiji_id = 1 ;
+        int64 resident_permit_application_primary_applicant_detail_id = 2 ;
+        string sure_name = 3 ;
+        string fore_name = 4 ;
+        int32 relationship_id = 5 ;
+        string relationship_value = 6 ;
+        string reason_to_reside_in_fiji = 7 ;
+        CommonTypes.entIEMessage Msg=8;
+        string idoObjState=11;
+        int64 update_seq=12;
+        string relationship_description=13;
+        int32 permit_or_citizen_type_id = 14 ;
+        string permit_or_citizen_type_value = 15 ;
+        string permit_or_visa_no = 16 ;
+        string permit_or_citizen_type_description=17;
+        string other_relationship=18;
+}
+message entResidentPermitApplicationPrimaryApplicantCriminalOffenceDetailslist{
+    repeated entResidentPermitApplicationPrimaryApplicantCriminalOffenceDetails plstentResidentPermitApplicationPrimaryApplicantCriminalOffenceDetails =1;
+    CommonTypes.entIEMessage Msg=2;
+}
+
+
+message entResidentPermitApplicationPrimaryApplicantCriminalOffenceDetails { 
+        int64 resident_permit_application_primary_applicant_criminal_offence_details_id = 1 ;
+        int64 resident_permit_application_primary_applicant_detail_id = 2 ;
+        string date = 3 ;
+        string offence = 4 ;
+        string sentence = 5 ;
+        CommonTypes.entIEMessage Msg=6;
+        string idoObjState=11;
+        int64 update_seq=12;
+}
+
+message entResidentPermitApplicationPrimaryApplicantFamilyDetailsOutsideFijiList{
+     repeated entResidentPermitApplicationPrimaryApplicantFamilyDetailsOutsideFiji plstentResidentPermitApplicationPrimaryApplicantFamilyDetailsOutsideFiji=1;
+}
+
+message entResidentPermitApplicationPrimaryApplicantFamilyDetailsOutsideFiji { 
+        int64 resident_permit_application_primary_applicant_family_details_outside_fiji_id = 1 ;
+        int64 resident_permit_application_primary_applicant_detail_id = 2 ;
+        string name = 3 ;
+        int32 gender_id = 4 ;
+        string date_of_birth = 5 ;
+        string occupation = 6 ;
+        int32 country_of_residence_id = 7 ;
+        string country_of_residence_value = 8 ;
+        CommonTypes.entIEMessage Msg=9;
+        string gender_value = 10 ;
+        string gender_description =13;
+        string country_of_residence_description =14;
+        string idoObjState=11;
+        int64 update_seq=12;
+        string relationship_description=15;
+        int32 relationship_id=16;
+        string relationship_value=17;
+        string other_relationship=18;
+}
+
+message entResidentPermitApplicationPrimaryApplicantDetailsStayInFiji { 
+        int64 resident_permit_application_primary_applicant_details_stay_in_fiji_id = 1 ;
+        int64 study_permit_application_primary_applicant_detail_id = 2 ;
+        string reason_to_reside_in_fiji = 3 ;
+        int32 permit_or_citizen_type_id = 4 ;
+        string permit_or_citizen_type_value = 5 ;
+        string permit_or_visa_no = 6 ;
+        string permit_or_citizen_type_description=7;
+        CommonTypes.entIEMessage Msg=9;
+        string idoObjState=11;
+        int64 update_seq=12;
+}

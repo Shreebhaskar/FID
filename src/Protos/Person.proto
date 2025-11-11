@@ -1,0 +1,48 @@
+﻿syntax = "proto3";
+option csharp_namespace = "ApplicationEntity";
+
+package Person;
+
+message entPerson { 
+        int64 person_id = 1 ;
+        string givenname = 2 ;
+        string surname = 3 ;
+        string date_of_birth = 4 ;
+        int32 gender_id = 5 ;
+        string gender_value = 6 ;
+        int32 marital_status_id = 7 ;
+        string marital_status_value = 8 ;
+        string father_name = 9 ;
+        string mother_name = 10 ;
+        string gaurdian_name = 11 ;
+        string spouse_name = 12 ;
+}
+
+
+message entPersonPassportDetail { 
+        int64 person_passport_detail_id = 1 ;
+        int64 person_id = 2 ;
+        string passport_no = 3 ;
+        int32 nationality_id = 4 ;
+        string nationality_value = 5 ;
+        string date_of_issue = 6 ;
+        string date_of_expiry = 7 ;
+        string place_of_issue = 8 ;
+}
+
+message entPersonAddress{ 
+        int64 person_address_id = 1 ;
+        int64 person_id = 2 ;
+        int64 residential_address_id = 3 ;
+        int64 postal_address_id = 4 ;
+        string effective_date = 5 ;
+}
+
+message entPersonApplication{ 
+        int64 person_application_id = 1 ;
+        int64 person_id = 2 ;
+        int64 application_id = 3 ;
+        int64 person_passport_detail_id = 4 ;
+        int32 application_type_id = 5 ;
+        string application_type_value = 6 ;
+}

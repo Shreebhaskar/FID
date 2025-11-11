@@ -1,0 +1,215 @@
+﻿syntax = "proto3";
+option csharp_namespace = "ITGCommonServiceContract";
+
+package CommonTypes;
+
+message entLongData {
+	
+	int64 data = 1;
+	entIEMessage Msg=2;
+}
+
+message entIntData {
+	
+	int32 data = 1;
+	entIEMessage Msg=2;
+}
+
+message entBoolData {
+	
+	bool data = 1;
+	entIEMessage Msg=2;
+}
+
+message entIntBoolData {
+	
+	int32 data = 1;
+	bool data1 = 2;
+	entIEMessage Msg=3;
+}
+
+message entInt2StringData {
+	
+	int32 data1 = 1;
+	int32 data2 = 2;
+	string data3 = 3;
+	entIEMessage Msg=4;
+}
+
+message entCommonparam
+{
+	string stringparam=1;
+	int64 longparam=2;
+	int32 intparam=3;
+	string dateparam=4;
+	bool boolparam=5;
+	int64 longpara2=6;
+	string stringparam2=7;
+	entIEMessage Msg=8;
+}
+
+message entLongData1 {
+	
+	int64 data1 = 1;
+	int64 data2 = 2;
+	entIEMessage Msg=3;
+}
+
+message entLongStringData {
+	
+	int64 data = 1;
+    string data1 =2;
+	entIEMessage Msg=3;
+}
+
+message entLongcompany {
+	
+	int64 Acompanyid = 1;
+	entIEMessage Msg=2;
+
+}
+message entStringData {
+	string data =1;
+	CommonTypes.entIEMessage Msg=2;
+}
+
+message entStringData1 {
+	
+	string data =1;
+	string data1 =2;
+	entIEMessage Msg=3;
+}
+
+message entStringData3 {
+	
+	string data1 =1;
+	string data2 =2;
+	string data3 =3;
+	entIEMessage Msg=4;
+}
+
+
+message entListString{
+	repeated string data =1;
+	entIEMessage Msg=2;
+}
+
+message entListLong{
+	repeated int64 data =1;
+	entIEMessage Msg=2;
+}
+
+message entIEMessage{	
+	entMsgDetail InfoMessage = 1;
+	repeated entMsgDetail ErrorMessage = 2;
+	bool HasError = 3;
+}
+
+
+enum entMessageType{
+		Information = 0;
+        Warning = 1;
+        Error = 2;
+	}
+
+message entMsgDetail{
+	int32 msgID = 1;	
+	entMessageType msgType = 2;
+	string msgDescription = 3;
+}
+message entDDLClass{
+	int64 id =1;
+	string code=2;
+	string description =3;
+	string name =4;
+	string constant =5;
+	string full_name =6;
+	string vendor_contact_no = 7;
+	string vendor_code =8;
+	string vendor_legacy_code = 9;
+	string stritemtype = 10;
+	int64 ledger_id = 11;
+	repeated entDDLClass LstDDLClass=12;
+	entIEMessage Msg=13;
+}
+
+message entDDL{
+	string Key = 1;
+	repeated entDDLClass Value =2;
+	entIEMessage Msg=3;
+}
+
+message entDDLData{
+	repeated entDDL data =1;
+	string Count1=2;
+	string Count2=3;
+	entIEMessage Msg=4;
+}
+message entAuthenticationRequest{
+string LoggedInUserName=1;
+string LoggedInPassword=2;
+repeated string token=3;	
+entIEMessage Msg=4;
+}
+
+message entStringDatas {
+	string json =1;
+	string version =2;
+	CommonTypes.entIEMessage Msg=3;
+}
+message entLongData2{
+	int64 Data1=1;
+	int64 Data2=2;
+	int64 Data3=3;
+	string Data4=4;
+	entIEMessage Msg=5;
+}
+
+message entString2Int1{
+	int32 Data1=1;
+	string Data2=2;
+	string Data3=3;
+	entIEMessage Msg=4;
+}
+
+message entIntStringData{
+	int32 Data1=1;
+	string Data2=2;
+	entIEMessage Msg=3;
+}
+
+message entLongData3
+{
+	int64 Data1=1;
+	int32 Data2=2;
+	entIEMessage Msg=3;
+}
+
+message entByteData{
+	bytes byteData=1;
+    entIEMessage Msg=2;
+	string content_type=3;
+	string file_name=4;
+}
+
+message entPassingParam{
+	int32 intData1=1;
+	int32 intData2=2;
+	int32 intData3=3;
+	string strData1=4;
+	string strData2=5;
+	string strData3=6;
+	string strData4=7;
+	string strData5=8;
+	int64 longData1=9;
+	int64 longData2=10;
+	int64 longData3=11;
+	entIEMessage Msg=12;
+string strData6=13;
+string strData7=14;
+string strData8=15;
+string strData9=16;
+string strData10=17;
+
+}
+

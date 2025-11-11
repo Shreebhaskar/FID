@@ -1,0 +1,74 @@
+﻿syntax = "proto3";
+option csharp_namespace = "InstitutionEntityService";
+import "google/protobuf/Empty.proto";
+import "Master.proto";
+import "CommonTypes.proto";
+import "Admin.proto";
+import "Institution.proto";
+import "PermitApplication.proto";
+
+package InstitutionProfileInternalService;
+
+service InstitutionProfileInternalService{
+
+	//Institution
+	rpc GetInstitutionInitialData (google.protobuf.Empty) returns(CommonTypes.entDDLData);
+	rpc CreateNewInstitutionSearch (google.protobuf.Empty) returns(Institution.entInstitutionSearch);
+	rpc SearchInstitution (Institution.entInstitutionSearch) returns(Institution.entInstitutionSearchResult);
+	rpc SaveInstitution (Institution.entInstitution) returns(Institution.entInstitution);
+	rpc UploadInstitutionLogo (Institution.entInstitution) returns(Institution.entInstitution);
+	rpc SaveInstitutionAddress (Institution.entInstitution) returns(Institution.entInstitution);
+	rpc OpenInstitutionWithChilds (CommonTypes.entLongData) returns(Institution.entInstitution);
+	rpc LoadInstitutionWithChildsByRefNo (CommonTypes.entStringData) returns(Institution.entInstitution);	
+	rpc ViewInstitutionDocument (CommonTypes.entLongData) returns(CommonTypes.entByteData);
+	rpc SaveInstitutionStatus (CommonTypes.entLongStringData) returns(Institution.entInstitution);
+
+	//Institution Contatct
+	rpc GetInstitutionContactInitialData (google.protobuf.Empty) returns(CommonTypes.entDDLData);
+	rpc CreateNewInstitutionContactSearch (google.protobuf.Empty) returns(Institution.entInstitutionContactsSearch);
+	rpc SearchInstitutionContact (Institution.entInstitutionContactsSearch) returns(Institution.entInstitutionContactsSearchResult);
+	rpc CreateNewInstitutionContact (google.protobuf.Empty) returns(Institution.entInstitutionContacts);
+	rpc SaveInstitutionContact (Institution.entInstitutionContacts) returns(Institution.entInstitutionContacts);
+	rpc SaveInstitutionContactProfile (Institution.entInstitutionContacts) returns(Institution.entInstitutionContacts);
+	rpc OpenInstitutionContact (CommonTypes.entLongData) returns(Institution.entInstitutionContacts);
+	rpc DeleteInstitutionContact (CommonTypes.entLongData) returns(Institution.entInstitutionContacts);
+	rpc ChangeInstitutionContactPassword (Institution.entInstitutionContacts) returns(Institution.entInstitutionContacts);
+	rpc SendOTPToContactNo (Institution.entInstitutionContacts) returns(Institution.entInstitutionContacts);
+	rpc VerifyOTPforContactNO (Institution.entInstitutionContacts) returns(Institution.entInstitutionContacts);
+
+	
+
+	//Institution Comments
+	rpc CreateNewInstitutionComments (google.protobuf.Empty) returns(Institution.entInstitutionComments);
+	rpc SaveInstitutionComments (Institution.entInstitutionComments) returns(Institution.entInstitutionComments);
+
+	//MyProfile
+	rpc SendOTPToInstitutionConatctNo (Institution.entInstitutionContacts) returns(CommonTypes.entLongData);
+	rpc ChangePasswordForempolyercontact (Institution.entInstitutionContacts) returns(Institution.entInstitutionContacts);
+	rpc VerifyOTPforInstitutionContactNO(CommonTypes.entLongStringData) returns(Institution.entInstitutionContacts);
+	rpc ResetPasswordForInstitutionContacts(Institution.entInstitutionContacts) returns(Institution.entInstitutionContacts);
+
+
+	//Qualified Institution
+
+	rpc CreateNewQualifiedInstitution(google.protobuf.Empty) returns(Institution.entQualifiedInstitution);
+    rpc SaveQualifiedInstitution(Institution.entQualifiedInstitution) returns(Institution.entQualifiedInstitution);
+    rpc OpenQualifiedInstitution(CommonTypes.entLongData) returns(Institution.entQualifiedInstitution);
+	rpc CreateNewQualifiedInstitutionSearch (google.protobuf.Empty) returns(Institution.entQualifiedInstitutionSearch);
+	rpc SearchQualifiedInstitution (Institution.entQualifiedInstitutionSearch) returns(Institution.entQualifiedInstitutionSearchResult);
+	rpc DeleteQualifiedInstitution (CommonTypes.entLongData) returns(Institution.entQualifiedInstitution);
+
+	// Download View Institution Screen Result Data
+	rpc DownloadViewInstitutionScreenResultData (Institution.entInstitutionSearch) returns(CommonTypes.entByteData);
+
+    //Institution Agent
+	rpc CreateNewInstitutionAgentLinkSearch (google.protobuf.Empty) returns(Institution.entInstitutionAgentLinkSearch);
+	rpc SearchInstitutionAgentLink (Institution.entInstitutionAgentLinkSearch) returns(Institution.entInstitutionAgentLinkSearchResult);
+
+	//Institution Application
+    rpc CreateNewPermitApplicationSearch (google.protobuf.Empty) returns (PermitApplication.entPermitApplicationSearch);
+	rpc SearchPermitApplication (PermitApplication.entPermitApplicationSearch) returns (PermitApplication.entPermitApplicationSearchResult);
+
+
+
+}

@@ -1,0 +1,50 @@
+syntax = "proto3";
+option csharp_namespace = "AppealApprovalEntity";
+import "google/protobuf/Empty.proto";
+import "CommonTypes.proto";
+import "Admin.proto";
+import "PermitApplication.proto";
+
+package AppealApprovalService;
+
+service AppealApprovalService{
+
+ //Agent Registration Service
+  //Search
+  rpc GetAppealApplicationSearchInitialData(google.protobuf.Empty) returns(CommonTypes.entDDLData);
+
+  rpc GetAppealApplicationSearch(google.protobuf.Empty) returns(PermitApplication.entPermitApplicationSearch); 
+
+  rpc SearchAppealApplication(PermitApplication.entPermitApplicationSearch) returns (PermitApplication.entPermitApplicationSearchResult);
+
+  rpc LoadAppealApplicationWithAllChilds(CommonTypes.entLongData) returns (PermitApplication.entPermitApplication);
+
+
+  //Detail
+  rpc SaveAppealApplication (PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication); 
+  
+  //Document
+  rpc ViewAppealApplicationDocument (CommonTypes.entLongData) returns (CommonTypes.entByteData);  
+
+  //Agent Registration Notes
+  rpc CreateNewAppealApplicationRecommendation (CommonTypes.entStringData) returns (PermitApplication.entPermitApplicationRecommendation);
+
+  rpc SaveAppealApplicationRecommendation (PermitApplication.entPermitApplicationRecommendation) returns (PermitApplication.entPermitApplication);  
+  
+  //Agent Registration Assigned Officer
+  rpc CreateAppealApplicationAssignedOfficerHistory (PermitApplication.entPermitApplicationAssignedOfficerHistory) returns (PermitApplication.entPermitApplicationAssignedOfficerHistory);
+
+  //rpc SaveAppealApplicationAssignedOfficerManualAssign (PermitApplication.entPermitApplicationAssignedOfficerHistory) returns (PermitApplication.entPermitApplicationAssignedOfficerHistoryList); 
+
+  //rpc SaveAppealApplicationAssignedOfficerSelfAssign (PermitApplication.entPermitApplicationAssignedOfficerHistory) returns (PermitApplication.entPermitApplicationAssignedOfficerHistoryList);
+
+  //Agent Registration EmailHistory
+  rpc LoadAppealApplicationEmailHistoryByEmailHistoryId(CommonTypes.entLongData)  returns (PermitApplication.entPermitApplicationEmailHistory);  
+
+  
+
+
+  
+
+}
+  

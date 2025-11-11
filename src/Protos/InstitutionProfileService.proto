@@ -1,0 +1,29 @@
+﻿syntax = "proto3";
+option csharp_namespace = "InstitutionEntityService";
+import "google/protobuf/Empty.proto";
+import "Master.proto";
+import "CommonTypes.proto";
+import "Admin.proto";
+import "Institution.proto";
+
+package InstitutionProfileService;
+
+service InstitutionProfileService{
+
+	rpc SendOTPToInstitutionConatctNo (Institution.entInstitutionContacts) returns(CommonTypes.entLongData);
+	rpc ChangePasswordForInstitutionContact (Institution.entInstitutionContacts) returns(Institution.entInstitutionContacts);
+	rpc VerifyOTPforInstitutionContactNO(CommonTypes.entLongStringData) returns(Institution.entInstitutionContacts);
+	rpc ResetPasswordForInstitutionContacts(Institution.entInstitutionContacts) returns(Institution.entInstitutionContacts);
+
+	rpc GetInstitutionInitialData (google.protobuf.Empty) returns(CommonTypes.entDDLData);
+	rpc UploadInstitutionLogo (Institution.entInstitution) returns(Institution.entInstitution);
+	rpc SaveInstitutionAddress (Institution.entInstitution) returns(Institution.entInstitution);
+
+	rpc OpenInstitutionWithChilds (CommonTypes.entLongData) returns(Institution.entInstitution);
+	rpc ViewInstitutionDocument (CommonTypes.entLongData) returns(CommonTypes.entByteData);
+
+
+
+	
+
+}

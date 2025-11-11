@@ -1,0 +1,246 @@
+syntax = "proto3";
+option csharp_namespace = "ApplicationEntity";
+import "CommonTypes.proto";
+import "Master.proto";
+package Agent;
+
+
+message entAgentSearch
+{
+    string Agent_no = 1 ;
+    string organization_name = 2 ;
+    string organization_type_value = 3 ;
+    string industry_type_value = 4 ;
+    string email_id = 5 ;
+    string contact_number = 6 ;
+    string isortcolumn = 7;
+    bool isortorder = 8;
+    int64 TotalCount = 9;
+    int32 PageSize = 10;
+    int32 PageNumber = 11;
+    int64 Agent_id = 12;
+    string status_value = 13;
+}
+
+message entAgentSearchResult { 
+        repeated entAgentSearchResultset plstentAgentSearchResultset=1;
+        int64 TotalCount =2;
+        int32 PageSize =3;
+        int32 PageNumber =4;    
+}
+
+message entAgentSearchResultset{
+    int64 Agent_id = 1 ;
+    string Agent_no = 2 ;
+    string organization_name = 3 ;
+    string organization_type_description = 4 ;
+    string industry_type_description = 5 ;
+    string email_id = 6 ;
+    string contact_number = 7 ;
+    int32 applied_application_count = 8 ;
+    string status_description = 9 ;
+    string status_value = 10 ;
+} 
+
+message entAgent { 
+        int64 agent_id = 1 ;
+        string agent_no = 2 ;
+        string organization_name = 3 ;
+        int32 organization_type_id = 4 ;
+        string organization_type_value = 5 ;
+        int32 industry_type_id = 6 ;
+        string industry_type_value = 7 ;
+        string email_id = 8 ;
+        string contact_number = 9 ;
+        int64 address_id = 10 ;
+        string approved_date = 11 ;
+        string website = 12 ;
+        int64 employer_id = 13 ;
+        int64 reference_id = 14 ;
+        int32 update_seq = 15 ;
+        string idoObjState = 16 ;
+        CommonTypes.entIEMessage Msg = 17 ;
+        string organization_type_description = 18;
+        string industry_type_description = 19;
+        repeated entAgentContact PlstentAgentContact = 20;
+        repeated entAgentDocuments PlstentAgentDocuments = 21;
+        entAgentLogo PentAgentLogo = 22;
+        string other_industry_type = 23;
+        int64 Folder_Id = 24;
+        Master.entAddress pentAddress = 25;
+        string registration_date=26;
+        int64 agent_registration_id=27;
+        int32 status_id = 28 ;
+        string status_value = 29 ;
+        string status_description = 30;
+
+        repeated entAgentComments plstentAgentComments=31;
+        Master.entPhotoFile pentPhotoFile = 32; 
+        int64 photo_file_id = 33 ;
+        string token =34;
+
+        int64 total_application_count = 35;
+        int64 total_approved_count = 36;
+        int64 total_rejected_count = 37;
+
+        string approved_Percentage = 38;
+        string reject_Percentage =39;
+        string pending_Percentage =40;
+}
+message entAgentContact { 
+        int64 agent_contact_id = 1 ;
+        int64 agent_id = 2 ;
+        string contact_first_name = 3 ;
+        string contact_sur_name = 4 ;
+        string contact_mail_id = 5 ;
+        string contact_phone_number = 6 ;
+        int32 contact_type_id = 7 ;
+        string contact_type_value = 8 ;
+        int64 address_id = 9 ;
+        int32 status_id = 10 ;
+        string status_value = 11 ;
+        string verified_email_id = 12 ;
+        string verified_mobile_no = 13 ;
+        string password = 14 ;
+        string password_last_changed_date = 15 ;
+        string change_password = 16 ;
+        int64 otp = 17 ;
+        string otp_sent_datetime = 18 ;
+        string otp_verified = 19 ;
+        string is_locked = 20 ;
+        int32 retry_password_count = 21 ;
+        string url_sent_datetime = 22 ;
+        string current_login_datetime = 23 ;
+        string last_login_datetime = 24 ;
+        string two_fa_enabled = 25 ;
+        int32 two_fa_mode_id = 26 ;
+        string two_fa_mode_value = 27 ;
+        string two_fa_email_id = 28 ;
+        string two_fa_mobile_no = 29 ;
+        string two_fa_passcode = 30 ;
+        string two_fa_verified_flag = 31 ;
+        string terms_condition_accepted = 32 ;
+        int64 reference_id = 33 ;
+        int32 update_seq = 34 ;
+        string idoObjState = 35 ;
+        CommonTypes.entIEMessage Msg = 36 ;
+        string contact_type_description = 37;
+        string status_description = 38;
+        Master.entAddress pentAddress = 39;
+        string effective_date = 40;
+        string contact_desingation=41;
+	    repeated string encryption_token=42;
+        string new_password = 43;
+        string confirm_password = 44;
+        string end_date = 45;
+        int32 temp_otp=46;
+        string current_password=47;
+        Master.entPhotoFile pentPhotoFile = 48; 
+        int64 photo_file_id = 49 ;
+         string token =50;
+}
+
+message entAgentContactSearch
+{
+    string contact_first_name = 1 ;
+    string contact_sur_name = 2 ;
+    string contact_mail_id = 3 ;
+    string contact_phone_number = 4 ;
+    string effective_date_from = 5 ;
+    string effective_date_to = 6 ;
+    string status_value = 7 ;
+    string contact_type_value = 8;
+    string isortcolumn = 9;
+    bool isortorder = 10;
+    int64 TotalCount = 11;
+    int32 PageSize = 12;
+    int32 PageNumber = 13;
+    int64 agent_id = 14;
+    string end_date_from = 15;
+    string end_date_to = 16;
+}
+
+message entAgentContactSearchResult { 
+        repeated entAgentContactSearchResultset plstentAgentContactSearchResultset=1;
+        int64 TotalCount =2;
+        int32 PageSize =3;
+        int32 PageNumber =4;    
+}
+
+message entAgentContactSearchResultset{
+    int64 agent_contact_id = 1 ;
+    string contact_first_name = 2 ;
+    string contact_sur_name = 3 ;
+    string contact_mail_id = 4 ;
+    string contact_phone_number = 5 ;
+    string effective_date = 6 ;
+    string status_description = 7 ;
+    string contact_type_description = 8 ;
+    string end_date = 9;
+} 
+
+message entAgentDocuments { 
+        int64 agent_document_id = 1 ;
+        int64 agent_id = 2 ;
+        int32 document_type_id = 3 ;
+        string document_type_value = 4 ;
+        string is_mandatory = 5 ;
+        int64 document_file_id = 6 ;
+        string dms_ref_no = 7 ;
+        string document_ref_no = 8 ;
+        string expiry_date = 9 ;
+        string is_verified = 10 ;
+        string verified_by = 11 ;
+        string verified_date = 12 ;
+        int64 reference_id = 13 ;
+        int32 update_seq = 14 ;
+        string idoObjState = 15 ;
+        CommonTypes.entIEMessage Msg = 16 ;
+        string document_type_description = 17;
+        string verified_by_full_name = 18;
+        Master.entDocumentFile pentDocumentFile =19;
+
+        string uploaded_date = 20;
+}
+message entAgentLogo { 
+        int64 agent_logo_id = 1 ;
+        int64 agent_id = 2 ;
+        string logo = 3 ;
+        int64 reference_id = 4 ;
+        int32 update_seq = 5 ;
+        string idoObjState = 6 ;
+        CommonTypes.entIEMessage Msg = 7 ;
+}
+
+message entAgentComments { 
+        int64 agent_comments_id = 1 ;
+        int64 agent_id = 2 ;
+        string comments = 3 ;
+        string entered_by = 4 ;
+        string entered_date = 5 ;
+        int64 reference_id = 6 ;
+        int32 update_seq = 7 ;
+        string idoObjState = 8 ;
+        CommonTypes.entIEMessage Msg = 9 ;
+        string entered_by_full_name = 10;
+}
+message entAgentDocumentsHistory { 
+        int64 agent_documents_history_id = 1 ;
+        int64 agent_id = 2 ;
+        int32 document_type_id = 3 ;
+        string document_type_value = 4 ;
+        string is_mandatory = 5 ;
+        int64 document_file_id = 6 ;
+        string dms_ref_no = 7 ;
+        string document_ref_no = 8 ;
+        string expiry_date = 9 ;
+        string is_verified = 10 ;
+        string verified_by = 11 ;
+        string verified_date = 12 ;
+        int64 reference_id = 19 ;
+        string uploaded_date = 20 ;
+        string document_size = 21 ;
+        string document_type = 22 ;
+        string document_file_name = 23 ;
+}
+
