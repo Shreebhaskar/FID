@@ -80,7 +80,7 @@ namespace ApplicationObjects
             }
 
             lentInvestorPermitApplication.PentPIUpliftDocuments = new entInvestorPermitApplicationDocuments();
-            if (this.ibusPIUpliftDocuments != null)
+            if (this.ibusPIUpliftDocuments != null && this.ibusPIUpliftDocuments.idoBase != null)
             {
                 lentInvestorPermitApplication.PentPIUpliftDocuments = this.ibusPIUpliftDocuments.GetProto();
             }
