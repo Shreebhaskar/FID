@@ -390,7 +390,8 @@ namespace InternalBusinessLogics
                             json_format_recommendation_conditional_approve = JsonUtility.SerializeObject(lbusPermitApplicationRecommendationConditionalApprove);
                         }
                     }
-                    
+
+
 
                     if (ibusPermitApplicationRecommendation.idoBase.permit_application_recommendation_id == 0)
                     {

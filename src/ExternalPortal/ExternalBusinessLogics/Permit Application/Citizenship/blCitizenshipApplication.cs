@@ -1354,47 +1354,32 @@ namespace ExternalBusinessLogics
         {
             if (ibusPermitApplication.userInfo == null)
                 ibusPermitApplication.userInfo = DBInfo.iDBInfo.iUserInfo;
-            if (ibusPermitApplication.errorMsgList == null)
-                ibusPermitApplication.errorMsgList = new List<uMessage>();
             try
             {
                 if (ibusPermitApplication != null && ibusPermitApplication.idoBase != null && ibusPermitApplication.idoBase.permit_application_id > 0)
                 {
-                    if(ibusPermitApplication.idoBase.permit_type_value == PermitApplicationConstants.PermitApplication.Naturalization)
+                    if (ibusPermitApplication.idoBase.permit_type_value == PermitApplicationConstants.PermitApplication.RenunciationofCitizenshipofFiji)
                     {
-                        var errorMessage = AdminWrapper.GetMessageBasedOnMessageNo(3590);
-                        var umsg = new uMessage
-                        {
-                            errorMsg = errorMessage,
-                            errorMsgType = messageType.Error
-                        };
-                        ibusPermitApplication.errorMsgList.Add(umsg);
+                        InitiateWorkflow();
+                        SendEmailForSucessfullSubmissionWithoutPayment();
                     }
-                    if (ibusPermitApplication.errorMsgList == null || ibusPermitApplication.errorMsgList.Count == 0)
+                    else
                     {
-                        if (ibusPermitApplication.idoBase.permit_type_value == PermitApplicationConstants.PermitApplication.RenunciationofCitizenshipofFiji)
-                        {
-                            InitiateWorkflow();
-                            SendEmailForSucessfullSubmissionWithoutPayment();
-                        }
-                        else
-                        {
-                            ibusPermitApplication.idoBase.status_value = PermitApplicationConstants.PermitApplication.application_payment_progress_status_value;
-                            ibusPermitApplication.idoBase.recommendation_value = PermitApplicationConstants.PermitApplication.verification_recommendation_value;
-                            ibusPermitApplication.idoBase.stage_value = PermitApplicationConstants.PermitApplication.verification_stage_value;
-                            ibusPermitApplication.idoBase.current_action_value = PermitApplicationConstants.PermitApplication.pending_verification_action_value;
-                            ibusPermitApplication.idoBase.submitted_date = DateTime.Now;
-                            JWTUserData lJWTUserData = ApplicationWrapper.GetDesrializedJWTUserData();
-                            ibusPermitApplication.idoBase.submitted_by_source_value = lJWTUserData.Login_Type;
-                            ibusPermitApplication.idoBase.submitted_by_source_primary_key = lJWTUserData.user_serial_id;
-                            ibusPermitApplication.idoBase.external_status_value = PermitApplicationConstants.PermitApplication.application_payment_progress_status_value;
-                            Save();
+                        ibusPermitApplication.idoBase.status_value = PermitApplicationConstants.PermitApplication.application_payment_progress_status_value;
+                        ibusPermitApplication.idoBase.recommendation_value = PermitApplicationConstants.PermitApplication.verification_recommendation_value;
+                        ibusPermitApplication.idoBase.stage_value = PermitApplicationConstants.PermitApplication.verification_stage_value;
+                        ibusPermitApplication.idoBase.current_action_value = PermitApplicationConstants.PermitApplication.pending_verification_action_value;
+                        ibusPermitApplication.idoBase.submitted_date = DateTime.Now;
+                        JWTUserData lJWTUserData = ApplicationWrapper.GetDesrializedJWTUserData();
+                        ibusPermitApplication.idoBase.submitted_by_source_value = lJWTUserData.Login_Type;
+                        ibusPermitApplication.idoBase.submitted_by_source_primary_key = lJWTUserData.user_serial_id;
+                        ibusPermitApplication.idoBase.external_status_value = PermitApplicationConstants.PermitApplication.application_payment_progress_status_value;
+                        Save();
 
-                            LoadandSaveApplicationFees();
+                        LoadandSaveApplicationFees();
 
-                            SendEmailForSucessfullSubmission();
-                        }
-                    }
+                        SendEmailForSucessfullSubmission();
+                    } 
                 }
             }
             catch (Exception ex)

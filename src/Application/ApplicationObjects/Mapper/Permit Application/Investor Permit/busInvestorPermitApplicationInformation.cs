@@ -38,12 +38,6 @@ namespace ApplicationObjects
                     this.ilstbusInvestorPermitApplicationFees.Add(lbusInvestorPermitApplicationFees);
                 }
             }
-
-            this.ibusPIUpliftDocuments = new busInvestorPermitApplicationDocuments();
-            if (aentInvestorPermitApplication.PentPIUpliftDocuments != null)
-            {
-                this.ibusPIUpliftDocuments.GetBus(aentInvestorPermitApplication.PentPIUpliftDocuments);
-            }
         }
 
         public entInvestorPermitApplication GetProto()
@@ -77,12 +71,6 @@ namespace ApplicationObjects
                 {
                     lentInvestorPermitApplication.PlstentInvestorPermitApplicationFees.Add(obj.GetProto());
                 }
-            }
-
-            lentInvestorPermitApplication.PentPIUpliftDocuments = new entInvestorPermitApplicationDocuments();
-            if (this.ibusPIUpliftDocuments != null && this.ibusPIUpliftDocuments.idoBase != null)
-            {
-                lentInvestorPermitApplication.PentPIUpliftDocuments = this.ibusPIUpliftDocuments.GetProto();
             }
 
             CommonMapper.SetMessages(this, lentInvestorPermitApplication);

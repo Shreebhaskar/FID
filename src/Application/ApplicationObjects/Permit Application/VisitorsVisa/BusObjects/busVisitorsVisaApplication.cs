@@ -21,7 +21,6 @@ namespace ApplicationObjects
             ibusVisitorsVisaApplicationGroup= new busVisitorsVisaApplicationGroup();
             ibusVisitorsVisaApplicationDocuments = new busVisitorsVisaApplicationDocuments();
             ibusrequiredinfovisitorspermitdocuments = new busVisitorsVisaApplicationDocuments();
-            ibusPIUpliftDocuments = new busVisitorsVisaApplicationDocuments();
         }
 
         [DataMember]
@@ -44,9 +43,6 @@ namespace ApplicationObjects
 
         [DataMember]
         public busVisitorsVisaApplicationDocuments ibusrequiredinfovisitorspermitdocuments { get; set; }
-
-        [DataMember]
-        public busVisitorsVisaApplicationDocuments ibusPIUpliftDocuments { get; set; }
 
 
 

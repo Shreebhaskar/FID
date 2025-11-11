@@ -1850,28 +1850,6 @@ namespace InternalPortalAPI
 
         #endregion
 
-        [HttpPost]
-        [Route("LoadPermitApplicationPIUpliftDocumentDetails")]
-        [SwaggerOperation(Tags = new[] { "PermitApplication" }, Summary = "LoadPermitApplicationPIUpliftDocumentDetails")]
-        [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(entPermitApplication))]
-        [ProducesResponseType(StatusCodes.Status400BadRequest, Type = typeof(entIEMessage))]
-        public async Task<IActionResult> LoadPermitApplicationPIUpliftDocumentDetails(entPermitApplication aentPermitApplication)
-        {
-            try
-            {
-                using (var channel1 = gRPCChannel.GetChannel("WorkPermitApprovalEndPoint"))
-                {
-                    var client1 = new WorkPermitApprovalService.WorkPermitApprovalServiceClient(channel1);
-                    Empty empty = new Empty();
-                    entPermitApplication lentPermitApplication = await client1.LoadPermitApplicationPIUpliftDocumentDetailsAsync(aentPermitApplication, gRPCMetadata.metadata);
-                    return await Task.FromResult(this.GetResponse(lentPermitApplication));
-                }
-            }
-            catch (Exception ex)
-            {
-                return await Task.FromResult(this.GetErrorMessage(ex));
-            }
-        }
 
     }
 }

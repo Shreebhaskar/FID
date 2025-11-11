@@ -17,8 +17,6 @@ using IBMSServiceUtility;
 using ITGAdminServiceContract;
 using ITGCommonServiceContract;
 using Master.Entity;
-using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -1175,7 +1173,7 @@ namespace ExternalBusinessLogics
                     ValidationAppealApplicationSubmit();
                     if(ibusPermitApplication.errorMsgList==null|| ibusPermitApplication.errorMsgList.Count==0)
                     {
-                        DeletePIUpliftDocumentIfApplicantsDidnotoverstay();
+                        //Open();
                         ibusPermitApplication.idoBase.status_value = PermitApplicationConstants.PermitApplication.application_payment_progress_status_value;
 
                         //External Status
@@ -1209,57 +1207,6 @@ namespace ExternalBusinessLogics
                 throw ex;
             }
         }
-
-        public void DeletePIUpliftDocumentIfApplicantsDidnotoverstay()
-        {
-            try
-            {
-                if (ibusPermitApplication != null && ibusPermitApplication.idoBase != null && ibusPermitApplication.idoBase.permit_application_id > 0)
-                {
-                    if (ibusPermitApplication.idoBase.did_you_overstay_with_existing_permit == "N" || string.IsNullOrWhiteSpace(ibusPermitApplication.idoBase.did_you_overstay_with_existing_permit))
-                    {
-                        if (ibusPermitApplication.ibusWorkPermitApplication.ibusPIUpliftDocuments != null && ibusPermitApplication.ibusWorkPermitApplication.ibusPIUpliftDocuments.idoBase != null)
-                        {
-                            if (ibusPermitApplication.ibusWorkPermitApplication.ibusPIUpliftDocuments.ilstbusWorkPermitApplicationDocumentsDetail != null && ibusPermitApplication.ibusWorkPermitApplication.ibusPIUpliftDocuments.ilstbusWorkPermitApplicationDocumentsDetail.Count > 0)
-                            {
-                                foreach (var obj in ibusPermitApplication.ibusWorkPermitApplication.ibusPIUpliftDocuments.ilstbusWorkPermitApplicationDocumentsDetail)
-                                {
-                                    blWorkPermitApplicationDocumentsDetail lblWorkPermitApplicationDocumentsDetail = new blWorkPermitApplicationDocumentsDetail(obj);
-                                    lblWorkPermitApplicationDocumentsDetail.DeleteWorkPermitAppDocumentFile();
-                                    lblWorkPermitApplicationDocumentsDetail.DeleteWorkPermitAppDocumentDetail();
-                                }
-                                blWorkPermitApplicationDocuments lblWorkPermitApplicationDocuments = new blWorkPermitApplicationDocuments(ibusPermitApplication.ibusWorkPermitApplication.ibusPIUpliftDocuments);
-                                lblWorkPermitApplicationDocuments.DeleteWorkPermitApplicationDocuments();
-                            }
-                        }
-                    }
-
-                    if (ibusPermitApplication.ibusWorkPermitApplication.idoBase.is_additional_info_include == "N" || string.IsNullOrWhiteSpace(ibusPermitApplication.ibusWorkPermitApplication.idoBase.is_additional_info_include))
-                    {
-                        if (ibusPermitApplication.ibusWorkPermitApplication.ibusWorkPermitApplicationDocuments != null && ibusPermitApplication.ibusWorkPermitApplication.ibusWorkPermitApplicationDocuments.idoBase != null)
-                        {
-                            if (ibusPermitApplication.ibusWorkPermitApplication.ibusWorkPermitApplicationDocuments.ilstbusWorkPermitApplicationDocumentsDetail != null && ibusPermitApplication.ibusWorkPermitApplication.ibusWorkPermitApplicationDocuments.ilstbusWorkPermitApplicationDocumentsDetail.Count > 0)
-                            {
-                                foreach (var obj in ibusPermitApplication.ibusWorkPermitApplication.ibusWorkPermitApplicationDocuments.ilstbusWorkPermitApplicationDocumentsDetail)
-                                {
-                                    blWorkPermitApplicationDocumentsDetail lblWorkPermitApplicationDocumentsDetail = new blWorkPermitApplicationDocumentsDetail(obj);
-                                    lblWorkPermitApplicationDocumentsDetail.DeleteWorkPermitAppDocumentFile();
-                                    lblWorkPermitApplicationDocumentsDetail.DeleteWorkPermitAppDocumentDetail();
-                                }
-                                blWorkPermitApplicationDocuments lblWorkPermitApplicationDocuments = new blWorkPermitApplicationDocuments(ibusPermitApplication.ibusWorkPermitApplication.ibusWorkPermitApplicationDocuments);
-                                lblWorkPermitApplicationDocuments.DeleteWorkPermitApplicationDocuments();
-                            }
-                        }
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                ErrorLog.Instance.WriteErrorLog(ex);
-                throw ex;
-            }
-        }
-
 
         public void ValidationAppealApplicationSubmit()
         {
@@ -2754,7 +2701,5 @@ namespace ExternalBusinessLogics
             }
             return lbusPermitApplicationRecommendation;
         }
-
-       
     }
 }

@@ -56,11 +56,6 @@ namespace ExternalBusinessLogics
                             SaveOverseasEmployer();
                             break;
                         }
-                    case PermitApplicationConstants.StudyPermitSteps.PIDocumentDetails:
-                        {
-                            base.SaveWorkPermitPiUpliftDocumentInfo();
-                            break;
-                        }
                 }
             }
             catch (Exception ex)

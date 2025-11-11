@@ -249,13 +249,5 @@ namespace ApplicationObjects
         [ITGColumn(ColumnName = "IS_PI_UPLIFT_APPLIED")]
         public string is_pi_uplift_applied { get; set; }
 
-
-        [DataMember]
-        [ITGColumn(ColumnName = "NO_OF_DAYS_VALID")]
-        public string no_of_days_valid { get; set; }
-
-        //[DataMember]
-        //[ITGColumn(ColumnName = "EXTERNAL_PREVIOUS_STATUS_VALUE")]
-        //public string external_previous_status_value { get; set; }
     }
 }

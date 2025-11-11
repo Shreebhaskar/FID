@@ -135,11 +135,5 @@ namespace ApplicationObjects
         [DataMember]
         [ITGColumn(ColumnName = "IS_SHIP_CREW_MEMBER")]
         public string is_ship_crew_member { get; set; }
-
-
-
-        [DataMember]
-        [ITGColumn(ColumnName = "IS_ADDITIONAL_INFO_INCLUDE")]
-        public string is_additional_info_include { get; set; }
     } 
 } 

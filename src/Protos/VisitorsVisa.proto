@@ -159,8 +159,6 @@ message entVisitorsVisaApplication {
         string is_ship_crew_member=106;
         entVisitorsVisaApplicationDocuments pentVisitorsVisaApplicationDocuments=104;
         entVisitorsVisaApplicationDocuments pentVisitorsPermitRequiredInfoDocuments =107;
-        string is_additional_info_include =108;
-        entVisitorsVisaApplicationDocuments pentPIUpliftDocuments =109;
 }
 
 message entVisitorsVisaApplicationDocumentsList{
@@ -663,7 +661,7 @@ message entVisa {
     string applicant_type_description =41;
     string permit_application_no = 42;
     string permit_application_status =43;
-    string no_of_days_valid =44;
+    int64 no_of_days_valid =44;
 
     CommonTypes.entIEMessage Msg = 51;
     string idoObjState = 52;
@@ -727,13 +725,10 @@ message entVisaChangeRequest
     string request_status_description = 49;
     string permit_application_status  = 50;
     string request_by_full_name = 60;
-    string no_of_days_valid =61;
+    int64 no_of_days_valid =61;
     CommonTypes.entIEMessage Msg = 51;
     string idoObjState = 52;
     int64 update_seq = 53;
-    string is_remark_to_be_in_letter=67;
-    string letter_remarks=68;
-     //repeated PermitApplication.entPermitApplicationRecommendationRemark plstentPermitApplicationRecommendationRemark=69;
 }
 // Search
 message entVisaSearch

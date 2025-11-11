@@ -137,8 +137,6 @@ message entResidentPermitApplication {
         string is_current_citizen_of_fiji=24;
         string principal_applicant_identity_proof_no=25;
         entResidentPermitApplicationDocuments pentResidentPermitRequiredInfoDocuments =101;
-         string is_additional_info_include =102;
-         entResidentPermitApplicationDocuments pentPIUpliftDocuments =103;
 }
 message entResidentPermitApplicationFees { 
         int64 resident_permit_application_fees_id = 1 ;

@@ -20,5 +20,8 @@ namespace PaymentInterface.BusinessObjects
         public string PayAmount { get; set; }
         [DataMember]
         public string SourceRefNo { get; set; }
+
+        [DataMember]
+        public string ClientCode { get; set; }
     }
 }

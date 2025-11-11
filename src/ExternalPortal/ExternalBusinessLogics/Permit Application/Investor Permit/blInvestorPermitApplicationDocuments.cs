@@ -90,24 +90,5 @@ namespace ExternalBusinessLogics
                 throw ex;
             }
         }
-
-        public void DeleteInvestorPermitApplicationDocuments()
-        {
-            try
-            {
-                if (ibusInvestorPermitApplicationDocuments != null && ibusInvestorPermitApplicationDocuments.idoBase.investor_permit_application_document_id > 0)
-                {
-                    ApplicationWrapper.SetDefalutPortalRegistrationUserInfo();
-
-                    Open();
-                    HardDelete();
-                }
-            }
-            catch (Exception ex)
-            {
-                ErrorLog.Instance.WriteErrorLog(ex);
-                throw ex;
-            }
-        }
     }
 }

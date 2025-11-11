@@ -138,17 +138,7 @@ namespace ApplicationObjects
 
         [DataMember]
         [ITGColumn(ColumnName = "NO_OF_DAYS_VALID")]
-        public string no_of_days_valid { get; set; }
-
-
-        [DataMember]
-        [ITGColumn(ColumnName = "IS_REMARK_TO_BE_IN_LETTER")]
-        public string is_remark_to_be_in_letter { get; set; }
-
-
-        [DataMember]
-        [ITGColumn(ColumnName = "LETTER_REMARKS")]
-        public string letter_remarks { get; set; }
+        public long no_of_days_valid { get; set; }
 
     }
 }

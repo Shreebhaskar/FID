@@ -53,9 +53,4 @@ rpc GenerateAppealApplicationReport(Report.entAppealApplicationReport) returns(C
 rpc CreateAppealApplicationReport(google.protobuf.Empty) returns(Report.entAppealApplicationReport);
 rpc GetInitialDataAppealApplicationReport (google.protobuf.Empty) returns(CommonTypes.entDDLData);
 
-rpc CreateMonthlyApplicationReport(google.protobuf.Empty) returns(Report.entAppealApplicationReport);
-rpc GenerateMonthlyApplicationReport(Report.entAppealApplicationReport) returns(CommonTypes.entByteData);
-rpc DownloadExcelforMonthlyApplicationReport (Report.entAppealApplicationReport) returns(CommonTypes.entByteData);
-
-
 }

@@ -240,7 +240,6 @@ message entPermitApplication {
         int32 external_previous_status_id=128;
         string external_previous_status_value =129;
         string external_previous_status_description =130;
-        string no_of_days_valid =131;
 }
 
 message entPermitApplicationSearch
@@ -464,8 +463,6 @@ message entPermitApplicationRecommendation {
         string controversial_list_banned_end_date=64;
         repeated ImmigrationSearch.entImmigrationSearchApplicantExemptionbyDesentQualify lstentImmigrationSearchApplicantExemptionbyDesentQualify=65;
         ImmigrationSearch.entImmigrationSearchApplication pentImmigrationSearchApplication=67;
-        string visa_valid_duration=68;
-        string letter_remarks =69;
 }
 
 
@@ -1357,8 +1354,6 @@ message entWorkPermitApplication {
         entWorkPermitApplicationDocuments pentWorkPermitApplicationDocuments=45;
         int64 work_permit_application_group_id = 46;
         entWorkPermitApplicationGroup pentWorkPermitApplicationGroup = 47;
-        string is_additional_info_include =48;
-        entWorkPermitApplicationDocuments pentPIUpliftDocuments=49;
 
 }
 message entWorkPermitApplicationDocuments { 

@@ -109,5 +109,5 @@ rpc GetPermitDetails(IBMSIntegration.entPermitInfoInput) returns (IBMSIntegratio
 	//Load Previous Application
 	rpc LoadPreviousApplication(PermitApplication.entPreviousApplicationInput) returns (PermitApplication.entPermitApplicationList);
 
-	rpc LoadPermitApplicationPIUpliftDocumentDetails(PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+	
 }

@@ -589,8 +589,6 @@ message entInvestorPermitApplicationPrimaryApplicantOtherPassports {
         entInvestorPermitApplicationDocuments pentInvestorPermitApplicationDocuments=12;
 
         string old_value = 13 ;
-         string is_additional_info_include =22;
-         entInvestorPermitApplicationDocuments pentPIUpliftDocuments=23;
 }
 message entInvestorPermitApplicationAssistingPersonDetail { 
         int64 investor_permit_application_assisting_person_detail_id = 1 ;

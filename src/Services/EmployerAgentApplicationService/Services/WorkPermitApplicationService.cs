@@ -20,7 +20,6 @@ using ApplicationConstants;
 using CommonEntity;
 using ApplicationObjects.Permit_Application;
 using Galaxy.Workflow.Runtime;
-using static ApplicationConstants.PermitApplicationConstants;
 
 
 

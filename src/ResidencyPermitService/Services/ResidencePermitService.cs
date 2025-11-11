@@ -109,7 +109,7 @@ namespace ResidencePermitService
                 lentDDL = new entDDL().GetConfigValuesfromlist("DDLPermitType", PermitApplicationConstants.PermitApplication.permit_type_id, lentconfigValueList);
                 lentDDLData.Data.Add(lentDDL);
 
-                lentDDL = new entDDL().GetConfigValuesfromlistForPermitCategoryPI("DDLPermitCat", PermitApplicationConstants.PermitApplication.permit_category_id, lentconfigValueList);
+                lentDDL = new entDDL().GetConfigValuesfromlist("DDLPermitCat", PermitApplicationConstants.PermitApplication.permit_category_id, lentconfigValueList);
                 lentDDLData.Data.Add(lentDDL);
 
                 lentDDL = new entDDL().GetConfigValuesfromlist("DDLApplicationStage", PermitApplicationConstants.PermitApplication.permit_application_stage_id, lentconfigValueList);

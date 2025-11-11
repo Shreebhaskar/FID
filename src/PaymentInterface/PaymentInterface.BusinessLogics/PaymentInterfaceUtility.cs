@@ -1,4 +1,5 @@
-﻿using Galaxy.BaseModules;
+﻿using ApplicationObjects;
+using Galaxy.BaseModules;
 using Galaxy.BaseObjectLogics;
 using Galaxy.BaseObjects;
 using Galaxy.Common;
@@ -449,6 +450,18 @@ namespace PaymentInterface.BusinessLogics
             lentMsgDetail.MsgType = entMessageType.Error;
             lentMsgDetail.MsgID = (int)entMessageType.Error;
             return lentMsgDetail;
+        }
+
+        public static string GetPaymentKeyBasedOnClientCode(string client_code)
+        {
+            busClient lbusClient = new busClient();
+
+            lbusClient = dlBase.Select<busClient>(new string[] { "CLIENT_CODE" }, new string[] { "=" }, new object[] { client_code }).FirstOrDefault();
+            if(lbusClient != null && lbusClient.idoBase != null)
+            {
+                return lbusClient.idoBase?.security_key ?? string.Empty;
+            }
+            return string.Empty;
         }
     }
 }

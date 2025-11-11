@@ -149,11 +149,6 @@ namespace ExternalBusinessLogics
                                     SaveVisitorsVisaApplicantAdditionalInfo();
                                     break;
                                 }
-                            case PermitApplicationConstants.StudyPermitSteps.PIDocumentDetails:
-                                {
-                                    SaveVisitorsVisaPiUpliftDocumentInfo();
-                                    break;
-                                }
                         }
                     }
                 }
@@ -207,11 +202,6 @@ namespace ExternalBusinessLogics
                                     SaveVisitorsVisaExtensionMedicalDetails();
                                     break;
                                 }
-                            case PermitApplicationConstants.StudyPermitSteps.PIDocumentDetails:
-                                {
-                                    SaveVisitorsVisaPiUpliftDocumentInfo();
-                                    break;
-                                }
                         }
                     }
                 }
@@ -222,36 +212,6 @@ namespace ExternalBusinessLogics
             {
                 ErrorLog.Instance.WriteErrorLog(ex);
                 throw ex;
-            }
-        }
-
-        public void SaveVisitorsVisaPiUpliftDocumentInfo()
-        {
-            try
-            {
-                Save();
-                if (ibusPermitApplication.idoBase.is_pi_uplift_applied == "Y")
-                {
-                    if (ibusPermitApplication.ibusVisitorsVisaApplication.ibusPIUpliftDocuments != null && ibusPermitApplication.ibusVisitorsVisaApplication.ibusPIUpliftDocuments.idoBase != null)
-                    {
-
-                        ibusPermitApplication.ibusVisitorsVisaApplication.ibusPIUpliftDocuments.idoBase.document_for_id = PermitApplicationConstants.PermitApplication.document_for_id;
-                        ibusPermitApplication.ibusVisitorsVisaApplication.ibusPIUpliftDocuments.idoBase.document_for_value = PermitApplicationConstants.PermitApplication.document_for_primary_applicant_value;
-                        ibusPermitApplication.ibusVisitorsVisaApplication.ibusPIUpliftDocuments.idoBase.document_type_id = PermitApplicationConstants.PermitApplication.document_type_id;
-                        ibusPermitApplication.ibusVisitorsVisaApplication.ibusPIUpliftDocuments.idoBase.document_type_value = PermitApplicationConstants.PermitApplication.document_for_PI_uplift;
-
-                        ibusPermitApplication.ibusVisitorsVisaApplication.ibusPIUpliftDocuments.idoBase.is_mandatory = MasterConstants.NoConst;
-                        ibusPermitApplication.ibusVisitorsVisaApplication.ibusPIUpliftDocuments.idoBase.document_for_source_id = ibusPermitApplication.ibusVisitorsVisaApplication.ibusVisitorsVisaApplicationPrimaryApplicantDetail.idoBase.visitors_visa_application_primary_applicant_detail_id;
-                        ibusPermitApplication.ibusVisitorsVisaApplication.ibusPIUpliftDocuments.idoBase.visitors_visa_application_id = ibusPermitApplication.ibusVisitorsVisaApplication.idoBase.visitors_visa_application_id;
-
-                        blVisitorsVisaApplicationDocuments lblVisitorsVisaApplicationDocuments = new blVisitorsVisaApplicationDocuments(ibusPermitApplication.ibusVisitorsVisaApplication.ibusPIUpliftDocuments);
-                        lblVisitorsVisaApplicationDocuments.SaveVisitorsVisaApplicationDocuments();
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                ErrorLog.Instance.WriteErrorLog(ex);
             }
         }
 
@@ -1160,31 +1120,6 @@ namespace ExternalBusinessLogics
                                     ibusPermitApplication.ibusOfflinePaymentTransaction = blBase.GetList<busOfflinePaymentTransaction>(ldtset.Tables[27]).FirstOrDefault();
 
                                 }
-
-                                if (ldtset.Tables[28] != null && ldtset.Tables[28].Rows.Count > 0)
-                                {
-                                    ibusPermitApplication.ibusVisitorsVisaApplication.ibusPIUpliftDocuments = blBase.GetList<busVisitorsVisaApplicationDocuments>(ldtset.Tables[28]).FirstOrDefault();
-
-                                }
-
-                                if (ldtset.Tables[29] != null && ldtset.Tables[29].Rows.Count > 0)
-                                {
-                                    List<busVisitorsVisaApplicationDocumentDetail> lstApplicationDocDetaillReq = new List<busVisitorsVisaApplicationDocumentDetail>();
-                                    lstApplicationDocDetaillReq = blBase.GetList<busVisitorsVisaApplicationDocumentDetail>(ldtset.Tables[29]).ToList();
-
-                                    if (ibusPermitApplication.ibusVisitorsVisaApplication.ibusPIUpliftDocuments != null && lstApplicationDocDetaillReq != null)
-                                    {
-                                        ibusPermitApplication.ibusVisitorsVisaApplication.ibusPIUpliftDocuments.ilstbusVisitorsVisaApplicationDocumentDetails = lstApplicationDocDetaillReq
-                                            .Where(x => x.idoBase.visitors_visa_application_documents_id == ibusPermitApplication.ibusVisitorsVisaApplication.ibusPIUpliftDocuments.idoBase.visitors_visa_application_documents_id).ToList();
-
-                                        foreach (var docDetail in ibusPermitApplication.ibusVisitorsVisaApplication.ibusPIUpliftDocuments.ilstbusVisitorsVisaApplicationDocumentDetails)
-                                        {
-                                            if (docDetail.ientDocumentFile == null)
-                                                docDetail.ientDocumentFile = new entDocumentFile();
-                                            docDetail.ientDocumentFile = new srvMasterServiceUtility().OpenDocumentFile(docDetail.idoBase.document_file_id);
-                                        }
-                                    }
-                                }
                             }
 
                         }
@@ -1542,19 +1477,19 @@ namespace ExternalBusinessLogics
                     }
                 }
 
-                if (ibusPermitApplication.idoBase.application_type_value == "NEW" && lbusVisitorsVisaApplicationDocuments.idoBase.document_type_value == "CONPH")
-                {
-                    if (ibusPermitApplication.ibusVisitorsVisaApplication.ibusVisitorsVisaApplicationPrimaryApplicantDetail.ibusVisitorsVisaApplicationPrimaryApplicantStayDetail.idoBase.stay_type_in_fiji_value == "HOTEL")
-                    {
-                        lbusVisitorsVisaApplicationDocuments.idoBase.is_mandatory = "Y";
-                    }
-                    else
-                    {
-                        lbusVisitorsVisaApplicationDocuments.idoBase.is_mandatory = "N";
-                        lbusVisitorsVisaApplicationDocuments.idoBase.document_type_value = string.Empty;
-                        lbusVisitorsVisaApplicationDocuments.idoBase.document_type_description = string.Empty;
-                    }
-                }
+                //if (lbusVisitorsVisaApplicationDocuments.idoBase.document_type_value == "CONPH")
+                //{
+                //    if (ibusPermitApplication.ibusVisitorsVisaApplication.ibusVisitorsVisaApplicationPrimaryApplicantDetail.ibusVisitorsVisaApplicationPrimaryApplicantStayDetail.idoBase.stay_type_in_fiji_value == "HOTEL")
+                //    {
+                //        lbusVisitorsVisaApplicationDocuments.idoBase.is_mandatory = "Y";
+                //    }
+                //    else
+                //    {
+                //        lbusVisitorsVisaApplicationDocuments.idoBase.is_mandatory = "N";
+                //        lbusVisitorsVisaApplicationDocuments.idoBase.document_type_value = string.Empty;
+                //        lbusVisitorsVisaApplicationDocuments.idoBase.document_type_description = string.Empty;
+                //    }
+                //}
                 if (lbusVisitorsVisaApplicationDocuments.idoBase.document_type_value == "LOSPL" || lbusVisitorsVisaApplicationDocuments.idoBase.document_type_value == "PFCIT")
                 {
                     if (ibusPermitApplication.ibusVisitorsVisaApplication.ibusVisitorsVisaApplicationPrimaryApplicantDetail.ibusVisitorsVisaApplicationPrimaryApplicantStayDetail.idoBase.stay_type_in_fiji_value != "HOTEL" && !string.IsNullOrWhiteSpace(ibusPermitApplication.ibusVisitorsVisaApplication.ibusVisitorsVisaApplicationPrimaryApplicantDetail.ibusVisitorsVisaApplicationPrimaryApplicantStayDetail.idoBase.stay_type_in_fiji_value))
@@ -1806,7 +1741,6 @@ namespace ExternalBusinessLogics
                     ValidationAppealApplicationSubmit();
                     if (ibusPermitApplication.errorMsgList == null || ibusPermitApplication.errorMsgList.Count == 0)
                     {
-                        DeletePIUpliftDocumentIfApplicantsDidnotoverstay();
                         ibusPermitApplication.idoBase.status_value = PermitApplicationConstants.PermitApplication.application_payment_progress_status_value;
                         ibusPermitApplication.idoBase.recommendation_value = PermitApplicationConstants.PermitApplication.verification_recommendation_value;
                         ibusPermitApplication.idoBase.stage_value = PermitApplicationConstants.PermitApplication.verification_stage_value;
@@ -1831,58 +1765,6 @@ namespace ExternalBusinessLogics
             }
 
         }
-
-        public void DeletePIUpliftDocumentIfApplicantsDidnotoverstay()
-        {
-            try
-            {
-                if (ibusPermitApplication != null && ibusPermitApplication.idoBase != null && ibusPermitApplication.idoBase.permit_application_id > 0)
-                {
-                    if (ibusPermitApplication.idoBase.did_you_overstay_with_existing_permit == "N")
-                    {
-                        if (ibusPermitApplication.ibusVisitorsVisaApplication.ibusPIUpliftDocuments != null && ibusPermitApplication.ibusVisitorsVisaApplication.ibusPIUpliftDocuments.idoBase != null)
-                        {
-                            if (ibusPermitApplication.ibusVisitorsVisaApplication.ibusPIUpliftDocuments.ilstbusVisitorsVisaApplicationDocumentDetails != null && ibusPermitApplication.ibusVisitorsVisaApplication.ibusPIUpliftDocuments.ilstbusVisitorsVisaApplicationDocumentDetails.Count > 0)
-                            {
-                                foreach (var obj in ibusPermitApplication.ibusVisitorsVisaApplication.ibusPIUpliftDocuments.ilstbusVisitorsVisaApplicationDocumentDetails)
-                                {
-                                    blVisitorsVisaApplicationDocumentDetail lblVisitorsVisaApplicationDocumentDetail = new blVisitorsVisaApplicationDocumentDetail(obj);
-                                    lblVisitorsVisaApplicationDocumentDetail.DeleteVisitorsVisaAppDocumentFile();
-                                    lblVisitorsVisaApplicationDocumentDetail.DeleteVisitorsVisaAppDocumentDetail();
-                                }
-                                blVisitorsVisaApplicationDocuments lblVisitorsVisaApplicationDocuments = new blVisitorsVisaApplicationDocuments(ibusPermitApplication.ibusVisitorsVisaApplication.ibusPIUpliftDocuments);
-                                lblVisitorsVisaApplicationDocuments.DeleteVisitorsVisaApplicationDocuments();
-                            }
-                        }
-                    }
-                    if (ibusPermitApplication.ibusVisitorsVisaApplication.idoBase.is_additional_info_include == "N")
-                    {
-                        if (ibusPermitApplication.ibusVisitorsVisaApplication.ibusVisitorsVisaApplicationDocuments != null && ibusPermitApplication.ibusVisitorsVisaApplication.ibusVisitorsVisaApplicationDocuments.idoBase != null)
-                        {
-                            if (ibusPermitApplication.ibusVisitorsVisaApplication.ibusVisitorsVisaApplicationDocuments.ilstbusVisitorsVisaApplicationDocumentDetails != null && ibusPermitApplication.ibusVisitorsVisaApplication.ibusVisitorsVisaApplicationDocuments.ilstbusVisitorsVisaApplicationDocumentDetails.Count > 0)
-                            {
-                                foreach (var obj in ibusPermitApplication.ibusVisitorsVisaApplication.ibusVisitorsVisaApplicationDocuments.ilstbusVisitorsVisaApplicationDocumentDetails)
-                                {
-                                    blVisitorsVisaApplicationDocumentDetail lblVisitorsVisaApplicationDocumentDetail = new blVisitorsVisaApplicationDocumentDetail(obj);
-                                    lblVisitorsVisaApplicationDocumentDetail.DeleteVisitorsVisaAppDocumentFile();
-                                    lblVisitorsVisaApplicationDocumentDetail.DeleteVisitorsVisaAppDocumentDetail();
-                                }
-                                blVisitorsVisaApplicationDocuments lblVisitorsVisaApplicationDocuments = new blVisitorsVisaApplicationDocuments(ibusPermitApplication.ibusVisitorsVisaApplication.ibusVisitorsVisaApplicationDocuments);
-                                lblVisitorsVisaApplicationDocuments.DeleteVisitorsVisaApplicationDocuments();
-                            }
-                        }
-                    }
-
-                }
-            }
-            catch (Exception ex)
-            {
-                ErrorLog.Instance.WriteErrorLog(ex);
-                throw ex;
-            }
-        }
-
-
         public void ValidationAppealApplicationSubmit()
         {
             try

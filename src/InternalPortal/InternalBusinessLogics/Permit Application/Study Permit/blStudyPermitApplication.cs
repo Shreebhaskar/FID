@@ -430,32 +430,6 @@ namespace InternalBusinessLogics
                                 {
                                     ibusPermitApplication.ibusAppealApplicationRequiredInformation.ilstbusPermitApplicationRecommendationRejectReason = blBase.GetList<busPermitApplicationRecommendationRejectReason>(ldtset.Tables[31]).ToList();
                                 }
-
-                                if (ldtset.Tables[33] != null && ldtset.Tables[33].Rows.Count > 0)
-                                {
-                                    ibusPermitApplication.ibusStudyPermitApplication.ibusPIUpliftDocuments = blBase.GetList<busStudyPermitApplicationDocuments>(ldtset.Tables[33]).FirstOrDefault();
-                                }
-
-                                if (ldtset.Tables[34] != null && ldtset.Tables[34].Rows.Count > 0)
-                                {
-                                    List<busStudyPermitApplicationDocumentsDetail> llstApplicationDocDetaill = new List<busStudyPermitApplicationDocumentsDetail>();
-                                    llstApplicationDocDetaill = blBase.GetList<busStudyPermitApplicationDocumentsDetail>(ldtset.Tables[34]).ToList();
-
-                                    if (ibusPermitApplication.ibusStudyPermitApplication.ibusPIUpliftDocuments != null && llstApplicationDocDetaill != null)
-                                    {
-                                        ibusPermitApplication.ibusStudyPermitApplication.ibusPIUpliftDocuments.ilstbusStudyPermitApplicationDocumentsDetail =
-                                            llstApplicationDocDetaill.Where(x => x.idoBase.study_permit_application_document_id ==
-                                           ibusPermitApplication.ibusStudyPermitApplication.ibusPIUpliftDocuments.idoBase.study_permit_application_document_id).ToList();
-
-                                        foreach (var docDetail in ibusPermitApplication.ibusStudyPermitApplication.ibusPIUpliftDocuments.ilstbusStudyPermitApplicationDocumentsDetail)
-                                        {
-
-                                            if (docDetail.ientDocumentFile == null)
-                                                docDetail.ientDocumentFile = new entDocumentFile();
-                                            docDetail.ientDocumentFile = new srvMasterServiceUtility().OpenDocumentFile(docDetail.idoBase.document_file_id);
-                                        }
-                                    }
-                                }
                             }
                         }
                     }

@@ -161,15 +161,5 @@ namespace ApplicationObjects
         [DataMember]
         [ITGColumn(ColumnName = "CONTROVERSIAL_LIST_END_DATE")]
         public DateTime? controversial_list_banned_end_date { get; set; }
-
-
-        [DataMember]
-        [ITGColumn(ColumnName = "VISA_VALID_DURATION")]
-        public string visa_valid_duration { get; set; }
-
-
-        [DataMember]
-        [ITGColumn(ColumnName = "LETTER_REMARKS")]
-        public string letter_remarks { get; set; }
     }
 }

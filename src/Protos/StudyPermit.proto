@@ -135,7 +135,6 @@ message entStudyPermitApplication {
          entStudyPermitApplicationDocuments pentStudyPermitRequiredInfoDocuments =101;
         string comments=100;
         entStudyPermitApplicationDocuments pentPIUpliftDocuments =102;
-         string is_additional_info_include =103;
 }
 message entStudyPermitApplicationPrimaryApplicantDetail { 
         int64 study_permit_application_primary_applicant_detail_id = 1 ;

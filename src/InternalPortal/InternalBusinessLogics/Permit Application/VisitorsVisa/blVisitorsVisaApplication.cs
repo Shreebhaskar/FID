@@ -696,7 +696,7 @@ namespace InternalBusinessLogics
                                                 foreach (var documents in ibusPermitApplication.ibusVisitorsVisaApplication.ilstbusVisitorsVisaApplicationDocument)
                                                 {
                                                     documents.ilstbusVisitorsVisaApplicationDocumentDetails = lstApplicationDocDetail.Where(x => x.idoBase.visitors_visa_application_documents_id == documents.idoBase.visitors_visa_application_documents_id).ToList();
-                                                    // && documents.idoBase.document_for_source_id == ibusPermitApplication.ibusVisitorsVisaApplication.idoBase.visitors_visa_application_id).ToList();
+                                                       // && documents.idoBase.document_for_source_id == ibusPermitApplication.ibusVisitorsVisaApplication.idoBase.visitors_visa_application_id).ToList();
 
                                                     foreach (var docDetail in documents.ilstbusVisitorsVisaApplicationDocumentDetails)
                                                     {
@@ -715,226 +715,200 @@ namespace InternalBusinessLogics
                                     }
 
                                 }
-                            }
-                            // Primary Applicant details dependent
-                            if (ldtset.Tables[8] != null && ldtset.Tables[8].Rows.Count > 0)
-                            {
-                                ibusPermitApplication.ibusVisitorsVisaApplication.ibusVisitorsVisaApplicationPrimaryApplicantDetail.ilstbusVisitorsVisaApplicationPrimaryApplicantDependentsDetail = blBase.GetList<busVisitorsVisaApplicationPrimaryApplicantDependentsDetail>(ldtset.Tables[8]).ToList();
-                            }
-
-                            if (ldtset.Tables[9] != null && ldtset.Tables[9].Rows.Count > 0)
-                            {
-                                ibusPermitApplication.ibusVisitorsVisaApplication.ibusVisitorsVisaApplicationGroup = blBase.GetList<busVisitorsVisaApplicationGroup>(ldtset.Tables[9]).FirstOrDefault();
-                            }
-
-                            if (ldtset.Tables[10] != null && ldtset.Tables[10].Rows.Count > 0)
-                            {
-                                ibusPermitApplication.ibusVisitorsVisaApplication.ibusVisitorsVisaApplicationPrimaryApplicantDetail.ibusVisitorsVisaApplicationPrimaryApplicantStayDetail = blBase.GetList<busVisitorsVisaApplicationPrimaryApplicantStayDetail>(ldtset.Tables[10]).FirstOrDefault();
-
-                                if (ibusPermitApplication.ibusVisitorsVisaApplication.ibusVisitorsVisaApplicationPrimaryApplicantDetail.ibusVisitorsVisaApplicationPrimaryApplicantStayDetail.idoBase.stay_address_id > 0)
+                                // Primary Applicant details dependent
+                                if (ldtset.Tables[8] != null && ldtset.Tables[8].Rows.Count > 0)
                                 {
-                                    ibusPermitApplication.ibusVisitorsVisaApplication.ibusVisitorsVisaApplicationPrimaryApplicantDetail.ibusVisitorsVisaApplicationPrimaryApplicantStayDetail.ientStayAddressInFiji = OpenAddress(ibusPermitApplication.ibusVisitorsVisaApplication.ibusVisitorsVisaApplicationPrimaryApplicantDetail.ibusVisitorsVisaApplicationPrimaryApplicantStayDetail.idoBase.stay_address_id);
+                                    ibusPermitApplication.ibusVisitorsVisaApplication.ibusVisitorsVisaApplicationPrimaryApplicantDetail.ilstbusVisitorsVisaApplicationPrimaryApplicantDependentsDetail = blBase.GetList<busVisitorsVisaApplicationPrimaryApplicantDependentsDetail>(ldtset.Tables[8]).ToList();
                                 }
-                                else
+
+                                if (ldtset.Tables[9] != null && ldtset.Tables[9].Rows.Count > 0)
                                 {
-                                    ibusPermitApplication.ibusVisitorsVisaApplication.ibusVisitorsVisaApplicationPrimaryApplicantDetail.ibusVisitorsVisaApplicationPrimaryApplicantStayDetail.ientStayAddressInFiji = new entAddress();
+                                    ibusPermitApplication.ibusVisitorsVisaApplication.ibusVisitorsVisaApplicationGroup = blBase.GetList<busVisitorsVisaApplicationGroup>(ldtset.Tables[9]).FirstOrDefault();
                                 }
-                            }
 
-                            if (ldtset.Tables[11] != null && ldtset.Tables[11].Rows.Count > 0)
-                            {
-                                ibusPermitApplication.ibusVisitorsVisaApplication.ibusVisitorsVisaApplicationPrimaryApplicantDetail.ilstbusVisitorsVisaApplicationPrimaryApplicantPreviousTravelDetail = blBase.GetList<busVisitorsVisaApplicationPrimaryApplicantPreviousTravelDetail>(ldtset.Tables[11]).ToList();
-                            }
-
-                            if (ldtset.Tables[12] != null && ldtset.Tables[12].Rows.Count > 0)
-                            {
-                                ibusPermitApplication.ibusVisitorsVisaApplication.ibusVisitorsVisaApplicationPrimaryApplicantDetail.ibusVisitorsPermitEntensionApplicationDetail = blBase.GetList<busVisitorsPermitEntensionApplicationDetail>(ldtset.Tables[12]).FirstOrDefault();
-                            }
-
-                            if (ldtset.Tables[13] != null && ldtset.Tables[13].Rows.Count > 0)
-                            {
-                                ibusPermitApplication.ibusVisitorsVisaApplication.ibusVisitorsVisaApplicationPrimaryApplicantDetail.ibusVisitorsPermitEntensionFinancialDetail = blBase.GetList<busVisitorsPermitEntensionFinancialDetail>(ldtset.Tables[13]).FirstOrDefault();
-
-                                if (ibusPermitApplication.ibusVisitorsVisaApplication.ibusVisitorsVisaApplicationPrimaryApplicantDetail.ibusVisitorsPermitEntensionFinancialDetail.idoBase.financial_datails_value != null)
+                                if (ldtset.Tables[10] != null && ldtset.Tables[10].Rows.Count > 0)
                                 {
-                                    string[] values = ibusPermitApplication.ibusVisitorsVisaApplication.ibusVisitorsVisaApplicationPrimaryApplicantDetail.ibusVisitorsPermitEntensionFinancialDetail.idoBase.financial_datails_value.Split(new[] { ", " }, StringSplitOptions.RemoveEmptyEntries);
+                                    ibusPermitApplication.ibusVisitorsVisaApplication.ibusVisitorsVisaApplicationPrimaryApplicantDetail.ibusVisitorsVisaApplicationPrimaryApplicantStayDetail = blBase.GetList<busVisitorsVisaApplicationPrimaryApplicantStayDetail>(ldtset.Tables[10]).FirstOrDefault();
 
-                                    entConfigValue lentConfigValue = new entConfigValue();
-                                    List<string> strings = new List<string>();
-
-                                    // Iterate over each value
-                                    foreach (string value in values)
+                                    if (ibusPermitApplication.ibusVisitorsVisaApplication.ibusVisitorsVisaApplicationPrimaryApplicantDetail.ibusVisitorsVisaApplicationPrimaryApplicantStayDetail.idoBase.stay_address_id > 0)
                                     {
-                                        lentConfigValue = new entConfigValue();
-                                        lentConfigValue = AdminWrapper.GetConfigValueByConfigIdandConfigConst(4057, value);
-
-                                        if (lentConfigValue != null)
-                                        {
-                                            string description = lentConfigValue.ConfigConstDescription;
-                                            strings.Add(description);
-
-
-                                        }
+                                        ibusPermitApplication.ibusVisitorsVisaApplication.ibusVisitorsVisaApplicationPrimaryApplicantDetail.ibusVisitorsVisaApplicationPrimaryApplicantStayDetail.ientStayAddressInFiji = OpenAddress(ibusPermitApplication.ibusVisitorsVisaApplication.ibusVisitorsVisaApplicationPrimaryApplicantDetail.ibusVisitorsVisaApplicationPrimaryApplicantStayDetail.idoBase.stay_address_id);
                                     }
-                                    ibusPermitApplication.ibusVisitorsVisaApplication.ibusVisitorsVisaApplicationPrimaryApplicantDetail.ibusVisitorsPermitEntensionFinancialDetail.idoBase.financial_datails_description = string.Join(", ", strings);
-                                }
-
-                            }
-
-                            if (ldtset.Tables[14] != null && ldtset.Tables[14].Rows.Count > 0)
-                            {
-                                ibusPermitApplication.ibusVisitorsVisaApplication.ibusVisitorsVisaApplicationPrimaryApplicantDetail.ilstbusVisitorsVisaApplicationPrimaryApplicantContactDetailInFiji = blBase.GetList<busVisitorsVisaApplicationPrimaryApplicantContactDetailInFiji>(ldtset.Tables[14]).ToList();
-
-
-                                if (ibusPermitApplication.ibusVisitorsVisaApplication.ibusVisitorsVisaApplicationPrimaryApplicantDetail.ilstbusVisitorsVisaApplicationPrimaryApplicantContactDetailInFiji != null && ibusPermitApplication.ibusVisitorsVisaApplication.ibusVisitorsVisaApplicationPrimaryApplicantDetail.ilstbusVisitorsVisaApplicationPrimaryApplicantContactDetailInFiji.Count > 0)
-                                {
-                                    foreach (var obj in ibusPermitApplication.ibusVisitorsVisaApplication.ibusVisitorsVisaApplicationPrimaryApplicantDetail.ilstbusVisitorsVisaApplicationPrimaryApplicantContactDetailInFiji)
+                                    else
                                     {
-                                        if (obj.idoBase.contact_person_residential_address_id > 0)
-                                        {
-
-                                            obj.icontact_person_residential_address = OpenAddress(obj.idoBase.contact_person_residential_address_id);
-                                        }
+                                        ibusPermitApplication.ibusVisitorsVisaApplication.ibusVisitorsVisaApplicationPrimaryApplicantDetail.ibusVisitorsVisaApplicationPrimaryApplicantStayDetail.ientStayAddressInFiji = new entAddress();
                                     }
                                 }
-                            }
 
-                            if (ldtset.Tables[15] != null && ldtset.Tables[15].Rows.Count > 0)
-                            {
-                                ibusPermitApplication.ibusVisitorsVisaApplication.ibusVisitorsVisaApplicationPrimaryApplicantDetail.ilstbusVisitorsVisaApplicationDeclaration = blBase.GetList<busVisitorsVisaApplicationDeclaration>(ldtset.Tables[15]).ToList();
-                            }
-
-                            if (ldtset.Tables[16] != null && ldtset.Tables[16].Rows.Count > 0)
-                            {
-                                ibusPermitApplication.ibusVisitorsVisaApplication.ibusVisitorsVisaApplicationPrimaryApplicantDetail.ilstbusVisitorsVisaApplicationCharactorDeclaration = blBase.GetList<busVisitorsVisaApplicationCharactorDeclaration>(ldtset.Tables[16]).ToList();
-                            }
-
-                            if (ldtset.Tables[17] != null && ldtset.Tables[17].Rows.Count > 0)
-                            {
-                                ibusPermitApplication.ibusVisitorsVisaApplication.ibusVisitorsVisaApplicationPrimaryApplicantDetail.ibusVisitorsVisaApplicationCharactorDeclarationComments = blBase.GetList<busVisitorsVisaApplicationCharactorDeclarationComments>(ldtset.Tables[17]).FirstOrDefault();
-                            }
-
-                            if (ldtset.Tables[18] != null && ldtset.Tables[18].Rows.Count > 0)
-                            {
-                                ibusPermitApplication.ibusReceipt = blBase.GetList<busReceipt>(ldtset.Tables[18]).FirstOrDefault();
-                            }
-
-                            if (ldtset.Tables[19] != null && ldtset.Tables[19].Rows.Count > 0)
-                            {
-                                ibusPermitApplication.ilstbusPermitApplicationEmailHistory = blBase.GetList<busPermitApplicationEmailHistory>(ldtset.Tables[19]).ToList();
-
-                                if (ibusPermitApplication.ilstbusPermitApplicationEmailHistory != null && ibusPermitApplication.ilstbusPermitApplicationEmailHistory.Count > 0)
+                                if (ldtset.Tables[11] != null && ldtset.Tables[11].Rows.Count > 0)
                                 {
-                                    foreach (busPermitApplicationEmailHistory lbusPermitApplicationEmailHistory in ibusPermitApplication.ilstbusPermitApplicationEmailHistory)
+                                    ibusPermitApplication.ibusVisitorsVisaApplication.ibusVisitorsVisaApplicationPrimaryApplicantDetail.ilstbusVisitorsVisaApplicationPrimaryApplicantPreviousTravelDetail = blBase.GetList<busVisitorsVisaApplicationPrimaryApplicantPreviousTravelDetail>(ldtset.Tables[11]).ToList();
+                                }
+
+                                if (ldtset.Tables[12] != null && ldtset.Tables[12].Rows.Count > 0)
+                                {
+                                    ibusPermitApplication.ibusVisitorsVisaApplication.ibusVisitorsVisaApplicationPrimaryApplicantDetail.ibusVisitorsPermitEntensionApplicationDetail = blBase.GetList<busVisitorsPermitEntensionApplicationDetail>(ldtset.Tables[12]).FirstOrDefault();
+                                }
+
+                                if (ldtset.Tables[13] != null && ldtset.Tables[13].Rows.Count > 0)
+                                {
+                                    ibusPermitApplication.ibusVisitorsVisaApplication.ibusVisitorsVisaApplicationPrimaryApplicantDetail.ibusVisitorsPermitEntensionFinancialDetail = blBase.GetList<busVisitorsPermitEntensionFinancialDetail>(ldtset.Tables[13]).FirstOrDefault();
+
+                                    if (ibusPermitApplication.ibusVisitorsVisaApplication.ibusVisitorsVisaApplicationPrimaryApplicantDetail.ibusVisitorsPermitEntensionFinancialDetail.idoBase.financial_datails_value != null)
                                     {
-                                        if (lbusPermitApplicationEmailHistory.idoBase != null && lbusPermitApplicationEmailHistory.idoBase.email_tracking_id > 0)
+                                        string[] values = ibusPermitApplication.ibusVisitorsVisaApplication.ibusVisitorsVisaApplicationPrimaryApplicantDetail.ibusVisitorsPermitEntensionFinancialDetail.idoBase.financial_datails_value.Split(new[] { ", " }, StringSplitOptions.RemoveEmptyEntries);
+
+                                        entConfigValue lentConfigValue = new entConfigValue();
+                                        List<string> strings = new List<string>();
+
+                                        // Iterate over each value
+                                        foreach (string value in values)
                                         {
-                                            lbusPermitApplicationEmailHistory.ientCommunicationTracking = AdminWrapper.OpenCommunicationTracking(lbusPermitApplicationEmailHistory.idoBase.email_tracking_id);
+                                            lentConfigValue = new entConfigValue();
+                                            lentConfigValue = AdminWrapper.GetConfigValueByConfigIdandConfigConst(4057, value);
+
+                                            if (lentConfigValue != null)
+                                            {
+                                                string description = lentConfigValue.ConfigConstDescription;
+                                                strings.Add(description);
+
+
+                                            }
+                                        }
+                                        ibusPermitApplication.ibusVisitorsVisaApplication.ibusVisitorsVisaApplicationPrimaryApplicantDetail.ibusVisitorsPermitEntensionFinancialDetail.idoBase.financial_datails_description = string.Join(", ", strings);
+                                    }
+
+                                }
+
+                                if (ldtset.Tables[14] != null && ldtset.Tables[14].Rows.Count > 0)
+                                {
+                                    ibusPermitApplication.ibusVisitorsVisaApplication.ibusVisitorsVisaApplicationPrimaryApplicantDetail.ilstbusVisitorsVisaApplicationPrimaryApplicantContactDetailInFiji = blBase.GetList<busVisitorsVisaApplicationPrimaryApplicantContactDetailInFiji>(ldtset.Tables[14]).ToList();
+
+
+                                    if (ibusPermitApplication.ibusVisitorsVisaApplication.ibusVisitorsVisaApplicationPrimaryApplicantDetail.ilstbusVisitorsVisaApplicationPrimaryApplicantContactDetailInFiji != null && ibusPermitApplication.ibusVisitorsVisaApplication.ibusVisitorsVisaApplicationPrimaryApplicantDetail.ilstbusVisitorsVisaApplicationPrimaryApplicantContactDetailInFiji.Count > 0)
+                                    {
+                                        foreach (var obj in ibusPermitApplication.ibusVisitorsVisaApplication.ibusVisitorsVisaApplicationPrimaryApplicantDetail.ilstbusVisitorsVisaApplicationPrimaryApplicantContactDetailInFiji)
+                                        {
+                                            if (obj.idoBase.contact_person_residential_address_id > 0)
+                                            {
+
+                                                obj.icontact_person_residential_address = OpenAddress(obj.idoBase.contact_person_residential_address_id);
+                                            }
                                         }
                                     }
                                 }
-                            }
 
-                            if (ldtset.Tables[20] != null && ldtset.Tables[20].Rows.Count > 0)
-                            {
-                                ibusPermitApplication.ibusVisitorsVisaApplication.ibusVisitorsVisaApplicationDocuments = blBase.GetList<busVisitorsVisaApplicationDocuments>(ldtset.Tables[20]).FirstOrDefault();
-
-                            }
-
-                            if (ldtset.Tables[21] != null && ldtset.Tables[21].Rows.Count > 0)
-                            {
-                                List<busVisitorsVisaApplicationDocumentDetail> lstApplicationDocDetaill = new List<busVisitorsVisaApplicationDocumentDetail>();
-                                lstApplicationDocDetaill = blBase.GetList<busVisitorsVisaApplicationDocumentDetail>(ldtset.Tables[21]).ToList();
-
-                                if (ibusPermitApplication.ibusVisitorsVisaApplication.ibusVisitorsVisaApplicationDocuments != null && lstApplicationDocDetaill != null)
+                                if (ldtset.Tables[15] != null && ldtset.Tables[15].Rows.Count > 0)
                                 {
-                                    ibusPermitApplication.ibusVisitorsVisaApplication.ibusVisitorsVisaApplicationDocuments.ilstbusVisitorsVisaApplicationDocumentDetails = lstApplicationDocDetaill
-                                        .Where(x => x.idoBase.visitors_visa_application_documents_id == ibusPermitApplication.ibusVisitorsVisaApplication.ibusVisitorsVisaApplicationDocuments.idoBase.visitors_visa_application_documents_id).ToList();
+                                    ibusPermitApplication.ibusVisitorsVisaApplication.ibusVisitorsVisaApplicationPrimaryApplicantDetail.ilstbusVisitorsVisaApplicationDeclaration = blBase.GetList<busVisitorsVisaApplicationDeclaration>(ldtset.Tables[15]).ToList();
+                                }
 
-                                    foreach (var docDetail in ibusPermitApplication.ibusVisitorsVisaApplication.ibusVisitorsVisaApplicationDocuments.ilstbusVisitorsVisaApplicationDocumentDetails)
+                                if (ldtset.Tables[16] != null && ldtset.Tables[16].Rows.Count > 0)
+                                {
+                                    ibusPermitApplication.ibusVisitorsVisaApplication.ibusVisitorsVisaApplicationPrimaryApplicantDetail.ilstbusVisitorsVisaApplicationCharactorDeclaration = blBase.GetList<busVisitorsVisaApplicationCharactorDeclaration>(ldtset.Tables[16]).ToList();
+                                }
+
+                                if (ldtset.Tables[17] != null && ldtset.Tables[17].Rows.Count > 0)
+                                {
+                                    ibusPermitApplication.ibusVisitorsVisaApplication.ibusVisitorsVisaApplicationPrimaryApplicantDetail.ibusVisitorsVisaApplicationCharactorDeclarationComments = blBase.GetList<busVisitorsVisaApplicationCharactorDeclarationComments>(ldtset.Tables[17]).FirstOrDefault();
+                                }
+
+                                if (ldtset.Tables[18] != null && ldtset.Tables[18].Rows.Count > 0)
+                                {
+                                    ibusPermitApplication.ibusReceipt = blBase.GetList<busReceipt>(ldtset.Tables[18]).FirstOrDefault();
+                                }
+
+                                if (ldtset.Tables[19] != null && ldtset.Tables[19].Rows.Count > 0)
+                                {
+                                    ibusPermitApplication.ilstbusPermitApplicationEmailHistory = blBase.GetList<busPermitApplicationEmailHistory>(ldtset.Tables[19]).ToList();
+
+                                    if (ibusPermitApplication.ilstbusPermitApplicationEmailHistory != null && ibusPermitApplication.ilstbusPermitApplicationEmailHistory.Count > 0)
                                     {
-                                        if (docDetail.ientDocumentFile == null)
-                                            docDetail.ientDocumentFile = new entDocumentFile();
-                                        docDetail.ientDocumentFile = new srvMasterServiceUtility().OpenDocumentFile(docDetail.idoBase.document_file_id);
+                                        foreach (busPermitApplicationEmailHistory lbusPermitApplicationEmailHistory in ibusPermitApplication.ilstbusPermitApplicationEmailHistory)
+                                        {
+                                            if (lbusPermitApplicationEmailHistory.idoBase != null && lbusPermitApplicationEmailHistory.idoBase.email_tracking_id > 0)
+                                            {
+                                                lbusPermitApplicationEmailHistory.ientCommunicationTracking = AdminWrapper.OpenCommunicationTracking(lbusPermitApplicationEmailHistory.idoBase.email_tracking_id);
+                                            }
+                                        }
                                     }
                                 }
-                            }
 
-                            if (ldtset.Tables[22] != null && ldtset.Tables[22].Rows.Count > 0)
-                            {
-                                ibusPermitApplication.ibusAppealApplicationRequiredInformation = blBase.GetList<busAppealApplicationRequiredInformation>(ldtset.Tables[22]).FirstOrDefault();
-                            }
-
-                            if (ldtset.Tables[23] != null && ldtset.Tables[23].Rows.Count > 0)
-                            {
-                                ibusPermitApplication.ibusVisitorsVisaApplication.ibusrequiredinfovisitorspermitdocuments = blBase.GetList<busVisitorsVisaApplicationDocuments>(ldtset.Tables[23]).FirstOrDefault();
-
-                            }
-
-                            if (ldtset.Tables[24] != null && ldtset.Tables[24].Rows.Count > 0)
-                            {
-                                List<busVisitorsVisaApplicationDocumentDetail> lstApplicationDocDetaill = new List<busVisitorsVisaApplicationDocumentDetail>();
-                                lstApplicationDocDetaill = blBase.GetList<busVisitorsVisaApplicationDocumentDetail>(ldtset.Tables[24]).ToList();
-
-                                if (ibusPermitApplication.ibusVisitorsVisaApplication.ibusrequiredinfovisitorspermitdocuments != null && lstApplicationDocDetaill != null)
+                                if (ldtset.Tables[20] != null && ldtset.Tables[20].Rows.Count > 0)
                                 {
-                                    ibusPermitApplication.ibusVisitorsVisaApplication.ibusrequiredinfovisitorspermitdocuments.ilstbusVisitorsVisaApplicationDocumentDetails = lstApplicationDocDetaill.Where(x => x.idoBase.visitors_visa_application_documents_id == ibusPermitApplication.ibusVisitorsVisaApplication.ibusrequiredinfovisitorspermitdocuments.idoBase.visitors_visa_application_documents_id).ToList();
+                                    ibusPermitApplication.ibusVisitorsVisaApplication.ibusVisitorsVisaApplicationDocuments = blBase.GetList<busVisitorsVisaApplicationDocuments>(ldtset.Tables[20]).FirstOrDefault();
 
-                                    foreach (var docDetail in ibusPermitApplication.ibusVisitorsVisaApplication.ibusrequiredinfovisitorspermitdocuments.ilstbusVisitorsVisaApplicationDocumentDetails)
+                                }
+
+                                if (ldtset.Tables[21] != null && ldtset.Tables[21].Rows.Count > 0)
+                                {
+                                    List<busVisitorsVisaApplicationDocumentDetail> lstApplicationDocDetaill = new List<busVisitorsVisaApplicationDocumentDetail>();
+                                    lstApplicationDocDetaill = blBase.GetList<busVisitorsVisaApplicationDocumentDetail>(ldtset.Tables[21]).ToList();
+
+                                    if (ibusPermitApplication.ibusVisitorsVisaApplication.ibusVisitorsVisaApplicationDocuments != null && lstApplicationDocDetaill != null)
                                     {
-                                        if (docDetail.ientDocumentFile == null)
-                                            docDetail.ientDocumentFile = new entDocumentFile();
-                                        docDetail.ientDocumentFile = new srvMasterServiceUtility().OpenDocumentFile(docDetail.idoBase.document_file_id);
+                                        ibusPermitApplication.ibusVisitorsVisaApplication.ibusVisitorsVisaApplicationDocuments.ilstbusVisitorsVisaApplicationDocumentDetails = lstApplicationDocDetaill
+                                            .Where(x => x.idoBase.visitors_visa_application_documents_id == ibusPermitApplication.ibusVisitorsVisaApplication.ibusVisitorsVisaApplicationDocuments.idoBase.visitors_visa_application_documents_id).ToList();
+
+                                        foreach (var docDetail in ibusPermitApplication.ibusVisitorsVisaApplication.ibusVisitorsVisaApplicationDocuments.ilstbusVisitorsVisaApplicationDocumentDetails)
+                                        {
+                                            if (docDetail.ientDocumentFile == null)
+                                                docDetail.ientDocumentFile = new entDocumentFile();
+                                            docDetail.ientDocumentFile = new srvMasterServiceUtility().OpenDocumentFile(docDetail.idoBase.document_file_id);
+                                        }
                                     }
                                 }
-                            }
 
-
-                            if (ldtset.Tables[25] != null && ldtset.Tables[25].Rows.Count > 0)
-                            {
-                                ibusPermitApplication.ibusVisitorsVisaApplication.ibusVisitorsVisaApplicationPrimaryApplicantDetail.ibusVisitorsPermitEntensionMedicalDetail = blBase.GetList<busVisitorsPermitEntensionMedicalDetail>(ldtset.Tables[25]).FirstOrDefault();
-
-                                if (ibusPermitApplication.ibusVisitorsVisaApplication.ibusVisitorsVisaApplicationPrimaryApplicantDetail.ibusVisitorsPermitEntensionMedicalDetail.idoBase.hospital_address_id > 0)
+                                if (ldtset.Tables[22] != null && ldtset.Tables[22].Rows.Count > 0)
                                 {
-                                    ibusPermitApplication.ibusVisitorsVisaApplication.ibusVisitorsVisaApplicationPrimaryApplicantDetail.ibusVisitorsPermitEntensionMedicalDetail.ihospitalAdress = OpenAddress(ibusPermitApplication.ibusVisitorsVisaApplication.ibusVisitorsVisaApplicationPrimaryApplicantDetail.ibusVisitorsPermitEntensionMedicalDetail.idoBase.hospital_address_id);
+                                    ibusPermitApplication.ibusAppealApplicationRequiredInformation = blBase.GetList<busAppealApplicationRequiredInformation>(ldtset.Tables[22]).FirstOrDefault();
                                 }
-                                else
+
+                                if (ldtset.Tables[23] != null && ldtset.Tables[23].Rows.Count > 0)
                                 {
-                                    ibusPermitApplication.ibusVisitorsVisaApplication.ibusVisitorsVisaApplicationPrimaryApplicantDetail.ibusVisitorsPermitEntensionMedicalDetail.ihospitalAdress = new entAddress();
+                                    ibusPermitApplication.ibusVisitorsVisaApplication.ibusrequiredinfovisitorspermitdocuments = blBase.GetList<busVisitorsVisaApplicationDocuments>(ldtset.Tables[23]).FirstOrDefault();
+
                                 }
-                            }
 
-
-                            if (ldtset.Tables[26] != null && ldtset.Tables[26].Rows.Count > 0)
-                            {
-                                ibusPermitApplication.ibusAppealApplicationRequiredInformation.ilstbusPermitApplicationRecommendationRejectReason = blBase.GetList<busPermitApplicationRecommendationRejectReason>(ldtset.Tables[26]).ToList();
-                            }
-
-
-
-                            if (ldtset.Tables[28] != null && ldtset.Tables[28].Rows.Count > 0)
-                            {
-                                ibusPermitApplication.ibusVisitorsVisaApplication.ibusPIUpliftDocuments = blBase.GetList<busVisitorsVisaApplicationDocuments>(ldtset.Tables[28]).FirstOrDefault();
-
-                            }
-
-                            if (ldtset.Tables[29] != null && ldtset.Tables[29].Rows.Count > 0)
-                            {
-                                List<busVisitorsVisaApplicationDocumentDetail> lstApplicationDocDetaillReq = new List<busVisitorsVisaApplicationDocumentDetail>();
-                                lstApplicationDocDetaillReq = blBase.GetList<busVisitorsVisaApplicationDocumentDetail>(ldtset.Tables[29]).ToList();
-
-                                if (ibusPermitApplication.ibusVisitorsVisaApplication.ibusPIUpliftDocuments != null && lstApplicationDocDetaillReq != null)
+                                if (ldtset.Tables[24] != null && ldtset.Tables[24].Rows.Count > 0)
                                 {
-                                    ibusPermitApplication.ibusVisitorsVisaApplication.ibusPIUpliftDocuments.ilstbusVisitorsVisaApplicationDocumentDetails = lstApplicationDocDetaillReq
-                                        .Where(x => x.idoBase.visitors_visa_application_documents_id == ibusPermitApplication.ibusVisitorsVisaApplication.ibusPIUpliftDocuments.idoBase.visitors_visa_application_documents_id).ToList();
+                                    List<busVisitorsVisaApplicationDocumentDetail> lstApplicationDocDetaill = new List<busVisitorsVisaApplicationDocumentDetail>();
+                                    lstApplicationDocDetaill = blBase.GetList<busVisitorsVisaApplicationDocumentDetail>(ldtset.Tables[24]).ToList();
 
-                                    foreach (var docDetail in ibusPermitApplication.ibusVisitorsVisaApplication.ibusPIUpliftDocuments.ilstbusVisitorsVisaApplicationDocumentDetails)
+                                    if (ibusPermitApplication.ibusVisitorsVisaApplication.ibusrequiredinfovisitorspermitdocuments != null && lstApplicationDocDetaill != null)
                                     {
-                                        if (docDetail.ientDocumentFile == null)
-                                            docDetail.ientDocumentFile = new entDocumentFile();
-                                        docDetail.ientDocumentFile = new srvMasterServiceUtility().OpenDocumentFile(docDetail.idoBase.document_file_id);
+                                        ibusPermitApplication.ibusVisitorsVisaApplication.ibusrequiredinfovisitorspermitdocuments.ilstbusVisitorsVisaApplicationDocumentDetails = lstApplicationDocDetaill  .Where(x => x.idoBase.visitors_visa_application_documents_id == ibusPermitApplication.ibusVisitorsVisaApplication.ibusrequiredinfovisitorspermitdocuments.idoBase.visitors_visa_application_documents_id).ToList();
+
+                                        foreach (var docDetail in ibusPermitApplication.ibusVisitorsVisaApplication.ibusrequiredinfovisitorspermitdocuments.ilstbusVisitorsVisaApplicationDocumentDetails)
+                                        {
+                                            if (docDetail.ientDocumentFile == null)
+                                                docDetail.ientDocumentFile = new entDocumentFile();
+                                            docDetail.ientDocumentFile = new srvMasterServiceUtility().OpenDocumentFile(docDetail.idoBase.document_file_id);
+                                        }
                                     }
                                 }
+
+
+                                if (ldtset.Tables[25] != null && ldtset.Tables[25].Rows.Count > 0)
+                                {
+                                    ibusPermitApplication.ibusVisitorsVisaApplication.ibusVisitorsVisaApplicationPrimaryApplicantDetail.ibusVisitorsPermitEntensionMedicalDetail = blBase.GetList<busVisitorsPermitEntensionMedicalDetail>(ldtset.Tables[25]).FirstOrDefault();
+
+                                    if (ibusPermitApplication.ibusVisitorsVisaApplication.ibusVisitorsVisaApplicationPrimaryApplicantDetail.ibusVisitorsPermitEntensionMedicalDetail.idoBase.hospital_address_id > 0)
+                                    {
+                                        ibusPermitApplication.ibusVisitorsVisaApplication.ibusVisitorsVisaApplicationPrimaryApplicantDetail.ibusVisitorsPermitEntensionMedicalDetail.ihospitalAdress = OpenAddress(ibusPermitApplication.ibusVisitorsVisaApplication.ibusVisitorsVisaApplicationPrimaryApplicantDetail.ibusVisitorsPermitEntensionMedicalDetail.idoBase.hospital_address_id);
+                                    }
+                                    else
+                                    {
+                                        ibusPermitApplication.ibusVisitorsVisaApplication.ibusVisitorsVisaApplicationPrimaryApplicantDetail.ibusVisitorsPermitEntensionMedicalDetail.ihospitalAdress = new entAddress();
+                                    }
+                                }
+
+
+                                if (ldtset.Tables[26] != null && ldtset.Tables[26].Rows.Count > 0)
+                                {
+                                    ibusPermitApplication.ibusAppealApplicationRequiredInformation.ilstbusPermitApplicationRecommendationRejectReason = blBase.GetList<busPermitApplicationRecommendationRejectReason>(ldtset.Tables[26]).ToList();
+                                }
+
                             }
                         }
  

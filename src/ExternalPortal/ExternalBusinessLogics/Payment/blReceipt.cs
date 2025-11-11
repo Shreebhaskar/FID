@@ -163,7 +163,6 @@ namespace ExternalBusinessLogics
         }
         public void SendMailPaymentTransactionReceipt(string applicant_name, string permit_application_no, byte[] viewResult, entStringData1 aentStringData1,string permit_catagory_value)
         {
-            cdoPermitApplication lcdoPermitApplication = new cdoPermitApplication();
             string CC_Email_id = string.Empty;
             string basePath = string.Empty;
             try
@@ -198,9 +197,6 @@ namespace ExternalBusinessLogics
                     paramerters.Add(permit_application_no);
                     List<string> attachmentFolderPath = new List<string>();
                     attachmentFolderPath.Add(basePath);
-
-                    lcdoPermitApplication = dlBase.Select<cdoPermitApplication>(new string[] { "PERMIT_APPLICATION_NO" }, new string[] { "=" }, new object[] { permit_application_no }).FirstOrDefault();
-
                     if (!string.IsNullOrWhiteSpace(aentStringData1.Data1))
                     {
                         CC_Email_id = aentStringData1.Data1;
@@ -212,10 +208,6 @@ namespace ExternalBusinessLogics
                     else if (permit_catagory_value == "PIUPL")
                     {
                         EmailWrapper.SendEmail(aentStringData1.Data, paramerters, EmailTemplatesConstants.PIUpliftPayment, DBInfo.iDBInfo.iUserInfo, attachmentFolderPath, CC_Email_id);
-                    }
-                    else if (permit_catagory_value == "VISPR" && lcdoPermitApplication.application_type_value == "NEW")
-                    {
-                        EmailWrapper.SendEmail(aentStringData1.Data, paramerters, EmailTemplatesConstants.PaymentPayment, DBInfo.iDBInfo.iUserInfo, attachmentFolderPath, CC_Email_id);
                     }
                     else
                     {

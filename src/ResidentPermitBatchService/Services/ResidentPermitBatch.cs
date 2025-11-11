@@ -18,10 +18,11 @@ namespace ResidentPermitBatchService
             try
             {
                 MovedToApplicationInProgressAfterPaymentSuccess();
+
                 InsertIntoPermitTabaleForMissingRecords();
                 ChangeStatusBasedonPrincipleApplicantNo();
 
-                //ChangeStatusBasedonPrincipleApplicantNoByapplicationNo();
+               // ChangeStatusBasedonPrincipleApplicantNoByapplicationNo();
                 //ChangeStatusforstudyPermit();
             }
             catch (Exception ex)
@@ -114,9 +115,9 @@ namespace ResidentPermitBatchService
                 //ints.Add(38134);
                 //ints.Add(38244);
                 //ints.Add(38980);
-                 //ints.Add(6640);
-                // ints.Add(6935);
-                ints.Add(38068);
+                 ints.Add(37456);
+                 ints.Add(38244);
+                ints.Add(38570);
 
 
                 //ints.Add(38241);
@@ -127,11 +128,11 @@ namespace ResidentPermitBatchService
                     lbusPermitApplication.idoBase.permit_application_id = item;
                     InternalBusinessLogics.blPermitApplication lblPermitApplication = new InternalBusinessLogics.blPermitApplication(lbusPermitApplication);
                     //InternalBusinessLogics.blStudyPermitApplication lblStudyPermitApplication = new InternalBusinessLogics.blStudyPermitApplication(lbusPermitApplication);
-                     //lblStudyPermitApplication.OpenStudyPermitApplication();
-                     //InternalBusinessLogics.blVisitorsVisaApplication lblVisitorsVisaApplication = new InternalBusinessLogics.blVisitorsVisaApplication(lbusPermitApplication);
-                   // lblVisitorsVisaApplication.OpenVisitorVisaApplication();
-                     InternalBusinessLogics.blResidentPermitApplication lblResidentPermitApplication = new InternalBusinessLogics.blResidentPermitApplication(lbusPermitApplication);
-                    lblResidentPermitApplication.OpenResidentPermitApplication();
+                    // lblStudyPermitApplication.OpenStudyPermitApplication();
+                     InternalBusinessLogics.blVisitorsVisaApplication lblVisitorsVisaApplication = new InternalBusinessLogics.blVisitorsVisaApplication(lbusPermitApplication);
+                    lblVisitorsVisaApplication.OpenVisitorVisaApplication();
+                    // InternalBusinessLogics.blResidentPermitApplication lblResidentPermitApplication = new InternalBusinessLogics.blResidentPermitApplication(lbusPermitApplication);
+                    //lblResidentPermitApplication.OpenResidentPermitApplication();
                     //InternalBusinessLogics.blWorkPermitApplication lblWorkPermitApplication = new InternalBusinessLogics.blWorkPermitApplication(lbusPermitApplication);
                   //  lblPermitApplication.Open();
                   //  lblWorkPermitApplication.LoadAllPermitApplicationChilds();
@@ -228,12 +229,7 @@ namespace ResidentPermitBatchService
             List<busPermitApplication> lstbusPermitApplication = new List<busPermitApplication>();
             try
             {
-                string query = "SELECT APA.*FROM APP_PERMIT_APPLICATION APA WITH (NOLOCK)\r\n" +
-                    "LEFT JOIN APP_EXEMPTION AX WITH (NOLOCK)  ON AX.PERMIT_APPLICATION_ID = APA.PERMIT_APPLICATION_ID \r\n" +
-                    "WHERE APA.PERMIT_CATEGORY_VALUE = 'EXPTY'   AND AX.EXEMPTION_ID IS NULL   AND APA.STATUS_VALUE NOT IN " +
-                    "('PENSU','APCAN','PAYIN')\r\nUNION ALL \r\nSELECT APA.*\r\nfROM APP_PERMIT_APPLICATION APA WITH (NOLOCK)\r\n" +
-                    "LEFT JOIN APP_PI_UPLIFT AX WITH (NOLOCK) ON AX.PERMIT_APPLICATION_ID = APA.PERMIT_APPLICATION_ID " +
-                    "WHERE APA.PERMIT_CATEGORY_VALUE = 'PIUPL'  \r\nAND AX.PERMIT_APPLICATION_ID IS NULL   AND APA.STATUS_VALUE NOT IN ('PENSU','APCAN','PAYIN') \r\nUNION ALL \r\nSELECT APA.* FROM APP_PERMIT_APPLICATION APA WITH (NOLOCK)\r\nLEFT JOIN APP_PERMIT AX WITH (NOLOCK)    \r\nON AX.PERMIT_APPLICATION_ID = APA.PERMIT_APPLICATION_ID WHERE APA.PERMIT_CATEGORY_VALUE in('WRKPR','VISPR','RESPR','INVPR','STUPR')  \r\nAND AX.PERMIT_APPLICATION_ID IS NULL   AND APA.STATUS_VALUE NOT IN ('PENSU','APCAN','PAYIN','OHPRA') \r\n  AND NOT (APA.PERMIT_CATEGORY_VALUE = 'VISPR' AND APA.APPLICATION_TYPE_VALUE = 'NEW')\r\n UNION ALL \r\nSELECT APA.*\r\nfROM APP_PERMIT_APPLICATION APA WITH (NOLOCK)\r\nLEFT JOIN APP_VISA AX WITH (NOLOCK) ON AX.PERMIT_APPLICATION_ID = APA.PERMIT_APPLICATION_ID WHERE APA.PERMIT_CATEGORY_VALUE = 'VISPR'   \r\nAND AX.PERMIT_APPLICATION_ID IS NULL   AND APA.STATUS_VALUE NOT IN ('PENSU','APCAN','PAYIN') and APA.APPLICATION_TYPE_VALUE = 'NEW'\r\nUNION ALL \r\nSELECT APA.* FROM APP_PERMIT_APPLICATION APA WITH (NOLOCK) LEFT JOIN APP_CITIZENSHIP AX WITH (NOLOCK)  \r\nON AX.PERMIT_APPLICATION_ID = APA.PERMIT_APPLICATION_ID WHERE APA.PERMIT_CATEGORY_VALUE = 'CITZN'   AND AX.CITIZENSHIP_ID IS NULL \r\nAND APA.STATUS_VALUE NOT IN ('PENSU','APCAN','PAYIN');\r\n";
+                string query = "SELECT APA.*\r\nFROM APP_PERMIT_APPLICATION APA WITH (NOLOCK)\r\nLEFT JOIN APP_EXEMPTION AX WITH (NOLOCK) \r\n       ON AX.PERMIT_APPLICATION_ID = APA.PERMIT_APPLICATION_ID\r\nWHERE APA.PERMIT_CATEGORY_VALUE = 'EXPTY'\r\n  AND AX.EXEMPTION_ID IS NULL\r\n  AND APA.STATUS_VALUE NOT IN ('PENSU','APCAN','PAYIN')\r\n\r\nUNION ALL\r\n\r\nSELECT APA.*\r\nFROM APP_PERMIT_APPLICATION APA WITH (NOLOCK)\r\nLEFT JOIN APP_PI_UPLIFT AX WITH (NOLOCK) \r\n       ON AX.PERMIT_APPLICATION_ID = APA.PERMIT_APPLICATION_ID\r\nWHERE APA.PERMIT_CATEGORY_VALUE = 'PIUPL'\r\n  AND AX.PERMIT_APPLICATION_ID IS NULL\r\n  AND APA.STATUS_VALUE NOT IN ('PENSU','APCAN','PAYIN')\r\n\r\n  UNION ALL\r\n\r\nSELECT APA.*\r\nFROM APP_PERMIT_APPLICATION APA WITH (NOLOCK)\r\nLEFT JOIN APP_PERMIT AX WITH (NOLOCK) \r\n       ON AX.PERMIT_APPLICATION_ID = APA.PERMIT_APPLICATION_ID\r\nWHERE APA.PERMIT_CATEGORY_VALUE in('WRKPR','VISPR','RESPR','INVPR','STUPR')\r\n  AND AX.PERMIT_APPLICATION_ID IS NULL\r\n  AND APA.STATUS_VALUE NOT IN ('PENSU','APCAN','PAYIN','OHPRA')\r\nUNION ALL\r\n\r\nSELECT APA.*\r\nFROM APP_PERMIT_APPLICATION APA WITH (NOLOCK)\r\nLEFT JOIN APP_CITIZENSHIP AX WITH (NOLOCK) \r\n       ON AX.PERMIT_APPLICATION_ID = APA.PERMIT_APPLICATION_ID\r\nWHERE APA.PERMIT_CATEGORY_VALUE = 'CITZN'\r\n  AND AX.CITIZENSHIP_ID IS NULL\r\n  AND APA.STATUS_VALUE NOT IN ('PENSU','APCAN','PAYIN');";
 
                 lstbusPermitApplication = dlBase.Select<busPermitApplication>(query, new string[] { "" }, new object[] { "" }).ToList();
 

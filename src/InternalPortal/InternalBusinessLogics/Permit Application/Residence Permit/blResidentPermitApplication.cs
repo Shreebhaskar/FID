@@ -1816,32 +1816,6 @@ namespace InternalBusinessLogics
 
                                 }
 
-                                if (ldtset.Tables[41] != null && ldtset.Tables[41].Rows.Count > 0)
-                                {
-                                    ibusPermitApplication.ibusResidentPermitApplication.ibusPIUpliftDocuments = blBase.GetList<busResidentPermitApplicationDocuments>(ldtset.Tables[41]).FirstOrDefault();
-                                }
-
-                                if (ldtset.Tables[42] != null && ldtset.Tables[42].Rows.Count > 0)
-                                {
-                                    List<busResidentPermitApplicationDocumentDetail> llstApplicationDocDetaill = new List<busResidentPermitApplicationDocumentDetail>();
-                                    llstApplicationDocDetaill = blBase.GetList<busResidentPermitApplicationDocumentDetail>(ldtset.Tables[42]).ToList();
-
-                                    if (ibusPermitApplication.ibusResidentPermitApplication.ibusPIUpliftDocuments != null && llstApplicationDocDetaill != null)
-                                    {
-                                        ibusPermitApplication.ibusResidentPermitApplication.ibusPIUpliftDocuments.ilstbusResidentPermitApplicationDocumentDetail =
-                                            llstApplicationDocDetaill.Where(x => x.idoBase.resident_permit_application_document_id ==
-                                            ibusPermitApplication.ibusResidentPermitApplication.ibusPIUpliftDocuments.idoBase.resident_permit_application_document_id).ToList();
-
-                                        foreach (var docDetail in ibusPermitApplication.ibusResidentPermitApplication.ibusPIUpliftDocuments.ilstbusResidentPermitApplicationDocumentDetail)
-                                        {
-
-                                            if (docDetail.ientDocumentFile == null)
-                                                docDetail.ientDocumentFile = new entDocumentFile();
-                                            docDetail.ientDocumentFile = new srvMasterServiceUtility().OpenDocumentFile(docDetail.idoBase.document_file_id);
-                                        }
-                                    }
-                                }
-
                             }
                         }
                     }

@@ -259,17 +259,10 @@ namespace ApplicationConstants
         public const string PIUpliftCancelled = "PICAN";
         public const string PIUpliftonhold = "PIOND";
         public const string PIUpliftPayment = "PIPAY";
-        public const string PaymentPayment = "VVPAY";
 
         public const string ImmigrationSearchSubmittedMail = "IMMIS";
         public const string ImmigrationSearchOnholdMail = "IMMON";
         public const string ImmigrationSearchApprovedMail = "IMMAP";
         public const string ImmigrationPermitLetterAmendmentApproval = "IMMEN";
-
-
-        public const string ChangeofDecisionApprovalMailForVisa = "CHAPV";
-        public const string ChangeofDecisionRejectionForVisa = "CHRJV";
-        public const string ChangeofDecisionCancelledForVisa = "CHREJ";
-        public const string ChangeofDecisionReveciedForVisa = "REVSA";
     }
 }

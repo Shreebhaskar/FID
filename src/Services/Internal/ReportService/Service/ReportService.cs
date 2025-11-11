@@ -374,11 +374,11 @@ namespace ReportService
             entDDLData lentDDLData = new entDDLData();
             try
             {
-                string config_ids =  Convert.ToString( PermitApplicationConstants.PermitApplication.Load_permit_category_for_report_id);
+                string config_ids =  Convert.ToString( PermitApplicationConstants.PermitApplication.permit_category_id);
                 entconfigValueList lentconfigValueList = AdminWrapper.GetAllConfigValueByConfigIDs(config_ids);
 
 
-                entDDL lentDDL = new entDDL().GetConfigValuesfromlist("DDLTypes", PermitApplicationConstants.PermitApplication.Load_permit_category_for_report_id, lentconfigValueList);
+                entDDL lentDDL = new entDDL().GetConfigValuesfromlist("DDLTypes", PermitApplicationConstants.PermitApplication.permit_category_id, lentconfigValueList);
                 lentDDLData.Data.Add(lentDDL);
 
                 lentDDL = new entDDL().GetAllUserDDL("DDLUser");
@@ -538,46 +538,5 @@ namespace ReportService
         #endregion
 
         #endregion
-
-
-        public override Task<entAppealApplicationReport> CreateMonthlyApplicationReport(Empty request, ServerCallContext context)
-        {
-            return Task.FromResult(new entAppealApplicationReport());
-        }
-
-        public override Task<entByteData> GenerateMonthlyApplicationReport(entAppealApplicationReport request, ServerCallContext context)
-        {
-            entByteData lentByteData = new entByteData();
-            try
-            {
-                lentByteData = blAppealApplicationReport.GenerateMonthlyApplicationReport(request);
-            }
-            catch (Exception e)
-            {
-                e.ReThrowException();
-            }
-            return Task.FromResult(lentByteData);
-        }
-
-        public override Task<entByteData> DownloadExcelforMonthlyApplicationReport(entAppealApplicationReport request, ServerCallContext context)
-        {
-            try
-            {
-                entByteData lentByteData = new entByteData();
-                blAppealApplicationReport.DownloadandGenerateMonthlyApplicationReport(request, out string lFileName, out byte[] lbyte);
-                if (lbyte?.Length > 0)
-                {
-                    lentByteData.ByteData = ByteString.CopyFrom(lbyte);
-                    lentByteData.ContentType = FileWrapper.file_type_excel;
-                    lentByteData.FileName = lFileName;
-                }
-
-                return Task.FromResult(lentByteData);
-            }
-            catch (Exception ex)
-            {
-                throw ex.ReThrowException();
-            }
-        }
     }
 }

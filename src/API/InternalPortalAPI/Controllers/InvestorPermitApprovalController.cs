@@ -804,27 +804,7 @@ namespace InternalPortalAPI
         }
         #endregion
 
-        [HttpPost]
-        [Route("LoadInvesterPermitApplicationPIupliftDocument")]
-        [SwaggerOperation(Tags = new string[] { "InvestorPermitApplication" }, Summary = "LoadInvesterPermitApplicationPIupliftDocument")]
-        [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(entPermitApplication))]
-        [ProducesResponseType(StatusCodes.Status400BadRequest, Type = typeof(entIEMessage))]
-        public async Task<IActionResult> LoadInvesterPermitApplicationPIupliftDocument(entPermitApplication aentPermitApplication)
-        {
-            try
-            {
-                using var channel = gRPCChannel.GetChannel("InvestorPermitApprovalEndPoint");
-                Empty empty = new Empty();
-                var client = new ApplicationEntity.InvestorPermitService.InvestorPermitServiceClient(channel);
-                entPermitApplication response = await client.LoadInvesterPermitApplicationPIupliftDocumentAsync(aentPermitApplication, gRPCMetadata.metadata);
-                return await Task.FromResult(this.GetResponse(response));
-            }
-            catch (Exception ex)
-            {
-                return await Task.FromResult(this.GetResponse(ex.Message));
-            }
-        }
 
-
+        
     }
 }

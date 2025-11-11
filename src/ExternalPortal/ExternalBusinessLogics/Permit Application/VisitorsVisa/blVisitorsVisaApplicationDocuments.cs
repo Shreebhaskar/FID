@@ -1,7 +1,6 @@
 ﻿using ApplicationConstants;
 using ApplicationObjects;
 using ApplicationServiceUtility;
-using ApplicationUtility;
 using Galaxy.BaseObjectLogics;
 using Galaxy.Common;
 using Master.Entity;
@@ -125,25 +124,6 @@ namespace ExternalBusinessLogics
             }
             catch (Exception ex)
             {
-                throw ex;
-            }
-        }
-
-        public void DeleteVisitorsVisaApplicationDocuments()
-        {
-            try
-            {
-                if (ibusVisitorsVisaApplicationDocuments != null && ibusVisitorsVisaApplicationDocuments.idoBase.visitors_visa_application_documents_id > 0)
-                {
-                    ApplicationWrapper.SetDefalutPortalRegistrationUserInfo();
-
-                    Open();
-                    HardDelete();
-                }
-            }
-            catch (Exception ex)
-            {
-                ErrorLog.Instance.WriteErrorLog(ex);
                 throw ex;
             }
         }

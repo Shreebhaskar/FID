@@ -30,6 +30,7 @@ namespace PaymentService
         public override Task<entStringData> CreateImmiPaymentGatewayUrl(entPaymentRequestData request, ServerCallContext context)
         {
             entStringData lentStringData = new entStringData();
+            request.ClientCode = "FID";
             try
             {
                 var data1 = new
@@ -38,10 +39,12 @@ namespace PaymentService
                     source_primary_key = request.SourcePrimaryKey,
                     return_url = request.ReturnUrl,
                     PayAmount = request.PayAmount,
-                    SourceRefNo = request.SourceRefNo
+                    SourceRefNo = request.SourceRefNo,
+                    ClientCode = request.ClientCode
+
                 };
                 var data = JsonUtility.SerializeObject(data1);
-                lentStringData.Data = ExternalBusinessLogics.Encryptor.CreateEncryptedPaymentTransactionRequest(data);
+                lentStringData.Data = ExternalBusinessLogics.Encryptor.CreateEncryptedPaymentTransactionRequest(data,request.ClientCode);
             }
             catch (Exception e)
             {
@@ -281,31 +284,12 @@ namespace PaymentService
         public override Task<entPermitApplicationPaymentDetails> LoadPermitApplicationPaymentDetails(entLongData request, ServerCallContext context)
         {
             busPermitApplicationPaymentDetails lbusPermitApplicationPaymentDetails = new busPermitApplicationPaymentDetails();
-            busPermitApplication lbusPermitApplication = new busPermitApplication();
             try
             {
                 if (request.Data > 0)
                 {
-                    lbusPermitApplication.idoBase.permit_application_id = request.Data;
-                    blPermitApplication llblPermitApplication = new blPermitApplication(lbusPermitApplication);
-                    llblPermitApplication.OpenPermitApplication();
-
-                    if (lbusPermitApplication.idoBase.permit_type_value == PermitApplicationConstants.PermitApplication.Naturalization)
-                    {
-                        var errorMessage = AdminWrapper.GetMessageBasedOnMessageNo(3590);
-                        var umsg = new uMessage
-                        {
-                            errorMsg = errorMessage,
-                            errorMsgType = messageType.Error
-                        };
-                        lbusPermitApplicationPaymentDetails.errorMsgList.Add(umsg);
-                    }
-
-                    if (lbusPermitApplicationPaymentDetails.errorMsgList == null || lbusPermitApplicationPaymentDetails.errorMsgList.Count == 0)
-                    {
-                        blPermitApplication lblPermitApplication = new blPermitApplication(new busPermitApplication());
-                        lbusPermitApplicationPaymentDetails = lblPermitApplication.LoadPermitApplicationPaymentDetails(request);
-                    }
+                    blPermitApplication lblPermitApplication = new blPermitApplication(new busPermitApplication());
+                    lbusPermitApplicationPaymentDetails = lblPermitApplication.LoadPermitApplicationPaymentDetails(request);
                 }
             }
             catch (Exception ex)

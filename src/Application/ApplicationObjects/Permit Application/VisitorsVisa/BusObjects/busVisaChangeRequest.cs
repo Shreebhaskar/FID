@@ -10,13 +10,9 @@ namespace ApplicationObjects
         public busVisaChangeRequest()
         {
             idoBase = new cdoVisaChangeRequest();
-            ilstbusPermitApplicationRecommendationRemark = new List<busPermitApplicationRecommendationRemark>();
         }
         [DataMember]
         public cdoVisaChangeRequest idoBase { get; set; }
-
-        [DataMember]
-        public List<busPermitApplicationRecommendationRemark> ilstbusPermitApplicationRecommendationRemark { get; set; }
 
     }
 }

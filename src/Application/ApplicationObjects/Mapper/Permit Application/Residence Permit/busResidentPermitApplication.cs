@@ -41,12 +41,6 @@ namespace ApplicationObjects
             {
                 this.ibusrequiredinforesidentpermitdocuments.GetBus(aentResidentPermitApplication.PentResidentPermitRequiredInfoDocuments);
             }
-
-            this.ibusPIUpliftDocuments = new busResidentPermitApplicationDocuments();
-            if (aentResidentPermitApplication.PentPIUpliftDocuments != null)
-            {
-                this.ibusPIUpliftDocuments.GetBus(aentResidentPermitApplication.PentPIUpliftDocuments);
-            }
         }
 
         public entResidentPermitApplication GetProto()
@@ -83,11 +77,6 @@ namespace ApplicationObjects
                 lentResidentPermitApplication.PentResidentPermitRequiredInfoDocuments = this.ibusrequiredinforesidentpermitdocuments.GetProto();
             }
 
-            lentResidentPermitApplication.PentPIUpliftDocuments = new entResidentPermitApplicationDocuments();
-            if (this.ibusPIUpliftDocuments != null)
-            {
-                lentResidentPermitApplication.PentPIUpliftDocuments = this.ibusPIUpliftDocuments.GetProto();
-            }
 
             CommonMapper.SetMessages(this, lentResidentPermitApplication);
             return lentResidentPermitApplication;

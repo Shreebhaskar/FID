@@ -1610,25 +1610,5 @@ namespace WorkPermitApprovalService
 
         #endregion
 
-
-        public override async Task<entPermitApplication> LoadPermitApplicationPIUpliftDocumentDetails(entPermitApplication aentPermitApplication, ServerCallContext context)
-        {
-            ApplicationWrapper.SetUserInfo();
-            busPermitApplication lbusPermitApplication = new busPermitApplication();
-            try
-            {
-                if (aentPermitApplication != null)
-                {
-                    lbusPermitApplication.GetBus(aentPermitApplication);
-                    blPermitApplication lblPermitApplication = new blPermitApplication(lbusPermitApplication);
-                    lblPermitApplication.LoadPermitApplicationPIUpliftDocumentDetails();
-                }
-            }
-            catch (Exception ex)
-            {
-                ex.ReThrowException();
-            }
-            return await Task.FromResult(lbusPermitApplication.GetProto());
-        }
     }
 }

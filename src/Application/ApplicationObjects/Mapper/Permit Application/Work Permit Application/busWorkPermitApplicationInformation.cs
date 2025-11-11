@@ -63,12 +63,6 @@ namespace ApplicationObjects
                     this.ilstbusWorkPermitApplicationFees.Add(lbusWorkPermitApplicationFees);
                 }
             }
-
-            this.ibusPIUpliftDocuments = new busWorkPermitApplicationDocuments();
-            if (aentWorkPermitApplication.PentPIUpliftDocuments != null)
-            {
-                this.ibusPIUpliftDocuments.GetBus(aentWorkPermitApplication.PentPIUpliftDocuments);
-            }
         }
 
         public entWorkPermitApplication GetProto()
@@ -129,12 +123,6 @@ namespace ApplicationObjects
                 {
                     lentWorkPermitApplication.PlstentWorkPermitApplicationFees.Add(obj.GetProto());
                 }
-            }
-
-            lentWorkPermitApplication.PentPIUpliftDocuments = new entWorkPermitApplicationDocuments();
-            if (this.ibusPIUpliftDocuments != null)
-            {
-                lentWorkPermitApplication.PentPIUpliftDocuments = this.ibusPIUpliftDocuments.GetProto();
             }
 
             CommonMapper.SetMessages(this, lentWorkPermitApplication);

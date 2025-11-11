@@ -15,10 +15,6 @@
 			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
 		</PackageReference>
 	</ItemGroup>
-
-	<ItemGroup>
-	  <ProjectReference Include="..\..\ApplicationEntity\ApplicationEntity.csproj" />
-	</ItemGroup>
 	<ItemGroup>
 	  <Protobuf Include="..\..\..\Protos\ImmigrationSearchExternalService.proto" GrpcServices="Both">
 	    <Link>Protos\ImmigrationSearchExternalService.proto</Link>
@@ -26,6 +22,9 @@
 	</ItemGroup>
 	
 	<ItemGroup>
+		<Reference Include="ApplicationEntity">
+		  <HintPath>..\..\ApplicationEntity\bin\Debug\net8.0\ApplicationEntity.dll</HintPath>
+		</Reference>
 		<Reference Include="ITGAdminServiceContract">
 			<HintPath>..\..\..\..\..\..\Dependencies\ITGAdmin\ITGAdmin\Service\ITGAdminServiceContract.dll</HintPath>
 		</Reference>

@@ -234,7 +234,6 @@ namespace ApplicationConstants
             public const string ReissuanceofCitizenshipProcessingstatusflow = "ReissuanceofCitizenshipProcessingstatusflow";
             public const string CitizenshipProcessingstatusflow = "CitizenshipProcessingstatusflow";
             public const string PIUpliftProcessingstatusflow = "PIUpliftProcessingstatusflow";
-            public const string PIUpliftProcessingstatusflow1 = "PIUpliftProcessingstatusflow1";
 
             public const string CitizenshipApplicationProcessingOfficerBelow18statusflow = "CitizenshipApplicationProcessingOfficerBelow18statusflow";
             public const string CitizenshipApplicationProcessingOfficerAbove18statusflow = "CitizenshipApplicationProcessingOfficerAbove18statusflow";
@@ -568,7 +567,7 @@ namespace ApplicationConstants
             public const int citizenship_rejection_reason_id = 4091;
 
             public const int ImmigrationSearchExemptionByDescentTypes = 4092;
-            public const int Load_permit_category_for_report_id = 4095;
+
             public static class PI_Uplift
             {
                 public const int permit_category_id = 4087;

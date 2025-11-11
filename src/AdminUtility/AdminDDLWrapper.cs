@@ -930,11 +930,7 @@ WHERE APM.PERMIT_TYPE_VALUE=@permit_type AND APMF.APPLICATION_TYPE_VALUE ='NEWRG
                         }
                         if (ldataRow["FEES_AMOUNT"] != DBNull.Value)
                         {
-                            string fees_amount = Convert.ToString(ldataRow["FEES_AMOUNT"]);
-                            decimal amount = Convert.ToDecimal(fees_amount);
-                            decimal tax = amount * 12.5m / 100;   // 12.5% tax
-                            decimal total = amount + tax;
-                            lentDDLClass.Constant = total.ToString("0.00");
+                            lentDDLClass.Constant = Convert.ToString(ldataRow["FEES_AMOUNT"]);
                         }
                         ilistDDLClass.Add(lentDDLClass);
                     }
