@@ -8,10 +8,10 @@
 
   <ItemGroup>
     <Reference Include="Galaxy.BaseModules">
-      <HintPath>..\..\..\..\..\Platform\Galaxy.BaseModules.dll</HintPath>
+      <HintPath>..\..\..\Platform\Galaxy.BaseModules.dll</HintPath>
     </Reference>
     <Reference Include="Galaxy.BaseObjectLogics">
-      <HintPath>..\..\..\..\..\Platform\Galaxy.BaseObjectLogics.dll</HintPath>
+      <HintPath>..\..\..\Platform\Galaxy.BaseObjectLogics.dll</HintPath>
     </Reference>
   </ItemGroup>
 

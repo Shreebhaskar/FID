@@ -33,16 +33,16 @@
 		<ProjectReference Include="..\..\Application\ApplicationEntity\ApplicationEntity.csproj" />
 		<ProjectReference Include="..\PolicePortal.Entity\PolicePortal.Entity.csproj" />
 		<Reference Include="Galaxy.APIUtility">
-		  <HintPath>..\..\..\..\..\Platform\Galaxy.APIUtility.dll</HintPath>
+		  <HintPath>..\..\..\Platform\Galaxy.APIUtility.dll</HintPath>
 		</Reference>
 		<Reference Include="Galaxy.Common">
-		  <HintPath>..\..\..\..\..\Platform\Galaxy.Common.dll</HintPath>
+		  <HintPath>..\..\..\Platform\Galaxy.Common.dll</HintPath>
 		</Reference>
 		<Reference Include="ITGAdminServiceContract">
-		  <HintPath>..\..\..\..\..\Dependencies\ITGAdmin\ITGAdmin\Service\ITGAdminServiceContract.dll</HintPath>
+		  <HintPath>..\..\..\Dependencies\ITGAdmin\ITGAdmin\Service\ITGAdminServiceContract.dll</HintPath>
 		</Reference>
 		<Reference Include="ITGCommonServiceContract">
-		  <HintPath>..\..\..\..\..\Dependencies\ITGAdmin\ITGAdmin\Service\ITGCommonServiceContract.dll</HintPath>
+		  <HintPath>..\..\..\Dependencies\ITGAdmin\ITGAdmin\Service\ITGCommonServiceContract.dll</HintPath>
 		</Reference>
 
 		<RuntimeHostConfigurationOption Include="System.Net.SocketsHttpHandler.Http3Support" Value="true" />

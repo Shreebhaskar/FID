@@ -13,17 +13,17 @@
 	<ItemGroup>
 	  <ProjectReference Include="..\..\Master\Master.BusinessObject\Master.BusinessObject.csproj" />
 	</ItemGroup>
-	
-  <ItemGroup>
-    <Reference Include="Galaxy.BaseModules">
-      <HintPath>..\..\..\..\..\Platform\Galaxy.BaseModules.dll</HintPath>
-    </Reference>
-    <Reference Include="Galaxy.BaseObjects">
-      <HintPath>..\..\..\..\..\Platform\Galaxy.BaseObjects.dll</HintPath>
-    </Reference>
-    <Reference Include="Galaxy.Common">
-      <HintPath>..\..\..\..\..\Platform\Galaxy.Common.dll</HintPath>
-    </Reference>
-  </ItemGroup>
+
+	<ItemGroup>
+	  <Reference Include="Galaxy.BaseModules">
+	    <HintPath>..\..\..\Platform\Galaxy.BaseModules.dll</HintPath>
+	  </Reference>
+	  <Reference Include="Galaxy.BaseObjects">
+	    <HintPath>..\..\..\Platform\Galaxy.BaseObjects.dll</HintPath>
+	  </Reference>
+	  <Reference Include="Galaxy.Common">
+	    <HintPath>..\..\..\Platform\Galaxy.Common.dll</HintPath>
+	  </Reference>
+	</ItemGroup>
 
 </Project>

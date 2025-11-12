@@ -18,7 +18,7 @@
 
   <ItemGroup>
     <Reference Include="ITGCommonServiceContract">
-      <HintPath>..\..\..\..\..\Dependencies\ITGAdmin\ITGAdmin\Service\ITGCommonServiceContract.dll</HintPath>
+      <HintPath>..\..\..\Dependencies\ITGAdmin\ITGAdmin\Service\ITGCommonServiceContract.dll</HintPath>
     </Reference>
   </ItemGroup>
 

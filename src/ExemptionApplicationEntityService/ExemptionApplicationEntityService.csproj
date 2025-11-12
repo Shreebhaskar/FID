@@ -22,15 +22,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Reference Include="ITGAdminServiceContract">
-      <HintPath>..\..\..\..\Dependencies\ITGAdmin\ITGAdmin\Service\ITGAdminServiceContract.dll</HintPath>
-    </Reference>
-    <Reference Include="ITGCommonServiceContract">
-      <HintPath>..\..\..\..\Dependencies\ITGAdmin\ITGAdmin\Service\ITGCommonServiceContract.dll</HintPath>
-    </Reference>
-  </ItemGroup>
-
-  <ItemGroup>
     <Folder Include="Protos\" />
   </ItemGroup>
 
@@ -38,6 +29,15 @@
     <Protobuf Include="..\Protos\ExemptionApplicationService.proto" GrpcServices="Both">
       <Link>Protos\ExemptionApplicationService.proto</Link>
     </Protobuf>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="ITGAdminServiceContract">
+      <HintPath>..\..\Dependencies\ITGAdmin\ITGAdmin\Service\ITGAdminServiceContract.dll</HintPath>
+    </Reference>
+    <Reference Include="ITGCommonServiceContract">
+      <HintPath>..\..\Dependencies\ITGAdmin\ITGAdmin\Service\ITGCommonServiceContract.dll</HintPath>
+    </Reference>
   </ItemGroup>
 
 </Project>

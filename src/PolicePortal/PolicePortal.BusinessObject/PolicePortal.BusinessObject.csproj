@@ -13,10 +13,10 @@
 
   <ItemGroup>
     <Reference Include="Galaxy.BaseObjects">
-      <HintPath>..\..\..\..\..\Platform\Galaxy.BaseObjects.dll</HintPath>
+      <HintPath>..\..\..\Platform\Galaxy.BaseObjects.dll</HintPath>
     </Reference>
     <Reference Include="Galaxy.Common">
-      <HintPath>..\..\..\..\..\Platform\Galaxy.Common.dll</HintPath>
+      <HintPath>..\..\..\Platform\Galaxy.Common.dll</HintPath>
     </Reference>
   </ItemGroup>
 

@@ -12,14 +12,20 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Reference Include="Galaxy.BaseModules">
+      <HintPath>..\..\Platform\Galaxy.BaseModules.dll</HintPath>
+    </Reference>
     <Reference Include="Galaxy.BaseObjectLogics">
-      <HintPath>..\..\..\..\Platform\Galaxy.BaseObjectLogics.dll</HintPath>
+      <HintPath>..\..\Platform\Galaxy.BaseObjectLogics.dll</HintPath>
+    </Reference>
+    <Reference Include="Galaxy.BaseObjects">
+      <HintPath>..\..\Platform\Galaxy.BaseObjects.dll</HintPath>
     </Reference>
     <Reference Include="ITGAdminServiceContract">
-      <HintPath>..\..\..\..\Dependencies\ITGAdmin\ITGAdmin\Service\ITGAdminServiceContract.dll</HintPath>
+      <HintPath>..\..\Dependencies\ITGAdmin\ITGAdmin\Service\ITGAdminServiceContract.dll</HintPath>
     </Reference>
     <Reference Include="ITGCommonServiceContract">
-      <HintPath>..\..\..\..\Dependencies\ITGAdmin\ITGAdmin\Service\ITGCommonServiceContract.dll</HintPath>
+      <HintPath>..\..\Dependencies\ITGAdmin\ITGAdmin\Service\ITGCommonServiceContract.dll</HintPath>
     </Reference>
   </ItemGroup>
 

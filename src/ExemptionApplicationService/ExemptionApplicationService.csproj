@@ -33,43 +33,43 @@
 
   <ItemGroup>
     <Reference Include="Galaxy.BaseModules">
-      <HintPath>..\..\..\..\Dependencies\ITGAdmin\ITGAdmin\Service\Galaxy.BaseModules.dll</HintPath>
+      <HintPath>..\..\Dependencies\ITGAdmin\ITGAdmin\Service\Galaxy.BaseModules.dll</HintPath>
     </Reference>
     <Reference Include="Galaxy.BaseObjectLogics">
-      <HintPath>..\..\..\..\Dependencies\ITGAdmin\ITGAdmin\Service\Galaxy.BaseObjectLogics.dll</HintPath>
+      <HintPath>..\..\Dependencies\ITGAdmin\ITGAdmin\Service\Galaxy.BaseObjectLogics.dll</HintPath>
     </Reference>
     <Reference Include="Galaxy.BaseObjects">
-      <HintPath>..\..\..\..\Dependencies\ITGAdmin\ITGAdmin\Service\Galaxy.BaseObjects.dll</HintPath>
+      <HintPath>..\..\Dependencies\ITGAdmin\ITGAdmin\Service\Galaxy.BaseObjects.dll</HintPath>
     </Reference>
     <Reference Include="Galaxy.BaseServices">
-      <HintPath>..\..\..\..\Dependencies\ITGAdmin\ITGAdmin\Service\Galaxy.BaseServices.dll</HintPath>
+      <HintPath>..\..\Dependencies\ITGAdmin\ITGAdmin\Service\Galaxy.BaseServices.dll</HintPath>
     </Reference>
     <Reference Include="Galaxy.Common">
-      <HintPath>..\..\..\..\Dependencies\ITGAdmin\ITGAdmin\Service\Galaxy.Common.dll</HintPath>
+      <HintPath>..\..\Dependencies\ITGAdmin\ITGAdmin\Service\Galaxy.Common.dll</HintPath>
     </Reference>
     <Reference Include="Galaxy.DBUtility">
-      <HintPath>..\..\..\..\Dependencies\ITGAdmin\ITGAdmin\Service\Galaxy.DBUtility.dll</HintPath>
+      <HintPath>..\..\Dependencies\ITGAdmin\ITGAdmin\Service\Galaxy.DBUtility.dll</HintPath>
     </Reference>
     <Reference Include="Galaxy.SecurityServices">
-      <HintPath>..\..\..\..\Dependencies\ITGAdmin\ITGAdmin\Service\Galaxy.SecurityServices.dll</HintPath>
+      <HintPath>..\..\Dependencies\ITGAdmin\ITGAdmin\Service\Galaxy.SecurityServices.dll</HintPath>
     </Reference>
     <Reference Include="Galaxy.UserSession">
-      <HintPath>..\..\..\..\Dependencies\ITGAdmin\ITGAdmin\Service\Galaxy.UserSession.dll</HintPath>
+      <HintPath>..\..\Dependencies\ITGAdmin\ITGAdmin\Service\Galaxy.UserSession.dll</HintPath>
     </Reference>
     <Reference Include="Galaxy.Utility">
-      <HintPath>..\..\..\..\Dependencies\ITGAdmin\ITGAdmin\Service\Galaxy.Utility.dll</HintPath>
+      <HintPath>..\..\Dependencies\ITGAdmin\ITGAdmin\Service\Galaxy.Utility.dll</HintPath>
     </Reference>
     <Reference Include="Galaxy.Workflow.Runtime">
-      <HintPath>..\..\..\..\Dependencies\ITGAdmin\ITGAdmin\Service\Galaxy.Workflow.Runtime.dll</HintPath>
+      <HintPath>..\..\Dependencies\ITGAdmin\ITGAdmin\Service\Galaxy.Workflow.Runtime.dll</HintPath>
     </Reference>
     <Reference Include="Galaxy.Workflow.Template">
-      <HintPath>..\..\..\..\Dependencies\ITGAdmin\ITGAdmin\Service\Galaxy.Workflow.Template.dll</HintPath>
+      <HintPath>..\..\Dependencies\ITGAdmin\ITGAdmin\Service\Galaxy.Workflow.Template.dll</HintPath>
     </Reference>
     <Reference Include="ITGAdminServiceContract">
-      <HintPath>..\..\..\..\Dependencies\ITGAdmin\ITGAdmin\Service\ITGAdminServiceContract.dll</HintPath>
+      <HintPath>..\..\Dependencies\ITGAdmin\ITGAdmin\Service\ITGAdminServiceContract.dll</HintPath>
     </Reference>
     <Reference Include="ITGCommonServiceContract">
-      <HintPath>..\..\..\..\Dependencies\ITGAdmin\ITGAdmin\Service\ITGCommonServiceContract.dll</HintPath>
+      <HintPath>..\..\Dependencies\ITGAdmin\ITGAdmin\Service\ITGCommonServiceContract.dll</HintPath>
     </Reference>
   </ItemGroup>
 

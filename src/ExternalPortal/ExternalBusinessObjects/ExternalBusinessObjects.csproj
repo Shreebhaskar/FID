@@ -23,20 +23,20 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Reference Include="Galaxy.BaseObjects">
-      <HintPath>..\..\..\..\..\Platform\Galaxy.BaseObjects.dll</HintPath>
-    </Reference>
-    <Reference Include="Galaxy.Common">
-      <HintPath>..\..\..\..\..\Platform\Galaxy.Common.dll</HintPath>
-    </Reference>
-    <Reference Include="ITGCommonServiceContract">
-      <HintPath>..\..\..\..\..\Dependencies\ITGAdmin\ITGAdmin\Service\ITGCommonServiceContract.dll</HintPath>
-    </Reference>
+    <ProjectReference Include="..\..\Application\ApplicationConstants\ApplicationConstants.csproj" />
+    <ProjectReference Include="..\ExternalEntity\ExternalEntity.csproj" />
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\Application\ApplicationConstants\ApplicationConstants.csproj" />
-    <ProjectReference Include="..\ExternalEntity\ExternalEntity.csproj" />
+    <Reference Include="Galaxy.BaseObjects">
+      <HintPath>..\..\..\Platform\Galaxy.BaseObjects.dll</HintPath>
+    </Reference>
+    <Reference Include="Galaxy.Common">
+      <HintPath>..\..\..\Platform\Galaxy.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="ITGCommonServiceContract">
+      <HintPath>..\..\..\Dependencies\ITGAdmin\ITGAdmin\Service\ITGCommonServiceContract.dll</HintPath>
+    </Reference>
   </ItemGroup>
 
 </Project>
