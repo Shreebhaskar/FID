@@ -1016,6 +1016,26 @@ namespace InvesterPermitApprovalService
             return await Task.FromResult(lbusPermitApplication.GetProto());
         }
 
+        public override async Task<entPermitApplication> LoadInvesterPermitApplicationPIupliftDocument(entPermitApplication aentPermitApplication, ServerCallContext context)
+        {
+            ApplicationWrapper.SetUserInfo();
+            busPermitApplication lbusPermitApplication = new busPermitApplication();
+            try
+            {
+                if (aentPermitApplication != null)
+                {
+                    lbusPermitApplication.GetBus(aentPermitApplication);
+                    blPermitApplication lblPermitApplication = new blPermitApplication(lbusPermitApplication);
+                    lblPermitApplication.LoadInvestorPermitApplicationPIUpliftDocumentDetails();
+                }
+            }
+            catch (Exception ex)
+            {
+                ex.ReThrowException();
+            }
+            return await Task.FromResult(lbusPermitApplication.GetProto());
+        }
+
         #endregion
 
     }

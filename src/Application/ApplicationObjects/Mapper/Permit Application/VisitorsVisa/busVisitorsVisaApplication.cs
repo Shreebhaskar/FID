@@ -59,6 +59,12 @@ namespace ApplicationObjects
             {
                 this.ibusrequiredinfovisitorspermitdocuments.GetBus(aentVisitorsVisaApplication.PentVisitorsPermitRequiredInfoDocuments);
             }
+
+            this.ibusPIUpliftDocuments = new busVisitorsVisaApplicationDocuments();
+            if (aentVisitorsVisaApplication.PentPIUpliftDocuments != null)
+            {
+                this.ibusPIUpliftDocuments.GetBus(aentVisitorsVisaApplication.PentPIUpliftDocuments);
+            }
         }
 
 
@@ -103,6 +109,12 @@ namespace ApplicationObjects
             if (this.ibusrequiredinfovisitorspermitdocuments != null)
             {
                 lentVisitorsVisaApplication.PentVisitorsPermitRequiredInfoDocuments = this.ibusrequiredinfovisitorspermitdocuments.GetProto();
+            }
+
+            lentVisitorsVisaApplication.PentPIUpliftDocuments = new entVisitorsVisaApplicationDocuments();
+            if (this.ibusPIUpliftDocuments != null)
+            {
+                lentVisitorsVisaApplication.PentPIUpliftDocuments = this.ibusPIUpliftDocuments.GetProto();
             }
 
             CommonMapper.SetMessages(this, lentVisitorsVisaApplication);

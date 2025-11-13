@@ -60,7 +60,7 @@ namespace InternalBusinessLogics
                     {
                         ibusVisa.idoBase.permit_application_status = lcdoPermitApplication.status_description;
                         ibusVisa.idoBase.permit_application_no = lcdoPermitApplication.permit_application_no;
-                        ibusVisa.idoBase.permit_number = lcdoPermitApplication.permit_number;
+                        //ibusVisa.idoBase.permit_number = lcdoPermitApplication.permit_number;
                     }
                 }
             }

@@ -145,6 +145,15 @@ namespace ApplicationObjects
         {
             entVisaChangeRequest lentVisaChangeRequest = new entVisaChangeRequest();
             Mapper.GetProto(this.idoBase, lentVisaChangeRequest);
+
+            if (this.ilstbusPermitApplicationRecommendationRemark != null && this.ilstbusPermitApplicationRecommendationRemark.Count > 0)
+            {
+                foreach (var obj in this.ilstbusPermitApplicationRecommendationRemark)
+                {
+                    //lentVisaChangeRequest.Pl.Add(obj.GetProto());
+                }
+            }
+
             CommonMapper.SetMessages(this, lentVisaChangeRequest);
             return lentVisaChangeRequest;
         }

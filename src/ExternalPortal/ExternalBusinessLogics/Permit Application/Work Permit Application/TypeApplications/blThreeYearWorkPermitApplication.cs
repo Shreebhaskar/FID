@@ -53,6 +53,11 @@ namespace ExternalBusinessLogics
 
                             break;
                         }
+                    case PermitApplicationConstants.StudyPermitSteps.PIDocumentDetails:
+                        {
+                            base.SaveWorkPermitPiUpliftDocumentInfo();
+                            break;
+                        }
                 }
             }
             catch (Exception ex)
@@ -62,7 +67,7 @@ namespace ExternalBusinessLogics
             }
         }
 
-
+        
         private void SaveEmployerDetail()
         {
             try

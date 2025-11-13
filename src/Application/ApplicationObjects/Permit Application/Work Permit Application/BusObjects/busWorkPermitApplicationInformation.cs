@@ -21,6 +21,7 @@ namespace ApplicationObjects
             ilstbusWorkPermitApplicationChecklist = new List<busWorkPermitApplicationChecklist>();
             ibusWorkPermitApplicationDocuments = new busWorkPermitApplicationDocuments();
             ibusWorkPermitApplicationGroup = new busWorkPermitApplicationGroup();
+            ibusPIUpliftDocuments =new busWorkPermitApplicationDocuments();
         }
 
         [DataMember]
@@ -43,7 +44,8 @@ namespace ApplicationObjects
         [DataMember]
         public busWorkPermitApplicationGroup ibusWorkPermitApplicationGroup { get; set; }
 
-
+        [DataMember]
+        public busWorkPermitApplicationDocuments ibusPIUpliftDocuments { get; set; }
 
     }
 }

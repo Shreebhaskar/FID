@@ -15,6 +15,10 @@
 			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
 		</PackageReference>
 	</ItemGroup>
+
+	<ItemGroup>
+	  <ProjectReference Include="..\..\ApplicationEntity\ApplicationEntity.csproj" />
+	</ItemGroup>
 	<ItemGroup>
 	  <Protobuf Include="..\..\..\Protos\ImmigrationSearchExternalService.proto" GrpcServices="Both">
 	    <Link>Protos\ImmigrationSearchExternalService.proto</Link>

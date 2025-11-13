@@ -675,6 +675,7 @@ namespace EmployerRegistraionLoginService
                     DBInfo.iDBInfo.BeginTransaction();
                     busEmployer lbusEmployer = new busEmployer();
                     blEmployer lblEmployer = new blEmployer(lbusEmployer);
+                    //lbusEmployerContacts = lblEmployer.ValidateLocationforEmployerLogin(request, IHttpContextAccessor context);
                     lbusEmployerContacts = lblEmployer.ValidateEmployerNoandMailPasswordforLogin(request);
                     if (lbusEmployerContacts.errorMsgList == null || lbusEmployerContacts.errorMsgList.Count == 0)
                     {

@@ -200,20 +200,5 @@ namespace PaymentInterface.Entity
             return lentconfigValueList;
         }
     }
-
-    public partial class entclient
-    {
-        public void GetBus(busClient abusClient)
-        {
-            Mapper.GetBus(this, abusClient.idoBase);
-        }
-
-        public entclient GetProto(busClient abusClient)
-        {
-            Mapper.GetProto(abusClient.idoBase, this);
-            ITGAdminServiceContract.CommonMapper.SetMessages(abusClient, this);
-            return this;
-        }
-    }
-
+    
 }

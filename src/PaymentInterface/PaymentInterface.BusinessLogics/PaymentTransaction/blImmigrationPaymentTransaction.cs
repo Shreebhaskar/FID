@@ -8,16 +8,13 @@ using Galaxy.SecurityServices;
 using ITGAdminServiceContract;
 using ITGCommonServiceContract;
 using Microsoft.AspNetCore.Server.HttpSys;
-using Microsoft.AspNetCore.WebUtilities;
 using PayGalax.BusinessObjects;
 using PaymentInterface.BusinessLogics.Extension;
 using PaymentInterface.BusinessObjects;
 using PaymentInterface.Entity;
 using System;
 using System.Data;
-using System.Security.Policy;
 using System.Text;
-using System.Web;
 
 namespace PaymentInterface.BusinessLogics
 {
@@ -119,7 +116,7 @@ namespace PaymentInterface.BusinessLogics
                     ibusImmigrationPaymentTransaction.idoBase.immi_return_url = lbusPaymentTransactionRequest.return_url;
                     decimal.TryParse(lbusPaymentTransactionRequest.PayAmount, out decimal payableAmount);
                     ibusImmigrationPaymentTransaction.idoBase.transaction_amount = Math.Round(payableAmount, 2, MidpointRounding.AwayFromZero);
-                    ibusImmigrationPaymentTransaction.idoBase.client_code = lbusPaymentTransactionRequest.ClientCode;
+
                     ////////////////////////////////////// need to remove //////////////////////////////////
                     //ibusImmigrationPaymentTransaction.idoBase.transaction_amount = 1;
                     ////////////////////////////////////////////////////////////////////////////////////////
@@ -128,7 +125,6 @@ namespace PaymentInterface.BusinessLogics
                        Math.Round(ibusImmigrationPaymentTransaction.idoBase.transaction_amount + ibusImmigrationPaymentTransaction.idoBase.transaction_fees, 2, MidpointRounding.AwayFromZero);
 
                     ibusImmigrationPaymentTransaction.idoBase.payment_transaction_no = GenerateImmiPaymentTransactionNo();
-                    
 
                     Save();
 
@@ -148,19 +144,12 @@ namespace PaymentInterface.BusinessLogics
 
         private bool GetPaymentTransactionRequestData(string data, out busPaymentTransactionRequest abusPaymentTransactionRequest)
         {
-            string data1 = string.Empty;
             abusPaymentTransactionRequest = new busPaymentTransactionRequest();
+
             try
             {
-                string client_code=GetClientcodefromURL(data);
-                string key = PaymentInterfaceUtility.GetPaymentKeyBasedOnClientCode(client_code);
-                //string key = PaymentInterfaceUtility.GetPaymentKey();
-                int index = data.IndexOf("?clientcode=");
-                if (index >= 0)
-                {
-                     data1 = data.Substring(0, index);
-                }
-                abusPaymentTransactionRequest = Decryptor.DecryptPaymentTransactionRequest<busPaymentTransactionRequest>(data1, key);
+                string key = PaymentInterfaceUtility.GetPaymentKey();
+                abusPaymentTransactionRequest = Decryptor.DecryptPaymentTransactionRequest<busPaymentTransactionRequest>(data, key);
             }
             catch (Exception e)
             {
@@ -169,33 +158,6 @@ namespace PaymentInterface.BusinessLogics
                 return false;
             }
             return true;
-        }
-
-        public static string GetClientcodefromURL(string URL)
-        {
-            int queryIndex = URL.IndexOf('?');
-
-            if (queryIndex == -1 || queryIndex == URL.Length - 1)
-            {
-                return "Client code not found.";
-            }
-
-            // 2. Extract the raw query string (e.g., "clientcode=FID").
-            string queryString = URL.Substring(queryIndex);
-
-            // 3. Use QueryHelpers.ParseQuery to get a dictionary of parameters.
-            // This handles cases with multiple parameters (&) and encoding.
-            Dictionary<string, Microsoft.Extensions.Primitives.StringValues> queryParams =
-                QueryHelpers.ParseQuery(queryString);
-
-            // 4. Retrieve the value for the 'clientcode' key.
-            if (queryParams.TryGetValue("clientcode", out var clientCodeValue))
-            {
-                // StringValues can contain multiple values, we take the first one.
-                return clientCodeValue.ToString();
-            }
-            return string.Empty;
-
         }
 
         private bool ValidatePaymentRequestData(busPaymentTransactionRequest abusPaymentTransactionRequest)
@@ -362,13 +324,11 @@ namespace PaymentInterface.BusinessLogics
             if (ibusImmigrationPaymentTransaction != null && ibusImmigrationPaymentTransaction.idoBase != null &&
                 ibusImmigrationPaymentTransaction.idoBase.payment_immigration_transaction_id > 0)
             {
-                string key = PaymentInterfaceUtility.GetPaymentKeyBasedOnClientCode(ibusImmigrationPaymentTransaction.idoBase.client_code);
-                //string key = PaymentInterfaceUtility.GetPaymentKey();
+                string key = PaymentInterfaceUtility.GetPaymentKey();
                 string PaymentSuccessURL = ConfigurationManager.AppSettings["PaymentResponseUrl"];
                 string strPaymentID = AESEncryption.AESEncrypt22(ibusImmigrationPaymentTransaction.idoBase.payment_immigration_transaction_id.ToString(), key);
                 string ByteString = Encryptor.ByteArrayToString(Encoding.UTF8.GetBytes(strPaymentID));
-                string client_code = ibusImmigrationPaymentTransaction.idoBase.client_code;
-                ibusImmigrationPaymentTransaction.idoBase.client_navigation_url = PaymentSuccessURL + "?id=" + ByteString + "?clientcode=" + client_code;
+                ibusImmigrationPaymentTransaction.idoBase.client_navigation_url = PaymentSuccessURL + "?id=" + ByteString;
                 ibusImmigrationPaymentTransaction.idoBase.receiptResponse = ByteString;
             }
         }
@@ -456,9 +416,7 @@ namespace PaymentInterface.BusinessLogics
         {
             try
             {
-                //string key = PaymentInterfaceUtility.GetPaymentKey();
-                string client_code = GetClientcodefromURL(request.Data);
-                string key = PaymentInterfaceUtility.GetPaymentKeyBasedOnClientCode(client_code);
+                string key = PaymentInterfaceUtility.GetPaymentKey();
                 var Bytes = Decryptor.StringToByteArray(request.Data);
                 string str_encdata = System.Text.Encoding.UTF8.GetString(Bytes);
                 string decrypt_payment_id = AESEncryption.AESDecrypt22(str_encdata, key);
@@ -503,16 +461,14 @@ namespace PaymentInterface.BusinessLogics
                 lbusImmiPaymentReturnData.transaction_date = ibusImmigrationPaymentTransaction.idoBase.transaction_start_time.ToString();
                 lbusImmiPaymentReturnData.transactionno = ibusImmigrationPaymentTransaction.idoBase.payment_transaction_no;
                 lbusImmiPaymentReturnData.narration = ibusImmigrationPaymentTransaction.idoBase.narration;
-                lbusImmiPaymentReturnData.client_code = ibusImmigrationPaymentTransaction.idoBase.client_code;
 
                 string ser_client_return_data = JsonUtility.SerializeObject(lbusImmiPaymentReturnData);
                 if (!string.IsNullOrWhiteSpace(ser_client_return_data))
                 {
-                    //string security_key = PaymentInterfaceUtility.GetPaymentKey();
-                    string security_key = PaymentInterfaceUtility.GetPaymentKeyBasedOnClientCode(ibusImmigrationPaymentTransaction.idoBase.client_code);
+                    string security_key = PaymentInterfaceUtility.GetPaymentKey();
                     string enc_client_return_data = AESEncryption.AESEncrypt22(ser_client_return_data, security_key);
                     string ByteString = Encryptor.ByteArrayToString(System.Text.Encoding.UTF8.GetBytes(enc_client_return_data));
-                    ibusImmigrationPaymentTransaction.idoBase.client_navigation_url = $"{ibusImmigrationPaymentTransaction.idoBase.immi_return_url}{"?id="}{ByteString}{"?clientcode="}{ibusImmigrationPaymentTransaction.idoBase.client_code}";
+                    ibusImmigrationPaymentTransaction.idoBase.client_navigation_url = $"{ibusImmigrationPaymentTransaction.idoBase.immi_return_url}{"?id="}{ByteString}";
                     ibusImmigrationPaymentTransaction.idoBase.receiptResponse = ByteString;
                 }
             }

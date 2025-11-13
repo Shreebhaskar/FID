@@ -16,6 +16,7 @@ namespace ApplicationObjects
             ilstbusInvestorPermitApplicationFees = new List<busInvestorPermitApplicationFees>();
             ibusInvestorPermitApplicationPrimaryApplicantDetail = new busInvestorPermitApplicationPrimaryApplicantDetail();
             ibusInvestorPermitApplicationDocuments = new busInvestorPermitApplicationDocuments();
+            ibusPIUpliftDocuments = new busInvestorPermitApplicationDocuments();
         }
 
         [DataMember]
@@ -30,6 +31,8 @@ namespace ApplicationObjects
         [DataMember]
         public busInvestorPermitApplicationDocuments ibusInvestorPermitApplicationDocuments { get; set; }
 
-
+        [DataMember]
+        public busInvestorPermitApplicationDocuments ibusPIUpliftDocuments { get; set; }
+        
     }
 }

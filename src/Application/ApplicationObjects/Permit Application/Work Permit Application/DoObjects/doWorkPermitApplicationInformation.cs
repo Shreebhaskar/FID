@@ -120,5 +120,11 @@ namespace ApplicationObjects
         [ITGColumn(ColumnName = "WORK_PERMIT_APPLICATION_GROUP_ID")]
         public long work_permit_application_group_id { get; set; }
 
+
+
+        [DataMember]
+        [ITGColumn(ColumnName = "IS_ADDITIONAL_INFO_INCLUDE")]
+        public string is_additional_info_include { get; set; }
+
     }
 }

@@ -850,6 +850,83 @@ namespace InternalPortalAPI
         #endregion
 
 
+        [HttpGet]
+        [Route("CreateMonthlyApplicationReport")]
+        [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(entAppealApplicationReport))]
+        [ProducesResponseType(StatusCodes.Status400BadRequest, Type = typeof(entIEMessage))]
+        [SwaggerOperation(Tags = new[] { "InternalBIReport" }, Summary = "CreateMonthlyApplicationReport")]
+        public async Task<IActionResult> CreateMonthlyApplicationReport()
+        {
+            try
+            {
+                using (var channel1 = gRPCChannel.GetChannel("ReportEndPoint"))
+                {
+                    _ReportServiceClient = new ReportEntityService.ReportServices.ReportServicesClient(channel1);
+                    entAppealApplicationReport response = await _ReportServiceClient.CreateMonthlyApplicationReportAsync(new Google.Protobuf.WellKnownTypes.Empty(), _gRPCMetadata.metadata);
+                    return await Task.FromResult(this.GetResponse(response));
+                }
+            }
+            catch (Exception ex)
+            {
+                return await Task.FromResult(this.GetErrorMessage(ex));
+            }
+        }
 
+        [HttpPost]
+        [Route("GenerateMonthlyApplicationReport")]
+        [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(entByteData))]
+        [ProducesResponseType(StatusCodes.Status400BadRequest, Type = typeof(entIEMessage))]
+        [SwaggerOperation(Tags = new[] { "InternalBIReport" }, Summary = "GenerateMonthlyApplicationReport")]
+        public async Task<IActionResult> GenerateMonthlyApplicationReport(entAppealApplicationReport aentAppealApplicationReport)
+        {
+            try
+            {
+                using (var channel1 = gRPCChannel.GetChannel("ReportEndPoint"))
+                {
+                    _ReportServiceClient = new ReportEntityService.ReportServices.ReportServicesClient(channel1);
+                    entByteData lentByteData = await _ReportServiceClient.GenerateMonthlyApplicationReportAsync(aentAppealApplicationReport, _gRPCMetadata.metadata);
+                    if ((lentByteData?.Msg?.ErrorMessage == null || lentByteData?.Msg?.ErrorMessage?.Count == 0) && lentByteData.ByteData.Length > 0)
+                    {
+                        HttpContext.Response.Headers.Add("Content-Disposition", "attachment; filename=" + lentByteData.FileName);
+                        HttpContext.Response.Headers.Add("Access-Control-Expose-Headers", "Content-Disposition");
+                        return await Task.FromResult(File(lentByteData.ByteData.ToArray(), lentByteData.ContentType));
+                    }
+                    return await Task.FromResult(this.GetResponse(lentByteData));
+                }
+            }
+            catch (Exception ex)
+            {
+                return await Task.FromResult(this.GetErrorMessage(ex));
+            }
+        }
+
+        [HttpPost]
+        [Route("DownloadExcelforMonthlyApplicationReport")]
+        [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(entByteData))]
+        [ProducesResponseType(StatusCodes.Status400BadRequest, Type = typeof(entIEMessage))]
+        [SwaggerOperation(Tags = new[] { "InternalBIReport" }, Summary = "DownloadExcelforMonthlyApplicationReport")]
+
+        public async Task<IActionResult> DownloadExcelforMonthlyApplicationReport(entAppealApplicationReport aentAppealApplicationReport)
+        {
+            try
+            {
+                using (var channel1 = gRPCChannel.GetChannel("ReportEndPoint"))
+                {
+                    _ReportServiceClient = new ReportEntityService.ReportServices.ReportServicesClient(channel1);
+                    entByteData lentByteData = await _ReportServiceClient.DownloadExcelforMonthlyApplicationReportAsync(aentAppealApplicationReport, _gRPCMetadata.metadata);
+                    if ((lentByteData?.Msg?.ErrorMessage == null || lentByteData?.Msg?.ErrorMessage?.Count == 0) && lentByteData.ByteData.Length > 0)
+                    {
+                        HttpContext.Response.Headers.Add("Content-Disposition", "attachment; filename=" + lentByteData.FileName);
+                        HttpContext.Response.Headers.Add("Access-Control-Expose-Headers", "Content-Disposition");
+                        return await Task.FromResult(File(lentByteData.ByteData.ToArray(), lentByteData.ContentType));
+                    }
+                    return await Task.FromResult(this.GetResponse(lentByteData));
+                }
+            }
+            catch (Exception ex)
+            {
+                return await Task.FromResult(this.GetErrorMessage(ex));
+            }
+        }
     }
 }

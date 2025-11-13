@@ -28,8 +28,5 @@ namespace PaymentInterface.BusinessObjects
         public string transactionno { get; set; }
         [DataMember]
         public string narration { get; set; }
-
-        [DataMember]
-        public string client_code { get; set; }
     }
 }

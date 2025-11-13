@@ -13,10 +13,13 @@ using Galaxy.BaseObjects;
 using Galaxy.Common;
 using Galaxy.DBUtility;
 using Galaxy.SecurityServices;
+using Grpc.Core;
 using ITGCommonServiceContract;
 using Master.Entity;
+using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Logging;
 using Microsoft.VisualBasic;
+using Newtonsoft.Json.Linq;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -151,6 +154,46 @@ namespace ExternalBusinessLogics
             }
             return errmsg;
         }
+
+        public async Task<string> ValidateLocationforEmployerLogin(entPortalLogin login, IHttpContextAccessor context)
+        {
+            string allowedCountry = "India";
+
+            string userIp = context.HttpContext.Connection.RemoteIpAddress?.ToString();
+
+            string userIps = context.HttpContext.Request.Headers["X-Forwarded-For"].FirstOrDefault()
+                ?? context.HttpContext.Connection.RemoteIpAddress?.ToString();
+
+            //using (var client = new HttpClient())
+            //{
+            //    string url = $"https://ipapi.co/{userIp}/json/";
+            //    var response = await client.GetStringAsync(url);
+            //    var json = JObject.Parse(response);
+            //    return json["country_name"]?.ToString(); // e.g., "India"
+            //}
+
+            var country = await GetCountryFromIpAsync(userIps);
+
+            if (country != null && !country.Equals(allowedCountry, StringComparison.OrdinalIgnoreCase))
+            {
+                context.HttpContext.Response.StatusCode = StatusCodes.Status403Forbidden;
+                // context.HttpContext.Response.StatusCode.wr("Access denied: not allowed outside India.");
+                
+            }
+            return string.Empty;
+        }
+
+        private async Task<string> GetCountryFromIpAsync(string ip)
+        {
+            using (var client = new HttpClient())
+            {
+                string url = $"https://ipapi.co/{ip}/json/";
+                var response = await client.GetStringAsync(url);
+                var json = Newtonsoft.Json.Linq.JObject.Parse(response);
+                return json["country_name"]?.ToString();
+            }
+        }
+
 
         public busEmployerContacts ValidateEmployerNoandMailPasswordforLogin(entPortalLogin request)
         {

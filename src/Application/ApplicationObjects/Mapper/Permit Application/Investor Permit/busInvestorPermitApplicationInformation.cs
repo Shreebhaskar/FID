@@ -38,6 +38,12 @@ namespace ApplicationObjects
                     this.ilstbusInvestorPermitApplicationFees.Add(lbusInvestorPermitApplicationFees);
                 }
             }
+
+            this.ibusPIUpliftDocuments = new busInvestorPermitApplicationDocuments();
+            if (aentInvestorPermitApplication.PentPIUpliftDocuments != null)
+            {
+                this.ibusPIUpliftDocuments.GetBus(aentInvestorPermitApplication.PentPIUpliftDocuments);
+            }
         }
 
         public entInvestorPermitApplication GetProto()

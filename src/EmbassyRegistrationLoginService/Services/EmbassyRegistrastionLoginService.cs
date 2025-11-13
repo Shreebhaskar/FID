@@ -679,7 +679,7 @@ namespace EmbassyRegistraionLoginService
                     busEmbassy lbusEmbassy = new busEmbassy();
                     blEmbassy lblEmbassy = new blEmbassy(lbusEmbassy);
                     lbusEmbassyContacts = lblEmbassy.ValidateEmbassyNoandMailPasswordforLogin(request);
-                    if (lbusEmbassyContacts.errorMsgList == null || lbusEmbassyContacts.errorMsgList.Count == 0)
+                    if (lbusEmbassyContacts != null && (lbusEmbassyContacts.errorMsgList == null || lbusEmbassyContacts.errorMsgList.Count == 0))
                     {
                         JWTUserData userdata = new JWTUserData
                         {

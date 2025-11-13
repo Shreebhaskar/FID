@@ -52,7 +52,6 @@ message entImmigrationPaymentTransaction
     string modified_by = 51;
     string update_seq = 52;
     string idoObjState = 53;
-    string client_code =54;
 }
 message entPaymentTransactionRequest
 {
@@ -60,7 +59,6 @@ message entPaymentTransactionRequest
     int64 source_primary_key = 2;
     string return_url = 3;
     string PayAmount = 4;
-    string client_code =5;
 }
 message entImmigrationPaymentTransactionForPayment
 {

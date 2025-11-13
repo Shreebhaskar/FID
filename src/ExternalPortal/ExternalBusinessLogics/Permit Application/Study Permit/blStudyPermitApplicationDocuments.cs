@@ -11,6 +11,7 @@ using Galaxy.BaseObjectLogics;
 using ApplicationObjects;
 using ApplicationServiceUtility;
 using Master.Entity;
+using ApplicationUtility;
 
 namespace ExternalBusinessLogics
 {
@@ -112,6 +113,25 @@ namespace ExternalBusinessLogics
             }
             catch (Exception ex)
             {
+                throw ex;
+            }
+        }
+
+        public void DeletestudyPermitApplicationDocuments()
+        {
+            try
+            {
+                if (ibusStudyPermitApplicationDocuments != null && ibusStudyPermitApplicationDocuments.idoBase.study_permit_application_document_id > 0)
+                {
+                    ApplicationWrapper.SetDefalutPortalRegistrationUserInfo();
+
+                    Open();
+                    HardDelete();
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLog.Instance.WriteErrorLog(ex);
                 throw ex;
             }
         }

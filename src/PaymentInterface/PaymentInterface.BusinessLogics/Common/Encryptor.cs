@@ -11,20 +11,19 @@ namespace PaymentInterface.BusinessLogics
             if (abusPaymentTransactionRequest == null)
                 return string.Empty;
 
-            string data = GetEncryptedPaymentRequest(JsonUtility.SerializeObject(abusPaymentTransactionRequest),abusPaymentTransactionRequest.ClientCode);
+            string data = GetEncryptedPaymentRequest(JsonUtility.SerializeObject(abusPaymentTransactionRequest));
             string fidPaymentGatewayUrl = ConfigurationManager.AppSettings["FIDPaymentGateWayUrl"];
-            return $"{fidPaymentGatewayUrl}/{data}/clientcode={abusPaymentTransactionRequest.ClientCode}";
+            return $"{fidPaymentGatewayUrl}/{data}";
         }
 
-        public static string GetEncryptedPaymentRequest(string data,string client_code)
+        public static string GetEncryptedPaymentRequest(string data)
         {
-            if (string.IsNullOrEmpty(data)&& string.IsNullOrWhiteSpace(client_code))
+            if (string.IsNullOrEmpty(data))
                 return string.Empty;
 
             try
             {
-                //string key = PaymentInterfaceUtility.GetPaymentKey();
-                string key = PaymentInterfaceUtility.GetPaymentKeyBasedOnClientCode(client_code);
+                string key = PaymentInterfaceUtility.GetPaymentKey();
                 string encrypted_data = AESEncryption.AESEncrypt22(data, key);
                 return ByteArrayToString(System.Text.Encoding.UTF8.GetBytes(encrypted_data));
             }

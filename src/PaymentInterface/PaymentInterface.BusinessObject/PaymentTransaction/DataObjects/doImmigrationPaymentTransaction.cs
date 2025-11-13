@@ -139,9 +139,5 @@ namespace PaymentInterface.BusinessObjects
         [ITGColumn(ColumnName = "SOURCE_REF_NO")]
         public string source_ref_no { get; set; }
 
-        [DataMember]
-        [ITGColumn(ColumnName = "CLIENT_CODE")]
-        public string client_code { get; set; }
-
     }
 }

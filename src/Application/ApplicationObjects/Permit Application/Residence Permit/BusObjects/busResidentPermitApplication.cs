@@ -38,6 +38,8 @@ namespace ApplicationObjects
 
         [DataMember]
         public busResidentPermitApplicationDocuments ibusrequiredinforesidentpermitdocuments { get; set; }
-
+        
+        [DataMember]
+        public busResidentPermitApplicationDocuments ibusPIUpliftDocuments { get; set; }
     }
 }

@@ -199,7 +199,7 @@ namespace ExternalBusinessLogics
                 {
 
                     ibusPermitApplication.ibusStudyPermitApplication.ibusStudyPermitApplicationDocuments.idoBase.document_for_id = PermitApplicationConstants.PermitApplication.document_for_id;
-                    ibusPermitApplication.ibusStudyPermitApplication.ibusStudyPermitApplicationDocuments.idoBase.document_for_value = PermitApplicationConstants.PermitApplication.Visitors_Visa_category;
+                    ibusPermitApplication.ibusStudyPermitApplication.ibusStudyPermitApplicationDocuments.idoBase.document_for_value = PermitApplicationConstants.PermitApplication.document_for_primary_applicant_value;
                     ibusPermitApplication.ibusStudyPermitApplication.ibusStudyPermitApplicationDocuments.idoBase.document_type_id = PermitApplicationConstants.PermitApplication.document_type_id;
                     ibusPermitApplication.ibusStudyPermitApplication.ibusStudyPermitApplicationDocuments.idoBase.document_type_value = PermitApplicationConstants.PermitApplication.document_for_additional_info;
 
@@ -222,21 +222,23 @@ namespace ExternalBusinessLogics
             try
             {
                 Save();
-
-                if (ibusPermitApplication.ibusStudyPermitApplication.ibusPIUpliftDocuments != null && ibusPermitApplication.ibusStudyPermitApplication.ibusPIUpliftDocuments.idoBase != null)
+                if(ibusPermitApplication.idoBase.is_pi_uplift_applied == "Y")
                 {
+                    if (ibusPermitApplication.ibusStudyPermitApplication.ibusPIUpliftDocuments != null && ibusPermitApplication.ibusStudyPermitApplication.ibusPIUpliftDocuments.idoBase != null)
+                    {
 
-                    ibusPermitApplication.ibusStudyPermitApplication.ibusPIUpliftDocuments.idoBase.document_for_id = PermitApplicationConstants.PermitApplication.document_for_id;
-                    ibusPermitApplication.ibusStudyPermitApplication.ibusPIUpliftDocuments.idoBase.document_for_value = PermitApplicationConstants.PermitApplication.Visitors_Visa_category;
-                    ibusPermitApplication.ibusStudyPermitApplication.ibusPIUpliftDocuments.idoBase.document_type_id = PermitApplicationConstants.PermitApplication.document_type_id;
-                    ibusPermitApplication.ibusStudyPermitApplication.ibusPIUpliftDocuments.idoBase.document_type_value = PermitApplicationConstants.PermitApplication.document_for_PI_uplift;
+                        ibusPermitApplication.ibusStudyPermitApplication.ibusPIUpliftDocuments.idoBase.document_for_id = PermitApplicationConstants.PermitApplication.document_for_id;
+                        ibusPermitApplication.ibusStudyPermitApplication.ibusPIUpliftDocuments.idoBase.document_for_value = PermitApplicationConstants.PermitApplication.document_for_primary_applicant_value;
+                        ibusPermitApplication.ibusStudyPermitApplication.ibusPIUpliftDocuments.idoBase.document_type_id = PermitApplicationConstants.PermitApplication.document_type_id;
+                        ibusPermitApplication.ibusStudyPermitApplication.ibusPIUpliftDocuments.idoBase.document_type_value = PermitApplicationConstants.PermitApplication.document_for_PI_uplift;
 
-                    ibusPermitApplication.ibusStudyPermitApplication.ibusPIUpliftDocuments.idoBase.is_mandatory = MasterConstants.NoConst;
-                    ibusPermitApplication.ibusStudyPermitApplication.ibusPIUpliftDocuments.idoBase.document_for_source_id = ibusPermitApplication.ibusStudyPermitApplication.ibusStudyPermitApplicationPrimaryApplicantDetail.idoBase.study_permit_application_primary_applicant_detail_id;
-                    ibusPermitApplication.ibusStudyPermitApplication.ibusPIUpliftDocuments.idoBase.study_permit_application_id = ibusPermitApplication.ibusStudyPermitApplication.idoBase.study_permit_application_id;
+                        ibusPermitApplication.ibusStudyPermitApplication.ibusPIUpliftDocuments.idoBase.is_mandatory = MasterConstants.NoConst;
+                        ibusPermitApplication.ibusStudyPermitApplication.ibusPIUpliftDocuments.idoBase.document_for_source_id = ibusPermitApplication.ibusStudyPermitApplication.ibusStudyPermitApplicationPrimaryApplicantDetail.idoBase.study_permit_application_primary_applicant_detail_id;
+                        ibusPermitApplication.ibusStudyPermitApplication.ibusPIUpliftDocuments.idoBase.study_permit_application_id = ibusPermitApplication.ibusStudyPermitApplication.idoBase.study_permit_application_id;
 
-                    blStudyPermitApplicationDocuments lblStudyPermitApplicationDocuments = new blStudyPermitApplicationDocuments(ibusPermitApplication.ibusStudyPermitApplication.ibusPIUpliftDocuments);
-                    lblStudyPermitApplicationDocuments.SaveStudyPermitApplicationDocuments();
+                        blStudyPermitApplicationDocuments lblStudyPermitApplicationDocuments = new blStudyPermitApplicationDocuments(ibusPermitApplication.ibusStudyPermitApplication.ibusPIUpliftDocuments);
+                        lblStudyPermitApplicationDocuments.SaveStudyPermitApplicationDocuments();
+                    }
                 }
             }
             catch (Exception ex)
@@ -847,6 +849,7 @@ namespace ExternalBusinessLogics
                     ValidationAppealApplicationSubmit();
                     if (ibusPermitApplication.errorMsgList == null || ibusPermitApplication.errorMsgList.Count == 0)
                     {
+                        DeletePIUpliftDocumentIfApplicantsDidnotoverstay();
                         if (ibusPermitApplication.idoBase.application_type_value == PermitApplicationConstants.PermitApplication.Application_Balance
                         && ibusPermitApplication.idoBase.application_category_value == PermitApplicationConstants.PermitApplication.regular_application_category)
                         {
@@ -881,6 +884,56 @@ namespace ExternalBusinessLogics
                                     new blWorkPermitApplication(ibusPermitApplication).UpdatePermitApplicationAfterPayment(ibusPermitApplication.idoBase.permit_application_id);
                                     SendEmailForPaymentExemptedSucessfullSubmission();
                                 }
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLog.Instance.WriteErrorLog(ex);
+                throw ex;
+            }
+        }
+
+        public void DeletePIUpliftDocumentIfApplicantsDidnotoverstay()
+        {
+            try
+            {
+                if (ibusPermitApplication != null && ibusPermitApplication.idoBase != null && ibusPermitApplication.idoBase.permit_application_id > 0)
+                {
+                    if (ibusPermitApplication.idoBase.did_you_overstay_with_existing_permit == "N")
+                    {
+                        if (ibusPermitApplication.ibusStudyPermitApplication.ibusPIUpliftDocuments != null && ibusPermitApplication.ibusStudyPermitApplication.ibusPIUpliftDocuments.idoBase != null)
+                        {
+                            if (ibusPermitApplication.ibusStudyPermitApplication.ibusPIUpliftDocuments.ilstbusStudyPermitApplicationDocumentsDetail != null && ibusPermitApplication.ibusStudyPermitApplication.ibusPIUpliftDocuments.ilstbusStudyPermitApplicationDocumentsDetail.Count > 0)
+                            {
+                                foreach (var obj in ibusPermitApplication.ibusStudyPermitApplication.ibusPIUpliftDocuments.ilstbusStudyPermitApplicationDocumentsDetail)
+                                {
+                                    blStudyPermitApplicationDocumentsDetail lblStudyPermitApplicationDocumentsDetail = new blStudyPermitApplicationDocumentsDetail(obj);
+                                    lblStudyPermitApplicationDocumentsDetail.DeleteStudyPermitAppDocumentFile();
+                                    lblStudyPermitApplicationDocumentsDetail.DeleteStudyPermitAppDocumentDetail();
+                                }
+                                blStudyPermitApplicationDocuments lblStudyPermitApplicationDocuments = new blStudyPermitApplicationDocuments(ibusPermitApplication.ibusStudyPermitApplication.ibusPIUpliftDocuments);
+                                lblStudyPermitApplicationDocuments.DeletestudyPermitApplicationDocuments();
+                            }
+                        }
+                    }
+
+                    if (ibusPermitApplication.ibusStudyPermitApplication.idoBase.is_additional_info_include == "N")
+                    {
+                        if (ibusPermitApplication.ibusStudyPermitApplication.ibusStudyPermitApplicationDocuments != null && ibusPermitApplication.ibusStudyPermitApplication.ibusStudyPermitApplicationDocuments.idoBase != null)
+                        {
+                            if (ibusPermitApplication.ibusStudyPermitApplication.ibusStudyPermitApplicationDocuments.ilstbusStudyPermitApplicationDocumentsDetail != null && ibusPermitApplication.ibusStudyPermitApplication.ibusStudyPermitApplicationDocuments.ilstbusStudyPermitApplicationDocumentsDetail.Count > 0)
+                            {
+                                foreach (var obj in ibusPermitApplication.ibusStudyPermitApplication.ibusStudyPermitApplicationDocuments.ilstbusStudyPermitApplicationDocumentsDetail)
+                                {
+                                    blStudyPermitApplicationDocumentsDetail lblStudyPermitApplicationDocumentsDetail = new blStudyPermitApplicationDocumentsDetail(obj);
+                                    lblStudyPermitApplicationDocumentsDetail.DeleteStudyPermitAppDocumentFile();
+                                    lblStudyPermitApplicationDocumentsDetail.DeleteStudyPermitAppDocumentDetail();
+                                }
+                                blStudyPermitApplicationDocuments lblStudyPermitApplicationDocuments = new blStudyPermitApplicationDocuments(ibusPermitApplication.ibusStudyPermitApplication.ibusStudyPermitApplicationDocuments);
+                                lblStudyPermitApplicationDocuments.DeletestudyPermitApplicationDocuments();
                             }
                         }
                     }
@@ -1891,7 +1944,6 @@ namespace ExternalBusinessLogics
                         if (ldtset != null && ldtset.Tables != null && ldtset.Tables.Count > 0)
                         {
                             // Assigned Officer History
-                            ErrorLog.Instance.WriteErrorLog("Assigned Officer History");
                             if (ldtset.Tables[1] != null && ldtset.Tables[1].Rows.Count > 0)
                             {
                                 ibusPermitApplication.ilstbusPermitApplicationAssignedOfficerHistory = blBase.GetList<busPermitApplicationAssignedOfficerHistory>(ldtset.Tables[1]).ToList();
@@ -1903,7 +1955,6 @@ namespace ExternalBusinessLogics
                             }
 
                             // Status History
-                            ErrorLog.Instance.WriteErrorLog("Status History");
                             if (ldtset.Tables[2] != null && ldtset.Tables[2].Rows.Count > 0)
                             {
                                 ibusPermitApplication.ilstbusPermitApplicationStatusHistory = blBase.GetList<busPermitApplicationStatusHistory>(ldtset.Tables[2]).ToList();
@@ -1925,13 +1976,11 @@ namespace ExternalBusinessLogics
 
                             List<busStudyPermitApplicationDocuments> lstApplicantionDOc = new List<busStudyPermitApplicationDocuments>();
                             List<busStudyPermitApplicationDocumentsDetail> lstApplicationDocDetail = new List<busStudyPermitApplicationDocumentsDetail>();
-                            ErrorLog.Instance.WriteErrorLog("busStudyPermitApplicationDocuments");
                             if (ldtset.Tables[5] != null && ldtset.Tables[5].Rows.Count > 0)
                             {
                                 lstApplicantionDOc = blBase.GetList<busStudyPermitApplicationDocuments>(ldtset.Tables[5]).ToList();
 
                             }
-                            ErrorLog.Instance.WriteErrorLog("busStudyPermitApplicationDocumentsDetail");
                             if (ldtset.Tables[6] != null && ldtset.Tables[6].Rows.Count > 0)
                             {
                                 lstApplicationDocDetail = blBase.GetList<busStudyPermitApplicationDocumentsDetail>(ldtset.Tables[6]).ToList();
@@ -2023,6 +2072,7 @@ namespace ExternalBusinessLogics
                                     }
 
                                 }
+                            }
                                 // Primary Applicant details dependent
                                 if (ldtset.Tables[9] != null && ldtset.Tables[9].Rows.Count > 0)
                                 {
@@ -2284,7 +2334,33 @@ namespace ExternalBusinessLogics
                                     }
 
                                 }
-                            }
+
+                                if (ldtset.Tables[33] != null && ldtset.Tables[33].Rows.Count > 0)
+                                {
+                                    ibusPermitApplication.ibusStudyPermitApplication.ibusPIUpliftDocuments = blBase.GetList<busStudyPermitApplicationDocuments>(ldtset.Tables[33]).FirstOrDefault();
+                                }
+
+                                if (ldtset.Tables[34] != null && ldtset.Tables[34].Rows.Count > 0)
+                                {
+                                    List<busStudyPermitApplicationDocumentsDetail> llstApplicationDocDetaill = new List<busStudyPermitApplicationDocumentsDetail>();
+                                    llstApplicationDocDetaill = blBase.GetList<busStudyPermitApplicationDocumentsDetail>(ldtset.Tables[34]).ToList();
+
+                                    if (ibusPermitApplication.ibusStudyPermitApplication.ibusPIUpliftDocuments != null && llstApplicationDocDetaill != null)
+                                    {
+                                        ibusPermitApplication.ibusStudyPermitApplication.ibusPIUpliftDocuments.ilstbusStudyPermitApplicationDocumentsDetail =
+                                            llstApplicationDocDetaill.Where(x => x.idoBase.study_permit_application_document_id ==
+                                            ibusPermitApplication.ibusStudyPermitApplication.ibusPIUpliftDocuments.idoBase.study_permit_application_document_id).ToList();
+
+                                        foreach (var docDetail in ibusPermitApplication.ibusStudyPermitApplication.ibusPIUpliftDocuments.ilstbusStudyPermitApplicationDocumentsDetail)
+                                        {
+
+                                            if (docDetail.ientDocumentFile == null)
+                                                docDetail.ientDocumentFile = new entDocumentFile();
+                                            docDetail.ientDocumentFile = new srvMasterServiceUtility().OpenDocumentFile(docDetail.idoBase.document_file_id);
+                                        }
+                                    }
+                                }
+                            
                         }
                     }
                 }

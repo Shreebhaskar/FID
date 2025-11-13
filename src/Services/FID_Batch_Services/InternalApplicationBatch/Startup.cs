@@ -25,13 +25,13 @@ namespace InternalApplicationBatch
                 app.UseDeveloperExceptionPage();
             }
 
-            ConfigureInternalAppBatchService();
+           ConfigureInternalAppBatchService();
             ConfigureOnHoldApplicationBatch();
             ConfigureInvestorBalanceRemainderMailBatch();
 
 
-            ConfigureAppealApplicationRemainderBatch();
-            //ConfigurePaymentRemainderBatch(); 
+           ConfigureAppealApplicationRemainderBatch();
+            //ConfigurePaymentRemainderBatch(); already commented
 
             ConfigurePermitApplicationRemainderMailBatch();
         }
@@ -121,6 +121,7 @@ namespace InternalApplicationBatch
                         InterAppBatchUtility.SetStaticUserInfo();
                         BatchConstants.LogType.BATCH_PROCESS_NAME = "Onhold Application Batch";
                         new OnHoldApplicationBatch().ExecuteOnHoldApplicationBatch();
+                        //new OnHoldApplicationBatch().ExecuteApprovedOnConditionApplicationBatch();
                     }
                     catch (Exception e)
                     {

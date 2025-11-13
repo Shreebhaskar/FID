@@ -13,7 +13,6 @@ message entPaymentRequestData
     string return_url = 3;
     string PayAmount = 4;
 string SourceRefNo =5;
-string client_code =6;
 }
 
 message entPaymentByteData{

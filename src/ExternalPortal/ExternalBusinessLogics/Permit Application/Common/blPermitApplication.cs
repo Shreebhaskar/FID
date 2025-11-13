@@ -358,6 +358,35 @@ namespace ExternalBusinessLogics
                 throw ex;
             }
         }
+        public void SaveWorkPermitPiUpliftDocumentInfo()
+        {
+            try
+            {
+                Save();
+                if (ibusPermitApplication.idoBase.is_pi_uplift_applied == "Y")
+                {
+                    if (ibusPermitApplication.ibusWorkPermitApplication.ibusPIUpliftDocuments != null && ibusPermitApplication.ibusWorkPermitApplication.ibusPIUpliftDocuments.idoBase != null)
+                    {
+
+                        ibusPermitApplication.ibusWorkPermitApplication.ibusPIUpliftDocuments.idoBase.document_for_id = PermitApplicationConstants.PermitApplication.document_for_id;
+                        ibusPermitApplication.ibusWorkPermitApplication.ibusPIUpliftDocuments.idoBase.document_for_value = PermitApplicationConstants.PermitApplication.document_for_primary_applicant_value;
+                        ibusPermitApplication.ibusWorkPermitApplication.ibusPIUpliftDocuments.idoBase.document_type_id = PermitApplicationConstants.PermitApplication.document_type_id;
+                        ibusPermitApplication.ibusWorkPermitApplication.ibusPIUpliftDocuments.idoBase.document_type_value = PermitApplicationConstants.PermitApplication.document_for_PI_uplift;
+
+                        ibusPermitApplication.ibusWorkPermitApplication.ibusPIUpliftDocuments.idoBase.is_mandatory = MasterConstants.NoConst;
+                        ibusPermitApplication.ibusWorkPermitApplication.ibusPIUpliftDocuments.idoBase.document_for_source_id = ibusPermitApplication.ibusWorkPermitApplication.ibusWorkPermitApplicationPrimaryApplicantDetail.idoBase.work_permit_application_primary_applicant_detail_id;
+                        ibusPermitApplication.ibusWorkPermitApplication.ibusPIUpliftDocuments.idoBase.work_permit_application_id = ibusPermitApplication.ibusWorkPermitApplication.idoBase.work_permit_application_id;
+
+                        blWorkPermitApplicationDocuments lblWorkPermitApplicationDocuments = new blWorkPermitApplicationDocuments(ibusPermitApplication.ibusWorkPermitApplication.ibusPIUpliftDocuments);
+                        lblWorkPermitApplicationDocuments.SaveWorkPermitApplicationDocuments();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLog.Instance.WriteErrorLog(ex);
+            }
+        }
 
         internal virtual void SavePrimaryApplicantAddressDetails()
         {
@@ -4850,6 +4879,31 @@ namespace ExternalBusinessLogics
                         {
                             ibusPermitApplication.ibusWorkPermitApplication.ibusWorkPermitApplicationGroup = blBase.GetList<busWorkPermitApplicationGroup>(ldtset.Tables[53]).FirstOrDefault();
                         }
+
+                        if (ldtset.Tables[54] != null && ldtset.Tables[54].Rows.Count > 0)
+                        {
+                            ibusPermitApplication.ibusWorkPermitApplication.ibusPIUpliftDocuments = blBase.GetList<busWorkPermitApplicationDocuments>(ldtset.Tables[54]).FirstOrDefault();
+
+                        }
+
+                        if (ldtset.Tables[55] != null && ldtset.Tables[55].Rows.Count > 0)
+                        {
+                            List<busWorkPermitApplicationDocumentsDetail> lstApplicationDocDetaillReq = new List<busWorkPermitApplicationDocumentsDetail>();
+                            lstApplicationDocDetaillReq = blBase.GetList<busWorkPermitApplicationDocumentsDetail>(ldtset.Tables[55]).ToList();
+
+                            if (ibusPermitApplication.ibusWorkPermitApplication.ibusPIUpliftDocuments != null && lstApplicationDocDetaillReq != null)
+                            {
+                                ibusPermitApplication.ibusWorkPermitApplication.ibusPIUpliftDocuments.ilstbusWorkPermitApplicationDocumentsDetail = lstApplicationDocDetaillReq
+                                    .Where(x => x.idoBase.work_permit_application_document_id == ibusPermitApplication.ibusWorkPermitApplication.ibusPIUpliftDocuments.idoBase.work_permit_application_document_id).ToList();
+
+                                foreach (var docDetail in ibusPermitApplication.ibusWorkPermitApplication.ibusPIUpliftDocuments.ilstbusWorkPermitApplicationDocumentsDetail)
+                                {
+                                    if (docDetail.ientDocumentFile == null)
+                                        docDetail.ientDocumentFile = new entDocumentFile();
+                                    docDetail.ientDocumentFile = new srvMasterServiceUtility().OpenDocumentFile(docDetail.idoBase.document_file_id);
+                                }
+                            }
+                        }
                     }
                 }
             }
@@ -5249,7 +5303,30 @@ namespace ExternalBusinessLogics
                             ibusPermitApplication.ibusOfflinePaymentTransaction= blBase.GetList<busOfflinePaymentTransaction>(ldtset.Tables[42]).FirstOrDefault();
                         }
 
+                        if (ldtset.Tables[43] != null && ldtset.Tables[43].Rows.Count > 0)
+                        {
+                            ibusPermitApplication.ibusWorkPermitApplication.ibusPIUpliftDocuments = blBase.GetList<busWorkPermitApplicationDocuments>(ldtset.Tables[43]).FirstOrDefault();
 
+                        }
+
+                        if (ldtset.Tables[44] != null && ldtset.Tables[44].Rows.Count > 0)
+                        {
+                            List<busWorkPermitApplicationDocumentsDetail> lstApplicationDocDetaillReq = new List<busWorkPermitApplicationDocumentsDetail>();
+                            lstApplicationDocDetaillReq = blBase.GetList<busWorkPermitApplicationDocumentsDetail>(ldtset.Tables[44]).ToList();
+
+                            if (ibusPermitApplication.ibusWorkPermitApplication.ibusPIUpliftDocuments != null && lstApplicationDocDetaillReq != null)
+                            {
+                                ibusPermitApplication.ibusWorkPermitApplication.ibusPIUpliftDocuments.ilstbusWorkPermitApplicationDocumentsDetail = lstApplicationDocDetaillReq
+                                    .Where(x => x.idoBase.work_permit_application_document_id == ibusPermitApplication.ibusWorkPermitApplication.ibusPIUpliftDocuments.idoBase.work_permit_application_document_id).ToList();
+
+                                foreach (var docDetail in ibusPermitApplication.ibusWorkPermitApplication.ibusPIUpliftDocuments.ilstbusWorkPermitApplicationDocumentsDetail)
+                                {
+                                    if (docDetail.ientDocumentFile == null)
+                                        docDetail.ientDocumentFile = new entDocumentFile();
+                                    docDetail.ientDocumentFile = new srvMasterServiceUtility().OpenDocumentFile(docDetail.idoBase.document_file_id);
+                                }
+                            }
+                        }
 
                     }
                 }
@@ -11847,6 +11924,10 @@ namespace ExternalBusinessLogics
                 }
                 else
                 {
+                    //busVisa llbusVisa = new busVisa();
+                    // llbusVisa = dlBase.Select<busVisa>(new string[] { "PERMIT_APPLICATION_ID" }, new string[] { "=" }, new object[] { aibusPermitApplication.idoBase.permit_application_id }).FirstOrDefault();
+                    //if (llbusVisa == null && llbusVisa.idoBase == null)
+                    //{
                     busVisa lbusVisa = new busVisa();
                     if (aibusPermitApplication.idoBase.permit_category_value == PermitApplicationConstants.PermitApplication.Visitors_Visa_category)
                     {
@@ -11892,6 +11973,7 @@ namespace ExternalBusinessLogics
                         lbusVisa.idoBase.valid_to_date = lbusVisa.idoBase.valid_from_date.Value.AddYears(1).AddMilliseconds(-1);
                     }
                     new blVisa(lbusVisa).SaveVisa();
+                    //}
                 }
             }
             catch (Exception ex)
@@ -12060,7 +12142,7 @@ namespace ExternalBusinessLogics
                     blPermitApplication lblPermitApplication = new blPermitApplication(ibusPermitApplication);
                     lblPermitApplication.Open();
 
-                    DataSet ldtset = dlBase.SelectSP("APP_SP_PRINT_PERMIT_AND_REJECTION_LETTER_FOR_VISITORS_VISA", new string[] { "@PERMIT_APPLICATION_ID" },
+                    DataSet ldtset = dlBase.SelectSP("APP_SP_PRINT_PERMIT_AND_REJECTION_LETTER_FOR_VISA", new string[] { "@PERMIT_APPLICATION_ID" },
                        new object[] { ibusPermitApplication.idoBase.permit_application_id });
 
                     if (ldtset != null && ldtset.Tables != null)
@@ -12761,51 +12843,55 @@ namespace ExternalBusinessLogics
                 }
                 busPermit lbusPermit = new busPermit();
 
-                if (aibusPermitApplication.idoBase.permit_category_value == PermitApplicationConstants.PermitApplication.resident_permit_category && (aibusPermitApplication.idoBase.application_type_value == PermitApplicationConstants.PermitApplication.Application_Balance || aibusPermitApplication.idoBase.application_type_value == PermitApplicationConstants.PermitApplication.Application_Extention))
-                {
-                    if (!string.IsNullOrWhiteSpace(ibusPermitApplication.idoBase.exisiting_permit_number))
+                //lbusPermit = dlBase.Select<busPermit>(new string[] { "PERMIT_APPLICATION_ID" }, new string[] { "=" }, new object[] { aibusPermitApplication.idoBase.permit_application_id }).FirstOrDefault();
+                //if (lbusPermit == null && lbusPermit.idoBase == null)
+                //{
+                    if (aibusPermitApplication.idoBase.permit_category_value == PermitApplicationConstants.PermitApplication.resident_permit_category && (aibusPermitApplication.idoBase.application_type_value == PermitApplicationConstants.PermitApplication.Application_Balance || aibusPermitApplication.idoBase.application_type_value == PermitApplicationConstants.PermitApplication.Application_Extention))
                     {
-                        cdoPermit lcdoPermit = dlBase.Select<cdoPermit>(new string[] { "IBMS_PERMIT_REF_NO" }, new string[] { "=" }, new object[] { aibusPermitApplication.idoBase.exisiting_permit_number }).FirstOrDefault();
-                        if (lcdoPermit != null)
+                        if (!string.IsNullOrWhiteSpace(ibusPermitApplication.idoBase.exisiting_permit_number))
                         {
-                            lbusPermit.idoBase.ibms_permit_ref_no = lcdoPermit.ibms_permit_ref_no;
+                            cdoPermit lcdoPermit = dlBase.Select<cdoPermit>(new string[] { "IBMS_PERMIT_REF_NO" }, new string[] { "=" }, new object[] { aibusPermitApplication.idoBase.exisiting_permit_number }).FirstOrDefault();
+                            if (lcdoPermit != null)
+                            {
+                                lbusPermit.idoBase.ibms_permit_ref_no = lcdoPermit.ibms_permit_ref_no;
+                            }
                         }
+                        lbusPermit.idoBase.is_status_updated = MasterConstants.NoConst;
                     }
-                    lbusPermit.idoBase.is_status_updated = MasterConstants.NoConst;
-                }
-                else
-                {
-                    lbusPermit.idoBase.is_status_updated = MasterConstants.YesConst;
-                }
-                lbusPermit.idoBase.permit_application_id = aibusPermitApplication.idoBase.permit_application_id;
-                lbusPermit.idoBase.passport_no = aibusPermitApplication.ibusResidentPermitApplication.ibusResidentPermitApplicationPrimaryApplicantDetail.idoBase.passport_number;
-                lbusPermit.idoBase.permit_category_value = aibusPermitApplication.idoBase.permit_category_value;
-                lbusPermit.idoBase.nationality_value = aibusPermitApplication.ibusResidentPermitApplication.ibusResidentPermitApplicationPrimaryApplicantDetail.idoBase.nationality_value;
-                lbusPermit.idoBase.permit_type_value = aibusPermitApplication.idoBase.permit_type_value;
-                lbusPermit.idoBase.permit_status_value = PermitApplicationConstants.PermitApplication.permit_status_value;
-                lbusPermit.userInfo = aUserInfo;
-                //For IBMS
-                lbusPermit.idoBase.passport_expiry_date = aibusPermitApplication.ibusResidentPermitApplication.ibusResidentPermitApplicationPrimaryApplicantDetail.idoBase.date_of_expiry;
-                lbusPermit.idoBase.first_name = aibusPermitApplication.ibusResidentPermitApplication.ibusResidentPermitApplicationPrimaryApplicantDetail.idoBase.given_names;
-                lbusPermit.idoBase.last_name = aibusPermitApplication.ibusResidentPermitApplication.ibusResidentPermitApplicationPrimaryApplicantDetail.idoBase.surname;
-                lbusPermit.idoBase.date_of_birth = aibusPermitApplication.ibusResidentPermitApplication.ibusResidentPermitApplicationPrimaryApplicantDetail.idoBase.date_of_birth;
-                lbusPermit.idoBase.GENDER_VALUE = aibusPermitApplication.ibusResidentPermitApplication.ibusResidentPermitApplicationPrimaryApplicantDetail.idoBase.gender_value;
-                lbusPermit.idoBase.application_type_value = aibusPermitApplication.idoBase.application_type_value;
-                lbusPermit.idoBase.applicant_type_value = PermitApplicationConstants.PermitApplication.document_for_primary_applicant_value;
-                lbusPermit.idoBase.source_primary_id = aibusPermitApplication.ibusResidentPermitApplication.ibusResidentPermitApplicationPrimaryApplicantDetail.idoBase.resident_permit_application_primary_applicant_detail_id;
+                    else
+                    {
+                        lbusPermit.idoBase.is_status_updated = MasterConstants.YesConst;
+                    }
+                    lbusPermit.idoBase.permit_application_id = aibusPermitApplication.idoBase.permit_application_id;
+                    lbusPermit.idoBase.passport_no = aibusPermitApplication.ibusResidentPermitApplication.ibusResidentPermitApplicationPrimaryApplicantDetail.idoBase.passport_number;
+                    lbusPermit.idoBase.permit_category_value = aibusPermitApplication.idoBase.permit_category_value;
+                    lbusPermit.idoBase.nationality_value = aibusPermitApplication.ibusResidentPermitApplication.ibusResidentPermitApplicationPrimaryApplicantDetail.idoBase.nationality_value;
+                    lbusPermit.idoBase.permit_type_value = aibusPermitApplication.idoBase.permit_type_value;
+                    lbusPermit.idoBase.permit_status_value = PermitApplicationConstants.PermitApplication.permit_status_value;
+                    lbusPermit.userInfo = aUserInfo;
+                    //For IBMS
+                    lbusPermit.idoBase.passport_expiry_date = aibusPermitApplication.ibusResidentPermitApplication.ibusResidentPermitApplicationPrimaryApplicantDetail.idoBase.date_of_expiry;
+                    lbusPermit.idoBase.first_name = aibusPermitApplication.ibusResidentPermitApplication.ibusResidentPermitApplicationPrimaryApplicantDetail.idoBase.given_names;
+                    lbusPermit.idoBase.last_name = aibusPermitApplication.ibusResidentPermitApplication.ibusResidentPermitApplicationPrimaryApplicantDetail.idoBase.surname;
+                    lbusPermit.idoBase.date_of_birth = aibusPermitApplication.ibusResidentPermitApplication.ibusResidentPermitApplicationPrimaryApplicantDetail.idoBase.date_of_birth;
+                    lbusPermit.idoBase.GENDER_VALUE = aibusPermitApplication.ibusResidentPermitApplication.ibusResidentPermitApplicationPrimaryApplicantDetail.idoBase.gender_value;
+                    lbusPermit.idoBase.application_type_value = aibusPermitApplication.idoBase.application_type_value;
+                    lbusPermit.idoBase.applicant_type_value = PermitApplicationConstants.PermitApplication.document_for_primary_applicant_value;
+                    lbusPermit.idoBase.source_primary_id = aibusPermitApplication.ibusResidentPermitApplication.ibusResidentPermitApplicationPrimaryApplicantDetail.idoBase.resident_permit_application_primary_applicant_detail_id;
 
 
 
-                lbusPermit.idoBase.issued_date = DateTime.Now;
-                lbusPermit.idoBase.valid_from_date = DateTime.Now;
-                lbusPermit.idoBase.valid_to_date = lbusPermit.idoBase.valid_from_date.Value.AddYears(1).AddMilliseconds(-1);
+                    lbusPermit.idoBase.issued_date = DateTime.Now;
+                    lbusPermit.idoBase.valid_from_date = DateTime.Now;
+                    lbusPermit.idoBase.valid_to_date = lbusPermit.idoBase.valid_from_date.Value.AddYears(1).AddMilliseconds(-1);
 
-                new blPermit(lbusPermit).SavePermit();
+                    new blPermit(lbusPermit).SavePermit();
 
-                if(aibusPermitApplication.ibusResidentPermitApplication.ibusResidentPermitApplicationPrimaryApplicantDetail.idoBase.is_family_member_included_in_application == "Y")
-                {
-                    ResidentPermitDependentDetailInserttoPermit(aibusPermitApplication, aUserInfo);
-                }
+                    if (aibusPermitApplication.ibusResidentPermitApplication.ibusResidentPermitApplicationPrimaryApplicantDetail.idoBase.is_family_member_included_in_application == "Y")
+                    {
+                        ResidentPermitDependentDetailInserttoPermit(aibusPermitApplication, aUserInfo);
+                    }
+              //  }
             }
             catch (Exception ex)
             {
@@ -13429,8 +13515,8 @@ new string[] { "=", "=" }, new object[] { ibusPermitApplication.idoBase.principa
             {
                 blResidentPermitApplication lblResidentPermitApplication = new blResidentPermitApplication(ibusPermitApplication);
                 lblResidentPermitApplication.OpenResidentPermitApplication();
-                var obj = JsonConvert.SerializeObject(ibusPermitApplication);
-                var obj1 = JsonUtility.SerializeObject(ibusPermitApplication);
+               // var obj = JsonConvert.SerializeObject(ibusPermitApplication);
+               // var obj1 = JsonUtility.SerializeObject(ibusPermitApplication);
                 //ErrorLog.Instance.WriteErrorLog(obj1);
                 using (ExternalTemplateService lExternalTemplateService = new ExternalTemplateService())
                 {

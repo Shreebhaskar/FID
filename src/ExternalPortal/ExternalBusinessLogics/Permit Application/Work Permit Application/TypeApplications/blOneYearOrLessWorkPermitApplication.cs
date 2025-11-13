@@ -57,6 +57,11 @@ namespace ExternalBusinessLogics
                                 SAveEmployementDetail();
                                 break;
                             }
+                        case PermitApplicationConstants.StudyPermitSteps.PIDocumentDetails:
+                            {
+                                base.SaveWorkPermitPiUpliftDocumentInfo();
+                                break;
+                            }
                     }
                 }
                 

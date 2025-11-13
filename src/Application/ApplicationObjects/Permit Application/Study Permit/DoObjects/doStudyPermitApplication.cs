@@ -111,5 +111,11 @@ namespace ApplicationObjects
         public string comments { get; set; }
 
 
+
+        [DataMember]
+        [ITGColumn(ColumnName = "IS_ADDITIONAL_INFO_INCLUDE")]
+        public string is_additional_info_include { get; set; }
+
+
     }
 } 

@@ -116,6 +116,12 @@ namespace ExternalBusinessLogics
                                 SaveCompanyDetail();
                                 break;
                             }
+
+                        case PermitApplicationConstants.StudyPermitSteps.PIDocumentDetails:
+                            {
+                                SaveInvestorPermitPiUpliftDocumentInfo();
+                                break;
+                            }
                     }
                 }
             }
@@ -123,6 +129,36 @@ namespace ExternalBusinessLogics
             {
                 ErrorLog.Instance.WriteErrorLog(ex);
                 throw ex;
+            }
+        }
+
+        public void SaveInvestorPermitPiUpliftDocumentInfo()
+        {
+            try
+            {
+                Save();
+                if (ibusPermitApplication.idoBase.is_pi_uplift_applied == "Y")
+                {
+                    if (ibusPermitApplication.ibusInvestorPermitApplication.ibusPIUpliftDocuments != null && ibusPermitApplication.ibusInvestorPermitApplication.ibusPIUpliftDocuments.idoBase != null)
+                    {
+
+                        ibusPermitApplication.ibusInvestorPermitApplication.ibusPIUpliftDocuments.idoBase.document_for_id = PermitApplicationConstants.PermitApplication.document_for_id;
+                        ibusPermitApplication.ibusInvestorPermitApplication.ibusPIUpliftDocuments.idoBase.document_for_value = PermitApplicationConstants.PermitApplication.document_for_primary_applicant_value;
+                        ibusPermitApplication.ibusInvestorPermitApplication.ibusPIUpliftDocuments.idoBase.document_type_id = PermitApplicationConstants.PermitApplication.document_type_id;
+                        ibusPermitApplication.ibusInvestorPermitApplication.ibusPIUpliftDocuments.idoBase.document_type_value = PermitApplicationConstants.PermitApplication.document_for_PI_uplift;
+
+                        ibusPermitApplication.ibusInvestorPermitApplication.ibusPIUpliftDocuments.idoBase.is_mandatory = MasterConstants.NoConst;
+                        ibusPermitApplication.ibusInvestorPermitApplication.ibusPIUpliftDocuments.idoBase.document_for_source_id = ibusPermitApplication.ibusInvestorPermitApplication.ibusInvestorPermitApplicationPrimaryApplicantDetail.idoBase.investor_permit_application_primary_applicant_detail_id;
+                        ibusPermitApplication.ibusInvestorPermitApplication.ibusPIUpliftDocuments.idoBase.investor_permit_application_id = ibusPermitApplication.ibusInvestorPermitApplication.idoBase.investor_permit_application_id;
+
+                        blInvestorPermitApplicationDocuments lblInvestorPermitApplicationDocuments = new blInvestorPermitApplicationDocuments(ibusPermitApplication.ibusInvestorPermitApplication.ibusPIUpliftDocuments);
+                        lblInvestorPermitApplicationDocuments.SaveInvestorPermitApplicationDocuments();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLog.Instance.WriteErrorLog(ex);
             }
         }
 
@@ -2050,6 +2086,31 @@ namespace ExternalBusinessLogics
                         {
                             ibusPermitApplication.ibusOfflinePaymentTransaction = blBase.GetList<busOfflinePaymentTransaction>(ldtset.Tables[28]).FirstOrDefault();
                         }
+
+                        if (ldtset.Tables[29] != null && ldtset.Tables[29].Rows.Count > 0)
+                        {
+                            ibusPermitApplication.ibusInvestorPermitApplication.ibusPIUpliftDocuments = blBase.GetList<busInvestorPermitApplicationDocuments>(ldtset.Tables[29]).FirstOrDefault();
+
+                        }
+
+                        if (ldtset.Tables[30] != null && ldtset.Tables[30].Rows.Count > 0)
+                        {
+                            List<busInvestorPermitApplicationDocumentsDetail> lstApplicationDocDetaillReq = new List<busInvestorPermitApplicationDocumentsDetail>();
+                            lstApplicationDocDetaillReq = blBase.GetList<busInvestorPermitApplicationDocumentsDetail>(ldtset.Tables[30]).ToList();
+
+                            if (ibusPermitApplication.ibusInvestorPermitApplication.ibusPIUpliftDocuments != null && lstApplicationDocDetaillReq != null)
+                            {
+                                ibusPermitApplication.ibusInvestorPermitApplication.ibusPIUpliftDocuments.ilstbusInvestorPermitApplicationDocumentsDetail = lstApplicationDocDetaillReq
+                                    .Where(x => x.idoBase.investor_permit_application_document_id == ibusPermitApplication.ibusInvestorPermitApplication.ibusPIUpliftDocuments.idoBase.investor_permit_application_document_id).ToList();
+
+                                foreach (var docDetail in ibusPermitApplication.ibusInvestorPermitApplication.ibusPIUpliftDocuments.ilstbusInvestorPermitApplicationDocumentsDetail)
+                                {
+                                    if (docDetail.ientDocumentFile == null)
+                                        docDetail.ientDocumentFile = new entDocumentFile();
+                                    docDetail.ientDocumentFile = new srvMasterServiceUtility().OpenDocumentFile(docDetail.idoBase.document_file_id);
+                                }
+                            }
+                        }
                     }
                 }
             }
@@ -2075,7 +2136,7 @@ namespace ExternalBusinessLogics
                     ValidationAppealApplicationSubmit();
                     if (ibusPermitApplication.errorMsgList == null || ibusPermitApplication.errorMsgList.Count == 0)
                     {
-                        //Open();
+                        DeletePIUpliftDocumentIfApplicantsDidnotoverstay();
                         ibusPermitApplication.idoBase.status_value = PermitApplicationConstants.PermitApplication.application_payment_progress_status_value;
 
                         //External Status
@@ -2113,6 +2174,55 @@ namespace ExternalBusinessLogics
             }
         }
 
+        public void DeletePIUpliftDocumentIfApplicantsDidnotoverstay()
+        {
+            try
+            {
+                if (ibusPermitApplication != null && ibusPermitApplication.idoBase != null && ibusPermitApplication.idoBase.permit_application_id > 0)
+                {
+                    if (ibusPermitApplication.idoBase.did_you_overstay_with_existing_permit == "N" || string.IsNullOrWhiteSpace(ibusPermitApplication.idoBase.did_you_overstay_with_existing_permit))
+                    {
+                        if (ibusPermitApplication.ibusInvestorPermitApplication.ibusPIUpliftDocuments != null && ibusPermitApplication.ibusInvestorPermitApplication.ibusPIUpliftDocuments.idoBase != null)
+                        {
+                            if (ibusPermitApplication.ibusInvestorPermitApplication.ibusPIUpliftDocuments.ilstbusInvestorPermitApplicationDocumentsDetail != null && ibusPermitApplication.ibusInvestorPermitApplication.ibusPIUpliftDocuments.ilstbusInvestorPermitApplicationDocumentsDetail.Count > 0)
+                            {
+                                foreach (var obj in ibusPermitApplication.ibusInvestorPermitApplication.ibusPIUpliftDocuments.ilstbusInvestorPermitApplicationDocumentsDetail)
+                                {
+                                    blInvestorPermitApplicationDocumentsDetail lblInvestorPermitApplicationDocumentsDetail = new blInvestorPermitApplicationDocumentsDetail(obj);
+                                    lblInvestorPermitApplicationDocumentsDetail.DeleteInvestorPermitAppDocumentFile();
+                                    lblInvestorPermitApplicationDocumentsDetail.DeleteInvestorPermitAppDocumentDetail();
+                                }
+                                blInvestorPermitApplicationDocuments lblInvestorPermitApplicationDocuments = new blInvestorPermitApplicationDocuments(ibusPermitApplication.ibusInvestorPermitApplication.ibusPIUpliftDocuments);
+                                lblInvestorPermitApplicationDocuments.DeleteInvestorPermitApplicationDocuments();
+                            }
+                        }
+                    }
+
+                    if (ibusPermitApplication.ibusInvestorPermitApplication.idoBase.is_additional_info_include == "N" || string.IsNullOrWhiteSpace(ibusPermitApplication.ibusInvestorPermitApplication.idoBase.is_additional_info_include))
+                    {
+                        if (ibusPermitApplication.ibusInvestorPermitApplication.ibusInvestorPermitApplicationDocuments != null && ibusPermitApplication.ibusInvestorPermitApplication.ibusInvestorPermitApplicationDocuments.idoBase != null)
+                        {
+                            if (ibusPermitApplication.ibusInvestorPermitApplication.ibusInvestorPermitApplicationDocuments.ilstbusInvestorPermitApplicationDocumentsDetail != null && ibusPermitApplication.ibusInvestorPermitApplication.ibusInvestorPermitApplicationDocuments.ilstbusInvestorPermitApplicationDocumentsDetail.Count > 0)
+                            {
+                                foreach (var obj in ibusPermitApplication.ibusInvestorPermitApplication.ibusInvestorPermitApplicationDocuments.ilstbusInvestorPermitApplicationDocumentsDetail)
+                                {
+                                    blInvestorPermitApplicationDocumentsDetail lblInvestorPermitApplicationDocumentsDetail = new blInvestorPermitApplicationDocumentsDetail(obj);
+                                    lblInvestorPermitApplicationDocumentsDetail.DeleteInvestorPermitAppDocumentFile();
+                                    lblInvestorPermitApplicationDocumentsDetail.DeleteInvestorPermitAppDocumentDetail();
+                                }
+                                blInvestorPermitApplicationDocuments lblInvestorPermitApplicationDocuments = new blInvestorPermitApplicationDocuments(ibusPermitApplication.ibusInvestorPermitApplication.ibusInvestorPermitApplicationDocuments);
+                                lblInvestorPermitApplicationDocuments.DeleteInvestorPermitApplicationDocuments();
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLog.Instance.WriteErrorLog(ex);
+                throw ex;
+            }
+        }
         public void ValidationAppealApplicationSubmit()
         {
             try

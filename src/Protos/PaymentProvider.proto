@@ -84,18 +84,3 @@ message entImmigrationProviderAccount
     string provider_type_description = 16;
 
 }
-
-
-message entClient
-{
-	int64 client_id =1;
-    string client_code =2;
-    int32 client_name =3;
-    string start_date =4;
-    int32 status_id =5;
-    string status_value =6;
-    string contact_no =7;
-    string security_key =8;
-    string email_id =9;
-    string status_description = 21;
-}

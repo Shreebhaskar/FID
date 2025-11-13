@@ -141,6 +141,41 @@ namespace ExternalBusinessLogics
                                 SaveResidentPermitRequiredInfoComments();
                                 break;
                             }
+                        case PermitApplicationConstants.StudyPermitSteps.PIDocumentDetails:
+                            {
+                                SaveResidentPermitPiUpliftDocumentInfo();
+                                break;
+                            }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLog.Instance.WriteErrorLog(ex);
+            }
+        }
+
+        private void SaveResidentPermitPiUpliftDocumentInfo()
+        {
+            try
+            {
+                Save();
+                if (ibusPermitApplication.idoBase.is_pi_uplift_applied == "Y")
+                {
+                    if (ibusPermitApplication.ibusResidentPermitApplication.ibusPIUpliftDocuments != null && ibusPermitApplication.ibusResidentPermitApplication.ibusPIUpliftDocuments.idoBase != null)
+                    {
+
+                        ibusPermitApplication.ibusResidentPermitApplication.ibusPIUpliftDocuments.idoBase.document_for_id = PermitApplicationConstants.PermitApplication.document_for_id;
+                        ibusPermitApplication.ibusResidentPermitApplication.ibusPIUpliftDocuments.idoBase.document_for_value = PermitApplicationConstants.PermitApplication.resident_permit_category;
+                        ibusPermitApplication.ibusResidentPermitApplication.ibusPIUpliftDocuments.idoBase.document_type_id = PermitApplicationConstants.PermitApplication.document_type_id;
+                        ibusPermitApplication.ibusResidentPermitApplication.ibusPIUpliftDocuments.idoBase.document_type_value = PermitApplicationConstants.PermitApplication.document_for_PI_uplift;
+
+                        ibusPermitApplication.ibusResidentPermitApplication.ibusPIUpliftDocuments.idoBase.is_mandatory = MasterConstants.NoConst;
+                        ibusPermitApplication.ibusResidentPermitApplication.ibusPIUpliftDocuments.idoBase.document_for_source_id = ibusPermitApplication.ibusResidentPermitApplication.ibusResidentPermitApplicationPrimaryApplicantDetail.idoBase.resident_permit_application_primary_applicant_detail_id;
+                        ibusPermitApplication.ibusResidentPermitApplication.ibusPIUpliftDocuments.idoBase.resident_permit_application_id = ibusPermitApplication.ibusResidentPermitApplication.idoBase.resident_permit_application_id;
+
+                        blResidentPermitApplicationDocuments lblResidentPermitApplicationDocuments = new blResidentPermitApplicationDocuments(ibusPermitApplication.ibusResidentPermitApplication.ibusPIUpliftDocuments);
+                        lblResidentPermitApplicationDocuments.SaveResidentPermitApplicationDocuments();
                     }
                 }
             }
@@ -872,6 +907,43 @@ namespace ExternalBusinessLogics
                         }
                     }
                 }
+
+                if(ibusPermitApplication.idoBase.did_you_overstay_with_existing_permit == "N" || string.IsNullOrWhiteSpace(ibusPermitApplication.idoBase.did_you_overstay_with_existing_permit))
+                {
+                    if(ibusPermitApplication.ibusResidentPermitApplication.ibusPIUpliftDocuments != null && ibusPermitApplication.ibusResidentPermitApplication.ibusPIUpliftDocuments.idoBase != null)
+                    {
+                        if(ibusPermitApplication.ibusResidentPermitApplication.ibusPIUpliftDocuments.ilstbusResidentPermitApplicationDocumentDetail != null && ibusPermitApplication.ibusResidentPermitApplication.ibusPIUpliftDocuments.ilstbusResidentPermitApplicationDocumentDetail.Count > 0)
+                        {
+                            foreach(var obj in ibusPermitApplication.ibusResidentPermitApplication.ibusPIUpliftDocuments.ilstbusResidentPermitApplicationDocumentDetail)
+                            {
+                                blResidentPermitApplicationDocumentDetail lblResidentPermitApplicationDocumentDetail = new blResidentPermitApplicationDocumentDetail(obj);
+                                lblResidentPermitApplicationDocumentDetail.DeleteResidentPermitAppDocumentFile();
+                                lblResidentPermitApplicationDocumentDetail.DeleteResidentPermitAppDocumentDetail();
+                            }
+                            blResidentPermitApplicationDocuments lblResidentPermitApplicationDocuments = new blResidentPermitApplicationDocuments(ibusPermitApplication.ibusResidentPermitApplication.ibusPIUpliftDocuments);
+                            lblResidentPermitApplicationDocuments.DeleteResidentPermitApplicationDocuments();
+                        } 
+                    }
+                }
+
+                if (ibusPermitApplication.ibusResidentPermitApplication.idoBase.is_additional_info_include == "N" || string.IsNullOrWhiteSpace(ibusPermitApplication.ibusResidentPermitApplication.idoBase.is_additional_info_include))
+                {
+                    if (ibusPermitApplication.ibusResidentPermitApplication.ibusResidentPermitApplicationDocuments != null && ibusPermitApplication.ibusResidentPermitApplication.ibusResidentPermitApplicationDocuments.idoBase != null)
+                    {
+                        if (ibusPermitApplication.ibusResidentPermitApplication.ibusResidentPermitApplicationDocuments.ilstbusResidentPermitApplicationDocumentDetail != null && ibusPermitApplication.ibusResidentPermitApplication.ibusResidentPermitApplicationDocuments.ilstbusResidentPermitApplicationDocumentDetail.Count > 0)
+                        {
+                            foreach (var obj in ibusPermitApplication.ibusResidentPermitApplication.ibusResidentPermitApplicationDocuments.ilstbusResidentPermitApplicationDocumentDetail)
+                            {
+                                blResidentPermitApplicationDocumentDetail lblResidentPermitApplicationDocumentDetail = new blResidentPermitApplicationDocumentDetail(obj);
+                                lblResidentPermitApplicationDocumentDetail.DeleteResidentPermitAppDocumentFile();
+                                lblResidentPermitApplicationDocumentDetail.DeleteResidentPermitAppDocumentDetail();
+                            }
+                            blResidentPermitApplicationDocuments lblResidentPermitApplicationDocuments = new blResidentPermitApplicationDocuments(ibusPermitApplication.ibusResidentPermitApplication.ibusResidentPermitApplicationDocuments);
+                            lblResidentPermitApplicationDocuments.DeleteResidentPermitApplicationDocuments();
+                        }
+                    }
+                }
+
             }
             catch (Exception ex)
             {
@@ -1858,7 +1930,6 @@ namespace ExternalBusinessLogics
             {
                 if (ibusPermitApplication != null && ibusPermitApplication.idoBase != null && ibusPermitApplication.idoBase.permit_application_id > 0)
                 {
-                    ErrorLog.Instance.WriteErrorLog("a");
                     Open();
                     iDLBase.UpdateConfigValueDescription();
 
@@ -1867,12 +1938,14 @@ namespace ExternalBusinessLogics
                     {
                         DataSet ldtset = dlBase.SelectSP("APP_SP_Load_Resident_Permit_Application_Childs", new string[] { "@PERMIT_APPLICATION_ID" },
                             new object[] { ibusPermitApplication.idoBase.permit_application_id });
+
+
+
                         if (ldtset != null && ldtset.Tables != null && ldtset.Tables.Count > 0)
                         {
                             // Assigned Officer History
                             if (ldtset.Tables[1] != null && ldtset.Tables[1].Rows.Count > 0)
                             {
-                                ErrorLog.Instance.WriteErrorLog("b");
                                 ibusPermitApplication.ilstbusPermitApplicationAssignedOfficerHistory = blBase.GetList<busPermitApplicationAssignedOfficerHistory>(ldtset.Tables[1]).ToList();
 
                                 foreach (var officerHistory in ibusPermitApplication.ilstbusPermitApplicationAssignedOfficerHistory)
@@ -1885,7 +1958,6 @@ namespace ExternalBusinessLogics
                             // Status History
                             if (ldtset.Tables[2] != null && ldtset.Tables[2].Rows.Count > 0)
                             {
-                                ErrorLog.Instance.WriteErrorLog("c");
                                 ibusPermitApplication.ilstbusPermitApplicationStatusHistory = blBase.GetList<busPermitApplicationStatusHistory>(ldtset.Tables[2]).ToList();
                                 if (ibusPermitApplication.ilstbusPermitApplicationStatusHistory != null && ibusPermitApplication.ilstbusPermitApplicationStatusHistory.Count > 0)
                                 {
@@ -2352,6 +2424,32 @@ namespace ExternalBusinessLogics
                                         ibusPermitApplication.lstrejectionreason = lentListString;
                                     }
 
+                                }
+
+                                if (ldtset.Tables[41] != null && ldtset.Tables[41].Rows.Count > 0)
+                                {
+                                    ibusPermitApplication.ibusResidentPermitApplication.ibusPIUpliftDocuments = blBase.GetList<busResidentPermitApplicationDocuments>(ldtset.Tables[41]).FirstOrDefault();
+                                }
+
+                                if (ldtset.Tables[42] != null && ldtset.Tables[42].Rows.Count > 0)
+                                {
+                                    List<busResidentPermitApplicationDocumentDetail> llstApplicationDocDetaill = new List<busResidentPermitApplicationDocumentDetail>();
+                                    llstApplicationDocDetaill = blBase.GetList<busResidentPermitApplicationDocumentDetail>(ldtset.Tables[42]).ToList();
+
+                                    if (ibusPermitApplication.ibusResidentPermitApplication.ibusPIUpliftDocuments != null && llstApplicationDocDetaill != null)
+                                    {
+                                        ibusPermitApplication.ibusResidentPermitApplication.ibusPIUpliftDocuments.ilstbusResidentPermitApplicationDocumentDetail =
+                                            llstApplicationDocDetaill.Where(x => x.idoBase.resident_permit_application_document_id ==
+                                            ibusPermitApplication.ibusResidentPermitApplication.ibusPIUpliftDocuments.idoBase.resident_permit_application_document_id).ToList();
+
+                                        foreach (var docDetail in ibusPermitApplication.ibusResidentPermitApplication.ibusPIUpliftDocuments.ilstbusResidentPermitApplicationDocumentDetail)
+                                        {
+
+                                            if (docDetail.ientDocumentFile == null)
+                                                docDetail.ientDocumentFile = new entDocumentFile();
+                                            docDetail.ientDocumentFile = new srvMasterServiceUtility().OpenDocumentFile(docDetail.idoBase.document_file_id);
+                                        }
+                                    }
                                 }
                             }
                         }
