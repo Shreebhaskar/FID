@@ -32,10 +32,10 @@
 
   <ItemGroup>
     <Reference Include="ITGAdminServiceContract">
-      <HintPath>..\..\..\..\Dependencies\ITGAdmin\ITGAdmin\Service\ITGAdminServiceContract.dll</HintPath>
+      <HintPath>..\..\Dependencies\ITGAdmin\ITGAdmin\Service\ITGAdminServiceContract.dll</HintPath>
     </Reference>
     <Reference Include="ITGCommonServiceContract">
-      <HintPath>..\..\..\..\Dependencies\ITGAdmin\ITGAdmin\Service\ITGCommonServiceContract.dll</HintPath>
+      <HintPath>..\..\Dependencies\ITGAdmin\ITGAdmin\Service\ITGCommonServiceContract.dll</HintPath>
     </Reference>
   </ItemGroup>
 

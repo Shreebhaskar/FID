@@ -36,46 +36,48 @@
 	</ItemGroup>
 
 
-
 	<ItemGroup>
-		<Reference Include="Galaxy.BaseModules">
-			<HintPath>..\..\..\..\..\Platform\Galaxy.BaseModules.dll</HintPath>
-		</Reference>
-		<Reference Include="Galaxy.BaseObjectLogics">
-			<HintPath>..\..\..\..\..\Platform\Galaxy.BaseObjectLogics.dll</HintPath>
-		</Reference>
-		<Reference Include="Galaxy.BaseObjects">
-			<HintPath>..\..\..\..\..\Platform\Galaxy.BaseObjects.dll</HintPath>
-		</Reference>
-		<Reference Include="Galaxy.BaseServices">
-			<HintPath>..\..\..\..\..\Platform\Galaxy.BaseServices.dll</HintPath>
-		</Reference>
-		<Reference Include="Galaxy.Common">
-			<HintPath>..\..\..\..\..\Platform\Galaxy.Common.dll</HintPath>
-		</Reference>
-		<Reference Include="Galaxy.DBUtility">
-			<HintPath>..\..\..\..\..\Platform\Galaxy.DBUtility.dll</HintPath>
-		</Reference>
-		<Reference Include="Galaxy.SecurityServices">
-			<HintPath>..\..\..\..\..\Platform\Galaxy.SecurityServices.dll</HintPath>
-		</Reference>
-		<Reference Include="Galaxy.UserSession">
-			<HintPath>..\..\..\..\..\Platform\Galaxy.UserSession.dll</HintPath>
-		</Reference>
-		<Reference Include="Galaxy.Utility">
-			<HintPath>..\..\..\..\..\Platform\Galaxy.Utility.dll</HintPath>
-		</Reference>
-		<Reference Include="ITGAdminServiceContract">
-			<HintPath>..\..\..\..\..\Dependencies\ITGAdmin\ITGAdmin\Service\ITGAdminServiceContract.dll</HintPath>
-		</Reference>
-		<Reference Include="ITGCommonServiceContract">
-			<HintPath>..\..\..\..\..\Dependencies\ITGAdmin\ITGAdmin\Service\ITGCommonServiceContract.dll</HintPath>
-		</Reference>
+	  <ProjectReference Include="..\..\Application\EntityService\EmployerAgentPermit\EmployerAgentPermitEntityService.csproj" />
 	</ItemGroup>
 
 
 	<ItemGroup>
-	  <ProjectReference Include="..\..\Application\EntityService\EmployerAgentPermit\EmployerAgentPermitEntityService.csproj" />
+	  <Reference Include="Galaxy.APIUtility">
+	    <HintPath>..\..\..\Platform\Galaxy.APIUtility.dll</HintPath>
+	  </Reference>
+	  <Reference Include="Galaxy.BaseModules">
+	    <HintPath>..\..\..\Platform\Galaxy.BaseModules.dll</HintPath>
+	  </Reference>
+	  <Reference Include="Galaxy.BaseObjectLogics">
+	    <HintPath>..\..\..\Platform\Galaxy.BaseObjectLogics.dll</HintPath>
+	  </Reference>
+	  <Reference Include="Galaxy.BaseObjects">
+	    <HintPath>..\..\..\Platform\Galaxy.BaseObjects.dll</HintPath>
+	  </Reference>
+	  <Reference Include="Galaxy.BaseServices">
+	    <HintPath>..\..\..\Platform\Galaxy.BaseServices.dll</HintPath>
+	  </Reference>
+	  <Reference Include="Galaxy.Common">
+	    <HintPath>..\..\..\Platform\Galaxy.Common.dll</HintPath>
+	  </Reference>
+	  <Reference Include="Galaxy.DBUtility">
+	    <HintPath>..\..\..\Platform\Galaxy.DBUtility.dll</HintPath>
+	  </Reference>
+	  <Reference Include="Galaxy.SecurityServices">
+	    <HintPath>..\..\..\Platform\Galaxy.SecurityServices.dll</HintPath>
+	  </Reference>
+	  <Reference Include="Galaxy.UserSession">
+	    <HintPath>..\..\..\Platform\Galaxy.UserSession.dll</HintPath>
+	  </Reference>
+	  <Reference Include="Galaxy.Utility">
+	    <HintPath>..\..\..\Platform\Galaxy.Utility.dll</HintPath>
+	  </Reference>
+	  <Reference Include="ITGAdminServiceContract">
+	    <HintPath>..\..\..\Dependencies\ITGAdmin\ITGAdmin\Service\ITGAdminServiceContract.dll</HintPath>
+	  </Reference>
+	  <Reference Include="ITGCommonServiceContract">
+	    <HintPath>..\..\..\Dependencies\ITGAdmin\ITGAdmin\Service\ITGCommonServiceContract.dll</HintPath>
+	  </Reference>
 	</ItemGroup>
 
 

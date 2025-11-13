@@ -15,13 +15,16 @@
 
   <ItemGroup>
     <Reference Include="Galaxy.Common">
-      <HintPath>..\..\..\..\..\Platform\Galaxy.Common.dll</HintPath>
+      <HintPath>..\..\..\Platform\Galaxy.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="ITGAdminBusinessObjects">
+      <HintPath>..\..\..\Dependencies\ITGAdmin\ITGAdmin\Api\ITGAdminBusinessObjects.dll</HintPath>
     </Reference>
     <Reference Include="ITGAdminServiceContract">
-      <HintPath>..\..\..\..\..\Dependencies\ITGAdmin\ITGAdmin\Service\ITGAdminServiceContract.dll</HintPath>
+      <HintPath>..\..\..\Dependencies\ITGAdmin\ITGAdmin\Api\ITGAdminServiceContract.dll</HintPath>
     </Reference>
     <Reference Include="ITGCommonServiceContract">
-      <HintPath>..\..\..\..\..\Dependencies\ITGAdmin\ITGAdmin\Service\ITGCommonServiceContract.dll</HintPath>
+      <HintPath>..\..\..\Dependencies\ITGAdmin\ITGAdmin\Service\ITGCommonServiceContract.dll</HintPath>
     </Reference>
   </ItemGroup>
 
