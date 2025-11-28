@@ -227,10 +227,10 @@ namespace ExternalBusinessLogics
                     abusPermitApplication.idoBase.external_status_value = PermitApplicationConstants.PermitApplication.ExternalApplication.application_in_progress_status_value;
                 }
 
-                //if(!string.IsNullOrWhiteSpace(abusPermitApplication.idoBase.external_previous_status_value) && abusPermitApplication.idoBase.external_previous_status_value == PermitApplicationConstants.PermitApplication.ExternalApplication.approved_on_condition_status_value)
-                //{
-                //    abusPermitApplication.idoBase.external_status_value = PermitApplicationConstants.PermitApplication.ExternalApplication.approved_on_condition_status_value;
-                //}
+                if (!string.IsNullOrWhiteSpace(abusPermitApplication.idoBase.external_previous_status_value) && abusPermitApplication.idoBase.external_previous_status_value == PermitApplicationConstants.PermitApplication.ExternalApplication.approved_on_condition_status_value)
+                {
+                    abusPermitApplication.idoBase.external_status_value = PermitApplicationConstants.PermitApplication.ExternalApplication.approved_on_condition_status_value;
+                }
 
             }
             catch (Exception ex)

@@ -5525,30 +5525,30 @@ namespace InternalBusinessLogics
                 ibusPermitApplication.idoBase.external_status_value = PermitApplicationConstants.PermitApplication.ExternalApplication.application_in_progress_status_value;
             }
 
-            //if (!string.IsNullOrWhiteSpace(external_status_value) && external_status_value == PermitApplicationConstants.PermitApplication.approved_on_condition_status_value)
-            //{
-            //    if(ibusPermitApplication.idoBase.status_value == PermitApplicationConstants.PermitApplication.approved_status_value)
-            //    {
-            //        ibusPermitApplication.idoBase.external_status_value = PermitApplicationConstants.PermitApplication.ExternalApplication.approved_status_value;
-            //    }
-            //    else if (ibusPermitApplication.idoBase.status_value == PermitApplicationConstants.PermitApplication.rejected_status_value)
-            //    {
-            //        ibusPermitApplication.idoBase.external_status_value = PermitApplicationConstants.PermitApplication.ExternalApplication.rejected_status_value;
-            //    }
-            //    else if (ibusPermitApplication.idoBase.status_value == PermitApplicationConstants.PermitApplication.cancelled_recommendation_for_value)
-            //    {
-            //        ibusPermitApplication.idoBase.external_status_value = PermitApplicationConstants.PermitApplication.cancelled_recommendation_for_value;
-            //    }
-            //    else if (ibusPermitApplication.idoBase.status_value == PermitApplicationConstants.PermitApplication.on_hold_status_value)
-            //    {
-            //        ibusPermitApplication.idoBase.external_status_value = PermitApplicationConstants.PermitApplication.on_hold_status_value;
-            //        ibusPermitApplication.idoBase.external_previous_status_value = PermitApplicationConstants.PermitApplication.approved_on_condition_status_value;
-            //    }
-            //    else
-            //    {
-            //        ibusPermitApplication.idoBase.external_status_value = external_status_value;
-            //    }  
-            //}
+            if (!string.IsNullOrWhiteSpace(external_status_value) && external_status_value == PermitApplicationConstants.PermitApplication.approved_on_condition_status_value)
+            {
+                if (ibusPermitApplication.idoBase.status_value == PermitApplicationConstants.PermitApplication.approved_status_value)
+                {
+                    ibusPermitApplication.idoBase.external_status_value = PermitApplicationConstants.PermitApplication.ExternalApplication.approved_status_value;
+                }
+                else if (ibusPermitApplication.idoBase.status_value == PermitApplicationConstants.PermitApplication.rejected_status_value)
+                {
+                    ibusPermitApplication.idoBase.external_status_value = PermitApplicationConstants.PermitApplication.ExternalApplication.rejected_status_value;
+                }
+                else if (ibusPermitApplication.idoBase.status_value == PermitApplicationConstants.PermitApplication.cancelled_recommendation_for_value)
+                {
+                    ibusPermitApplication.idoBase.external_status_value = PermitApplicationConstants.PermitApplication.cancelled_recommendation_for_value;
+                }
+                else if (ibusPermitApplication.idoBase.status_value == PermitApplicationConstants.PermitApplication.on_hold_status_value)
+                {
+                    ibusPermitApplication.idoBase.external_status_value = PermitApplicationConstants.PermitApplication.on_hold_status_value;
+                    ibusPermitApplication.idoBase.external_previous_status_value = PermitApplicationConstants.PermitApplication.approved_on_condition_status_value;
+                }
+                else
+                {
+                    ibusPermitApplication.idoBase.external_status_value = external_status_value;
+                }
+            }
 
             void AddDelimiter(ref string str1, string str2)
             {

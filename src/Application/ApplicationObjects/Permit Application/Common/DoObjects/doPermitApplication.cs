@@ -254,8 +254,12 @@ namespace ApplicationObjects
         [ITGColumn(ColumnName = "NO_OF_DAYS_VALID")]
         public string no_of_days_valid { get; set; }
 
-        //[DataMember]
-        //[ITGColumn(ColumnName = "EXTERNAL_PREVIOUS_STATUS_VALUE")]
-        //public string external_previous_status_value { get; set; }
+        [DataMember]
+        [ITGColumn(ColumnName = "EXTERNAL_PREVIOUS_STATUS_VALUE")]
+        public int external_previous_status_id { get; set; }
+
+        [DataMember]
+        [ITGColumn(ColumnName = "EXTERNAL_PREVIOUS_STATUS_VALUE")]
+        public string external_previous_status_value { get; set; }
     }
 }

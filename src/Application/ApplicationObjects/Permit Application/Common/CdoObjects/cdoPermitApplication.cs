@@ -34,7 +34,7 @@ namespace ApplicationObjects
             principal_applicant_permit_type_id = PermitApplicationConstants.PermitApplication.permit_category_id;
 
             is_approved_date_validate = MasterConstants.NoConst;
-            //external_previous_status_id = PermitApplicationConstants.PermitApplication.ExternalApplication.external_application_status_id;
+            external_previous_status_id = PermitApplicationConstants.PermitApplication.ExternalApplication.external_application_status_id;
         }
 
         [DataMember]
