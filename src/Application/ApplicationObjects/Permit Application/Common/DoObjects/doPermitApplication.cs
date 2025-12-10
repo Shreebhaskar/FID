@@ -255,7 +255,7 @@ namespace ApplicationObjects
         public string no_of_days_valid { get; set; }
 
         [DataMember]
-        [ITGColumn(ColumnName = "EXTERNAL_PREVIOUS_STATUS_VALUE")]
+        [ITGColumn(ColumnName = "EXTERNAL_PREVIOUS_STATUS_ID")]
         public int external_previous_status_id { get; set; }
 
         [DataMember]
