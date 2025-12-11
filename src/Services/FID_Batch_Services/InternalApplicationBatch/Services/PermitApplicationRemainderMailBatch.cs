@@ -230,8 +230,6 @@ namespace InternalApplicationBatch
                             {
                                 parameters.Add("0");//3
                             }
-
-                            parameters.Add(lbusPermit.idoBase.valid_to_date.ToString());
                         }
                         lcdoCommunicationTracking = EmailWrapper.SendEmail(to_mail_id, parameters, EmailTemplatesConstants.PermitApplicationRemainderMail, iUserInfo);
 
