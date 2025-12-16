@@ -2902,6 +2902,7 @@ namespace ExternalBusinessLogics
                     if (ibusPermitApplication.idoBase.permit_application_id > 0)
                     {
                         ValidateAppealApplication();
+                       
 
                         if (ibusPermitApplication.errorMsgList == null || ibusPermitApplication.errorMsgList.Count == 0)
                         {
@@ -2916,29 +2917,34 @@ namespace ExternalBusinessLogics
                                 }
                                 else
                                 {
-                                    busPermitApplication llbusPermitApplication = new busPermitApplication();
+                                    ValidateAppeal();
+                                    if (ibusPermitApplication.errorMsgList == null || ibusPermitApplication.errorMsgList.Count == 0)
+                                    {
 
-                                    string[] bucketList = new doPermitApplication().GetType().GetProperties().Select(i => i.Name).ToArray();
-                                    ApplicationUtility.ConvertMapper.BucketMapper<cdoPermitApplication, cdoPermitApplication>(this.ibusPermitApplication.idoBase, llbusPermitApplication.idoBase, bucketList);
+                                        busPermitApplication llbusPermitApplication = new busPermitApplication();
 
-                                    llbusPermitApplication.idoBase.application_category_value = ibusPermitApplication.idoBase.application_category_value;
-                                    llbusPermitApplication.idoBase.status_value = PermitApplicationConstants.PermitApplication.pending_submission_status_value;
+                                        string[] bucketList = new doPermitApplication().GetType().GetProperties().Select(i => i.Name).ToArray();
+                                        ApplicationUtility.ConvertMapper.BucketMapper<cdoPermitApplication, cdoPermitApplication>(this.ibusPermitApplication.idoBase, llbusPermitApplication.idoBase, bucketList);
 
-                                    //External Status
-                                    llbusPermitApplication.idoBase.external_status_value = PermitApplicationConstants.PermitApplication.ExternalApplication.pending_submission_status_value;
+                                        llbusPermitApplication.idoBase.application_category_value = ibusPermitApplication.idoBase.application_category_value;
+                                        llbusPermitApplication.idoBase.status_value = PermitApplicationConstants.PermitApplication.pending_submission_status_value;
 
-                                    llbusPermitApplication.idoBase.permit_application_no = string.Empty;
-                                    llbusPermitApplication.idoBase.permit_application_no = GeneratePermitApplicationReferenceNO(llbusPermitApplication.idoBase.permit_application_no);
-                                    reject_application_id = ibusPermitApplication.idoBase.permit_application_id;
-                                    llbusPermitApplication.idoBase.original_permit_application_id = reject_application_id;
-                                    llbusPermitApplication.idoBase.permit_application_id = 0;
-                                    llbusPermitApplication.idoBase.applied_date = DateAndTime.Now;
-                                    blPermitApplication lbl = new blPermitApplication(llbusPermitApplication);
-                                    lbl.Save();
-                                    ibusPermitApplication = llbusPermitApplication;
-                                    ibusPermitApplication.userInfo = ApplicationWrapper.SetDefalutPortalRegistrationUserInfo();
-                                    DataSet ldtset = dlBase.SelectSP("App_Sp_InsertAppealApplicationChilds", new string[] { "@permit_application_id", "@Reject_application_id", "@UserLoginId" },
-                                   new object[] { ibusPermitApplication.idoBase.permit_application_id, reject_application_id, ibusPermitApplication.userInfo.userLoginID });
+                                        //External Status
+                                        llbusPermitApplication.idoBase.external_status_value = PermitApplicationConstants.PermitApplication.ExternalApplication.pending_submission_status_value;
+
+                                        llbusPermitApplication.idoBase.permit_application_no = string.Empty;
+                                        llbusPermitApplication.idoBase.permit_application_no = GeneratePermitApplicationReferenceNO(llbusPermitApplication.idoBase.permit_application_no);
+                                        reject_application_id = ibusPermitApplication.idoBase.permit_application_id;
+                                        llbusPermitApplication.idoBase.original_permit_application_id = reject_application_id;
+                                        llbusPermitApplication.idoBase.permit_application_id = 0;
+                                        llbusPermitApplication.idoBase.applied_date = DateAndTime.Now;
+                                        blPermitApplication lbl = new blPermitApplication(llbusPermitApplication);
+                                        lbl.Save();
+                                        ibusPermitApplication = llbusPermitApplication;
+                                        ibusPermitApplication.userInfo = ApplicationWrapper.SetDefalutPortalRegistrationUserInfo();
+                                        DataSet ldtset = dlBase.SelectSP("App_Sp_InsertAppealApplicationChilds", new string[] { "@permit_application_id", "@Reject_application_id", "@UserLoginId" },
+                                       new object[] { ibusPermitApplication.idoBase.permit_application_id, reject_application_id, ibusPermitApplication.userInfo.userLoginID });
+                                    }
                                 }
                             }
 
@@ -2953,29 +2959,33 @@ namespace ExternalBusinessLogics
                                 }
                                 else
                                 {
-                                    busPermitApplication llbusPermitApplication = new busPermitApplication();
+                                    ValidateAppeal();
+                                    if (ibusPermitApplication.errorMsgList == null || ibusPermitApplication.errorMsgList.Count == 0)
+                                    {
+                                        busPermitApplication llbusPermitApplication = new busPermitApplication();
 
-                                    string[] bucketList = new doPermitApplication().GetType().GetProperties().Select(i => i.Name).ToArray();
-                                    ApplicationUtility.ConvertMapper.BucketMapper<cdoPermitApplication, cdoPermitApplication>(this.ibusPermitApplication.idoBase, llbusPermitApplication.idoBase, bucketList);
+                                        string[] bucketList = new doPermitApplication().GetType().GetProperties().Select(i => i.Name).ToArray();
+                                        ApplicationUtility.ConvertMapper.BucketMapper<cdoPermitApplication, cdoPermitApplication>(this.ibusPermitApplication.idoBase, llbusPermitApplication.idoBase, bucketList);
 
-                                    llbusPermitApplication.idoBase.application_category_value = ibusPermitApplication.idoBase.application_category_value;
-                                    llbusPermitApplication.idoBase.status_value = PermitApplicationConstants.PermitApplication.pending_submission_status_value;
+                                        llbusPermitApplication.idoBase.application_category_value = ibusPermitApplication.idoBase.application_category_value;
+                                        llbusPermitApplication.idoBase.status_value = PermitApplicationConstants.PermitApplication.pending_submission_status_value;
 
-                                    //External Status
-                                    llbusPermitApplication.idoBase.external_status_value = PermitApplicationConstants.PermitApplication.ExternalApplication.pending_submission_status_value;
+                                        //External Status
+                                        llbusPermitApplication.idoBase.external_status_value = PermitApplicationConstants.PermitApplication.ExternalApplication.pending_submission_status_value;
 
-                                    llbusPermitApplication.idoBase.permit_application_no = string.Empty;
-                                    llbusPermitApplication.idoBase.permit_application_no = GeneratePermitApplicationReferenceNO(llbusPermitApplication.idoBase.permit_application_no);
-                                    reject_application_id = ibusPermitApplication.idoBase.permit_application_id;
-                                    llbusPermitApplication.idoBase.original_permit_application_id = reject_application_id;
-                                    llbusPermitApplication.idoBase.permit_application_id = 0;
-                                    llbusPermitApplication.idoBase.applied_date = DateAndTime.Now;
-                                    blPermitApplication lbl = new blPermitApplication(llbusPermitApplication);
-                                    lbl.Save();
-                                    ibusPermitApplication = llbusPermitApplication;
-                                    ibusPermitApplication.userInfo = ApplicationWrapper.SetDefalutPortalRegistrationUserInfo();
-                                    DataSet ldtset = dlBase.SelectSP("App_Sp_Insert_Investor_AppealApplicationChilds", new string[] { "@permit_application_id", "@Reject_application_id", "@UserLoginId" },
-                                   new object[] { ibusPermitApplication.idoBase.permit_application_id, reject_application_id, ibusPermitApplication.userInfo.userLoginID });
+                                        llbusPermitApplication.idoBase.permit_application_no = string.Empty;
+                                        llbusPermitApplication.idoBase.permit_application_no = GeneratePermitApplicationReferenceNO(llbusPermitApplication.idoBase.permit_application_no);
+                                        reject_application_id = ibusPermitApplication.idoBase.permit_application_id;
+                                        llbusPermitApplication.idoBase.original_permit_application_id = reject_application_id;
+                                        llbusPermitApplication.idoBase.permit_application_id = 0;
+                                        llbusPermitApplication.idoBase.applied_date = DateAndTime.Now;
+                                        blPermitApplication lbl = new blPermitApplication(llbusPermitApplication);
+                                        lbl.Save();
+                                        ibusPermitApplication = llbusPermitApplication;
+                                        ibusPermitApplication.userInfo = ApplicationWrapper.SetDefalutPortalRegistrationUserInfo();
+                                        DataSet ldtset = dlBase.SelectSP("App_Sp_Insert_Investor_AppealApplicationChilds", new string[] { "@permit_application_id", "@Reject_application_id", "@UserLoginId" },
+                                       new object[] { ibusPermitApplication.idoBase.permit_application_id, reject_application_id, ibusPermitApplication.userInfo.userLoginID });
+                                    }
                                 }
                             }
 
@@ -2991,29 +3001,34 @@ namespace ExternalBusinessLogics
                                 }
                                 else
                                 {
-                                    busPermitApplication llbusPermitApplication = new busPermitApplication();
+                                    ValidateAppeal();
+                                    if (ibusPermitApplication.errorMsgList == null || ibusPermitApplication.errorMsgList.Count == 0)
+                                    {
 
-                                    string[] bucketList = new doPermitApplication().GetType().GetProperties().Select(i => i.Name).ToArray();
-                                    ApplicationUtility.ConvertMapper.BucketMapper<cdoPermitApplication, cdoPermitApplication>(this.ibusPermitApplication.idoBase, llbusPermitApplication.idoBase, bucketList);
+                                        busPermitApplication llbusPermitApplication = new busPermitApplication();
 
-                                    llbusPermitApplication.idoBase.application_category_value = ibusPermitApplication.idoBase.application_category_value;
-                                    llbusPermitApplication.idoBase.status_value = PermitApplicationConstants.PermitApplication.pending_submission_status_value;
+                                        string[] bucketList = new doPermitApplication().GetType().GetProperties().Select(i => i.Name).ToArray();
+                                        ApplicationUtility.ConvertMapper.BucketMapper<cdoPermitApplication, cdoPermitApplication>(this.ibusPermitApplication.idoBase, llbusPermitApplication.idoBase, bucketList);
 
-                                    //External Status
-                                    llbusPermitApplication.idoBase.external_status_value = PermitApplicationConstants.PermitApplication.ExternalApplication.pending_submission_status_value;
+                                        llbusPermitApplication.idoBase.application_category_value = ibusPermitApplication.idoBase.application_category_value;
+                                        llbusPermitApplication.idoBase.status_value = PermitApplicationConstants.PermitApplication.pending_submission_status_value;
 
-                                    llbusPermitApplication.idoBase.permit_application_no = string.Empty;
-                                    llbusPermitApplication.idoBase.permit_application_no = GenerateVisitorsVisaApplicationRefNO(llbusPermitApplication.idoBase.permit_application_no);
-                                    reject_application_id = ibusPermitApplication.idoBase.permit_application_id;
-                                    llbusPermitApplication.idoBase.original_permit_application_id = reject_application_id;
-                                    llbusPermitApplication.idoBase.permit_application_id = 0;
-                                    llbusPermitApplication.idoBase.applied_date = DateAndTime.Now;
-                                    blPermitApplication lbl = new blPermitApplication(llbusPermitApplication);
-                                    lbl.Save();
-                                    ibusPermitApplication = llbusPermitApplication;
-                                    ibusPermitApplication.userInfo = ApplicationWrapper.SetDefalutPortalRegistrationUserInfo();
-                                    DataSet ldtset = dlBase.SelectSP("App_Sp_Insert_visitorsVisa_AppealApplicationChilds", new string[] { "@permit_application_id", "@Reject_application_id", "@UserLoginId" },
-                                   new object[] { ibusPermitApplication.idoBase.permit_application_id, reject_application_id, ibusPermitApplication.userInfo.userLoginID });
+                                        //External Status
+                                        llbusPermitApplication.idoBase.external_status_value = PermitApplicationConstants.PermitApplication.ExternalApplication.pending_submission_status_value;
+
+                                        llbusPermitApplication.idoBase.permit_application_no = string.Empty;
+                                        llbusPermitApplication.idoBase.permit_application_no = GenerateVisitorsVisaApplicationRefNO(llbusPermitApplication.idoBase.permit_application_no);
+                                        reject_application_id = ibusPermitApplication.idoBase.permit_application_id;
+                                        llbusPermitApplication.idoBase.original_permit_application_id = reject_application_id;
+                                        llbusPermitApplication.idoBase.permit_application_id = 0;
+                                        llbusPermitApplication.idoBase.applied_date = DateAndTime.Now;
+                                        blPermitApplication lbl = new blPermitApplication(llbusPermitApplication);
+                                        lbl.Save();
+                                        ibusPermitApplication = llbusPermitApplication;
+                                        ibusPermitApplication.userInfo = ApplicationWrapper.SetDefalutPortalRegistrationUserInfo();
+                                        DataSet ldtset = dlBase.SelectSP("App_Sp_Insert_visitorsVisa_AppealApplicationChilds", new string[] { "@permit_application_id", "@Reject_application_id", "@UserLoginId" },
+                                       new object[] { ibusPermitApplication.idoBase.permit_application_id, reject_application_id, ibusPermitApplication.userInfo.userLoginID });
+                                    }
                                 }
                             }
 
@@ -3029,29 +3044,35 @@ namespace ExternalBusinessLogics
                                 }
                                 else
                                 {
-                                    busPermitApplication llbusPermitApplication = new busPermitApplication();
+                                    ValidateAppeal();
+                                    if (ibusPermitApplication.errorMsgList == null || ibusPermitApplication.errorMsgList.Count == 0)
+                                    {
 
-                                    string[] bucketList = new doPermitApplication().GetType().GetProperties().Select(i => i.Name).ToArray();
-                                    ApplicationUtility.ConvertMapper.BucketMapper<cdoPermitApplication, cdoPermitApplication>(this.ibusPermitApplication.idoBase, llbusPermitApplication.idoBase, bucketList);
+                                        busPermitApplication llbusPermitApplication = new busPermitApplication();
 
-                                    llbusPermitApplication.idoBase.application_category_value = ibusPermitApplication.idoBase.application_category_value;
-                                    llbusPermitApplication.idoBase.status_value = PermitApplicationConstants.PermitApplication.pending_submission_status_value;
+                                        string[] bucketList = new doPermitApplication().GetType().GetProperties().Select(i => i.Name).ToArray();
+                                        ApplicationUtility.ConvertMapper.BucketMapper<cdoPermitApplication, cdoPermitApplication>(this.ibusPermitApplication.idoBase, llbusPermitApplication.idoBase, bucketList);
 
-                                    //External Status
-                                    llbusPermitApplication.idoBase.external_status_value = PermitApplicationConstants.PermitApplication.ExternalApplication.pending_submission_status_value;
+                                        llbusPermitApplication.idoBase.application_category_value = ibusPermitApplication.idoBase.application_category_value;
+                                        llbusPermitApplication.idoBase.status_value = PermitApplicationConstants.PermitApplication.pending_submission_status_value;
 
-                                    llbusPermitApplication.idoBase.permit_application_no = string.Empty;
-                                    llbusPermitApplication.idoBase.permit_application_no = GenerateStudyPermitApplicationRefNO(llbusPermitApplication.idoBase.permit_application_no);
-                                    reject_application_id = ibusPermitApplication.idoBase.permit_application_id;
-                                    llbusPermitApplication.idoBase.original_permit_application_id = reject_application_id;
-                                    llbusPermitApplication.idoBase.permit_application_id = 0;
-                                    llbusPermitApplication.idoBase.applied_date = DateAndTime.Now;
-                                    blPermitApplication lbl = new blPermitApplication(llbusPermitApplication);
-                                    lbl.Save();
-                                    ibusPermitApplication = llbusPermitApplication;
-                                    ibusPermitApplication.userInfo = ApplicationWrapper.SetDefalutPortalRegistrationUserInfo();
-                                    DataSet ldtset = dlBase.SelectSP("App_Sp_Insert_Study_AppealApplicationChilds", new string[] { "@permit_application_id", "@Reject_application_id", "@UserLoginId" },
-                                   new object[] { ibusPermitApplication.idoBase.permit_application_id, reject_application_id, ibusPermitApplication.userInfo.userLoginID });
+                                        //External Status
+                                        llbusPermitApplication.idoBase.external_status_value = PermitApplicationConstants.PermitApplication.ExternalApplication.pending_submission_status_value;
+
+                                        llbusPermitApplication.idoBase.permit_application_no = string.Empty;
+                                        llbusPermitApplication.idoBase.permit_application_no = GenerateStudyPermitApplicationRefNO(llbusPermitApplication.idoBase.permit_application_no);
+                                        reject_application_id = ibusPermitApplication.idoBase.permit_application_id;
+                                        llbusPermitApplication.idoBase.original_permit_application_id = reject_application_id;
+                                        llbusPermitApplication.idoBase.permit_application_id = 0;
+                                        llbusPermitApplication.idoBase.applied_date = DateAndTime.Now;
+                                        blPermitApplication lbl = new blPermitApplication(llbusPermitApplication);
+                                        lbl.Save();
+                                        ibusPermitApplication = llbusPermitApplication;
+                                        ibusPermitApplication.userInfo = ApplicationWrapper.SetDefalutPortalRegistrationUserInfo();
+                                        DataSet ldtset = dlBase.SelectSP("App_Sp_Insert_Study_AppealApplicationChilds", new string[] { "@permit_application_id", "@Reject_application_id", "@UserLoginId" },
+                                       new object[] { ibusPermitApplication.idoBase.permit_application_id, reject_application_id, ibusPermitApplication.userInfo.userLoginID });
+
+                                    }
                                 }
                             }
 
@@ -3066,29 +3087,34 @@ namespace ExternalBusinessLogics
                                 }
                                 else
                                 {
-                                    busPermitApplication llbusPermitApplication = new busPermitApplication();
+                                    ValidateAppeal();
+                                    if (ibusPermitApplication.errorMsgList == null || ibusPermitApplication.errorMsgList.Count == 0)
+                                    {
 
-                                    string[] bucketList = new doPermitApplication().GetType().GetProperties().Select(i => i.Name).ToArray();
-                                    ApplicationUtility.ConvertMapper.BucketMapper<cdoPermitApplication, cdoPermitApplication>(this.ibusPermitApplication.idoBase, llbusPermitApplication.idoBase, bucketList);
+                                        busPermitApplication llbusPermitApplication = new busPermitApplication();
 
-                                    llbusPermitApplication.idoBase.application_category_value = ibusPermitApplication.idoBase.application_category_value;
-                                    llbusPermitApplication.idoBase.status_value = PermitApplicationConstants.PermitApplication.pending_submission_status_value;
+                                        string[] bucketList = new doPermitApplication().GetType().GetProperties().Select(i => i.Name).ToArray();
+                                        ApplicationUtility.ConvertMapper.BucketMapper<cdoPermitApplication, cdoPermitApplication>(this.ibusPermitApplication.idoBase, llbusPermitApplication.idoBase, bucketList);
 
-                                    //External Status
-                                    llbusPermitApplication.idoBase.external_status_value = PermitApplicationConstants.PermitApplication.ExternalApplication.pending_submission_status_value;
+                                        llbusPermitApplication.idoBase.application_category_value = ibusPermitApplication.idoBase.application_category_value;
+                                        llbusPermitApplication.idoBase.status_value = PermitApplicationConstants.PermitApplication.pending_submission_status_value;
 
-                                    llbusPermitApplication.idoBase.permit_application_no = string.Empty;
-                                    llbusPermitApplication.idoBase.permit_application_no = GenerateResidentPermitApplicationRefNO(llbusPermitApplication.idoBase.permit_application_no);
-                                    reject_application_id = ibusPermitApplication.idoBase.permit_application_id;
-                                    llbusPermitApplication.idoBase.original_permit_application_id = reject_application_id;
-                                    llbusPermitApplication.idoBase.permit_application_id = 0;
-                                    llbusPermitApplication.idoBase.applied_date = DateAndTime.Now;
-                                    blPermitApplication lbl = new blPermitApplication(llbusPermitApplication);
-                                    lbl.Save();
-                                    ibusPermitApplication = llbusPermitApplication;
-                                    ibusPermitApplication.userInfo = ApplicationWrapper.SetDefalutPortalRegistrationUserInfo();
-                                    DataSet ldtset = dlBase.SelectSP("App_Sp_Insert_Resident_AppealApplicationChilds", new string[] { "@permit_application_id", "@Reject_application_id", "@UserLoginId" },
-                                   new object[] { ibusPermitApplication.idoBase.permit_application_id, reject_application_id, ibusPermitApplication.userInfo.userLoginID });
+                                        //External Status
+                                        llbusPermitApplication.idoBase.external_status_value = PermitApplicationConstants.PermitApplication.ExternalApplication.pending_submission_status_value;
+
+                                        llbusPermitApplication.idoBase.permit_application_no = string.Empty;
+                                        llbusPermitApplication.idoBase.permit_application_no = GenerateResidentPermitApplicationRefNO(llbusPermitApplication.idoBase.permit_application_no);
+                                        reject_application_id = ibusPermitApplication.idoBase.permit_application_id;
+                                        llbusPermitApplication.idoBase.original_permit_application_id = reject_application_id;
+                                        llbusPermitApplication.idoBase.permit_application_id = 0;
+                                        llbusPermitApplication.idoBase.applied_date = DateAndTime.Now;
+                                        blPermitApplication lbl = new blPermitApplication(llbusPermitApplication);
+                                        lbl.Save();
+                                        ibusPermitApplication = llbusPermitApplication;
+                                        ibusPermitApplication.userInfo = ApplicationWrapper.SetDefalutPortalRegistrationUserInfo();
+                                        DataSet ldtset = dlBase.SelectSP("App_Sp_Insert_Resident_AppealApplicationChilds", new string[] { "@permit_application_id", "@Reject_application_id", "@UserLoginId" },
+                                       new object[] { ibusPermitApplication.idoBase.permit_application_id, reject_application_id, ibusPermitApplication.userInfo.userLoginID });
+                                    }
                                 }
                             }
                         }
@@ -3120,6 +3146,72 @@ namespace ExternalBusinessLogics
                 throw ex;
             }
         }
+
+        private void ValidateAppeal()
+        {
+            if (ibusPermitApplication.errorMsgList == null)
+                ibusPermitApplication.errorMsgList = new List<uMessage>();
+            busPermitApplication lbusPermitApplication = new busPermitApplication();
+            try
+            {
+                lbusPermitApplication = dlBase.Select<busPermitApplication>(new string[] { "PERMIT_APPLICATION_ID" }, new string[] { "=" }, new object[] { ibusPermitApplication.idoBase.permit_application_id }).FirstOrDefault();
+
+                if (ibusPermitApplication.idoBase.is_appeal_submit_validation_required != "N")
+                {
+                    var srvAdminUtility = new srvAdminServiceUtility();
+                    var lentStringData = srvAdminUtility.GetMetadataValueBasedOnMetadataName(
+                        PermitApplicationConstants.PermitApplication.Applicant_Category_id,
+                        PermitApplicationConstants.PermitApplication.appeal_application_category,
+                        PermitApplicationConstants.PermitApplication.appeal_application_category_Period);
+                    if (int.TryParse(lentStringData.Data, out int allowedDays))
+                    {
+                        int appealDateDifference = (DateTime.Now - lbusPermitApplication.idoBase.modified_date).Days;
+
+                        if (appealDateDifference >= allowedDays)
+                        {
+                            var errorMessage = AdminWrapper.GetMessageBasedOnMessageNo(3558);
+                            var umsg = new uMessage
+                            {
+                                errorMsg = errorMessage,
+                                errorMsgType = messageType.Error
+                            };
+                            ibusPermitApplication.errorMsgList.Add(umsg);
+                        }
+                    }
+                    else
+                    {
+                        var errorMessage = "Invalid metadata value for allowed days.";
+                        var umsg = new uMessage
+                        {
+                            errorMsg = errorMessage,
+                            errorMsgType = messageType.Error
+                        };
+                        ibusPermitApplication.errorMsgList.Add(umsg);
+                    }
+                }
+                else
+                {
+                    if (ibusPermitApplication.idoBase.appeal_submit_till_date != null)
+                    {
+                        if (DateTime.Now > ibusPermitApplication.idoBase.appeal_submit_till_date)
+                        {
+                            var errorMessage = AdminWrapper.GetMessageBasedOnMessageNo(3558);
+                            var umsg = new uMessage
+                            {
+                                errorMsg = errorMessage,
+                                errorMsgType = messageType.Error
+                            };
+                            ibusPermitApplication.errorMsgList.Add(umsg);
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+
 
         public void CalculateTATFromaWorkFlow()
         {

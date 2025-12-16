@@ -569,6 +569,10 @@ namespace ApplicationConstants
 
             public const int ImmigrationSearchExemptionByDescentTypes = 4092;
             public const int Load_permit_category_for_report_id = 4095;
+
+            public const int AppealApplicationSubmissionflagaccess = 4096;
+            public const string AppealApplicationSubmissionflag = "APLSU";
+            public const string AppealApplicationSubmissionflagmetadata = "AppealSubmissionflagaccess";
             public static class PI_Uplift
             {
                 public const int permit_category_id = 4087;

@@ -345,6 +345,7 @@ namespace EmployerAgentApplicationService
                     lbusPermitApplication.ibusWorkPermitApplication.idoBase.industry_type_questioner_value = request.IndustryTypeQuestioner;
 
                     lbusPermitApplication.ibusWorkPermitApplication.idoBase.applicant_type_questioner_value = request.ApplicantTypeQuestioner;
+                    lbusPermitApplication.idoBase.is_appeal_submit_validation_required = "Y";
 
                     lblPermitApplication.CreateNewPermitApplicationBasedonQuestionaries();
                     //lblPermitApplication.LoadEmployeeContractBenefitDetail();

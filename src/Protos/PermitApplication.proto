@@ -241,6 +241,12 @@ message entPermitApplication {
         string external_previous_status_value =129;
         string external_previous_status_description =130;
         string no_of_days_valid =131;
+         string is_appeal_submit_validation_required=132;
+        string appeal_submit_till_date =133;
+        string appeal_submit_extended_by =134;
+        string appeal_submit_extended_date =135;
+        string appeal_submit_extended_by_full_name =136;
+        string appeal_comments =137;
 }
 
 message entPermitApplicationSearch

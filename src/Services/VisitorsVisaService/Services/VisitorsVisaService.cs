@@ -238,6 +238,7 @@ namespace VisitorsVisaService
                     lbusPermitApplication.ibusVisitorsVisaApplication.idoBase.is_ship_crew_member = request.StrData9;
                     lbusPermitApplication.idoBase.exisiting_permit_number = request.StrData8;
                     lbusPermitApplication.idoBase.external_status_value = "PENSU";
+                    lbusPermitApplication.idoBase.is_appeal_submit_validation_required = "Y";
                     lblVisitorsVisaApplication.iDLBase.UpdateConfigValueDescription();
 
                     blVisitorsVisaApplicationInformation lblVisitorsVisaApplicationInformation = new blVisitorsVisaApplicationInformation(lbusPermitApplication.ibusVisitorsVisaApplication);

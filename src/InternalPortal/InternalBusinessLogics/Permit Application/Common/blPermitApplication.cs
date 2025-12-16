@@ -27359,5 +27359,160 @@ cast(EPAD.DATE_OF_BIRTH as date) = cast(@DATE_OF_BIRTH as date))";
                 throw ex;
             }
         }
+
+        public void RemoveValidationForAppealApplicationSubmit()
+        {
+            busPermitApplication lbusPermitApplication = new busPermitApplication();
+            if (ibusPermitApplication.errorMsgList == null)
+                ibusPermitApplication.errorMsgList = new List<uMessage>();
+            try
+            {
+                ValidateLoggedUserIsValid();
+                if (ibusPermitApplication.errorMsgList == null || ibusPermitApplication.errorMsgList.Count == 0)
+                {
+                    lbusPermitApplication = dlBase.Select<busPermitApplication>(new string[] { "ORIGINAL_APPLICATION_ID" }, new string[] { "=" }, new object[] { ibusPermitApplication.idoBase.permit_application_id }).FirstOrDefault();
+
+                    if (lbusPermitApplication != null && lbusPermitApplication.idoBase != null)
+                    {
+                        lbusPermitApplication.idoBase.is_appeal_submit_validation_required = "N";
+                        lbusPermitApplication.idoBase.appeal_submit_extended_by = DBInfo.iDBInfo.iUserInfo.userLoginID;
+                        lbusPermitApplication.idoBase.appeal_submit_extended_date = DateTime.Now;
+                        blBase lblBase = new blBase(lbusPermitApplication);
+                        lblBase.Save();
+                        lbusPermitApplication.idoBase.appeal_submit_extended_by_full_name = AdminWrapper.GetUserFullNameByUserLoginId(lbusPermitApplication.idoBase.appeal_submit_extended_by);
+                    }
+
+                    ibusPermitApplication.idoBase.is_appeal_submit_validation_required = "N";
+                    ibusPermitApplication.idoBase.appeal_submit_extended_by = DBInfo.iDBInfo.iUserInfo.userLoginID;
+                    ibusPermitApplication.idoBase.appeal_submit_extended_date = DateTime.Now;
+                    blBase llblBases = new blBase(ibusPermitApplication);
+                    llblBases.Save();
+                    ibusPermitApplication.idoBase.appeal_submit_extended_by_full_name = AdminWrapper.GetUserFullNameByUserLoginId(ibusPermitApplication.idoBase.appeal_submit_extended_by);
+                }
+
+            }
+            catch (Exception ex)
+            {
+                ErrorLog.Instance.WriteErrorLog(ex);
+                throw ex;
+            }
+        }
+
+        private void ValidateLoggedUserIsValid()
+        {
+            if (!CheckLoggedUserIsValid())
+            {
+                ibusPermitApplication.errorMsgList.Add(new uMessage() { errorMsgType = messageType.Error, errorMsg = AdminWrapper.GetMessageBasedOnMessageNo(3584) });
+                //ibusPermitChangeRequest.AddErrorMsg("The logged-in user is not authorized to create or update a permit change request.");
+            }
+        }
+
+        private bool CheckLoggedUserIsValid()
+        {
+            try
+            {
+                string userLoginId = DBInfo.iDBInfo.iUserInfo.userLoginID;
+                string metaDataName = string.Empty;
+
+                metaDataName = AdminUtility.AdminWrapper.GetMetadataValueUsingConfigIdAndConfigConstandMetaDataName(PermitApplicationConstants.PermitApplication.AppealApplicationSubmissionflagaccess, PermitApplicationConstants.PermitApplication.AppealApplicationSubmissionflag, PermitApplicationConstants.PermitApplication.AppealApplicationSubmissionflagmetadata);
+
+                if (string.IsNullOrWhiteSpace(metaDataName))
+                {
+                    return false;
+                }
+
+                entUserList lentUserList = AdminWrapper.GetUsersBasedOnConfiguredMetaData(
+                    PermitApplicationConstants.PermitApplication.permit_application_group_config_id,
+                    PermitApplicationConstants.Permit.Permit_Change_Request.PERMIT_CHANGE_REQUEST_OFFICER_CONST, metaDataName, "");
+
+                if (lentUserList is not null && lentUserList.IlstUser.Count > 0)
+                {
+                    entUser lentUser = lentUserList.IlstUser.Where(X => X.UserLoginId == userLoginId).FirstOrDefault();
+                    if (lentUser != null && lentUser.UserSerialId > 0)
+                    {
+                        return true;
+                    }
+                }
+            }
+            catch (Exception e)
+            {
+                ErrorLog.Instance.WriteErrorLog(e);
+                throw;
+            }
+            return false;
+        }
+
+        public entStringData ValidationForAppealApplicationSubmit(entLongData request)
+        {
+            entStringData lentStringData = new entStringData();
+            lentStringData.Data = "N";
+            busPermitApplication lbusPermitApplication = new busPermitApplication();
+            try
+            {
+                if (ibusPermitApplication.idoBase != null && ibusPermitApplication.idoBase.permit_application_id > 0)
+                {
+                    Open();
+
+                    if (!string.IsNullOrWhiteSpace(ibusPermitApplication.idoBase.appeal_comments) && ibusPermitApplication.idoBase.appeal_submit_till_date != null)
+                    {
+                        lentStringData.Data = "Y";
+                        return lentStringData;
+                    }
+
+                    var srvAdminUtility = new srvAdminServiceUtility();
+                    var llentStringData = srvAdminUtility.GetMetadataValueBasedOnMetadataName(
+                        PermitApplicationConstants.PermitApplication.Applicant_Category_id,
+                        PermitApplicationConstants.PermitApplication.appeal_application_category,
+                        PermitApplicationConstants.PermitApplication.appeal_application_category_Period);
+                    if (int.TryParse(llentStringData.Data, out int allowedDays))
+                    {
+                        int appealDateDifference = (DateTime.Now - ibusPermitApplication.idoBase.modified_date).Days;
+
+                        if (appealDateDifference >= allowedDays)
+                        {
+                            lentStringData.Data = "Y";
+                        }
+                        else
+                        {
+                            lentStringData.Data = "N";
+                            return lentStringData;
+
+                        }
+                    }
+
+
+
+                    lbusPermitApplication = dlBase.Select<busPermitApplication>(new string[] { "ORIGINAL_APPLICATION_ID" }, new string[] { "=" }, new object[] { ibusPermitApplication.idoBase.permit_application_id }).FirstOrDefault();
+
+                    if (lbusPermitApplication == null)
+                    {
+                        lbusPermitApplication = new busPermitApplication();
+                    }
+
+                    if (lbusPermitApplication != null && lbusPermitApplication.idoBase != null && lbusPermitApplication.idoBase.permit_application_id > 0)
+                    {
+                        if (lbusPermitApplication.idoBase.status_value == "PENSU")
+                        {
+                            lentStringData.Data = "Y";
+                        }
+                        else
+                        {
+                            lentStringData.Data = "N";
+                        }
+                    }
+                    else
+                    {
+                        lentStringData.Data = "Y";
+                    }
+                }
+
+            }
+            catch (Exception e)
+            {
+                ErrorLog.Instance.WriteErrorLog(e);
+                throw;
+            }
+            return lentStringData;
+        }
     }
 }

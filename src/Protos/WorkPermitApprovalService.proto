@@ -110,4 +110,6 @@ rpc GetPermitDetails(IBMSIntegration.entPermitInfoInput) returns (IBMSIntegratio
 	rpc LoadPreviousApplication(PermitApplication.entPreviousApplicationInput) returns (PermitApplication.entPermitApplicationList);
 
 	rpc LoadPermitApplicationPIUpliftDocumentDetails(PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+	rpc RemoveValidationForAppealApplicationSubmit(PermitApplication.entPermitApplication) returns (PermitApplication.entPermitApplication);
+	rpc ValidationForAppealApplicationSubmit(CommonTypes.entLongData) returns (CommonTypes.entStringData);
 }

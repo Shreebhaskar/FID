@@ -338,6 +338,7 @@ namespace IndividualApplicationService
                     lbusPermitApplication.ibusInvestorPermitApplication.idoBase.application_type_questioner = request.ApplicationTypeQuestioner;
                     lbusPermitApplication.ibusInvestorPermitApplication.idoBase.applying_period = request.ApplyingPeriod;
                     lbusPermitApplication.idoBase.permit_type_value = "INVPR";
+                    lbusPermitApplication.idoBase.is_appeal_submit_validation_required = "Y";
 
                     //lblPermitApplication.CreateNewPermitApplicationBasedonQuestionaries();
                     lblPermitApplication.iDLBase.UpdateConfigValueDescription();

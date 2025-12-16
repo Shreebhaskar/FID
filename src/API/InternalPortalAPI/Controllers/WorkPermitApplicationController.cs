@@ -1873,5 +1873,51 @@ namespace InternalPortalAPI
             }
         }
 
+        [HttpPost]
+        [Route("RemoveValidationForAppealApplicationSubmit")]
+        [SwaggerOperation(Tags = new[] { "PermitApplication" }, Summary = "RemoveValidationForAppealApplicationSubmit")]
+        [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(entPermitApplication))]
+        [ProducesResponseType(StatusCodes.Status400BadRequest, Type = typeof(entIEMessage))]
+        public async Task<IActionResult> RemoveValidationForAppealApplicationSubmit(entPermitApplication aentPermitApplication)
+        {
+            try
+            {
+                using (var channel1 = gRPCChannel.GetChannel("WorkPermitApprovalEndPoint"))
+                {
+                    var client1 = new WorkPermitApprovalService.WorkPermitApprovalServiceClient(channel1);
+                    Empty empty = new Empty();
+                    entPermitApplication lentPermitApplication = await client1.RemoveValidationForAppealApplicationSubmitAsync(aentPermitApplication, gRPCMetadata.metadata);
+                    return await Task.FromResult(this.GetResponse(lentPermitApplication));
+                }
+            }
+            catch (Exception ex)
+            {
+                return await Task.FromResult(this.GetErrorMessage(ex));
+            }
+        }
+
+        [HttpPost]
+        [Route("ValidationForAppealApplicationSubmit")]
+        [SwaggerOperation(Tags = new[] { "PermitApplication" }, Summary = "ValidationForAppealApplicationSubmit")]
+        [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(entStringData))]
+        [ProducesResponseType(StatusCodes.Status400BadRequest, Type = typeof(entIEMessage))]
+        public async Task<IActionResult> ValidationForAppealApplicationSubmit(entLongData aentLongData)
+        {
+            try
+            {
+                using (var channel1 = gRPCChannel.GetChannel("WorkPermitApprovalEndPoint"))
+                {
+                    var client1 = new WorkPermitApprovalService.WorkPermitApprovalServiceClient(channel1);
+                    Empty empty = new Empty();
+                    entStringData lentStringData = await client1.ValidationForAppealApplicationSubmitAsync(aentLongData, gRPCMetadata.metadata);
+                    return await Task.FromResult(this.GetResponse(lentStringData));
+                }
+            }
+            catch (Exception ex)
+            {
+                return await Task.FromResult(this.GetErrorMessage(ex));
+            }
+        }
+
     }
 }
