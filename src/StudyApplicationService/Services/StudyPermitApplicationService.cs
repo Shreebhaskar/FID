@@ -307,6 +307,7 @@ namespace StudyApplicationService
                 lbusPermitApplication.ibusStudyPermitApplication.ibusStudyPermitApplicationPrimaryApplicantDetail.idoBase.sponsership_type_value = request.StrData6;
                 lbusPermitApplication.idoBase.exisiting_permit_number = request.StrData8;
                 lbusPermitApplication.idoBase.external_status_value = "PENSU";
+                lbusPermitApplication.idoBase.is_appeal_submit_validation_required = "Y";
 
                 lblStudyPermitApplication.iDLBase.UpdateConfigValueDescription();
             }

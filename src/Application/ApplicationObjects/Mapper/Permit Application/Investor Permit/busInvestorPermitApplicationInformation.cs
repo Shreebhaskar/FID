@@ -80,12 +80,12 @@ namespace ApplicationObjects
             }
 
             lentInvestorPermitApplication.PentPIUpliftDocuments = new entInvestorPermitApplicationDocuments();
-            if (this.ibusPIUpliftDocuments != null && this.ibusPIUpliftDocuments.idoBase != null)
+            if (this.ibusPIUpliftDocuments != null && this.ibusPIUpliftDocuments.idoBase != null && this.ibusPIUpliftDocuments.idoBase.investor_permit_application_document_id >0)
             {
                 lentInvestorPermitApplication.PentPIUpliftDocuments = this.ibusPIUpliftDocuments.GetProto();
             }
 
-            CommonMapper.SetMessages(this, lentInvestorPermitApplication);
+                CommonMapper.SetMessages(this, lentInvestorPermitApplication);
             return lentInvestorPermitApplication;
 
         }

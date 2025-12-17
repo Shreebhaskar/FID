@@ -132,7 +132,7 @@ namespace ApplicationObjects
             }
 
             lentWorkPermitApplication.PentPIUpliftDocuments = new entWorkPermitApplicationDocuments();
-            if (this.ibusPIUpliftDocuments != null)
+            if (this.ibusPIUpliftDocuments != null && this.ibusPIUpliftDocuments.idoBase != null && this.ibusPIUpliftDocuments.idoBase.work_permit_application_document_id >0)
             {
                 lentWorkPermitApplication.PentPIUpliftDocuments = this.ibusPIUpliftDocuments.GetProto();
             }

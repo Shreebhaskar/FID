@@ -1889,18 +1889,31 @@ namespace ExternalBusinessLogics
             {
                 if (ibusPermitApplication.idoBase.application_category_value == PermitApplicationConstants.PermitApplication.appeal_application_category)
                 {
-                    var srvAdminUtility = new srvAdminServiceUtility();
-                    var lentStringData = srvAdminUtility.GetMetadataValueBasedOnMetadataName(
-                        PermitApplicationConstants.PermitApplication.Applicant_Category_id,
-                        PermitApplicationConstants.PermitApplication.appeal_application_category,
-                        PermitApplicationConstants.PermitApplication.appeal_application_category_Period);
-                    if (int.TryParse(lentStringData.Data, out int allowedDays))
+                    if (ibusPermitApplication.idoBase.is_appeal_submit_validation_required != "N")
                     {
-                        int appealDateDifference = (DateTime.Now - ibusPermitApplication.idoBase.applied_date.Value).Days;
-
-                        if (appealDateDifference >= allowedDays)
+                        var srvAdminUtility = new srvAdminServiceUtility();
+                        var lentStringData = srvAdminUtility.GetMetadataValueBasedOnMetadataName(
+                            PermitApplicationConstants.PermitApplication.Applicant_Category_id,
+                            PermitApplicationConstants.PermitApplication.appeal_application_category,
+                            PermitApplicationConstants.PermitApplication.appeal_application_category_Period);
+                        if (int.TryParse(lentStringData.Data, out int allowedDays))
                         {
-                            var errorMessage = AdminWrapper.GetMessageBasedOnMessageNo(3558);
+                            int appealDateDifference = (DateTime.Now - ibusPermitApplication.idoBase.applied_date.Value).Days;
+
+                            if (appealDateDifference >= allowedDays)
+                            {
+                                var errorMessage = AdminWrapper.GetMessageBasedOnMessageNo(3558);
+                                var umsg = new uMessage
+                                {
+                                    errorMsg = errorMessage,
+                                    errorMsgType = messageType.Error
+                                };
+                                ibusPermitApplication.errorMsgList.Add(umsg);
+                            }
+                        }
+                        else
+                        {
+                            var errorMessage = "Invalid metadata value for allowed days.";
                             var umsg = new uMessage
                             {
                                 errorMsg = errorMessage,
@@ -1911,13 +1924,16 @@ namespace ExternalBusinessLogics
                     }
                     else
                     {
-                        var errorMessage = "Invalid metadata value for allowed days.";
-                        var umsg = new uMessage
+                        if (DateTime.Now > ibusPermitApplication.idoBase.appeal_submit_till_date)
                         {
-                            errorMsg = errorMessage,
-                            errorMsgType = messageType.Error
-                        };
-                        ibusPermitApplication.errorMsgList.Add(umsg);
+                            var errorMessage = AdminWrapper.GetMessageBasedOnMessageNo(3558);
+                            var umsg = new uMessage
+                            {
+                                errorMsg = errorMessage,
+                                errorMsgType = messageType.Error
+                            };
+                            ibusPermitApplication.errorMsgList.Add(umsg);
+                        }
                     }
                 }
             }

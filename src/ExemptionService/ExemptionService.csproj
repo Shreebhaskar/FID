@@ -63,10 +63,10 @@
 	    <HintPath>..\..\Platform\Galaxy.Utility.dll</HintPath>
 	  </Reference>
 	  <Reference Include="Galaxy.Workflow.Runtime">
-	    <HintPath>..\..\Dependencies\WorkFlow\Galaxy.Workflow.Runtime.dll</HintPath>
+	    <HintPath>..\..\Dependencies\ITGAdmin\ITGAdmin\Service\Galaxy.Workflow.Runtime.dll</HintPath>
 	  </Reference>
 	  <Reference Include="Galaxy.Workflow.Template">
-	    <HintPath>..\..\Dependencies\WorkFlow\Galaxy.Workflow.Template.dll</HintPath>
+	    <HintPath>..\..\Dependencies\ITGAdmin\ITGAdmin\Service\Galaxy.Workflow.Template.dll</HintPath>
 	  </Reference>
 	  <Reference Include="ITGAdminServiceContract">
 	    <HintPath>..\..\Dependencies\ITGAdmin\ITGAdmin\Service\ITGAdminServiceContract.dll</HintPath>

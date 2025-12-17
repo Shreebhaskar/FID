@@ -569,6 +569,10 @@ namespace ApplicationConstants
 
             public const int ImmigrationSearchExemptionByDescentTypes = 4092;
             public const int Load_permit_category_for_report_id = 4095;
+
+            public const int AppealApplicationSubmissionflagaccess = 4096;
+            public const string AppealApplicationSubmissionflag = "APLSU";
+            public const string AppealApplicationSubmissionflagmetadata = "AppealSubmissionflagaccess";
             public static class PI_Uplift
             {
                 public const int permit_category_id = 4087;
@@ -592,6 +596,11 @@ namespace ApplicationConstants
                 public const string OTHER = "OTHER";
                 public const string ResidentYatchee = "YETCH";
                 public const string ResidentonAssuredIncome = "ASSUR";
+
+                public const int ComplianceteamConfigurationId = 4097;
+                public const string ComplianceteamConfigurationValue = "COMPN";
+                public const string ComplianceTeamEmailID = "ComplianceTeamEmailID";
+                public const string NoOfDayAterRejectedtobeNotify = "NoOfDayAterRejectedtobeNotify";
             }
 
             public static class Immigration_Search

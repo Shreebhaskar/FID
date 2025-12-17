@@ -45,7 +45,7 @@
 	    <HintPath>..\..\..\Platform\Galaxy.SecurityServices.dll</HintPath>
 	  </Reference>
 	  <Reference Include="Galaxy.Workflow.Runtime">
-	    <HintPath>..\..\..\Dependencies\WorkFlow\Galaxy.Workflow.Runtime.dll</HintPath>
+	    <HintPath>..\..\..\Dependencies\ITGAdmin\ITGAdmin\Service\Galaxy.Workflow.Runtime.dll</HintPath>
 	  </Reference>
 	  <Reference Include="ITGAdminServiceContract">
 	    <HintPath>..\..\..\Dependencies\ITGAdmin\ITGAdmin\Service\ITGAdminServiceContract.dll</HintPath>

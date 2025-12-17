@@ -271,5 +271,6 @@ namespace ApplicationConstants
         public const string ChangeofDecisionRejectionForVisa = "CHRJV";
         public const string ChangeofDecisionCancelledForVisa = "CHREJ";
         public const string ChangeofDecisionReveciedForVisa = "REVSA";
+        public const string MailForPIUpliftRejectionRemainderForComplianceOfficer = "REMCO";
     }
 }

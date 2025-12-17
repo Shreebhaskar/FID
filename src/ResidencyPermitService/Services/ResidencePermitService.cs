@@ -308,6 +308,7 @@ namespace ResidencePermitService
                 lbusPermitApplication.idoBase.external_status_value = "PENSU";
                 lbusPermitApplication.idoBase.status_value = "PENSU";
                 lbusPermitApplication.ibusResidentPermitApplication.idoBase.special_purpose_value = request.StrData6;
+                lbusPermitApplication.idoBase.is_appeal_submit_validation_required = "Y";
 
                 lblResidentPermitApplication.iDLBase.UpdateConfigValueDescription();
             }

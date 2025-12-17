@@ -61,7 +61,7 @@
 	    <HintPath>..\..\..\..\Platform\Galaxy.Utility.dll</HintPath>
 	  </Reference>
 	  <Reference Include="Galaxy.Workflow.Template">
-	    <HintPath>..\..\..\..\Dependencies\WorkFlow\Galaxy.Workflow.Template.dll</HintPath>
+	    <HintPath>..\..\..\..\Dependencies\ITGAdmin\ITGAdmin\Service\Galaxy.Workflow.Template.dll</HintPath>
 	  </Reference>
 	</ItemGroup>
 </Project>

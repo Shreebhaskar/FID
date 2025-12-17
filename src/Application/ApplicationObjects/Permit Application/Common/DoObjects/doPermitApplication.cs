@@ -255,6 +255,25 @@ namespace ApplicationObjects
         public string no_of_days_valid { get; set; }
 
         [DataMember]
+        [ITGColumn(ColumnName = "IS_APPEAL_SUBMIT_VALIDATION_REQUIRED")]
+        public string is_appeal_submit_validation_required { get; set; }
+
+        [DataMember]
+        [ITGColumn(ColumnName = "APPEAL_SUBMIT_TILL_DATE")]
+        public DateTime? appeal_submit_till_date { get; set; }
+
+        [DataMember]
+        [ITGColumn(ColumnName = "APPEAL_SUBMIT_EXTENDED_BY")]
+        public string appeal_submit_extended_by { get; set; }
+
+        [DataMember]
+        [ITGColumn(ColumnName = "APPEAL_SUBMIT_EXTENDED_DATE")]
+        public DateTime? appeal_submit_extended_date { get; set; }
+
+        [DataMember]
+        [ITGColumn(ColumnName = "APPEAL_COMMENTS")]
+        public string appeal_comments { get; set; }
+        [DataMember]
         [ITGColumn(ColumnName = "EXTERNAL_PREVIOUS_STATUS_ID")]
         public int external_previous_status_id { get; set; }
 

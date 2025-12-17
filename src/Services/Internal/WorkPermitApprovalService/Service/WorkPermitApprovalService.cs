@@ -1630,5 +1630,46 @@ namespace WorkPermitApprovalService
             }
             return await Task.FromResult(lbusPermitApplication.GetProto());
         }
+
+        public override Task<entPermitApplication> RemoveValidationForAppealApplicationSubmit(entPermitApplication request, ServerCallContext context)
+        {
+            ApplicationWrapper.SetUserInfo();
+            busPermitApplication lbusPermitApplication = new busPermitApplication();
+            try
+            {
+                if (request != null)
+                {
+                    lbusPermitApplication.GetBus(request);
+                    blPermitApplication lblPermitApplication = new blPermitApplication(lbusPermitApplication);
+                    lblPermitApplication.RemoveValidationForAppealApplicationSubmit();
+                }
+            }
+            catch (Exception ex)
+            {
+                ex.ReThrowException();
+            }
+            return Task.FromResult(lbusPermitApplication.GetProto());
+        }
+
+        public override Task<entStringData> ValidationForAppealApplicationSubmit(entLongData request, ServerCallContext context)
+        {
+            ApplicationWrapper.SetUserInfo();
+            entStringData lentStringData = new entStringData();
+            busPermitApplication lbusPermitApplication = new busPermitApplication();
+            try
+            {
+                if (request != null)
+                {
+                    lbusPermitApplication.idoBase.permit_application_id = request.Data;
+                    blPermitApplication lblPermitApplication = new blPermitApplication(lbusPermitApplication);
+                    lentStringData =lblPermitApplication.ValidationForAppealApplicationSubmit(request);
+                }
+            }
+            catch (Exception ex)
+            {
+                ex.ReThrowException();
+            }
+            return Task.FromResult(lentStringData);
+        }
     }
 }
