@@ -527,16 +527,16 @@ namespace InternalBusinessLogics
                         }
                         else
                         {
-                            if (abusPermitApplication.ibusCitizenshipApplication.idoBase.citizenship_age_type_value == "BELEG")
-                            {
+                            //if (abusPermitApplication.ibusCitizenshipApplication.idoBase.citizenship_age_type_value == "BELEG")
+                           // {
                                 current_group_name = AdminWrapper.GetMetadataValueBasedonMetadataName(abusPermitApplication.idoBase.recommendation_id, abusPermitApplication.idoBase.recommendation_value, PermitApplicationConstants.RecommendationGroups.CitizenshipApplicationProcessingOfficerBelow18statusflow);
                                 higher_officer_group_name = AdminWrapper.GetMetadataValueBasedonMetadataName(PermitApplicationConstants.PermitApplication.permit_application_group_config_id, PermitApplicationConstants.PermitApplication.Citizenship_group_config_const, current_group_name);
-                            }
-                            else if (abusPermitApplication.ibusCitizenshipApplication.idoBase.citizenship_age_type_value == "ABVEG")
-                            {
-                                current_group_name = AdminWrapper.GetMetadataValueBasedonMetadataName(abusPermitApplication.idoBase.recommendation_id, abusPermitApplication.idoBase.recommendation_value, PermitApplicationConstants.RecommendationGroups.CitizenshipApplicationProcessingOfficerAbove18statusflow);
-                                higher_officer_group_name = AdminWrapper.GetMetadataValueBasedonMetadataName(PermitApplicationConstants.PermitApplication.permit_application_group_config_id, PermitApplicationConstants.PermitApplication.Citizenship_group_config_const, current_group_name);
-                            }
+                           // }
+                            //else if (abusPermitApplication.ibusCitizenshipApplication.idoBase.citizenship_age_type_value == "ABVEG")
+                            //{
+                            //    current_group_name = AdminWrapper.GetMetadataValueBasedonMetadataName(abusPermitApplication.idoBase.recommendation_id, abusPermitApplication.idoBase.recommendation_value, PermitApplicationConstants.RecommendationGroups.CitizenshipApplicationProcessingOfficerAbove18statusflow);
+                            //    higher_officer_group_name = AdminWrapper.GetMetadataValueBasedonMetadataName(PermitApplicationConstants.PermitApplication.permit_application_group_config_id, PermitApplicationConstants.PermitApplication.Citizenship_group_config_const, current_group_name);
+                            //}
 
 
                         }

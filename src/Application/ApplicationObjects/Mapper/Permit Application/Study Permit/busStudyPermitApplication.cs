@@ -84,7 +84,7 @@ namespace ApplicationObjects
             }
 
             lentStudyPermitApplication.PentPIUpliftDocuments = new entStudyPermitApplicationDocuments();
-            if (this.ibusPIUpliftDocuments != null)
+            if (this.ibusPIUpliftDocuments != null && this.ibusPIUpliftDocuments.idoBase != null && this.ibusPIUpliftDocuments.idoBase.study_permit_application_document_id > 0)
             {
                 lentStudyPermitApplication.PentPIUpliftDocuments = this.ibusPIUpliftDocuments.GetProto();
             }

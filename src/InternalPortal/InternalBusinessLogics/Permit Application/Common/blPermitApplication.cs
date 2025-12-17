@@ -12174,7 +12174,7 @@ namespace InternalBusinessLogics
                     busWorkflowElementStep lbusWorkflowElementStep = new busWorkflowElementStep();
                     busWorkflowParams lbusWorkflowParams = new busWorkflowParams();
                     blWorkflowElementStep lblWorkflowElementStep = new blWorkflowElementStep(lbusWorkflowElementStep);
-                    //lbusWorkflowParams.assign_to_user_login_id = abusPermitApplicationAssignedOfficerHistory.idoBase.assigned_to;
+                    lbusWorkflowParams.assign_to_user_login_id = abusPermitApplicationAssignedOfficerHistory.idoBase.assigned_to;
                     lbusWorkflowParams.workflow_id = ibusPermitApplication.idoBase.work_flow_id;
                     lbusWorkflowParams.workflow_step_id = ibusPermitApplication.ibusWorkflow.ibusCurrentWorkflowElementStep.idoBase.workflow_element_step_id;
                     lbusWorkflowElementStep = lblWorkflowElementStep.AssignWorkflowstepToUser(lbusWorkflowParams);

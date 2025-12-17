@@ -84,7 +84,7 @@ namespace ApplicationObjects
             }
 
             lentResidentPermitApplication.PentPIUpliftDocuments = new entResidentPermitApplicationDocuments();
-            if (this.ibusPIUpliftDocuments != null)
+            if (this.ibusPIUpliftDocuments != null && this.ibusPIUpliftDocuments.idoBase != null && this.ibusPIUpliftDocuments.idoBase.resident_permit_application_document_id > 0)
             {
                 lentResidentPermitApplication.PentPIUpliftDocuments = this.ibusPIUpliftDocuments.GetProto();
             }
