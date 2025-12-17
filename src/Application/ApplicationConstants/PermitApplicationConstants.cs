@@ -596,6 +596,11 @@ namespace ApplicationConstants
                 public const string OTHER = "OTHER";
                 public const string ResidentYatchee = "YETCH";
                 public const string ResidentonAssuredIncome = "ASSUR";
+
+                public const int ComplianceteamConfigurationId = 4097;
+                public const string ComplianceteamConfigurationValue = "COMPN";
+                public const string ComplianceTeamEmailID = "ComplianceTeamEmailID";
+                public const string NoOfDayAterRejectedtobeNotify = "NoOfDayAterRejectedtobeNotify";
             }
 
             public static class Immigration_Search

@@ -61,6 +61,8 @@
                 public const string InterAppealRemainderMail = "AppealRemainderBatch";
 
                 public const string InterPaymentRemainderMail = "PaymentRemainderBatch";
+
+                public const string PIUpliftRejectionRemainderForComplianceOfficer = "PIUpliftRejectionRemainderForComplianceOfficer";
             }
 
             public static class BatchUserName

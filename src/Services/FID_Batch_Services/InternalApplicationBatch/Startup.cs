@@ -34,6 +34,59 @@ namespace InternalApplicationBatch
             //ConfigurePaymentRemainderBatch(); already commented
 
             ConfigurePermitApplicationRemainderMailBatch();
+
+            ConfigurePIUpliftRejectionRemainderForComplianceOfficerMailBatch();
+        }
+
+
+        private void ConfigurePIUpliftRejectionRemainderForComplianceOfficerMailBatch()
+        {
+            Thread exceutionThread = null;
+            try
+            {
+                exceutionThread = new Thread(new ThreadStart(() => ConfigurePIUpliftRejectionRemainderForComplianceOfficer()));
+                exceutionThread.Start();
+                exceutionThread.IsBackground = true;
+            }
+            catch (Exception ex)
+            {
+                exceutionThread = null;
+                ErrorLog.Instance.WriteErrorLog(ex);
+                BatchUtility.InsertProcessLog(InterAppBatchConstants.Common.BatchName.InvestorBalanceRemainderMailBatchName,
+                    InterAppBatchConstants.LogType.SUMMARY_TYPE_CONST, "Error Message : " + ex.Message);
+                if (exceutionThread == null)
+                    ConfigurePIUpliftRejectionRemainderForComplianceOfficerMailBatch();
+            }
+        }
+
+        private void ConfigurePIUpliftRejectionRemainderForComplianceOfficer()
+        {
+        Label:
+            try
+            {
+                dowork = true;
+
+                while (dowork)
+                {
+                    try
+                    {
+                        InterAppBatchUtility.SetStaticUserInfo();
+                        BatchConstants.LogType.BATCH_PROCESS_NAME = "PIUpliftRejection Remainder For Compliance Officer";
+                        new InvestorBalanceRemainderMailBatch().ConfigurePIUpliftRejectionRemainderForComplianceOfficer();
+                    }
+                    catch (Exception e)
+                    {
+                        BatchUtility.LogException("Error at while : " + e, InterAppBatchConstants.Common.BatchName.InvestorBalanceRemainderMailBatchName);
+                    }
+                }
+
+                BatchUtility.InsertProcessLog(InterAppBatchConstants.Common.BatchName.InvestorBalanceRemainderMailBatchName, BatchConstants.LogType.DETAIL_TYPE_CONST, "Onhold Application Batch Ended At " + DateTime.Now);
+            }
+            catch (Exception ex)
+            {
+                BatchUtility.LogException("Error at PIUpliftRejectionRemainderForComplianceOfficer() : " + ex, InterAppBatchConstants.Common.BatchName.InvestorBalanceRemainderMailBatchName);
+                goto Label;
+            }
         }
 
         private void ConfigureInvestorBalanceRemainderMailBatch()

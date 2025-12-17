@@ -25626,6 +25626,7 @@ cast(EPAD.DATE_OF_BIRTH as date) = cast(@DATE_OF_BIRTH as date))";
                 string to_email_id = string.Empty;
                 string cc_email = string.Empty;
                 string cc_email2 = string.Empty;
+                string ComplianceTeamEmailId = string.Empty;
                 busIndividualUser lbusIndividualUser = new busIndividualUser();
 
                 if (abusPermitApplication.idoBase.applied_by_source_id > 0)
@@ -25660,7 +25661,15 @@ cast(EPAD.DATE_OF_BIRTH as date) = cast(@DATE_OF_BIRTH as date))";
                     cc_email2 = ibusPermitApplication.ibusPiUpliftApplication.ibusPiUpliftApplicationPrimaryApplicantDetail.lbusPiUpliftApplicationAuthorizedRecipientsInformation.idoBase.email_id;
                 }
 
+                if(ibusPermitApplication.ibusPiUpliftApplication.idoBase.current_location_value == "WTINF" && ibusPermitApplication.ibusPiUpliftApplication.idoBase.breached_permit_value == "STUPR")
+                {
+                    ComplianceTeamEmailId = AdminWrapper.GetMetadataValueUsingConfigIdAndConfigConstandMetaDataName(PermitApplicationConstants.PermitApplication.PI_Uplift.ComplianceteamConfigurationId, PermitApplicationConstants.PermitApplication.PI_Uplift.ComplianceteamConfigurationValue, PermitApplicationConstants.PermitApplication.PI_Uplift.ComplianceTeamEmailID);
+                }
+
+
                 AddDelimiter(ref cc_email, cc_email2);
+                AddDelimiter(ref cc_email, ComplianceTeamEmailId);
+
 
                 cdoCommunicationTracking lcdoCommunicationTracking = EmailWrapper.SendEmail(to_email_id, paramerters, EmailTemplatesConstants.PIUpliftRejectionMail, iUserInfo, atteachment_paths, cc_email);
                 InsertPermitApplicaitonEmailHistoryByCommunicationTracking(lcdoCommunicationTracking, iUserInfo, abusPermitApplication);

@@ -1,4 +1,5 @@
-﻿using ApplicationConstants;
+﻿using AdminUtility;
+using ApplicationConstants;
 using ApplicationObjects;
 using ApplicationUtility;
 using DocumentFormat.OpenXml.Spreadsheet;
@@ -208,6 +209,121 @@ namespace InternalApplicationBatch
                 }
                 parameters.Add(ibms_permit_no ?? string.Empty);//4
                 parameters.Add(applicant_name ?? string.Empty);//5
+            }
+            catch (Exception e)
+            {
+                ErrorLog.Instance.WriteErrorLog(e);
+                InterAppBatchUtility.LogException("Error at ExecuteInvestorBalanceRemainderMailBatch() : " + e, InterAppBatchConstants.Common.BatchName.InvestorBalanceRemainderMailBatchName);
+            }
+            return parameters;
+        }
+
+        public void ConfigurePIUpliftRejectionRemainderForComplianceOfficer()
+        {
+            try
+            {
+                bool triggerBatch = CheckIfBatchTriggerOrNot();
+                if (triggerBatch)
+                {
+                    Console.WriteLine("PIUplift Rejection Remainder For ComplianceOfficer Batch execution started at" + DateTime.Now);
+                    BatchUtility.InsertProcessLog(InterAppBatchConstants.Common.BatchName.PIUpliftRejectionRemainderForComplianceOfficer, BatchConstants.LogType.DETAIL_TYPE_CONST, "PIUplift Rejection Remainder For ComplianceOfficer Batch execution started at" + DateTime.Now);
+
+                    string query = "SELECT  APA.* FROM APP_PERMIT_APPLICATION APA WITH (NOLOCK)\r\nLEFT JOIN APP_PI_UPLIFT_APPLICATION PIU WITH (NOLOCK)ON PIU.PERMIT_APPLICATION_ID = APA.PERMIT_APPLICATION_ID\r\nWHERE APA.PERMIT_CATEGORY_VALUE = 'PIUPL' AND APA.STATUS_VALUE = 'REJEC' AND PIU.BREACHED_PERMIT_VALUE = 'STUPR' and PIU.CURRENT_LOCATION_VALUE ='WTINF'";
+
+                    List<busPermitApplication> lstbusPermitApplication = dlBase.Select<busPermitApplication>(query, new string[] { " " }, new object[] { "" }).ToList();
+
+                    if (lstbusPermitApplication != null && lstbusPermitApplication.Count > 0)
+                    {
+                        foreach (var lbusPermitApplication in lstbusPermitApplication)
+                        {
+                            if (lbusPermitApplication != null && lbusPermitApplication.idoBase != null)
+                            {
+                                var srvAdminUtility = new srvAdminServiceUtility();
+                                var lentStringData = srvAdminUtility.GetMetadataValueBasedOnMetadataName(
+                                    PermitApplicationConstants.PermitApplication.PI_Uplift.ComplianceteamConfigurationId,
+                                    PermitApplicationConstants.PermitApplication.PI_Uplift.ComplianceteamConfigurationValue,
+                                   PermitApplicationConstants.PermitApplication.PI_Uplift.NoOfDayAterRejectedtobeNotify);
+                                if (int.TryParse(lentStringData.Data, out int allowedDays))
+                                {
+                                    int appealDateDifference = (DateTime.Now - lbusPermitApplication.idoBase.modified_date).Days;
+
+                                    if (appealDateDifference == allowedDays)
+                                    {
+                                        SendMailToPIUpliftRejectionRemainderForComplianceOfficer(lbusPermitApplication);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    BatchUtility.InsertProcessLog(InterAppBatchConstants.Common.BatchName.InvestorBalanceRemainderMailBatchName, BatchConstants.LogType.DETAIL_TYPE_CONST, "Investor Balance Remainder Mail Batch execution ended at " + DateTime.Now);
+                    Console.WriteLine("Investor Balance Remainder Mail Batch execution ended at " + DateTime.Now);
+
+                }
+            }
+            catch (Exception e)
+            {
+                ErrorLog.Instance.WriteErrorLog(e);
+                InterAppBatchUtility.LogException("Error at ExecuteInvestorBalanceRemainderMailBatch() : " + e, InterAppBatchConstants.Common.BatchName.InvestorBalanceRemainderMailBatchName);
+            }
+        }
+
+        private void SendMailToPIUpliftRejectionRemainderForComplianceOfficer(busPermitApplication lbusPermitApplication)
+        {
+            try
+            {
+                if (lbusPermitApplication != null && lbusPermitApplication.idoBase != null  && lbusPermitApplication.idoBase.applied_by_source_id > 0)
+                {
+                    List<string> parameters = GetParametersForPIUpliftRejectionRemainderForComplianceOfficer(lbusPermitApplication);
+
+                    busIndividualUser lbusIndividualUser = dlBase.Select<busIndividualUser>(new string[] { "INDIVIDUAL_USER_ID" }, new string[] { "=" }, new object[] { lbusPermitApplication.idoBase.applied_by_source_id }).FirstOrDefault();
+                    string to_mail_id = string.Empty;
+                    string individual_user_name = string.Empty;
+
+                    to_mail_id=AdminWrapper.GetMetadataValueUsingConfigIdAndConfigConstandMetaDataName(PermitApplicationConstants.PermitApplication.PI_Uplift.ComplianceteamConfigurationId, PermitApplicationConstants.PermitApplication.PI_Uplift.ComplianceteamConfigurationValue, PermitApplicationConstants.PermitApplication.PI_Uplift.ComplianceTeamEmailID);
+
+
+                    if (lbusIndividualUser != null && lbusIndividualUser.idoBase != null)
+                    {
+                        to_mail_id = lbusIndividualUser.idoBase.verified_email_id;
+                        individual_user_name = (lbusIndividualUser.idoBase.first_name ?? string.Empty) + " " + (lbusIndividualUser.idoBase.last_name ?? string.Empty);
+                    }
+                    parameters.Add(individual_user_name ?? string.Empty);//6
+
+
+                    UserInfo iUserInfo = BatchUtility.GetStaticUserInfo("PIUpliftRejectionRemainderForComplianceOfficerBatchUser");
+                    cdoCommunicationTracking lcdoCommunicationTracking = EmailWrapper.SendEmail(to_mail_id, parameters, EmailTemplatesConstants.MailForPIUpliftRejectionRemainderForComplianceOfficer, iUserInfo);
+                    if (lcdoCommunicationTracking == null)
+                    {
+                        string error = "Error Occured When sending mail to Application No - " + lbusPermitApplication.idoBase.permit_application_no;
+                        ErrorLog.Instance.WriteErrorLog(error);
+                        InterAppBatchUtility.LogException("Error at SendMailToIndividualUserToApplyForInvestorBalancePermit() : " + error, InterAppBatchConstants.Common.BatchName.InvestorBalanceRemainderMailBatchName);
+                    }
+                }
+            }
+            catch (Exception e)
+            {
+                ErrorLog.Instance.WriteErrorLog(e);
+                InterAppBatchUtility.LogException("Error at ExecuteInvestorBalanceRemainderMailBatch() : " + e, InterAppBatchConstants.Common.BatchName.InvestorBalanceRemainderMailBatchName);
+            }
+        }
+
+        private List<string> GetParametersForPIUpliftRejectionRemainderForComplianceOfficer(busPermitApplication abusPermitApplication)
+        {
+            List<string> parameters = new List<string>();
+            try
+            {
+                parameters.Add(abusPermitApplication.idoBase.permit_application_no);//0
+                if (abusPermitApplication.idoBase.permit_application_id > 0)
+                {
+                    cdoPiUplift lcdoPiUplift = dlBase.Select<cdoPiUplift>(new string[] { "PERMIT_APPLICATION_ID", "APPLICANT_TYPE_VALUE" }, new string[] { "=", "=" }, new object[] { abusPermitApplication.idoBase.permit_application_id, PermitApplicationConstants.PermitApplication.document_for_primary_applicant_value }).FirstOrDefault();
+                    if (lcdoPiUplift != null)
+                    {
+                        parameters.Add((lcdoPiUplift.first_name ?? string.Empty) + " " + (lcdoPiUplift.last_name ?? string.Empty));
+                        parameters.Add(lcdoPiUplift.passport_no ?? string.Empty);
+                    }
+
+                }
+                parameters.Add(abusPermitApplication.idoBase.modified_date.Date.ToString("dd/MMM/yyyy") ?? string.Empty);//2
             }
             catch (Exception e)
             {
