@@ -2332,7 +2332,6 @@ namespace ExternalBusinessLogics
 
         private string GeneratePermitApplicationReferenceNO(string permit_application_no)
         {
-            _RefNoNoLock = new object();
             string ref_no = string.Empty;
             try
             {
@@ -11111,7 +11110,6 @@ namespace ExternalBusinessLogics
 
         private string GenerateVisitorsVisaApplicationRefNO(string permit_application_no)
         {
-            _RefNoNoLocks = new object();
             string ref_no = string.Empty;
             try
             {
@@ -12714,7 +12712,6 @@ namespace ExternalBusinessLogics
 
         private string GenerateStudyPermitApplicationRefNO(string permit_application_no)
         {
-            _RefNoLocks = new object();
             string ref_no = string.Empty;
             try
             {

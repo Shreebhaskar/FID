@@ -508,12 +508,12 @@ namespace ImmigrationStatusService
                     lbusImmigrationSearchApplicationDocuments.idoBase.immigration_search_application_documents_id = lbusImmigrationSearchApplicationDocumentDetail.idoBase.immigration_search_application_documents_id;
                     blImmigrationSearchApplicationDocuments lblImmigrationSearchApplicationDocuments = new blImmigrationSearchApplicationDocuments(lbusImmigrationSearchApplicationDocuments);
                     lblImmigrationSearchApplicationDocuments.OpenImmigrationSearchApplicationDocuments();
-                    //if (lbusImmigrationSearchApplicationDocumentDetail.idoBase.document_status_value == "REJEC")
-                    //{
-                    //    lbusImmigrationSearchApplicationDocumentDetail.MailSentToPloicePortalIfDocumentIsRejected();
-                    //}
+                    if (lbusImmigrationSearchApplicationDocumentDetail.idoBase.document_status_value == "REJEC")
+                    {
+                        //lbusImmigrationSearchApplicationDocumentDetail.MailSentToPloicePortalIfDocumentIsRejected();
+                    }
                     blImmigrationSearchApplicationDocumentDetail lblImmigrationSearchApplicationDocumentDetail = new blImmigrationSearchApplicationDocumentDetail(lbusImmigrationSearchApplicationDocumentDetail);
-                    lstbusImmigrationSearchApplicationDocumentDetail=lblImmigrationSearchApplicationDocumentDetail.SaveImmigrationSearchDocumentDetails();
+                    lstbusImmigrationSearchApplicationDocumentDetail = lblImmigrationSearchApplicationDocumentDetail.SaveImmigrationSearchDocumentDetails();
                     if (lbusImmigrationSearchApplicationDocumentDetail.errorMsgList == null || lbusImmigrationSearchApplicationDocumentDetail.errorMsgList.Count == 0)
                     {
                         DBInfo.iDBInfo.EndTransaction();
@@ -570,11 +570,10 @@ namespace ImmigrationStatusService
                 }
                 else
                 {
-                    // Failed to download the CS Code Report. Please try again in a while.
-                    lentByteData.Msg = ApplicationWrapper.Messages.SetentErrorMessages(2461);
+                   lentByteData.Msg = ApplicationWrapper.Messages.SetentErrorMessages(2461);
                 }
                 return Task.FromResult(lentByteData);
-            }
+                }
             catch (Exception ex)
             {
                 throw ex.ReThrowException();

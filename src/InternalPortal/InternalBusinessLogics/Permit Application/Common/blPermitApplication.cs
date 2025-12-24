@@ -917,8 +917,6 @@ namespace InternalBusinessLogics
 
         private string CheckEmployerIsqualifiedOrNot(long applied_for_employer_id)
         {
-            _IsQualifiedNoNoLock = new object();
-
             string is_qualified = string.Empty;
             try
             {
@@ -4840,7 +4838,6 @@ namespace InternalBusinessLogics
 
         public string GeneratePermitReferenceNO()
         {
-            _RefNoNoLock = new object();
             string ref_no = string.Empty;
 
             try
@@ -13320,7 +13317,6 @@ namespace InternalBusinessLogics
         static object _RefNoNoLocks = new object();
         public string GenerateVisitorsVisaPermitReferenceNO()
         {
-            _RefNoNoLocks = new object();
             string ref_no = string.Empty;
             try
             {
@@ -15821,7 +15817,6 @@ cast(EPAD.DATE_OF_BIRTH as date) = cast(@DATE_OF_BIRTH as date))";
 
         public string GenerateStudyPermitRefNO()
         {
-            _RefNoLocks = new object();
             string ref_no = string.Empty;
             try
             {
@@ -19708,7 +19703,6 @@ cast(EPAD.DATE_OF_BIRTH as date) = cast(@DATE_OF_BIRTH as date))";
 
         public string GenerateDependentPermitReferenceNO(string permit_number)
         {
-            _DependentRefNoNoLock = new object();
             string ref_no = string.Empty;
             try
             {

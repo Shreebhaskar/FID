@@ -960,7 +960,6 @@ namespace ExternalBusinessLogics
         static object _IsQualifiedNoNoLock = new object();
         private void CheckEmployerIsqualifiedOrNot(long applied_for_employer_id, ref string is_qualified)
         {
-            _IsQualifiedNoNoLock = new object();
             try
             {
                 if (applied_for_employer_id > 0)
