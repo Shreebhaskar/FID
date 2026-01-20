@@ -112,7 +112,7 @@ namespace ApplicationObjects
             }
 
             lentVisitorsVisaApplication.PentPIUpliftDocuments = new entVisitorsVisaApplicationDocuments();
-            if (this.ibusPIUpliftDocuments != null && this.ibusPIUpliftDocuments.idoBase != null && this.ibusPIUpliftDocuments.idoBase.visitors_visa_application_documents_id >0)
+            if (this.ibusPIUpliftDocuments != null && this.ibusPIUpliftDocuments.idoBase != null && this.ibusPIUpliftDocuments.idoBase.visitors_visa_application_documents_id > 0)
             {
                 lentVisitorsVisaApplication.PentPIUpliftDocuments = this.ibusPIUpliftDocuments.GetProto();
             }

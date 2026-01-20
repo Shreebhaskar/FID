@@ -100,6 +100,7 @@ namespace ExternalBusinessLogics
         static object _RefNoNoLocks = new object();
         private string GenerateVisitorsVisaApplicationGroupRefNO()
         {
+           
             string ref_no = string.Empty;
             try
             {

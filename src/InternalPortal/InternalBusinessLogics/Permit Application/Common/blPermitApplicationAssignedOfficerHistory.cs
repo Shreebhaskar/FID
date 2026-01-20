@@ -332,25 +332,29 @@ namespace InternalBusinessLogics
                 {
                     string current_group_name = string.Empty;
                     string higher_officer_group_name = string.Empty;
-                    if (abusPermitApplication.idoBase.recommendation_value == PermitApplicationConstants.PermitApplication.recommending_for_compliance_check_recommendation_value)
+
+                    if (abusPermitApplication.idoBase.application_category_value == PermitApplicationConstants.PermitApplication.regular_application_category)
                     {
-                        current_group_name = AdminWrapper.GetMetadataValueBasedonMetadataName(abusPermitApplication.idoBase.recommendation_id, abusPermitApplication.idoBase.recommendation_value, PermitApplicationConstants.PermitApplication.status_flow_metadata_name);
-                        higher_officer_group_name = AdminWrapper.GetMetadataValueBasedonMetadataName(PermitApplicationConstants.PermitApplication.permit_application_group_config_id, PermitApplicationConstants.PermitApplication.work_permit_group_config_const, current_group_name);
-                    }
-                    else if (abusPermitApplication.idoBase.recommendation_value == PermitApplicationConstants.PermitApplication.verification_recommendation_value || abusPermitApplication.idoBase.recommendation_value == PermitApplicationConstants.PermitApplication.reassign_for_verification_recommendation_value)
-                    {
-                        if (abusPermitApplication.idoBase.application_type_value == "NEW")
+                        if (abusPermitApplication.idoBase.recommendation_value == PermitApplicationConstants.PermitApplication.recommending_for_compliance_check_recommendation_value)
                         {
-                            current_group_name = AdminWrapper.GetMetadataValueBasedonMetadataName(abusPermitApplication.idoBase.recommendation_id, abusPermitApplication.idoBase.recommendation_value, PermitApplicationConstants.RecommendationGroups.permit_visa_Verfication1_group_config_metadata_name);
-                            higher_officer_group_name = AdminWrapper.GetMetadataValueBasedonMetadataName(PermitApplicationConstants.PermitApplication.permit_application_group_config_id, PermitApplicationConstants.PermitApplication.Visitors_visa_permit_group_config_const, current_group_name);
+                            current_group_name = AdminWrapper.GetMetadataValueBasedonMetadataName(abusPermitApplication.idoBase.recommendation_id, abusPermitApplication.idoBase.recommendation_value, PermitApplicationConstants.PermitApplication.status_flow_metadata_name);
+                            higher_officer_group_name = AdminWrapper.GetMetadataValueBasedonMetadataName(PermitApplicationConstants.PermitApplication.permit_application_group_config_id, PermitApplicationConstants.PermitApplication.work_permit_group_config_const, current_group_name);
                         }
-                        else
+                        else if (abusPermitApplication.idoBase.recommendation_value == PermitApplicationConstants.PermitApplication.verification_recommendation_value || abusPermitApplication.idoBase.recommendation_value == PermitApplicationConstants.PermitApplication.reassign_for_verification_recommendation_value)
                         {
-                            current_group_name = AdminWrapper.GetMetadataValueBasedonMetadataName(abusPermitApplication.idoBase.recommendation_id, abusPermitApplication.idoBase.recommendation_value, PermitApplicationConstants.RecommendationGroups.permit_visa_Verfication3_group_config_metadata_name);
-                            higher_officer_group_name = AdminWrapper.GetMetadataValueBasedonMetadataName(PermitApplicationConstants.PermitApplication.permit_application_group_config_id, PermitApplicationConstants.PermitApplication.Visitors_visa_permit_group_config_const, current_group_name);
+                            if (abusPermitApplication.idoBase.application_type_value == "NEW")
+                            {
+                                current_group_name = AdminWrapper.GetMetadataValueBasedonMetadataName(abusPermitApplication.idoBase.recommendation_id, abusPermitApplication.idoBase.recommendation_value, PermitApplicationConstants.RecommendationGroups.permit_visa_Verfication1_group_config_metadata_name);
+                                higher_officer_group_name = AdminWrapper.GetMetadataValueBasedonMetadataName(PermitApplicationConstants.PermitApplication.permit_application_group_config_id, PermitApplicationConstants.PermitApplication.Visitors_visa_permit_group_config_const, current_group_name);
+                            }
+                            else
+                            {
+                                current_group_name = AdminWrapper.GetMetadataValueBasedonMetadataName(abusPermitApplication.idoBase.recommendation_id, abusPermitApplication.idoBase.recommendation_value, PermitApplicationConstants.RecommendationGroups.permit_visa_Verfication3_group_config_metadata_name);
+                                higher_officer_group_name = AdminWrapper.GetMetadataValueBasedonMetadataName(PermitApplicationConstants.PermitApplication.permit_application_group_config_id, PermitApplicationConstants.PermitApplication.Visitors_visa_permit_group_config_const, current_group_name);
+                            }
                         }
                     }
-                    else if (abusPermitApplication.idoBase.application_category_value == PermitApplicationConstants.PermitApplication.appeal_application_category)
+                    else 
                     {
                         current_group_name = AdminWrapper.GetMetadataValueBasedonMetadataName(abusPermitApplication.idoBase.recommendation_id, abusPermitApplication.idoBase.recommendation_value, PermitApplicationConstants.PermitApplication.appeal_status_flow_metadata_name);
                         higher_officer_group_name = AdminWrapper.GetMetadataValueBasedonMetadataName(PermitApplicationConstants.PermitApplication.permit_application_group_config_id, PermitApplicationConstants.PermitApplication.work_permit_group_config_const, current_group_name);
@@ -450,15 +454,18 @@ namespace InternalBusinessLogics
                 {
                     string current_group_name = string.Empty;
                     string higher_officer_group_name = string.Empty;
-                    if (abusPermitApplication.idoBase.recommendation_value == PermitApplicationConstants.PermitApplication.recommending_for_compliance_check_recommendation_value)
+                    if (abusPermitApplication.idoBase.application_category_value == PermitApplicationConstants.PermitApplication.regular_application_category)
                     {
-                        current_group_name = AdminWrapper.GetMetadataValueBasedonMetadataName(abusPermitApplication.idoBase.recommendation_id, abusPermitApplication.idoBase.recommendation_value, PermitApplicationConstants.PermitApplication.status_flow_metadata_name);
-                        higher_officer_group_name = AdminWrapper.GetMetadataValueBasedonMetadataName(PermitApplicationConstants.PermitApplication.permit_application_group_config_id, PermitApplicationConstants.PermitApplication.work_permit_group_config_const, current_group_name);
-                    }
-                    else if (abusPermitApplication.idoBase.recommendation_value == PermitApplicationConstants.PermitApplication.verification_recommendation_value)
-                    {
-                        current_group_name = AdminWrapper.GetMetadataValueBasedonMetadataName(abusPermitApplication.idoBase.recommendation_id, abusPermitApplication.idoBase.recommendation_value, PermitApplicationConstants.RecommendationGroups.study_application_group_config_metadata_name);
-                        higher_officer_group_name = AdminWrapper.GetMetadataValueBasedonMetadataName(PermitApplicationConstants.PermitApplication.permit_application_group_config_id, PermitApplicationConstants.PermitApplication.Study_permit_group_config_const, current_group_name);
+                        if (abusPermitApplication.idoBase.recommendation_value == PermitApplicationConstants.PermitApplication.recommending_for_compliance_check_recommendation_value)
+                        {
+                            current_group_name = AdminWrapper.GetMetadataValueBasedonMetadataName(abusPermitApplication.idoBase.recommendation_id, abusPermitApplication.idoBase.recommendation_value, PermitApplicationConstants.PermitApplication.status_flow_metadata_name);
+                            higher_officer_group_name = AdminWrapper.GetMetadataValueBasedonMetadataName(PermitApplicationConstants.PermitApplication.permit_application_group_config_id, PermitApplicationConstants.PermitApplication.work_permit_group_config_const, current_group_name);
+                        }
+                        else if (abusPermitApplication.idoBase.recommendation_value == PermitApplicationConstants.PermitApplication.verification_recommendation_value)
+                        {
+                            current_group_name = AdminWrapper.GetMetadataValueBasedonMetadataName(abusPermitApplication.idoBase.recommendation_id, abusPermitApplication.idoBase.recommendation_value, PermitApplicationConstants.RecommendationGroups.study_application_group_config_metadata_name);
+                            higher_officer_group_name = AdminWrapper.GetMetadataValueBasedonMetadataName(PermitApplicationConstants.PermitApplication.permit_application_group_config_id, PermitApplicationConstants.PermitApplication.Study_permit_group_config_const, current_group_name);
+                        }
                     }
                     else if (abusPermitApplication.idoBase.application_category_value == PermitApplicationConstants.PermitApplication.appeal_application_category)
                     {
@@ -528,15 +535,15 @@ namespace InternalBusinessLogics
                         else
                         {
                             //if (abusPermitApplication.ibusCitizenshipApplication.idoBase.citizenship_age_type_value == "BELEG")
-                           // {
+                            //{
                                 current_group_name = AdminWrapper.GetMetadataValueBasedonMetadataName(abusPermitApplication.idoBase.recommendation_id, abusPermitApplication.idoBase.recommendation_value, PermitApplicationConstants.RecommendationGroups.CitizenshipApplicationProcessingOfficerBelow18statusflow);
                                 higher_officer_group_name = AdminWrapper.GetMetadataValueBasedonMetadataName(PermitApplicationConstants.PermitApplication.permit_application_group_config_id, PermitApplicationConstants.PermitApplication.Citizenship_group_config_const, current_group_name);
-                           // }
+                            //}
                             //else if (abusPermitApplication.ibusCitizenshipApplication.idoBase.citizenship_age_type_value == "ABVEG")
                             //{
-                            //    current_group_name = AdminWrapper.GetMetadataValueBasedonMetadataName(abusPermitApplication.idoBase.recommendation_id, abusPermitApplication.idoBase.recommendation_value, PermitApplicationConstants.RecommendationGroups.CitizenshipApplicationProcessingOfficerAbove18statusflow);
-                            //    higher_officer_group_name = AdminWrapper.GetMetadataValueBasedonMetadataName(PermitApplicationConstants.PermitApplication.permit_application_group_config_id, PermitApplicationConstants.PermitApplication.Citizenship_group_config_const, current_group_name);
-                            //}
+                               // current_group_name = AdminWrapper.GetMetadataValueBasedonMetadataName(abusPermitApplication.idoBase.recommendation_id, abusPermitApplication.idoBase.recommendation_value, PermitApplicationConstants.RecommendationGroups.CitizenshipApplicationProcessingOfficerAbove18statusflow);
+                               // higher_officer_group_name = AdminWrapper.GetMetadataValueBasedonMetadataName(PermitApplicationConstants.PermitApplication.permit_application_group_config_id, PermitApplicationConstants.PermitApplication.Citizenship_group_config_const, current_group_name);
+                           // }
 
 
                         }
@@ -650,20 +657,24 @@ namespace InternalBusinessLogics
                 {
                     string current_group_name = string.Empty;
                     string higher_officer_group_name = string.Empty;
-                    if (abusPermitApplication.idoBase.recommendation_value == PermitApplicationConstants.PermitApplication.recommending_for_compliance_check_recommendation_value)
+
+                    if (abusPermitApplication.idoBase.application_category_value == PermitApplicationConstants.PermitApplication.regular_application_category)
                     {
-                        current_group_name = AdminWrapper.GetMetadataValueBasedonMetadataName(abusPermitApplication.idoBase.recommendation_id, abusPermitApplication.idoBase.recommendation_value, PermitApplicationConstants.PermitApplication.status_flow_metadata_name);
-                        higher_officer_group_name = AdminWrapper.GetMetadataValueBasedonMetadataName(PermitApplicationConstants.PermitApplication.permit_application_group_config_id, PermitApplicationConstants.PermitApplication.work_permit_group_config_const, current_group_name);
-                    }
-                    else if (abusPermitApplication.idoBase.recommendation_value == PermitApplicationConstants.PermitApplication.verification_recommendation_value)
-                    {
-                        current_group_name = AdminWrapper.GetMetadataValueBasedonMetadataName(abusPermitApplication.idoBase.recommendation_id, abusPermitApplication.idoBase.recommendation_value, PermitApplicationConstants.RecommendationGroups.resident_application_group_config_metadata_name);
-                        higher_officer_group_name = AdminWrapper.GetMetadataValueBasedonMetadataName(PermitApplicationConstants.PermitApplication.permit_application_group_config_id, PermitApplicationConstants.PermitApplication.Resident_permit_group_config_const, current_group_name);
+                        if (abusPermitApplication.idoBase.recommendation_value == PermitApplicationConstants.PermitApplication.recommending_for_compliance_check_recommendation_value)
+                        {
+                            current_group_name = AdminWrapper.GetMetadataValueBasedonMetadataName(abusPermitApplication.idoBase.recommendation_id, abusPermitApplication.idoBase.recommendation_value, PermitApplicationConstants.PermitApplication.status_flow_metadata_name);
+                            higher_officer_group_name = AdminWrapper.GetMetadataValueBasedonMetadataName(PermitApplicationConstants.PermitApplication.permit_application_group_config_id, PermitApplicationConstants.PermitApplication.work_permit_group_config_const, current_group_name);
+                        }
+                        else if (abusPermitApplication.idoBase.recommendation_value == PermitApplicationConstants.PermitApplication.verification_recommendation_value)
+                        {
+                            current_group_name = AdminWrapper.GetMetadataValueBasedonMetadataName(abusPermitApplication.idoBase.recommendation_id, abusPermitApplication.idoBase.recommendation_value, PermitApplicationConstants.RecommendationGroups.resident_application_group_config_metadata_name);
+                            higher_officer_group_name = AdminWrapper.GetMetadataValueBasedonMetadataName(PermitApplicationConstants.PermitApplication.permit_application_group_config_id, PermitApplicationConstants.PermitApplication.Resident_permit_group_config_const, current_group_name);
+                        }
                     }
                     else if (abusPermitApplication.idoBase.application_category_value == PermitApplicationConstants.PermitApplication.appeal_application_category)
                     {
                         current_group_name = AdminWrapper.GetMetadataValueBasedonMetadataName(abusPermitApplication.idoBase.recommendation_id, abusPermitApplication.idoBase.recommendation_value, PermitApplicationConstants.PermitApplication.appeal_status_flow_metadata_name);
-                        higher_officer_group_name = AdminWrapper.GetMetadataValueBasedonMetadataName(PermitApplicationConstants.PermitApplication.permit_application_group_config_id, PermitApplicationConstants.PermitApplication.Study_permit_group_config_const, current_group_name);
+                        higher_officer_group_name = AdminWrapper.GetMetadataValueBasedonMetadataName(PermitApplicationConstants.PermitApplication.permit_application_group_config_id, PermitApplicationConstants.PermitApplication.work_permit_group_config_const, current_group_name);
                     }
                     entAdmGroupList lentAdmGroupList = AdminWrapper.GetListOfGroupByUserLoginId(ibusPermitApplicationAssignedOfficerHistory.userInfo.userLoginID);
 

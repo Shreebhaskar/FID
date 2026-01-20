@@ -189,8 +189,8 @@ namespace ApplicationObjects
         [ITGConfigValueDescription]
         public string external_previous_status_description { get; set; }
 
-
         [DataMember]
         public string appeal_submit_extended_by_full_name { get; set; }
+
     }
 }
