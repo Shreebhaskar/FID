@@ -173,49 +173,38 @@ namespace InternalApplicationBatch
                 {
                     Console.WriteLine("Approved On condition Application Batch execution started at " + DateTime.Now);
                     BatchUtility.InsertProcessLog(InterAppBatchConstants.Common.BatchName.OnHoldBatchName, BatchConstants.LogType.DETAIL_TYPE_CONST, "Approved On condition Batch execution started at " + DateTime.Now);
-                    //List<cdoPermitApplication> lstcdoPermitApplication = dlBase.Select<cdoPermitApplication>(new string[] { "STATUS_VALUE" }, new string[] { "=" }, new object[] { PermitApplicationConstants.PermitApplication.approved_on_condition_status_value }).OrderBy(x => x.permit_application_id).ToList();
-                    List<string> strings = new List<string>();
-                    strings.Add("PSS25020618A");
-                    strings.Add("PSS25020098A");
-                    //strings.Add("PSS25050235A");
-                    //strings.Add("PWLO25050157A");
-
-                    foreach (object var in strings)
+                    List<cdoPermitApplication> lstcdoPermitApplication = dlBase.Select<cdoPermitApplication>(new string[] { "STATUS_VALUE" }, new string[] { "=" }, new object[] { PermitApplicationConstants.PermitApplication.approved_on_condition_status_value }).OrderBy(x => x.permit_application_id).ToList();
+                    if (lstcdoPermitApplication != null && lstcdoPermitApplication.Count > 0)
                     {
-                        List<cdoPermitApplication> lstcdoPermitApplication = dlBase.Select<cdoPermitApplication>(new string[] { "PERMIT_APPLICATION_NO" }, new string[] { "=" }, new object[] { var }).OrderBy(x => x.permit_application_id).ToList();
-                        if (lstcdoPermitApplication != null && lstcdoPermitApplication.Count > 0)
+                        foreach (cdoPermitApplication lcdoPermitApplication in lstcdoPermitApplication)
                         {
-                            foreach (cdoPermitApplication lcdoPermitApplication in lstcdoPermitApplication)
+                            cdoPermitApplicationRecommendation lcdoPermitApplicationRecommendation = dlBase.Select<cdoPermitApplicationRecommendation>(new string[] { "RECOMMENDATION_VALUE", "PERMIT_APPLICATION_ID" }, new string[] { "=", "=" }, new object[] { PermitApplicationConstants.PermitApplication.approved_on_condition_status_value, lcdoPermitApplication.permit_application_id }).OrderByDescending(x => x.permit_application_recommendation_id).FirstOrDefault();
+                            if (lcdoPermitApplicationRecommendation != null)
                             {
-                                cdoPermitApplicationRecommendation lcdoPermitApplicationRecommendation = dlBase.Select<cdoPermitApplicationRecommendation>(new string[] { "RECOMMENDATION_VALUE", "PERMIT_APPLICATION_ID" }, new string[] { "=", "=" }, new object[] { PermitApplicationConstants.PermitApplication.approved_on_condition_status_value, lcdoPermitApplication.permit_application_id }).OrderByDescending(x => x.permit_application_recommendation_id).FirstOrDefault();
-                                if (lcdoPermitApplicationRecommendation != null)
+                                cdoPermitApplicationRecommendationConditionalApprove lcdoPermitApplicationRecommendationConditionalApprove = dlBase.Select<cdoPermitApplicationRecommendationConditionalApprove>(new string[] { "PERMIT_APPLICATION_RECOMMENDATION_ID", "IS_RESPONDED" }, new string[] { "=", "=" }, new object[] { lcdoPermitApplicationRecommendation.permit_application_recommendation_id, MasterConstants.NoConst }).OrderByDescending(x => x.permit_application_recommendation_conditional_approve_id).FirstOrDefault();
+
+
+                                if (lcdoPermitApplicationRecommendationConditionalApprove != null && lcdoPermitApplicationRecommendationConditionalApprove.response_date == null && lcdoPermitApplicationRecommendationConditionalApprove.conditional_approved_till_date < DateTime.Today)
                                 {
-                                    cdoPermitApplicationRecommendationConditionalApprove lcdoPermitApplicationRecommendationConditionalApprove = dlBase.Select<cdoPermitApplicationRecommendationConditionalApprove>(new string[] { "PERMIT_APPLICATION_RECOMMENDATION_ID", "IS_RESPONDED" }, new string[] { "=", "=" }, new object[] { lcdoPermitApplicationRecommendation.permit_application_recommendation_id, MasterConstants.NoConst }).OrderByDescending(x => x.permit_application_recommendation_conditional_approve_id).FirstOrDefault();
-
-
-                                    if (lcdoPermitApplicationRecommendationConditionalApprove != null && lcdoPermitApplicationRecommendationConditionalApprove.response_date == null && lcdoPermitApplicationRecommendationConditionalApprove.conditional_approved_till_date < DateTime.Today)
-                                    {
-                                        busPermitApplicationRecommendation lbusPermitApplicationRecommendation = new busPermitApplicationRecommendation() { idoBase = lcdoPermitApplicationRecommendation };
-                                        blPermitApplicationRecommendation lblPermitApplicationRecommendation = new blPermitApplicationRecommendation(lbusPermitApplicationRecommendation);
-                                        lblPermitApplicationRecommendation.Open();
-                                        lbusPermitApplicationRecommendation.idoBase.is_recommendation_completed = MasterConstants.YesConst;
-                                        lblPermitApplicationRecommendation.Save();
-                                        busPermitApplication lbusPermitApplication = new busPermitApplication() { idoBase = lcdoPermitApplication };
-                                        lbusPermitApplication.userInfo = DBInfo.iDBInfo.iUserInfo;
-                                        blPermitApplication lblPermitApplication = new blPermitApplication(lbusPermitApplication);
-                                        lblPermitApplication.Open();
-                                        lbusPermitApplication.idoBase.recommendation_value = lcdoPermitApplicationRecommendation.parent_recommendation_value;
-                                        lbusPermitApplication = UpdatePreviousStageValueRecommandationValuestatusValue(lbusPermitApplication);
-                                        lblPermitApplication.Save();
-                                        lblPermitApplication.ChangeWorkFlowStepStatus(true);
-                                    }
+                                    busPermitApplicationRecommendation lbusPermitApplicationRecommendation = new busPermitApplicationRecommendation() { idoBase = lcdoPermitApplicationRecommendation };
+                                    blPermitApplicationRecommendation lblPermitApplicationRecommendation = new blPermitApplicationRecommendation(lbusPermitApplicationRecommendation);
+                                    lblPermitApplicationRecommendation.Open();
+                                    lbusPermitApplicationRecommendation.idoBase.is_recommendation_completed = MasterConstants.YesConst;
+                                    lblPermitApplicationRecommendation.Save();
+                                    busPermitApplication lbusPermitApplication = new busPermitApplication() { idoBase = lcdoPermitApplication };
+                                    lbusPermitApplication.userInfo = DBInfo.iDBInfo.iUserInfo;
+                                    blPermitApplication lblPermitApplication = new blPermitApplication(lbusPermitApplication);
+                                    lblPermitApplication.Open();
+                                    lbusPermitApplication.idoBase.recommendation_value = lcdoPermitApplicationRecommendation.parent_recommendation_value;
+                                    lbusPermitApplication = UpdatePreviousStageValueRecommandationValuestatusValue(lbusPermitApplication);
+                                    lblPermitApplication.Save();
+                                    lblPermitApplication.ChangeWorkFlowStepStatusForApprovedOnCondition(true);
                                 }
                             }
                         }
                     }
                     BatchUtility.InsertProcessLog(InterAppBatchConstants.Common.BatchName.OnHoldBatchName, BatchConstants.LogType.DETAIL_TYPE_CONST, "Onhold Application Batch execution ended at " + DateTime.Now);
                     Console.WriteLine("Onhold Application Batch execution ended at " + DateTime.Now);
-
                 }
             }
             catch (Exception e)
@@ -282,6 +271,11 @@ namespace InternalApplicationBatch
                     abusPermitApplication.idoBase.stage_value = PermitApplicationConstants.PermitApplication.senior_officer_review_stage_value;
                     abusPermitApplication.idoBase.current_action_value = PermitApplicationConstants.PermitApplication.pending_senior_officer_review_action_value;
                     abusPermitApplication.idoBase.status_value = PermitApplicationConstants.PermitApplication.senior_officer_review_in_progress_status_value;
+                }
+
+                if (!string.IsNullOrWhiteSpace(abusPermitApplication.idoBase.external_previous_status_value) && abusPermitApplication.idoBase.external_previous_status_value == PermitApplicationConstants.PermitApplication.ExternalApplication.approved_on_condition_status_value)
+                {
+                    abusPermitApplication.idoBase.external_status_value = PermitApplicationConstants.PermitApplication.ExternalApplication.approved_on_condition_status_value;
                 }
             }
             catch (Exception e)

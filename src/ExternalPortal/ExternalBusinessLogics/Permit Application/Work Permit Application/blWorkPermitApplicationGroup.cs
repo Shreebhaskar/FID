@@ -100,7 +100,6 @@ namespace ExternalBusinessLogics
         static object _RefNoNoLocks = new object();
         private string GenerateWorkPermitApplicationGroupRefNO()
         {
-            _RefNoNoLocks = new object();
             string ref_no = string.Empty;
             try
             {

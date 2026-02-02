@@ -1307,6 +1307,7 @@ namespace InternalBusinessLogics
                             new object[] { ibusPermitApplication.idoBase.permit_application_id });
                         if (ldtset != null && ldtset.Tables != null && ldtset.Tables.Count > 0)
                         {
+                            ibusPermitApplication.idoBase.appeal_submit_extended_by_full_name = AdminWrapper.GetUserFullNameByUserLoginId(ibusPermitApplication.idoBase.appeal_submit_extended_by);
                             // Assigned Officer History
                             if (ldtset.Tables[1] != null && ldtset.Tables[1].Rows.Count > 0)
                             {

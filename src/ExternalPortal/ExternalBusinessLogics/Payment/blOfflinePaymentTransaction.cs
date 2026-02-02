@@ -427,7 +427,6 @@ namespace ExternalBusinessLogics
         static object _RefNoNoLock = new object();
         public string GeneratePaymentReceiptReferenceNO()
         {
-            _RefNoNoLock = new object();
             string ref_no = string.Empty;
             try
             {

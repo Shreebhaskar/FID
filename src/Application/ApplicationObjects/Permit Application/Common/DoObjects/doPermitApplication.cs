@@ -273,5 +273,14 @@ namespace ApplicationObjects
         [DataMember]
         [ITGColumn(ColumnName = "APPEAL_COMMENTS")]
         public string appeal_comments { get; set; }
+
+
+        [DataMember]
+        [ITGColumn(ColumnName = "EXTERNAL_PREVIOUS_STATUS_ID")]
+        public int external_previous_status_id { get; set; }
+
+        [DataMember]
+        [ITGColumn(ColumnName = "EXTERNAL_PREVIOUS_STATUS_VALUE")]
+        public string external_previous_status_value { get; set; }
     }
 }

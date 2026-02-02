@@ -214,7 +214,7 @@ namespace InternalApplicationBatch
                                 Contact_name = (lbusAgentContact.idoBase.contact_first_name ?? string.Empty) + " " + (lbusAgentContact.idoBase.contact_sur_name ?? string.Empty);
                             }
                         }
-                        parameters.Add(Contact_name ?? string.Empty);//2
+                        parameters.Add(Contact_name ?? "Applicant");//2
                         UserInfo iUserInfo = BatchUtility.GetStaticUserInfo("PermitApplicationRemainderMailBatchUser");
 
 
@@ -230,8 +230,6 @@ namespace InternalApplicationBatch
                             {
                                 parameters.Add("0");//3
                             }
-
-                            parameters.Add(lbusPermit.idoBase.valid_to_date.ToString());
                         }
                         lcdoCommunicationTracking = EmailWrapper.SendEmail(to_mail_id, parameters, EmailTemplatesConstants.PermitApplicationRemainderMail, iUserInfo);
 
@@ -260,7 +258,7 @@ namespace InternalApplicationBatch
                 parameters.Add((abusPermit.idoBase.first_name ?? string.Empty) + " " + (abusPermit.idoBase.last_name ?? string.Empty));
                 parameters.Add(abusPermit.idoBase.passport_no);
                 parameters.Add(abusPermit.idoBase.permit_category_description);
-                parameters.Add(Convert.ToString( abusPermit.idoBase.valid_to_date));//1
+                parameters.Add(Convert.ToString( abusPermit.idoBase.valid_to_date.Value.Date));//1
             }
             catch (Exception e)
             {

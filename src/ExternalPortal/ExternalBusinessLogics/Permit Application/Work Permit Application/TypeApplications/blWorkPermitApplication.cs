@@ -583,9 +583,16 @@ namespace ExternalBusinessLogics
                         MoveEmployerDocumentstoPermitApplicationDocumentsThread(ibusPermitApplication.idoBase.permit_application_id);
 
                     }
+
+                    if (ibusPermitApplication.idoBase.Reference_Type == PermitApplicationConstants.PermitApplication.document_for_employer_value)
+                    {
+                        if (ibusPermitApplication.ibusWorkPermitApplication.idoBase.applying_period_value == PermitApplicationConstants.PermitApplicationQuestionaries.One_year_of_less)
+                        {
+                            lstbusWorkPermitApplicationDocuments.RemoveAll(x => x.idoBase.document_type_value == "TRIPT");
+                        }
+                    }
                 }
             }
-
             catch (Exception ex)
             {
                 ErrorLog.Instance.WriteErrorLog(ex);

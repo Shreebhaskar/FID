@@ -2332,7 +2332,6 @@ namespace ExternalBusinessLogics
 
         private string GeneratePermitApplicationReferenceNO(string permit_application_no)
         {
-            _RefNoNoLock = new object();
             string ref_no = string.Empty;
             try
             {
@@ -2902,8 +2901,6 @@ namespace ExternalBusinessLogics
                     if (ibusPermitApplication.idoBase.permit_application_id > 0)
                     {
                         ValidateAppealApplication();
-                       
-
                         if (ibusPermitApplication.errorMsgList == null || ibusPermitApplication.errorMsgList.Count == 0)
                         {
                             if (ibusPermitApplication.idoBase.permit_category_value == PermitApplicationConstants.PermitApplication.work_permit_category)
@@ -2920,7 +2917,6 @@ namespace ExternalBusinessLogics
                                     ValidateAppeal();
                                     if (ibusPermitApplication.errorMsgList == null || ibusPermitApplication.errorMsgList.Count == 0)
                                     {
-
                                         busPermitApplication llbusPermitApplication = new busPermitApplication();
 
                                         string[] bucketList = new doPermitApplication().GetType().GetProperties().Select(i => i.Name).ToArray();
@@ -3128,6 +3124,73 @@ namespace ExternalBusinessLogics
                 throw ex;
             }
         }
+        private void ValidateAppeal()
+        {
+            if (ibusPermitApplication.errorMsgList == null)
+                ibusPermitApplication.errorMsgList = new List<uMessage>();
+            busPermitApplication lbusPermitApplication = new busPermitApplication();
+            try
+            {
+                lbusPermitApplication = dlBase.Select<busPermitApplication>(new string[] { "PERMIT_APPLICATION_ID" }, new string[] { "=" }, new object[] { ibusPermitApplication.idoBase.permit_application_id }).FirstOrDefault();
+
+                    if (ibusPermitApplication.idoBase.is_appeal_submit_validation_required != "N")
+                    {
+                        var srvAdminUtility = new srvAdminServiceUtility();
+                        var lentStringData = srvAdminUtility.GetMetadataValueBasedOnMetadataName(
+                            PermitApplicationConstants.PermitApplication.Applicant_Category_id,
+                            PermitApplicationConstants.PermitApplication.appeal_application_category,
+                            PermitApplicationConstants.PermitApplication.appeal_application_category_Period);
+                        if (int.TryParse(lentStringData.Data, out int allowedDays))
+                        {
+                            int appealDateDifference = (DateTime.Now - lbusPermitApplication.idoBase.modified_date).Days;
+
+                            if (appealDateDifference >= allowedDays)
+                            {
+                                var errorMessage = AdminWrapper.GetMessageBasedOnMessageNo(3558);
+                                var umsg = new uMessage
+                                {
+                                    errorMsg = errorMessage,
+                                    errorMsgType = messageType.Error
+                                };
+                                ibusPermitApplication.errorMsgList.Add(umsg);
+                            }
+                        }
+                        else
+                        {
+                            var errorMessage = "Invalid metadata value for allowed days.";
+                            var umsg = new uMessage
+                            {
+                                errorMsg = errorMessage,
+                                errorMsgType = messageType.Error
+                            };
+                            ibusPermitApplication.errorMsgList.Add(umsg);
+                        }
+                    }
+                    else
+                    {
+                        if(ibusPermitApplication.idoBase.appeal_submit_till_date != null)
+                        {
+                            if (DateTime.Now > ibusPermitApplication.idoBase.appeal_submit_till_date)
+                            {
+                                var errorMessage = AdminWrapper.GetMessageBasedOnMessageNo(3558);
+                                var umsg = new uMessage
+                                {
+                                    errorMsg = errorMessage,
+                                    errorMsgType = messageType.Error
+                                };
+                                ibusPermitApplication.errorMsgList.Add(umsg);
+                            }
+                        }
+                    }
+                
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+
+
 
         private void ValidateAppealApplication()
         {
@@ -3146,72 +3209,6 @@ namespace ExternalBusinessLogics
                 throw ex;
             }
         }
-
-        private void ValidateAppeal()
-        {
-            if (ibusPermitApplication.errorMsgList == null)
-                ibusPermitApplication.errorMsgList = new List<uMessage>();
-            busPermitApplication lbusPermitApplication = new busPermitApplication();
-            try
-            {
-                lbusPermitApplication = dlBase.Select<busPermitApplication>(new string[] { "PERMIT_APPLICATION_ID" }, new string[] { "=" }, new object[] { ibusPermitApplication.idoBase.permit_application_id }).FirstOrDefault();
-
-                if (ibusPermitApplication.idoBase.is_appeal_submit_validation_required != "N")
-                {
-                    var srvAdminUtility = new srvAdminServiceUtility();
-                    var lentStringData = srvAdminUtility.GetMetadataValueBasedOnMetadataName(
-                        PermitApplicationConstants.PermitApplication.Applicant_Category_id,
-                        PermitApplicationConstants.PermitApplication.appeal_application_category,
-                        PermitApplicationConstants.PermitApplication.appeal_application_category_Period);
-                    if (int.TryParse(lentStringData.Data, out int allowedDays))
-                    {
-                        int appealDateDifference = (DateTime.Now - lbusPermitApplication.idoBase.modified_date).Days;
-
-                        if (appealDateDifference >= allowedDays)
-                        {
-                            var errorMessage = AdminWrapper.GetMessageBasedOnMessageNo(3558);
-                            var umsg = new uMessage
-                            {
-                                errorMsg = errorMessage,
-                                errorMsgType = messageType.Error
-                            };
-                            ibusPermitApplication.errorMsgList.Add(umsg);
-                        }
-                    }
-                    else
-                    {
-                        var errorMessage = "Invalid metadata value for allowed days.";
-                        var umsg = new uMessage
-                        {
-                            errorMsg = errorMessage,
-                            errorMsgType = messageType.Error
-                        };
-                        ibusPermitApplication.errorMsgList.Add(umsg);
-                    }
-                }
-                else
-                {
-                    if (ibusPermitApplication.idoBase.appeal_submit_till_date != null)
-                    {
-                        if (DateTime.Now > ibusPermitApplication.idoBase.appeal_submit_till_date)
-                        {
-                            var errorMessage = AdminWrapper.GetMessageBasedOnMessageNo(3558);
-                            var umsg = new uMessage
-                            {
-                                errorMsg = errorMessage,
-                                errorMsgType = messageType.Error
-                            };
-                            ibusPermitApplication.errorMsgList.Add(umsg);
-                        }
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                throw ex;
-            }
-        }
-
 
         public void CalculateTATFromaWorkFlow()
         {
@@ -3516,6 +3513,7 @@ namespace ExternalBusinessLogics
         public void InitiateWorkflow()
         {
             busVisitorsVisaApplication lbusVisitorsVisaApplication = new busVisitorsVisaApplication();
+            string assigned_officer = string.Empty;
             try
             {
                 ApplicationWrapper.SetDefalutPortalRegistrationUserInfo();
@@ -3531,13 +3529,21 @@ namespace ExternalBusinessLogics
                         {
                             lbusWorkflowParams.workflow_template_guid = AdminWrapper.GetMetadataValueBasedOnMetadataName(PermitApplicationConstants.Workflow_Configuration.Config_Id, PermitApplicationConstants.Workflow_Configuration.Constant, PermitApplicationConstants.Workflow_Configuration.Workflow_Template_MetadataName);
                             lbusWorkflowParams.source_ref_value = PermitApplicationConstants.Workflow_Configuration.Constant;
-                            lbusWorkflowParams.assign_to_user_login_id = GetAssignOfficerDetailsForWorkPermit();
+                            assigned_officer = GetAssignOfficerDetailsForWorkPermit();
+                            if(!string.IsNullOrWhiteSpace(assigned_officer))
+                            {
+                                lbusWorkflowParams.assign_to_user_login_id = assigned_officer;
+                            }
                         }
                         else
                         {
                             lbusWorkflowParams.workflow_template_guid = AdminWrapper.GetMetadataValueBasedOnMetadataName(PermitApplicationConstants.Workflow_Configuration.Config_Id, PermitApplicationConstants.Workflow_Configuration.Appeal_Constant, PermitApplicationConstants.Workflow_Configuration.Workflow_Template_MetadataName);
                             lbusWorkflowParams.source_ref_value = PermitApplicationConstants.Workflow_Configuration.Appeal_Constant;
-                            lbusWorkflowParams.assign_to_user_login_id = GetAssignOfficerDetailsForWorkPermit();
+                            assigned_officer = GetAssignOfficerDetailsForWorkPermit();
+                            if (!string.IsNullOrWhiteSpace(assigned_officer))
+                            {
+                                lbusWorkflowParams.assign_to_user_login_id = assigned_officer;
+                            }
                         }
                     }
                     else if (ibusPermitApplication.idoBase.permit_category_value == PermitApplicationConstants.PermitApplication.Investor_permit_category)
@@ -3597,7 +3603,6 @@ namespace ExternalBusinessLogics
                             lbusWorkflowParams.workflow_template_guid = AdminWrapper.GetMetadataValueBasedOnMetadataName(PermitApplicationConstants.Workflow_Configuration.Config_Id, PermitApplicationConstants.Workflow_Configuration.Appeal_Study_Constant, PermitApplicationConstants.Workflow_Configuration.Workflow_Template_MetadataName);
                             lbusWorkflowParams.source_ref_value = PermitApplicationConstants.Workflow_Configuration.Appeal_Study_Constant;
                         }
-
                     }
                     else if (ibusPermitApplication.idoBase.permit_category_value == PermitApplicationConstants.PermitApplication.resident_permit_category)
                     {
@@ -3724,7 +3729,7 @@ namespace ExternalBusinessLogics
                     InsertPermitApplicationAssignOfficer(ibusPermitApplication.ibusWorkflow.ibusCurrentWorkflowElementStep);
 
                     InsertPermitApplicationEmailHistory(ibusPermitApplication.ibusWorkflow.ibusCurrentWorkflowElementStep.ibusWorkflowElementStepEmailHistory);
-                    SaveDetailsinPermit();
+                   SaveDetailsinPermit();
                 }
 
             }
@@ -6765,6 +6770,35 @@ namespace ExternalBusinessLogics
             return lbusWorkflowElementStep;
         }
 
+        public busWorkflowElementStep ChangeWorkFlowStepStatusForApprovedOnCondition(bool is_batch = false)
+        {
+            busWorkflowElementStep lbusWorkflowElementStep = new busWorkflowElementStep();
+            try
+            {
+                busWorkflowParams lbusWorkflowParams = new busWorkflowParams();
+                blWorkflow lblWorkflow = new blWorkflow(new busWorkflow());
+                lbusWorkflowParams.workflow_id = ibusPermitApplication.idoBase.work_flow_id;
+                LoadWorkflowandStep();
+                lbusWorkflowParams.workflow_step_id = ibusPermitApplication.ibusWorkflow.ibusCurrentWorkflowElementStep.idoBase.workflow_element_step_id;
+                lbusWorkflowParams.ibusBaseApplication = ibusPermitApplication;
+                lbusWorkflowParams.assignByWorkLoad = true;
+                lbusWorkflowElementStep = lblWorkflow.ChangeWorkflowStepStatus(lbusWorkflowParams.workflow_id, lbusWorkflowParams.workflow_step_id, PermitApplicationConstants.Workflow_Configuration.inprogress_status_value);
+                if (is_batch)
+                {
+                    SendMailtoAssignedOfficerForCustomerNotRespondedForApprovedOnCondition(ibusPermitApplication.userInfo, ibusPermitApplication, lbusWorkflowElementStep);
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLog.Instance.WriteErrorLog(ex);
+                if (!is_batch)
+                {
+                    throw ex;
+                }
+            }
+            return lbusWorkflowElementStep;
+        }
+
         public busWorkflowElementStep ChangeWorkFlowStepStatusForApprovedonCondition(bool is_batch = false)
         {
             busWorkflowElementStep lbusWorkflowElementStep = new busWorkflowElementStep();
@@ -6827,7 +6861,6 @@ namespace ExternalBusinessLogics
                 SecondThread.IsBackground = true;
                 SecondThread.Start();
 
-                //SendMailtoAssignedOfficerForApprovedOnCondition(ibusPermitApplication.userInfo, ibusPermitApplication, abusWorkflowElementStep);
             }
             catch (Exception ex)
             {
@@ -6853,6 +6886,7 @@ namespace ExternalBusinessLogics
                 ErrorLog.Instance.WriteErrorLog(ex);
             }
         }
+
 
         private void SendMailtoAssignedOfficerForCustomerNotResponded(UserInfo userInfo, busPermitApplication aibusPermitApplication, busWorkflowElementStep abusWorkflowElementStep)
         {
@@ -6890,6 +6924,47 @@ namespace ExternalBusinessLogics
                 ErrorLog.Instance.WriteErrorLog(ex);
             }
         }
+
+
+
+        private void SendMailtoAssignedOfficerForCustomerNotRespondedForApprovedOnCondition(UserInfo userInfo, busPermitApplication aibusPermitApplication, busWorkflowElementStep abusWorkflowElementStep)
+        {
+            try
+            {
+                entUser lentuser = new entUser();
+                string AssignedOfficerMail = "";
+                if (abusWorkflowElementStep.idoBase.assigned_to != null)
+                {
+                    lentuser = new srvAdminServiceUtility().GetUserByUserLoginId(abusWorkflowElementStep.idoBase.assigned_to);
+
+                    if (lentuser != null)
+                    {
+                        AssignedOfficerMail = lentuser.EmailId;
+                    }
+                    if (userInfo == null)
+                    {
+                        userInfo = new UserInfo();
+                        userInfo = ApplicationWrapper.SetDefalutPortalRegistrationUserInfo();
+                    }
+                }
+                if (!string.IsNullOrWhiteSpace(AssignedOfficerMail))
+                {
+                    List<string> paramerters = GetParametersForCustomerNotResponded(aibusPermitApplication, lentuser);
+                    cdoCommunicationTracking lcdoCommunicationTracking =
+                        EmailWrapper.SendEmail(AssignedOfficerMail, paramerters,
+                        EmailTemplatesConstants.customer_approvedonCondition_not_responded_mail,
+                        userInfo, null);
+                    blWorkPermitApplication lblWorkPermitApplication = new blWorkPermitApplication(aibusPermitApplication);
+                    lblWorkPermitApplication.InsertPermitApplicationEmailHistory(lcdoCommunicationTracking, aibusPermitApplication);
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLog.Instance.WriteErrorLog(ex);
+            }
+        }
+
+
         private List<string> GetParametersForCustomerNotResponded(busPermitApplication aibusPermitApplication, entUser aentUser)
         {
             List<string> lststring = new List<string>();
@@ -9262,7 +9337,6 @@ namespace ExternalBusinessLogics
         }
         private string GeneratePermitReferenceNO()
         {
-            _RefNoNoLock = new object();
             string ref_no = string.Empty;
             try
             {
@@ -11111,7 +11185,6 @@ namespace ExternalBusinessLogics
 
         private string GenerateVisitorsVisaApplicationRefNO(string permit_application_no)
         {
-            _RefNoNoLocks = new object();
             string ref_no = string.Empty;
             try
             {
@@ -12714,7 +12787,6 @@ namespace ExternalBusinessLogics
 
         private string GenerateStudyPermitApplicationRefNO(string permit_application_no)
         {
-            _RefNoLocks = new object();
             string ref_no = string.Empty;
             try
             {
@@ -12744,7 +12816,6 @@ namespace ExternalBusinessLogics
         }
         private string GenerateExemptionApplicationRefNO(string permit_application_no)
         {
-            _RefNoLocks = new object();
             string ref_no = string.Empty;
             try
             {
@@ -12775,7 +12846,6 @@ namespace ExternalBusinessLogics
         private string GenerateResidentPermitApplicationRefNO(string permit_application_no)
         {
             entConfigMetaDataList lentConfigMetaDataList = new entConfigMetaDataList();
-            _RefNoLocks = new object();
             string ref_no = string.Empty;
             try
             {
@@ -14890,7 +14960,6 @@ new string[] { "=", "=" }, new object[] { ibusPermitApplication.idoBase.principa
 
         private string GenerateCitizenshipApplicationRefNO(string permit_application_no)
         {
-            _RefNoLocks = new object();
             string ref_no = string.Empty;
             try
             {

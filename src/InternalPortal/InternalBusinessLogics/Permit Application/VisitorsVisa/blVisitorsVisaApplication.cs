@@ -553,13 +553,13 @@ namespace InternalBusinessLogics
                     
                      iDLBase.UpdateConfigValueDescription();
 
-                    
                     if (ibusPermitApplication != null && ibusPermitApplication.idoBase != null && ibusPermitApplication.idoBase.permit_application_id > 0)
                     {
                         DataSet ldtset = dlBase.SelectSP("APP_SP_Load_Visitors_Visa_Application_Childs", new string[] { "@PERMIT_APPLICATION_ID" },
                             new object[] { ibusPermitApplication.idoBase.permit_application_id });
                         if (ldtset != null && ldtset.Tables != null && ldtset.Tables.Count > 0)
                         {
+                            ibusPermitApplication.idoBase.appeal_submit_extended_by_full_name = AdminWrapper.GetUserFullNameByUserLoginId(ibusPermitApplication.idoBase.appeal_submit_extended_by);
                             // Assigned Officer History
                             if (ldtset.Tables[1] != null && ldtset.Tables[1].Rows.Count > 0)
                             {

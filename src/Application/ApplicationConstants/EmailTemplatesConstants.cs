@@ -183,7 +183,8 @@ namespace ApplicationConstants
         public const string OFFICER_TASK_REPORT = "OFTAR";
 
         public const string customer_not_responded_mail = "CUNRM";
-		public const string visitorsVisaApplicationSubmmitted = "VVSUB";
+        public const string customer_approvedonCondition_not_responded_mail = "CUSON";
+        public const string visitorsVisaApplicationSubmmitted = "VVSUB";
 
         public const string VisaApplicationApproved = "VVAPD";
         public const string VisitorsPermitExtensionApplicationApproved = "VEAPD";

@@ -343,9 +343,8 @@ namespace EmployerAgentApplicationService
                     lbusPermitApplication.ibusWorkPermitApplication.idoBase.applicant_employed_with_organiaztion_questioner_value = request.ApplicantEmployedWithOrganiaztionQuestioner;
                     lbusPermitApplication.ibusWorkPermitApplication.idoBase.applying_period_value = request.ApplyingPeriod;
                     lbusPermitApplication.ibusWorkPermitApplication.idoBase.industry_type_questioner_value = request.IndustryTypeQuestioner;
-
-                    lbusPermitApplication.ibusWorkPermitApplication.idoBase.applicant_type_questioner_value = request.ApplicantTypeQuestioner;
                     lbusPermitApplication.idoBase.is_appeal_submit_validation_required = "Y";
+                    lbusPermitApplication.ibusWorkPermitApplication.idoBase.applicant_type_questioner_value = request.ApplicantTypeQuestioner;
 
                     lblPermitApplication.CreateNewPermitApplicationBasedonQuestionaries();
                     //lblPermitApplication.LoadEmployeeContractBenefitDetail();

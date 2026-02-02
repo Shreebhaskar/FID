@@ -898,7 +898,6 @@ namespace ExternalBusinessLogics
         static object _RefNoLocks = new object();
         private string GeneratePIUpliftApplicationRefNO(string permit_application_no)
         {
-            _RefNoLocks = new object();
             string ref_no = string.Empty;
             try
             {

@@ -10,6 +10,7 @@ using System.Text;
 using System.Threading.Tasks;
 using static ApplicationConstants.EmployerConstants;
 using static ApplicationConstants.PermitApplicationConstants;
+using static System.Net.Mime.MediaTypeNames;
 using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace ApplicationConstants
@@ -571,8 +572,21 @@ namespace ApplicationConstants
             public const int Load_permit_category_for_report_id = 4095;
 
             public const int AppealApplicationSubmissionflagaccess = 4096;
-            public const string AppealApplicationSubmissionflag = "APLSU";
+            public const string AppealApplicationSubmissionflag  = "APLSU";
             public const string AppealApplicationSubmissionflagmetadata = "AppealSubmissionflagaccess";
+
+
+            public const string AppealFlowDDLstatus = "AppealFlowDDLstatus";
+            public const string CitizenshipMinisterReviewForNaturalization = "CitizenshipMinisterReviewForNaturalization";
+            public const string CitizenshipMinisterReview = "CitizenshipMinisterReview";
+            public const string CitizenshipMinisterReviewForRenenciation = "CitizenshipMinisterReviewForRenenciation";
+            public const string CitizenshipPSReview = "CitizenshipPSReview";
+            public const string CitizenshipRessignForDirectorReview = "CitizenshipRessignForDirectorReview";
+            public const string CitizenshipManagerReview = "CitizenshipManagerReview";
+            public const string CitizenshipManagerReviewForNaturalization = "CitizenshipManagerReviewForNaturalization";
+            public const string CitizenshipManagerReviewSeniorOfficerReview = "CitizenshipManagerReviewSeniorOfficerReview";
+            public const string CitizenshipVerificaionReview = "CitizenshipVerificaionReview";
+
             public static class PI_Uplift
             {
                 public const int permit_category_id = 4087;

@@ -271,7 +271,7 @@ namespace InternalApplicationBatch
         {
             try
             {
-                if (lbusPermitApplication != null && lbusPermitApplication.idoBase != null  && lbusPermitApplication.idoBase.applied_by_source_id > 0)
+                if (lbusPermitApplication != null && lbusPermitApplication.idoBase != null && lbusPermitApplication.idoBase.applied_by_source_id > 0)
                 {
                     List<string> parameters = GetParametersForPIUpliftRejectionRemainderForComplianceOfficer(lbusPermitApplication);
 
@@ -279,7 +279,7 @@ namespace InternalApplicationBatch
                     string to_mail_id = string.Empty;
                     string individual_user_name = string.Empty;
 
-                    to_mail_id=AdminWrapper.GetMetadataValueUsingConfigIdAndConfigConstandMetaDataName(PermitApplicationConstants.PermitApplication.PI_Uplift.ComplianceteamConfigurationId, PermitApplicationConstants.PermitApplication.PI_Uplift.ComplianceteamConfigurationValue, PermitApplicationConstants.PermitApplication.PI_Uplift.ComplianceTeamEmailID);
+                    to_mail_id = AdminWrapper.GetMetadataValueUsingConfigIdAndConfigConstandMetaDataName(PermitApplicationConstants.PermitApplication.PI_Uplift.ComplianceteamConfigurationId, PermitApplicationConstants.PermitApplication.PI_Uplift.ComplianceteamConfigurationValue, PermitApplicationConstants.PermitApplication.PI_Uplift.ComplianceTeamEmailID);
 
 
                     if (lbusIndividualUser != null && lbusIndividualUser.idoBase != null)

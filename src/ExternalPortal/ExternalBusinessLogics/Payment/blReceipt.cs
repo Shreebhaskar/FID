@@ -784,12 +784,7 @@ namespace ExternalBusinessLogics
                 new blBase(ibusReceipt).Save();
                 if (ibusReceipt.idoBase.receipt_id > 0)
                 {
-                    if (!exists)
-                    {
-                        new blWorkPermitApplication(new busPermitApplication()).UpdatePermitApplicationAfterPayment(lbusOnlinePaymentResponse.source_primary_key);
-
-                        // new srvWorkPermitApproval().UpdateWorkPermitApplicationStatus(abusOnlinePaymentResponse.source_primary_key);
-                    }
+                     new blWorkPermitApplication(new busPermitApplication()).UpdatePermitApplicationAfterPayment(lbusOnlinePaymentResponse.source_primary_key);
                     lbusPermitApplicationPaymentDetails1 = GeneratePaymentTransactionReceipt(exists);
                     lbusPermitApplicationPaymentDetails1.receipt_id = ibusReceipt.idoBase.receipt_id;
                     lbusPermitApplicationPaymentDetails1.cheque_no = ibusReceipt.idoBase.cheque_no;
