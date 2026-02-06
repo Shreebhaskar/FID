@@ -1,0 +1,7 @@
+===========================================================
+Datetime Stamp : 23-12-2025 18:28:23
+System.ArgumentNullException: Value cannot be null. (Parameter 'value')
+   at Google.Protobuf.ProtoPreconditions.CheckNotNull[T](T value, String name)
+   at ITGCommonServiceContract.entStringData.set_Data(String value)
+   at AdminUtility.srvAdminServiceUtility.GetUserFullName(String userloginid) in E:\GitHub\FID\FID_Application\SourceCode\QA\Code\AdminUtility\srvAdminServiceUtility.cs:line 364
+   at AdminUtility.AdminWrapper.GetUserFullNameByUserLoginId(String userloginid) in E:\GitHub\FID\FID_Application\SourceCode\QA\Code\AdminUtility\AdminWrapper.cs:line 160

@@ -1,0 +1,21 @@
+<Email>
+<Subject>
+Immi Hub - {2} 
+</Subject>
+<Body>
+
+Dear {0},
+
+    Please use the following {2} - {1}.
+
+    OTP           : {3}
+    
+    Immi Hub Link : {4}
+    
+Thank you.
+Regards,
+Fiji Immigration Team
+
+Note: This is an auto-generated email. Please do not reply.
+</Body>
+</Email>

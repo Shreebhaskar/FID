@@ -1,0 +1,21 @@
+<Email>
+<Subject>
+On Hold of {0} - {1}
+</Subject>
+<Body>
+
+Dear {2},
+
+    This is to inform you that your application for {0} has been on hold. We will be processing your application once we get the response from your side.
+If you have any questions, please feel free to contact the Fiji Immigration Department.
+
+On Hold Reason:
+{3}
+
+Thank you. 
+Regards, 
+Fiji Immigration Team 
+
+Note: This is an auto-generated email. Please do not reply.
+</Body>
+</Email>

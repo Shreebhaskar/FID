@@ -1,0 +1,101 @@
+CREATE OR ALTER PROCEDURE APP_SP_REPORT_GetApplicationApprovedRejectedCountReport
+@PERMIT_APPLICATION_NO varchar(50),
+@EMPLOYER_OR_INDIVIDUAL_NAME nvarchar(250),
+@APPLICANT_PASSPORT_NUMBER varchar(20),
+@APPLICANT_NAME nvarchar(500),
+@APPLICATION_STATUS_VALUE varchar(5),
+@SUBMITTED_DATE_FROM datetime,
+@SUBMITTED_DATE_TO datetime,
+@PAYMENT_DATE_FROM datetime,
+@PAYMENT_DATE_TO datetime,
+@APPROVED_OR_REJECTED_DATE_FROM datetime,
+@APPROVED_OR_REJECTED_DATE_TO datetime,
+@COMPLETED_TAT_FROM int,
+@COMPLETED_TAT_TO int
+as 
+begin
+
+-- Take All Application with status history --
+
+	select PA.*, SH.MODIFIED_DATE as STATUS_MODIFIED_DATE into #temp_permit_application from APP_PERMIT_APPLICATION PA with(nolock)
+	outer apply (select top 1 * from APP_PERMIT_APPLICATION_STATUS_HISTORY SH with(nolock) where SH.PERMIT_APPLICATION_ID = PA.PERMIT_APPLICATION_ID order by PERMIT_APPLICATION_STATUS_HISTORY_ID desc) SH
+	where (@APPROVED_OR_REJECTED_DATE_FROM is null OR SH.MODIFIED_DATE >= @APPROVED_OR_REJECTED_DATE_FROM)
+	and (@APPROVED_OR_REJECTED_DATE_TO is null OR SH.MODIFIED_DATE <= @APPROVED_OR_REJECTED_DATE_TO)
+	and PA.STATUS_VALUE not in ('PENSU', 'PAYIN', 'APCAN');
+
+-- Taking the details of the Permit Application
+
+	select PA.PERMIT_APPLICATION_ID, PA.PERMIT_APPLICATION_NO,
+	case when(PA.PERMIT_CATEGORY_VALUE = 'WRKPR') then AE.ORGANIZATION_NAME 
+	when (PA.PERMIT_CATEGORY_VALUE = 'INVPR') then CONCAT(IU.FIRST_NAME, ' ', IU.LAST_NAME)
+	end as EMPLOYER_OR_INDIVIDUAL_NAME, 
+	case when(PA.PERMIT_CATEGORY_VALUE = 'WRKPR') then concat(WPAPA.GIVEN_NAMES, ' ', WPAPA.SURNAME) 
+	when (PA.PERMIT_CATEGORY_VALUE = 'INVPR') then CONCAT(IPAPA.GIVEN_NAMES, ' ', IPAPA.SURNAME)
+	end as APPLICANT_NAME,
+	case when(PA.PERMIT_CATEGORY_VALUE = 'WRKPR') then WPAPA.PASSPORT_NUMBER
+	when (PA.PERMIT_CATEGORY_VALUE = 'INVPR') then IPAPA.PASSPORT_NUMBER
+	end as APPLICANT_PASSPORT_NUMBER, PA.STATUS_VALUE, PA.APPLICATION_CATEGORY_VALUE,
+	dbo.GetConfigDescriptionValues(PA.STATUS_ID, PA.STATUS_VALUE) as APPLICATION_STATUS,
+	PA.SUBMITTED_DATE, REC.RECEIPT_DATE as PAYMENT_DATE, PA.STATUS_MODIFIED_DATE as APPROVED_OR_REJECTED_DATE,
+	cast(isnull(PA.COMPLETED_TAT, 0) as int) as COMPLETED_TAT, cast(isnull(PA.TOTAL_TAT, 0) as int) as TOTAL_TAT
+	into #result 
+	from #temp_permit_application PA
+	left join APP_RECEIPT REC with(nolock) on REC.PERMIT_APPLICATION_ID = PA.PERMIT_APPLICATION_ID
+	left join APP_WORK_PERMIT_APPLICATION WPA with(nolock) on WPA.PERMIT_APPLICATION_ID = PA.PERMIT_APPLICATION_ID
+	left join APP_WORK_PERMIT_APPLICATION_PRIMARY_APPLICANT_DETAIL WPAPA with(nolock) on WPAPA.WORK_PERMIT_APPLICATION_ID = WPA.WORK_PERMIT_APPLICATION_ID
+	left join APP_INVESTOR_PERMIT_APPLICATION IPA with(nolock) on IPA.PERMIT_APPLICATION_ID = PA.PERMIT_APPLICATION_ID
+	left join APP_INVESTOR_PERMIT_APPLICATION_PRIMARY_APPLICANT_DETAIL IPAPA with(nolock) on IPAPA.INVESTOR_PERMIT_APPLICATION_ID = IPA.INVESTOR_PERMIT_APPLICATION_ID
+	left join APP_EMPLOYER AE with(nolock) on AE.EMPLOYER_ID = PA.APPLIED_FOR_EMPLOYER_ID
+	left join APP_INDIVIDUAL_USER IU with(nolock) on IU.INDIVIDUAL_USER_ID = PA.APPLIED_BY_SOURCE_ID
+
+-- Returning the result
+
+	select * into #result1 from #result where 
+	(@PERMIT_APPLICATION_NO is null or PERMIT_APPLICATION_NO like concat('%', @PERMIT_APPLICATION_NO, '%')) and
+	(@EMPLOYER_OR_INDIVIDUAL_NAME is null or EMPLOYER_OR_INDIVIDUAL_NAME like concat('%', @EMPLOYER_OR_INDIVIDUAL_NAME, '%')) and
+	(@APPLICANT_PASSPORT_NUMBER is null or APPLICANT_PASSPORT_NUMBER like concat('%', @APPLICANT_PASSPORT_NUMBER, '%')) and
+	(@APPLICANT_NAME is null or APPLICANT_NAME like concat('%', @APPLICANT_NAME, '%')) and
+	(@APPLICATION_STATUS_VALUE is null or STATUS_VALUE = @APPLICATION_STATUS_VALUE) and
+	(@SUBMITTED_DATE_FROM is null or SUBMITTED_DATE >= @SUBMITTED_DATE_FROM) and
+	(@SUBMITTED_DATE_TO is null or SUBMITTED_DATE <= @SUBMITTED_DATE_TO) and
+	(@PAYMENT_DATE_FROM is null or SUBMITTED_DATE >= @PAYMENT_DATE_FROM) and
+	(@PAYMENT_DATE_TO is null or SUBMITTED_DATE <= @PAYMENT_DATE_TO) and
+	(@COMPLETED_TAT_FROM is null or @COMPLETED_TAT_FROM = 0 or COMPLETED_TAT >= @COMPLETED_TAT_FROM) and
+	(@COMPLETED_TAT_TO is null or @COMPLETED_TAT_TO = 0 or COMPLETED_TAT <= @COMPLETED_TAT_TO);
+
+-- Total Application Count
+
+	select count(*) as TOTAL_COUNT from #result1;
+
+-- Approved Application Count
+
+	select count(*) as APPROVED_COUNT from #result1 PA
+	where PA.STATUS_VALUE = 'APPRV';
+
+-- Rejected Application Count
+
+	select count(*) as REJECTED_COUNT from #result1 PA 
+	where PA.STATUS_VALUE = 'REJEC';
+
+-- Appeal Application Count
+
+	select count(*) as APPEAL_COUNT from #result1 PA 
+	where PA.APPLICATION_CATEGORY_VALUE = 'APPEL';
+
+-- Average TAT to Complete
+
+	select SUM(cast(isnull(PA.COMPLETED_TAT, 0) as int))/count(*) as AVERAGE_TAT_IN_DAYS from #result1 PA 
+	where PA.STATUS_VALUE in ('REJEC', 'APPRV');
+
+-- Return result 1
+
+	select * from #result1;
+
+
+-- drop table if exists 
+
+	drop table if exists #temp_permit_application;
+	drop table if exists #result;
+	drop table if exists #result1;
+
+end

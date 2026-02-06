@@ -1,0 +1,24 @@
+<Email>
+<Subject>
+Escalation - Workflow Reference Number : {0}
+</Subject>
+<Body>
+Dear Sir / Madam,
+
+This is an escalation email. Escalation Level :{1}
+
+Workflow step task: {0} has not been completed on time. 
+So has been escalated and assigned to your name for further action.
+
+For any queries, please contact us refering the Workflow Reference Number through Email: support@itgalax.com
+
+Thanks and have a nice day.
+
+Regards,
+ITGalax Support Team,
+ITGalax, Fiji.
+
+Note : This is an auto generated email. Please do not reply.
+
+</Body>
+</Email>

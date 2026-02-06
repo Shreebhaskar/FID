@@ -1,0 +1,25 @@
+<Email>
+<Subject>
+Additional Document(s) request for  (Name of Work Permit Category) Application: (Application Reference #)
+</Subject>
+<Body>
+
+Hi {0},
+
+    To further process your work permit application, we require the following documents:
+
+     1. [Name of Document]
+     2. [Name of Document]
+     3. [Name of Document]
+
+    You have [Number of working days] to submit these requested documents. 
+    Please be aware that failure to provide these documents may result in the refusal of your application.
+
+   
+Thank you.
+
+Fiji Immigration Team
+
+       “This is an auto-generated email. Please do not reply to this email”
+</Body>
+</Email>

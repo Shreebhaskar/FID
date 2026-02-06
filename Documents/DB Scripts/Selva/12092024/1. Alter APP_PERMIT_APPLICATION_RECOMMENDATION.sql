@@ -1,0 +1,5 @@
+alter table APP_PERMIT_APPLICATION_RECOMMENDATION 
+alter column CURRENT_OFFICER varchar(50);
+
+alter table APP_PERMIT_APPLICATION_RECOMMENDATION 
+alter column NEXT_OFFICER varchar(50);

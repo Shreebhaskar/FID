@@ -1,0 +1,2 @@
+update itg_config_value set CONFIG_CONST_DESCRIPTION = 'Applicant is considered a Prohibitant Immigrant under Section 13 (<span></span>) (<span></span>) of the Immigration Act 2007.'
+where CONFIG_ID = 4024 and CONFIG_CONSTANT = 'ACPIS'

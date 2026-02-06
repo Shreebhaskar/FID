@@ -1,0 +1,20 @@
+<Email>
+<Subject>
+Refusal of  (Name of Work Permit Category) Application: (Application Reference #)	
+</Subject>
+<Body>
+
+Hi {0},
+
+      We regret to inform you that your application for the (Work Permit Category Name) has been declined.
+      Attached is a document outlining the reasons for the refusal and providing steps for appealing this decision.
+     If you have any questions, please feel free to contact the Fiji Immigration Department.
+
+                           
+Thank you.
+
+Fiji Immigration Team
+
+       “This is an auto-generated email. Please do not reply to this email”
+</Body>
+</Email>

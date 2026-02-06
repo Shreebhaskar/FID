@@ -1,0 +1,20 @@
+<Email>
+<Subject>
+Agent Verify Email - Login
+</Subject>
+<Body>
+
+Hi {0},
+
+    To verify your email address, please use the OTP provided:
+    {1}
+    If you encounter any issues or need further assistance, please contact our support team
+
+
+Thank you.
+
+Fiji Immigration Team
+
+       “This is an auto-generated email. Please do not reply to this email”
+</Body>
+</Email>

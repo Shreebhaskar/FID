@@ -1,0 +1,1 @@
+update itg_resourceset RESOURCE_NAME='IPDRBV'where VIEW_NAME_VALUE='IPVPS'and RESOURCE_NAME='IPDRB'update itg_resourceset RESOURCE_NAME='IPDSBV'where VIEW_NAME_VALUE='IPVPS'and RESOURCE_NAME='IPDSB'

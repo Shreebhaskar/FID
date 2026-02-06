@@ -1,0 +1,29 @@
+<Email>
+<Subject>
+ Institution Registration – Application Ref No {1}
+</Subject>
+<Body>
+
+Hi {0},
+
+    Thank you for registering as an Institution with Fiji Immigration Immi hub Portal.
+     
+    You will be notified once the registration has been verified and approved within {4} working days via email.
+
+    The following are the registration Detail
+
+
+    Application Ref No        : {1}
+
+    Institution Name          : {2}
+
+    Applied Date              : {3}
+
+
+Thank you.
+
+Fiji Immigration Team
+
+       “This is an auto-generated email. Please do not reply to this email”
+</Body>
+</Email>

@@ -1,0 +1,21 @@
+<Email>
+<Subject>
+Immi Hub - Individual User Registration
+</Subject>
+<Body>
+
+Dear {0},
+
+    Please use the below OTP for E-mail verification and to set your Password for logging in.
+
+    OTP   :  {1}
+    
+    Immi Hub Link : {2}
+    
+Thank you.
+Regards,
+Fiji Immigration Team
+
+Note: This is an auto-generated email. Please do not reply.
+</Body>
+</Email>

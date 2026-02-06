@@ -1,0 +1,28 @@
+<Email>
+<Subject>
+Reminder to make payment  – {0}
+</Subject>
+<Body>
+
+Hi {1},
+
+    Your application for the (Name of Work Permit Category) has been successfully submitted. Please be informed that processing of your application will commence upon receipt of payment.You have {11} to make payment for your application. Failure to do so within this time frame will necessitate restarting the application process.
+
+Application Ref No                         : {2}
+Employer Name                              : {3}
+Employer Reference No                      : {4}
+Date                                       : {5}
+Primary Applicant Name                     : {6}
+Primary Applicant Passport No              : {7}
+No of Dependants                           : {8}
+Dependant(s) Name                          : {9}
+Amount                                     : {10}
+
+    
+Thank you.
+Regards,
+Fiji Immigration Team
+
+Note: This is an auto-generated email. Please do not reply.
+</Body>
+</Email>

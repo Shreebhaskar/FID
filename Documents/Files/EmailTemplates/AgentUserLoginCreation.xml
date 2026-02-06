@@ -1,0 +1,26 @@
+<Email>
+<Subject>
+User Login Creation for Added Contact: Agent Account
+</Subject>
+<Body>
+
+Hi {0},
+
+     Welcome to Fiji Immigration Portal. To get started, please click the link below to create your password and access your account:
+     {1}
+
+     Please find your new OTP below:
+     OTP: {2}
+
+     Please use this OTP within the next 5 minutes to complete your verification process.
+
+     If you have any questions or need assistance, feel free to reach out to us.
+
+
+Thank you.
+
+Fiji Immigration Team
+
+       “This is an auto-generated email. Please do not reply to this email”
+</Body>
+</Email>

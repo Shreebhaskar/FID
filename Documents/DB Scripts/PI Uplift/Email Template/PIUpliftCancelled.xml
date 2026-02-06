@@ -1,0 +1,26 @@
+<Email>
+<Subject>
+Cancellation 
+
+Subject: {0}  Application â€“ {1} â€“ {2} 
+</Subject>
+<Body>
+
+Hi {1},
+
+    {0} application decision for the below mentioned has been Cancelled. 
+
+ Applicant Name: {1} 
+ Application No: {2}   
+ Permit No: {4}         
+             
+
+Reason for Cancellation :{3}
+    
+Thank You,
+Fiji Immigration Team
+
+           â€œThis is an auto-generated email. Please do not reply to this emailâ€
+
+</Body>
+</Email>

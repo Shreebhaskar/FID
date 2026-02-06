@@ -1,0 +1,1 @@
+alter table itg_workflow_template_element drop ELEMENT_GUID;

@@ -1,0 +1,22 @@
+<Email>
+<Subject>
+Immi Hub - Registered as Institution Contact
+</Subject>
+<Body>
+
+Dear {0},
+
+    This is to inform you that you have been registered as Primary Contact to the Institution ({1} - {2}).Please use the below link to set your Password for logging in.
+
+    OTP                     : {3}
+    Password Creation Link  : {4}
+    
+    Immi Hub Link : {5}
+    
+Thank you.
+Regards,
+Fiji Immigration Team
+
+Note: This is an auto-generated email. Please do not reply.
+</Body>
+</Email>

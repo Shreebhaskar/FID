@@ -1,0 +1,23 @@
+<Email>
+<Subject>
+Customer Responded to OnHold Application | {0} | {1}
+</Subject>
+<Body>
+
+Dear {last assigned officer}, 
+
+The following application's customer responce has been submitted from the ImmiHub portal and it has been assigned to you.
+
+Application No :- {1}
+Applicant Name :- {0}
+Responded Date :- {2}
+{3}
+
+    
+Thank you.
+Regards,
+Fiji Immigration Team
+
+Note: This is an auto-generated email. Please do not reply.
+</Body>
+</Email>

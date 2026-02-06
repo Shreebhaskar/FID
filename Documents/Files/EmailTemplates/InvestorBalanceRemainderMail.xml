@@ -1,0 +1,23 @@
+<Email>
+<Subject>
+Remainder mail to apply for Balance of Investor Permit 
+</Subject>
+<Body>
+
+Dear {6}, 
+
+This is to inform you that the one year validity of the investor permit {4} of {5} is  about to expire in 2 months ({3}). Please ensure that, balance of this investor permit need to be applied before this permit expires.
+
+Permit No       :- {4}
+Permit Ref No   :- {2}
+Applicant Name  :- {5}
+Permit End Date :- {3}
+
+    
+Thank you.
+Regards,
+Fiji Immigration Team
+
+Note: This is an auto-generated email. Please do not reply.
+</Body>
+</Email>

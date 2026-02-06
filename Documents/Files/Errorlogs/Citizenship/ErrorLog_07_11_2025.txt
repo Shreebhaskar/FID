@@ -1,0 +1,81 @@
+===========================================================
+Datetime Stamp : 07-11-2025 18:09:03
+Galaxy.Workflow.Runtime.WorkflowRunTimeException: User not linked with Reissuance of Citizenship Processing Officer,
+Former Citizenship Processing Officer,Citizenship Naturalization Processing Officer,
+Renunciation of Citizenship Processing Officer,Spouse of a Fiji Citizen Processing Officer,Citizenship Application Processing Officer Above 18,
+Citizenship Application Processing Officer Below 18 group.
+   at Galaxy.Workflow.Runtime.blWorkflowElementStep.CheckAssigningUserIsConfiguredInGroup(String assignedTo)
+   at Galaxy.Workflow.Runtime.blWorkflowElementStep.AssignWorkflowStep(String assignedTo)
+   at Galaxy.Workflow.Runtime.blWorkflowElementStep.AssignWorkflowstepToUser(busWorkflowParams abusWorkflowParams)
+===========================================================
+Datetime Stamp : 07-11-2025 18:09:03
+Galaxy.Workflow.Runtime.WorkflowRunTimeException: User not linked with Reissuance of Citizenship Processing Officer,
+Former Citizenship Processing Officer,Citizenship Naturalization Processing Officer,
+Renunciation of Citizenship Processing Officer,Spouse of a Fiji Citizen Processing Officer,Citizenship Application Processing Officer Above 18,
+Citizenship Application Processing Officer Below 18 group.
+   at Galaxy.Workflow.Runtime.blWorkflowElementStep.CheckAssigningUserIsConfiguredInGroup(String assignedTo)
+   at Galaxy.Workflow.Runtime.blWorkflowElementStep.AssignWorkflowStep(String assignedTo)
+   at Galaxy.Workflow.Runtime.blWorkflowElementStep.AssignWorkflowstepToUser(busWorkflowParams abusWorkflowParams)
+   at InternalBusinessLogics.blPermitApplication.SaveCitizenshipApplicationHigherOfficerManualAssign(busPermitApplicationAssignedOfficerHistory abusPermitApplicationAssignedOfficerHistory)
+===========================================================
+Datetime Stamp : 07-11-2025 18:09:03
+Galaxy.Workflow.Runtime.WorkflowRunTimeException: User not linked with Reissuance of Citizenship Processing Officer,
+Former Citizenship Processing Officer,Citizenship Naturalization Processing Officer,
+Renunciation of Citizenship Processing Officer,Spouse of a Fiji Citizen Processing Officer,Citizenship Application Processing Officer Above 18,
+Citizenship Application Processing Officer Below 18 group.
+   at InternalBusinessLogics.blPermitApplication.SaveCitizenshipApplicationHigherOfficerManualAssign(busPermitApplicationAssignedOfficerHistory abusPermitApplicationAssignedOfficerHistory)
+   at CitizenshipApprovalService.CitizenshipApprovalService.SavePermitApplicationHigherOfficerManualAssign(entPermitApplicationAssignedOfficerHistory request, ServerCallContext context) in E:\GitHub\FID\FID_Application\SourceCode\QA\Code\Services\Internal\CitizenshipApprovalService\Service\CitizenshipApprovalService.cs:line 620
+===========================================================
+Datetime Stamp : 07-11-2025 18:09:36
+Galaxy.Workflow.Runtime.WorkflowRunTimeException: User not linked with Reissuance of Citizenship Processing Officer,
+Former Citizenship Processing Officer,Citizenship Naturalization Processing Officer,
+Renunciation of Citizenship Processing Officer,Spouse of a Fiji Citizen Processing Officer,Citizenship Application Processing Officer Above 18,
+Citizenship Application Processing Officer Below 18 group.
+   at Galaxy.Workflow.Runtime.blWorkflowElementStep.CheckAssigningUserIsConfiguredInGroup(String assignedTo)
+   at Galaxy.Workflow.Runtime.blWorkflowElementStep.AssignWorkflowStep(String assignedTo)
+   at Galaxy.Workflow.Runtime.blWorkflowElementStep.AssignWorkflowstepToUser(busWorkflowParams abusWorkflowParams)
+===========================================================
+Datetime Stamp : 07-11-2025 18:09:36
+Galaxy.Workflow.Runtime.WorkflowRunTimeException: User not linked with Reissuance of Citizenship Processing Officer,
+Former Citizenship Processing Officer,Citizenship Naturalization Processing Officer,
+Renunciation of Citizenship Processing Officer,Spouse of a Fiji Citizen Processing Officer,Citizenship Application Processing Officer Above 18,
+Citizenship Application Processing Officer Below 18 group.
+   at Galaxy.Workflow.Runtime.blWorkflowElementStep.CheckAssigningUserIsConfiguredInGroup(String assignedTo)
+   at Galaxy.Workflow.Runtime.blWorkflowElementStep.AssignWorkflowStep(String assignedTo)
+   at Galaxy.Workflow.Runtime.blWorkflowElementStep.AssignWorkflowstepToUser(busWorkflowParams abusWorkflowParams)
+   at InternalBusinessLogics.blPermitApplication.SaveCitizenshipApplicationHigherOfficerManualAssign(busPermitApplicationAssignedOfficerHistory abusPermitApplicationAssignedOfficerHistory)
+===========================================================
+Datetime Stamp : 07-11-2025 18:09:36
+Galaxy.Workflow.Runtime.WorkflowRunTimeException: User not linked with Reissuance of Citizenship Processing Officer,
+Former Citizenship Processing Officer,Citizenship Naturalization Processing Officer,
+Renunciation of Citizenship Processing Officer,Spouse of a Fiji Citizen Processing Officer,Citizenship Application Processing Officer Above 18,
+Citizenship Application Processing Officer Below 18 group.
+   at InternalBusinessLogics.blPermitApplication.SaveCitizenshipApplicationHigherOfficerManualAssign(busPermitApplicationAssignedOfficerHistory abusPermitApplicationAssignedOfficerHistory)
+   at CitizenshipApprovalService.CitizenshipApprovalService.SavePermitApplicationHigherOfficerManualAssign(entPermitApplicationAssignedOfficerHistory request, ServerCallContext context) in E:\GitHub\FID\FID_Application\SourceCode\QA\Code\Services\Internal\CitizenshipApprovalService\Service\CitizenshipApprovalService.cs:line 620
+===========================================================
+Datetime Stamp : 07-11-2025 18:11:22
+Galaxy.Workflow.Runtime.WorkflowRunTimeException: User not linked with Reissuance of Citizenship Processing Officer,
+Former Citizenship Processing Officer,Citizenship Naturalization Processing Officer,
+Renunciation of Citizenship Processing Officer,Spouse of a Fiji Citizen Processing Officer,Citizenship Application Processing Officer Above 18,
+Citizenship Application Processing Officer Below 18 group.
+   at Galaxy.Workflow.Runtime.blWorkflowElementStep.CheckAssigningUserIsConfiguredInGroup(String assignedTo)
+   at Galaxy.Workflow.Runtime.blWorkflowElementStep.AssignWorkflowStep(String assignedTo)
+   at Galaxy.Workflow.Runtime.blWorkflowElementStep.AssignWorkflowstepToUser(busWorkflowParams abusWorkflowParams)
+===========================================================
+Datetime Stamp : 07-11-2025 18:11:46
+Galaxy.Workflow.Runtime.WorkflowRunTimeException: User not linked with Reissuance of Citizenship Processing Officer,
+Former Citizenship Processing Officer,Citizenship Naturalization Processing Officer,
+Renunciation of Citizenship Processing Officer,Spouse of a Fiji Citizen Processing Officer,Citizenship Application Processing Officer Above 18,
+Citizenship Application Processing Officer Below 18 group.
+   at Galaxy.Workflow.Runtime.blWorkflowElementStep.CheckAssigningUserIsConfiguredInGroup(String assignedTo)
+   at Galaxy.Workflow.Runtime.blWorkflowElementStep.AssignWorkflowStep(String assignedTo)
+   at Galaxy.Workflow.Runtime.blWorkflowElementStep.AssignWorkflowstepToUser(busWorkflowParams abusWorkflowParams)
+   at InternalBusinessLogics.blPermitApplication.SaveCitizenshipApplicationHigherOfficerManualAssign(busPermitApplicationAssignedOfficerHistory abusPermitApplicationAssignedOfficerHistory)
+===========================================================
+Datetime Stamp : 07-11-2025 18:11:46
+Galaxy.Workflow.Runtime.WorkflowRunTimeException: User not linked with Reissuance of Citizenship Processing Officer,
+Former Citizenship Processing Officer,Citizenship Naturalization Processing Officer,
+Renunciation of Citizenship Processing Officer,Spouse of a Fiji Citizen Processing Officer,Citizenship Application Processing Officer Above 18,
+Citizenship Application Processing Officer Below 18 group.
+   at InternalBusinessLogics.blPermitApplication.SaveCitizenshipApplicationHigherOfficerManualAssign(busPermitApplicationAssignedOfficerHistory abusPermitApplicationAssignedOfficerHistory)
+   at CitizenshipApprovalService.CitizenshipApprovalService.SavePermitApplicationHigherOfficerManualAssign(entPermitApplicationAssignedOfficerHistory request, ServerCallContext context) in E:\GitHub\FID\FID_Application\SourceCode\QA\Code\Services\Internal\CitizenshipApprovalService\Service\CitizenshipApprovalService.cs:line 620

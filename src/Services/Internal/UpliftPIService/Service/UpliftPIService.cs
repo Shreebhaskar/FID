@@ -77,6 +77,7 @@ namespace UpliftPIService
                                 + "," + PermitApplicationConstants.PI_Uplift.PIUpliftcurrentlocation
                                 + "," + PermitApplicationConstants.PI_Uplift.PIUpliftPurpose
                                 + ","+ PermitApplicationConstants.PI_Uplift.PIUpliftPermitCategory
+                                + "," + PermitApplicationConstants.PermitApplication.Payment_Status
                      + "," + PermitApplicationConstants.ResidentPermit.Special_purpose;
 
                 entconfigValueList lentconfigValueList = AdminWrapper.GetAllConfigValueByConfigIDs(config_ids);
@@ -222,7 +223,6 @@ namespace UpliftPIService
                 lentDDL = new entDDL().GetConfigValuesfromlist("DDLPermitTypePI", PermitApplicationConstants.PI_Uplift.PermitCategoryPI, lentconfigValueList);
                 lentDDLData.Data.Add(lentDDL);
 
-
                 lentDDL = new entDDL().GetConfigValuesfromlist("DDLPIPermitBreached", PermitApplicationConstants.PI_Uplift.PIUpliftPermitCategory, lentconfigValueList);
                 lentDDLData.Data.Add(lentDDL);
 
@@ -233,6 +233,9 @@ namespace UpliftPIService
                 lentDDLData.Data.Add(lentDDL);
 
                 lentDDL = new entDDL().GetAllUserDDL("DDLUsers");
+                lentDDLData.Data.Add(lentDDL);
+
+                lentDDL = new entDDL().GetConfigValuesfromlist("DDLPaymentStatus", PermitApplicationConstants.PermitApplication.Payment_Status, lentconfigValueList);
                 lentDDLData.Data.Add(lentDDL);
             }
             catch (Exception ex)

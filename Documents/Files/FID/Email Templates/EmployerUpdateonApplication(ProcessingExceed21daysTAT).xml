@@ -1,0 +1,29 @@
+<Email>
+<Subject>
+Update of (Name of Work Permit Category) Application: (Application Reference #)
+</Subject>
+<Body>
+
+Hi {0},
+
+    Please be informed that the Fiji Immigration Department is currently reviewing your application.
+    We will notify you if further information is required or once a decision has been made.
+    You may track the status of your application by logging in as an Employer and search using the provided Application Reference Number.
+
+    Application Ref No     : {Application Ref No}
+
+    Work Permit Category   : {Work Permit Category}
+
+    Employer Reference #   : {Application Reference  No}
+
+    Date                   : {Date}
+
+
+   
+Thank you.
+
+Fiji Immigration Team
+
+       “This is an auto-generated email. Please do not reply to this email”
+</Body>
+</Email>

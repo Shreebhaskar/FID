@@ -1,0 +1,70 @@
+===========================================================
+Datetime Stamp : 01-07-2025 17:54:55
+Grpc.Core.RpcException: Status(StatusCode="Internal", Detail="Error has occurred. Please try after sometime.")
+   at Grpc.Net.Client.Internal.HttpClientCallInvoker.BlockingUnaryCall[TRequest,TResponse](Method`2 method, String host, CallOptions options, TRequest request)
+   at Grpc.Core.Interceptors.InterceptingCallInvoker.<BlockingUnaryCall>b__3_0[TRequest,TResponse](TRequest req, ClientInterceptorContext`2 ctx)
+   at Grpc.Core.ClientBase.ClientBaseConfiguration.ClientBaseConfigurationInterceptor.BlockingUnaryCall[TRequest,TResponse](TRequest request, ClientInterceptorContext`2 context, BlockingUnaryCallContinuation`2 continuation)
+   at Grpc.Core.Interceptors.InterceptingCallInvoker.BlockingUnaryCall[TRequest,TResponse](Method`2 method, String host, CallOptions options, TRequest request)
+   at Master.Entity.MasterService.MasterServiceClient.OpenPortalDocumentFileByDocumentFileId(entLongData request, CallOptions options) in E:\GitHub\FID\FID_Application\SourceCode\QA\Code\Master\Master.Entity\obj\Debug\net8.0\MasterServiceGrpc.cs:line 1750
+   at Master.Entity.MasterService.MasterServiceClient.OpenPortalDocumentFileByDocumentFileId(entLongData request, Metadata headers, Nullable`1 deadline, CancellationToken cancellationToken) in E:\GitHub\FID\FID_Application\SourceCode\QA\Code\Master\Master.Entity\obj\Debug\net8.0\MasterServiceGrpc.cs:line 1745
+   at ApplicationServiceUtility.srvMasterServiceUtility.OpenPortalDocumentFile(Int64 aDocumentFileId) in E:\GitHub\FID\FID_Application\SourceCode\QA\Code\Application\ApplicationServiceUtility\srvMasterServiceUtility.cs:line 431
+===========================================================
+Datetime Stamp : 01-07-2025 17:54:55
+System.Exception: Status(StatusCode="Internal", Detail="Error has occurred. Please try after sometime.")
+   at ApplicationServiceUtility.srvMasterServiceUtility.OpenPortalDocumentFile(Int64 aDocumentFileId) in E:\GitHub\FID\FID_Application\SourceCode\QA\Code\Application\ApplicationServiceUtility\srvMasterServiceUtility.cs:line 438
+   at ExternalServiceLogics.PortalRegistrationLogic.OpenDocumentFile(Int64 adocfileid) in E:\GitHub\FID\FID_Application\SourceCode\QA\Code\ExternalPortal\ExternalServiceLogics\PortalRegistrationLogic.cs:line 140
+===========================================================
+Datetime Stamp : 01-07-2025 17:54:56
+System.Exception: Status(StatusCode="Internal", Detail="Error has occurred. Please try after sometime.")
+   at ExternalServiceLogics.PortalRegistrationLogic.OpenDocumentFile(Int64 adocfileid) in E:\GitHub\FID\FID_Application\SourceCode\QA\Code\ExternalPortal\ExternalServiceLogics\PortalRegistrationLogic.cs:line 146
+   at ExternalBusinessLogics.blAgentDocuments.LoadAgentDocumentFile() in E:\GitHub\FID\FID_Application\SourceCode\QA\Code\ExternalPortal\ExternalBusinessLogics\Profile\Agent\blAgentDocuments.cs:line 221
+===========================================================
+Datetime Stamp : 01-07-2025 17:54:56
+System.Exception: Status(StatusCode="Internal", Detail="Error has occurred. Please try after sometime.")
+   at ExternalBusinessLogics.blAgentDocuments.LoadAgentDocumentFile() in E:\GitHub\FID\FID_Application\SourceCode\QA\Code\ExternalPortal\ExternalBusinessLogics\Profile\Agent\blAgentDocuments.cs:line 227
+   at ExternalBusinessLogics.blAgent.LoadAllAgentChilds() in E:\GitHub\FID\FID_Application\SourceCode\QA\Code\ExternalPortal\ExternalBusinessLogics\Profile\Agent\blAgent.cs:line 415
+===========================================================
+Datetime Stamp : 01-07-2025 17:54:56
+System.Exception: Status(StatusCode="Internal", Detail="Error has occurred. Please try after sometime.")
+   at ExternalBusinessLogics.blAgent.LoadAllAgentChilds() in E:\GitHub\FID\FID_Application\SourceCode\QA\Code\ExternalPortal\ExternalBusinessLogics\Profile\Agent\blAgent.cs:line 448
+   at ExternalBusinessLogics.blAgent.OpenAgentWithChilds() in E:\GitHub\FID\FID_Application\SourceCode\QA\Code\ExternalPortal\ExternalBusinessLogics\Profile\Agent\blAgent.cs:line 612
+===========================================================
+Datetime Stamp : 01-07-2025 17:54:56
+System.Exception: Status(StatusCode="Internal", Detail="Error has occurred. Please try after sometime.")
+   at ExternalBusinessLogics.blAgent.OpenAgentWithChilds() in E:\GitHub\FID\FID_Application\SourceCode\QA\Code\ExternalPortal\ExternalBusinessLogics\Profile\Agent\blAgent.cs:line 619
+   at EmployerAgentCompanyProfileService.AgentCompanyProfileService.OpenAgentWithChilds(entLongData lentlongData, ServerCallContext context) in E:\GitHub\FID\FID_Application\SourceCode\QA\Code\Services\EmployerAgentCompanyProfileService\Services\AgentCompanyProfileService.cs:line 157
+===========================================================
+Datetime Stamp : 01-07-2025 17:56:42
+Grpc.Core.RpcException: Status(StatusCode="Internal", Detail="Error has occurred. Please try after sometime.")
+   at Grpc.Net.Client.Internal.HttpClientCallInvoker.BlockingUnaryCall[TRequest,TResponse](Method`2 method, String host, CallOptions options, TRequest request)
+   at Grpc.Core.Interceptors.InterceptingCallInvoker.<BlockingUnaryCall>b__3_0[TRequest,TResponse](TRequest req, ClientInterceptorContext`2 ctx)
+   at Grpc.Core.ClientBase.ClientBaseConfiguration.ClientBaseConfigurationInterceptor.BlockingUnaryCall[TRequest,TResponse](TRequest request, ClientInterceptorContext`2 context, BlockingUnaryCallContinuation`2 continuation)
+   at Grpc.Core.Interceptors.InterceptingCallInvoker.BlockingUnaryCall[TRequest,TResponse](Method`2 method, String host, CallOptions options, TRequest request)
+   at Master.Entity.MasterService.MasterServiceClient.OpenPortalDocumentFileByDocumentFileId(entLongData request, CallOptions options) in E:\GitHub\FID\FID_Application\SourceCode\QA\Code\Master\Master.Entity\obj\Debug\net8.0\MasterServiceGrpc.cs:line 1750
+   at Master.Entity.MasterService.MasterServiceClient.OpenPortalDocumentFileByDocumentFileId(entLongData request, Metadata headers, Nullable`1 deadline, CancellationToken cancellationToken) in E:\GitHub\FID\FID_Application\SourceCode\QA\Code\Master\Master.Entity\obj\Debug\net8.0\MasterServiceGrpc.cs:line 1745
+   at ApplicationServiceUtility.srvMasterServiceUtility.OpenPortalDocumentFile(Int64 aDocumentFileId) in E:\GitHub\FID\FID_Application\SourceCode\QA\Code\Application\ApplicationServiceUtility\srvMasterServiceUtility.cs:line 431
+===========================================================
+Datetime Stamp : 01-07-2025 17:56:42
+System.Exception: Status(StatusCode="Internal", Detail="Error has occurred. Please try after sometime.")
+   at ApplicationServiceUtility.srvMasterServiceUtility.OpenPortalDocumentFile(Int64 aDocumentFileId) in E:\GitHub\FID\FID_Application\SourceCode\QA\Code\Application\ApplicationServiceUtility\srvMasterServiceUtility.cs:line 438
+   at ExternalServiceLogics.PortalRegistrationLogic.OpenDocumentFile(Int64 adocfileid) in E:\GitHub\FID\FID_Application\SourceCode\QA\Code\ExternalPortal\ExternalServiceLogics\PortalRegistrationLogic.cs:line 140
+===========================================================
+Datetime Stamp : 01-07-2025 17:56:42
+System.Exception: Status(StatusCode="Internal", Detail="Error has occurred. Please try after sometime.")
+   at ExternalServiceLogics.PortalRegistrationLogic.OpenDocumentFile(Int64 adocfileid) in E:\GitHub\FID\FID_Application\SourceCode\QA\Code\ExternalPortal\ExternalServiceLogics\PortalRegistrationLogic.cs:line 146
+   at ExternalBusinessLogics.blAgentDocuments.LoadAgentDocumentFile() in E:\GitHub\FID\FID_Application\SourceCode\QA\Code\ExternalPortal\ExternalBusinessLogics\Profile\Agent\blAgentDocuments.cs:line 221
+===========================================================
+Datetime Stamp : 01-07-2025 17:56:42
+System.Exception: Status(StatusCode="Internal", Detail="Error has occurred. Please try after sometime.")
+   at ExternalBusinessLogics.blAgentDocuments.LoadAgentDocumentFile() in E:\GitHub\FID\FID_Application\SourceCode\QA\Code\ExternalPortal\ExternalBusinessLogics\Profile\Agent\blAgentDocuments.cs:line 227
+   at ExternalBusinessLogics.blAgent.LoadAllAgentChilds() in E:\GitHub\FID\FID_Application\SourceCode\QA\Code\ExternalPortal\ExternalBusinessLogics\Profile\Agent\blAgent.cs:line 415
+===========================================================
+Datetime Stamp : 01-07-2025 17:56:43
+System.Exception: Status(StatusCode="Internal", Detail="Error has occurred. Please try after sometime.")
+   at ExternalBusinessLogics.blAgent.LoadAllAgentChilds() in E:\GitHub\FID\FID_Application\SourceCode\QA\Code\ExternalPortal\ExternalBusinessLogics\Profile\Agent\blAgent.cs:line 448
+   at ExternalBusinessLogics.blAgent.OpenAgentWithChilds() in E:\GitHub\FID\FID_Application\SourceCode\QA\Code\ExternalPortal\ExternalBusinessLogics\Profile\Agent\blAgent.cs:line 612
+===========================================================
+Datetime Stamp : 01-07-2025 17:56:43
+System.Exception: Status(StatusCode="Internal", Detail="Error has occurred. Please try after sometime.")
+   at ExternalBusinessLogics.blAgent.OpenAgentWithChilds() in E:\GitHub\FID\FID_Application\SourceCode\QA\Code\ExternalPortal\ExternalBusinessLogics\Profile\Agent\blAgent.cs:line 619
+   at EmployerAgentCompanyProfileService.AgentCompanyProfileService.OpenAgentWithChilds(entLongData lentlongData, ServerCallContext context) in E:\GitHub\FID\FID_Application\SourceCode\QA\Code\Services\EmployerAgentCompanyProfileService\Services\AgentCompanyProfileService.cs:line 157

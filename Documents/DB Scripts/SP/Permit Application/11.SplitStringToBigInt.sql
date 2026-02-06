@@ -1,0 +1,1 @@
+CREATE FUNCTION dbo.SplitStringToBigInt(    @Ids NVARCHAR(MAX),    @Delimiter CHAR(1))RETURNS @IDList TABLE (ID BIGINT)ASBEGIN    DECLARE @Xml XML = CONVERT(XML, '<root><r>' + REPLACE(@Ids, @Delimiter, '</r><r>') + '</r></root>')    INSERT INTO @IDList (ID)    SELECT t.value('.', 'BIGINT')    FROM @Xml.nodes('//root/r') AS x(t)    RETURN;ENDGO

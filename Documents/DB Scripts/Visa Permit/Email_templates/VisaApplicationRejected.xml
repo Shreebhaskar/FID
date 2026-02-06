@@ -1,0 +1,21 @@
+<Email>
+<Subject>
+ Visa Application  - Rejected |{0}|{1}	
+</Subject>
+<Body>
+
+Dear {0},
+     We regret to inform that your Visa Application {1} has been rejected due to following reason
+     Reason :{2}
+     Attached is the Visa Application rejection letter for your reference.
+     Rejection Letter:
+     
+ 
+Thank you.
+Regards,
+Fiji Immigration Team
+ 
+Note: This is an auto-generated email. Please do not reply.
+
+</Body>
+</Email>

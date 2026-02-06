@@ -1,0 +1,32 @@
+<Email>
+<Subject>
+New User Request Assigned
+</Subject>
+<Body>
+
+Dear {0},
+
+	A new User Request with status {2} has been assigned to you by {1}.
+
+
+
+Thank you.
+Regards,
+Service Team
+
+“This is an auto-generated email. Please do not reply to this email”
+Login Link :- {3}
+
+</Body>
+</Email>
+
+
+
+
+
+
+
+
+
+
+
