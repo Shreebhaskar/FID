@@ -1,0 +1,1 @@
+ALTER TABLE itg_workflow_template_element ADD ELEMENT_GUID nvarchar(MAX)

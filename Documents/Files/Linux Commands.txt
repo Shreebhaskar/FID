@@ -1,0 +1,430 @@
+// Common
+
+sudo systemctl daemon-reload
+sudo systemctl enable fid.adminservice.service
+systemctl list-units --type=service -> to show all the services
+sudo sysctl fs.inotify.max_user_instances=512
+sudo sysctl fs.inotify.max_user_watches=524288
+sudo sysctl -p
+
+
+// External
+sudo systemctl enable fid.adminservice.service
+sudo systemctl stop fid.adminservice.service
+sudo systemctl start fid.adminservice.service
+sudo systemctl restart fid.adminservice.service
+sudo systemctl status fid.adminservice.service
+
+sudo systemctl enable fid.masterservice.service
+sudo systemctl stop fid.masterservice.service
+sudo systemctl start fid.masterservice.service
+sudo systemctl restart fid.masterservice.service
+sudo systemctl status fid.masterservice.service
+
+sudo systemctl enable fid.agentregistrationandloginservice.service
+sudo systemctl stop fid.agentregistrationandloginservice.service
+sudo systemctl start fid.agentregistrationandloginservice.service
+sudo systemctl restart fid.agentregistrationandloginservice.service
+sudo systemctl status fid.agentregistrationandloginservice.service
+
+sudo systemctl enable fid.employeragentappealservice.service
+sudo systemctl stop fid.employeragentappealservice.service
+sudo systemctl start fid.employeragentappealservice.service
+sudo systemctl restart fid.employeragentappealservice.service
+sudo systemctl status fid.employeragentappealservice.service
+
+sudo systemctl enable fid.employeragentapplicationservice.service
+sudo systemctl stop fid.employeragentapplicationservice.service
+sudo systemctl start fid.employeragentapplicationservice.service
+sudo systemctl restart fid.employeragentapplicationservice.service
+sudo systemctl status fid.employeragentapplicationservice.servicee
+
+
+sudo systemctl enable fid.employeragentcompanyprofileservice.service
+sudo systemctl stop fid.employeragentcompanyprofileservice.service
+sudo systemctl start fid.employeragentcompanyprofileservice.service
+sudo systemctl restart fid.employeragentcompanyprofileservice.service
+sudo systemctl status fid.employeragentcompanyprofileservice.service
+
+sudo systemctl enable fid.employeragentconatctservice.service
+sudo systemctl stop fid.employeragentconatctservice.service
+sudo systemctl start fid.employeragentconatctservice.service
+sudo systemctl restart fid.employeragentconatctservice.service
+sudo systemctl status fid.employeragentconatctservice.service
+
+sudo systemctl enable fid.employeragentlinkservice.service
+sudo systemctl stop fid.employeragentlinkservice.service
+sudo systemctl start fid.employeragentlinkservice.service
+sudo systemctl restart fid.employeragentlinkservice.service
+sudo systemctl status fid.employeragentlinkservice.service
+
+sudo systemctl enable fid.employeragentprofileservice.service
+sudo systemctl stop fid.employeragentprofileservice.service
+sudo systemctl start fid.employeragentprofileservice.service
+sudo systemctl restart fid.employeragentprofileservice.service
+sudo systemctl status fid.employeragentprofileservice.service
+
+sudo systemctl enable fid.employerregistrationloginservice.service
+sudo systemctl stop fid.employerregistrationloginservice.service
+sudo systemctl start fid.employerregistrationloginservice.service
+sudo systemctl restart fid.employerregistrationloginservice.service
+sudo systemctl status fid.employerregistrationloginservice.service
+
+sudo systemctl enable fid.individualappealservice.service
+sudo systemctl stop fid.individualappealservice.service
+sudo systemctl start fid.individualappealservice.service
+sudo systemctl restart fid.individualappealservice.service
+sudo systemctl status fid.individualappealservice.service
+
+sudo systemctl enable fid.individualapplicationservice.service
+sudo systemctl stop fid.individualapplicationservice.service
+sudo systemctl start fid.individualapplicationservice.service
+sudo systemctl restart fid.individualapplicationservice.service
+sudo systemctl status fid.individualapplicationservice.service
+
+sudo systemctl enable fid.individualprofileservice.service
+sudo systemctl stop fid.individualprofileservice.service
+sudo systemctl start fid.individualprofileservice.service
+sudo systemctl restart fid.individualprofileservice.service
+sudo systemctl status fid.individualprofileservice.service
+
+sudo systemctl enable fid.individualregistrationloginservice.service
+sudo systemctl stop fid.individualregistrationloginservice.service
+sudo systemctl start fid.individualregistrationloginservice.service
+sudo systemctl restart fid.individualregistrationloginservice.service
+sudo systemctl status fid.individualregistrationloginservice.service
+
+sudo systemctl enable fid.visitorsvisaservice.service
+sudo systemctl stop fid.visitorsvisaservice.service
+sudo systemctl start fid.visitorsvisaservice.service
+sudo systemctl restart fid.visitorsvisaservice.service
+sudo systemctl status fid.visitorsvisaservice.service
+
+sudo systemctl enable fid.studyservice.service
+sudo systemctl stop fid.studyservice.service
+sudo systemctl start fid.studyservice.service
+sudo systemctl restart fid.studyservice.service
+sudo systemctl status fid.studyservice.service
+
+sudo systemctl enable fid.residentpermitservice.service
+sudo systemctl stop fid.residentpermitservice.service
+sudo systemctl start fid.residentpermitservice.service
+sudo systemctl restart fid.residentpermitservice.service
+sudo systemctl status fid.residentpermitservice.service
+
+sudo systemctl enable fid.embassycompanyprofile.service
+sudo systemctl stop fid.embassycompanyprofile.service
+sudo systemctl start fid.embassycompanyprofile.service
+sudo systemctl restart fid.embassycompanyprofile.service
+sudo systemctl status fid.embassycompanyprofile.service
+
+sudo systemctl enable fid.embassycontact.service
+sudo systemctl stop fid.embassycontact.service
+sudo systemctl start fid.embassycontact.service
+sudo systemctl restart fid.embassycontact.service
+sudo systemctl status fid.embassycontact.service
+
+sudo systemctl enable fid.embassycontactprofile.service
+sudo systemctl stop fid.embassycontactprofile.service
+sudo systemctl start fid.embassycontactprofile.service
+sudo systemctl restart fid.embassycontactprofile.service
+sudo systemctl status fid.embassycontactprofile.service
+
+sudo systemctl enable fid.embassyregistrationlogin.service
+sudo systemctl stop fid.embassyregistrationlogin.service
+sudo systemctl start fid.embassyregistrationlogin.service
+sudo systemctl restart fid.embassyregistrationlogin.service
+sudo systemctl status fid.embassyregistrationlogin.service
+
+sudo systemctl enable fid.institutioncompanyprofile.service
+sudo systemctl stop fid.institutioncompanyprofile.service
+sudo systemctl start fid.institutioncompanyprofile.service
+sudo systemctl restart fid.institutioncompanyprofile.service
+sudo systemctl status fid.institutioncompanyprofile.service
+
+sudo systemctl enable fid.institutioncontact.service
+sudo systemctl stop fid.institutioncontact.service
+sudo systemctl start fid.institutioncontact.service
+sudo systemctl restart fid.institutioncontact.service
+sudo systemctl status fid.institutioncontact.service
+
+sudo systemctl enable fid.institutioncontactprofile.service
+sudo systemctl stop fid.institutioncontactprofile.service
+sudo systemctl start fid.institutioncontactprofile.service
+sudo systemctl restart fid.institutioncontactprofile.service
+sudo systemctl status fid.institutioncontactprofile.service
+
+sudo systemctl enable fid.institutionregistrationlogin.service
+sudo systemctl stop fid.institutionregistrationlogin.service
+sudo systemctl start fid.institutionregistrationlogin.service
+sudo systemctl restart fid.institutionregistrationlogin.service
+sudo systemctl status fid.institutionregistrationlogin.service
+
+sudo systemctl enable fid.exemptionapplicationservice.service
+sudo systemctl stop fid.exemptionapplicationservice.service
+sudo systemctl start fid.exemptionapplicationservice.service
+sudo systemctl restart fid.exemptionapplicationservice.service
+sudo systemctl status fid.exemptionapplicationservice.service
+
+sudo systemctl enable fid.citizenshipapplicationservice.service
+sudo systemctl stop fid.citizenshipapplicationservice.service
+sudo systemctl start fid.citizenshipapplicationservice.service
+sudo systemctl restart fid.citizenshipapplicationservice.service
+sudo systemctl status fid.citizenshipapplicationservice.service
+
+// Internal
+
+sudo systemctl enable fid.adminservice.service
+sudo systemctl stop fid.adminservice.service
+sudo systemctl start fid.adminservice.service
+sudo systemctl restart fid.adminservice.service
+sudo systemctl status fid.adminservice.service
+
+sudo systemctl enable fid.agentprofileservice.service
+sudo systemctl stop fid.agentprofileservice.service
+sudo systemctl start fid.agentprofileservice.service
+sudo systemctl restart fid.agentprofileservice.service
+sudo systemctl status fid.agentprofileservice.service 
+
+sudo systemctl enable fid.agentregistrationapprovalservice.service
+sudo systemctl stop fid.agentregistrationapprovalservice.service
+sudo systemctl start fid.agentregistrationapprovalservice.service
+sudo systemctl restart fid.agentregistrationapprovalservice.service
+sudo systemctl status fid.agentregistrationapprovalservice.service
+
+sudo systemctl enable fid.employerprofileservice.service
+sudo systemctl stop fid.employerprofileservice.service
+sudo systemctl start fid.employerprofileservice.service
+sudo systemctl restart fid.employerprofileservice.service
+sudo systemctl status fid.employerprofileservice.service
+
+sudo systemctl enable fid.employerregistrationapprovalservice.service
+sudo systemctl stop fid.employerregistrationapprovalservice.service
+sudo systemctl start fid.employerregistrationapprovalservice.service
+sudo systemctl restart fid.employerregistrationapprovalservice.service
+sudo systemctl status fid.employerregistrationapprovalservice.service
+
+sudo systemctl enable fid.internalindividualprofileservice.service
+sudo systemctl stop fid.internalindividualprofileservice.service
+sudo systemctl start fid.internalindividualprofileservice.service
+sudo systemctl restart fid.internalindividualprofileservice.service
+sudo systemctl status fid.internalindividualprofileservice.service
+
+sudo systemctl enable fid.masterservice.service
+sudo systemctl stop fid.masterservice.service
+sudo systemctl start fid.masterservice.service
+sudo systemctl restart fid.masterservice.service
+sudo systemctl status fid.masterservice.service
+
+sudo systemctl enable fid.workpermitapprovalservice.service
+sudo systemctl stop fid.workpermitapprovalservice.service
+sudo systemctl start fid.workpermitapprovalservice.service
+sudo systemctl restart fid.workpermitapprovalservice.service
+sudo systemctl status fid.workpermitapprovalservice.service
+journalctl -u fid.workpermitapprovalservice.service 
+journalctl --since "2024-11-04 08:00:00"
+
+sudo systemctl enable fid.galaxymessagedelivery.service
+sudo systemctl stop fid.galaxymessagedelivery.service
+sudo systemctl start fid.galaxymessagedelivery.service
+sudo systemctl restart fid.galaxymessagedelivery.service
+sudo systemctl status fid.galaxymessagedelivery.service
+
+sudo systemctl enable fid.investorpermitapprovalservice.service
+sudo systemctl stop fid.investorpermitapprovalservice.service
+sudo systemctl start fid.investorpermitapprovalservice.service
+sudo systemctl restart fid.investorpermitapprovalservice.service
+sudo systemctl status fid.investorpermitapprovalservice.service
+
+sudo systemctl enable fid.registrationdocuploader.service
+sudo systemctl stop fid.registrationdocuploader.service
+sudo systemctl start fid.registrationdocuploader.service
+sudo systemctl restart fid.registrationdocuploader.service
+sudo systemctl status fid.registrationdocuploader.service
+
+sudo systemctl enable fid.ibmsbatchservice.service
+sudo systemctl stop fid.ibmsbatchservice.service
+sudo systemctl start fid.ibmsbatchservice.service
+sudo systemctl restart fid.ibmsbatchservice.service
+sudo systemctl status fid.ibmsbatchservice.service
+journalctl -u fid.ibmsbatchservice.service
+journalctl -u fid.ibmsbatchservice.service --since "2025-04-26 01:54:00" --until "2025-04-26 01:57:00"
+
+sudo systemctl enable fid.ibmsintegrationservice.service
+sudo systemctl stop fid.ibmsintegrationservice.service
+sudo systemctl start fid.ibmsintegrationservice.service
+sudo systemctl restart fid.ibmsintegrationservice.service
+sudo systemctl status fid.ibmsintegrationservice.service
+
+sudo systemctl enable fid.internalapplicationbatch.service
+sudo systemctl stop fid.internalapplicationbatch.service
+sudo systemctl start fid.internalapplicationbatch.service
+sudo systemctl restart fid.internalapplicationbatch.service
+sudo systemctl status fid.internalapplicationbatch.service
+journalctl -u fid.internalapplicationbatch.service 
+journalctl -u fid.internalapplicationbatch.service --since "2025-01-27 15:50:00" --until "2025-01-27 15:53:00"
+journalctl --since "2024-11-04 08:00:00"
+
+sudo systemctl enable fid.internalreport.service
+sudo systemctl stop fid.internalreport.service
+sudo systemctl start fid.internalreport.service
+sudo systemctl restart fid.internalreport.service
+sudo systemctl status fid.internalreport.service
+
+sudo systemctl enable fid.permitservice.service
+sudo systemctl stop fid.permitservice.service
+sudo systemctl start fid.permitservice.service
+sudo systemctl restart fid.permitservice.service
+sudo systemctl status fid.permitservice.service
+
+sudo systemctl enable fid.visitorvisaapprovalservice.service
+sudo systemctl stop fid.visitorvisaapprovalservice.service
+sudo systemctl start fid.visitorvisaapprovalservice.service
+sudo systemctl restart fid.visitorvisaapprovalservice.service
+sudo systemctl status fid.visitorvisaapprovalservice.service
+
+sudo systemctl enable fid.studyapprovalservice.service
+sudo systemctl stop fid.studyapprovalservice.service
+sudo systemctl start fid.studyapprovalservice.service
+sudo systemctl restart fid.studyapprovalservice.service
+sudo systemctl status fid.studyapprovalservice.service
+
+sudo systemctl enable fid.residentapprovalservice.service
+sudo systemctl stop fid.residentapprovalservice.service
+sudo systemctl start fid.residentapprovalservice.service
+sudo systemctl restart fid.residentapprovalservice.service
+sudo systemctl status fid.residentapprovalservice.service
+
+sudo systemctl enable fid.embassyprofile.service
+sudo systemctl stop fid.embassyprofile.service
+sudo systemctl start fid.embassyprofile.service
+sudo systemctl restart fid.embassyprofile.service
+sudo systemctl status fid.embassyprofile.service
+
+sudo systemctl enable fid.embassyregistrationapproval.service
+sudo systemctl stop fid.embassyregistrationapproval.service
+sudo systemctl start fid.embassyregistrationapproval.service
+sudo systemctl restart fid.embassyregistrationapproval.service
+sudo systemctl status fid.embassyregistrationapproval.service
+
+sudo systemctl enable fid.institutionprofile.service
+sudo systemctl stop fid.institutionprofile.service
+sudo systemctl start fid.institutionprofile.service
+sudo systemctl restart fid.institutionprofile.service
+sudo systemctl status fid.institutionprofile.service
+
+sudo systemctl enable fid.institutionregistrationapproval.service
+sudo systemctl stop fid.institutionregistrationapproval.service
+sudo systemctl start fid.institutionregistrationapproval.service
+sudo systemctl restart fid.institutionregistrationapproval.service
+sudo systemctl status fid.institutionregistrationapproval.service
+journalctl -u fid.institutionregistrationapproval.service
+
+sudo systemctl enable fid.exemptionapprovalservice.service
+sudo systemctl stop fid.exemptionapprovalservice.service
+sudo systemctl start fid.exemptionapprovalservice.service
+sudo systemctl restart fid.exemptionapprovalservice.service
+sudo systemctl status fid.exemptionapprovalservice.service
+
+sudo systemctl enable fid.internalexemptionservice.service
+sudo systemctl stop fid.internalexemptionservice.service
+sudo systemctl start fid.internalexemptionservice.service
+sudo systemctl restart fid.internalexemptionservice.service
+sudo systemctl status fid.internalexemptionservice.service
+
+sudo systemctl enable fid.citizenshipapprovalservice.service
+sudo systemctl stop fid.citizenshipapprovalservice.service
+sudo systemctl start fid.citizenshipapprovalservice.service
+sudo systemctl restart fid.citizenshipapprovalservice.service
+sudo systemctl status fid.citizenshipapprovalservice.service
+
+sudo systemctl enable fid.permitapplicationdocumentbatch.service
+sudo systemctl stop fid.permitapplicationdocumentbatch.service
+sudo systemctl start fid.permitapplicationdocumentbatch.service
+sudo systemctl restart fid.permitapplicationdocumentbatch.service
+sudo systemctl status fid.permitapplicationdocumentbatch.service
+
+
+sudo systemctl enable fid.PIUpliftService.service
+sudo systemctl stop fid.PIUpliftService.service
+sudo systemctl start fid.PIUpliftService.service
+sudo systemctl restart fid.PIUpliftService.service
+sudo systemctl status fid.PIUpliftService.service
+
+
+
+sudo systemctl enable fid.fidInternalUpliftPIApprovalService.service
+sudo systemctl stop fid.fidInternalUpliftPIApprovalService.service
+sudo systemctl start fid.fidInternalUpliftPIApprovalService.service
+sudo systemctl restart fid.fidInternalUpliftPIApprovalService.service
+sudo systemctl status fid.fidInternalUpliftPIApprovalService.service
+
+
+journalctl -u fid.fidInternalUpliftPIApprovalService.service --since "2025-08-13 02:30:00" --until "2025-08-13 03:57:00"
+
+
+
+sudo systemctl enable fid.ImmigrationSearchService.service
+sudo systemctl stop fid.ImmigrationSearchService.service
+sudo systemctl start fid.ImmigrationSearchService.service
+sudo systemctl restart fid.ImmigrationSearchService.service
+sudo systemctl status fid.ImmigrationSearchService.service
+
+
+sudo systemctl enable fid.fidImmigrationSearchApprovalService.service
+sudo systemctl stop fid.fidImmigrationSearchApprovalService.service
+sudo systemctl start fid.fidImmigrationSearchApprovalService.service
+sudo systemctl restart fid.fidImmigrationSearchApprovalService.service
+sudo systemctl status fid.fidImmigrationSearchApprovalService.service
+
+
+// Payment
+
+sudo systemctl enable fid.adminservice.service
+sudo systemctl stop fid.adminservice.service
+sudo systemctl start fid.adminservice.service
+sudo systemctl restart fid.adminservice.service
+sudo systemctl status fid.adminservice.service
+
+sudo systemctl enable fid.masterservice.service
+sudo systemctl stop fid.masterservice.service
+sudo systemctl start fid.masterservice.service
+sudo systemctl restart fid.masterservice.service
+sudo systemctl status fid.masterservice.service
+
+sudo systemctl enable fid.paymentservice.service
+sudo systemctl stop fid.paymentservice.service
+sudo systemctl start fid.paymentservice.service
+sudo systemctl restart fid.paymentservice.service
+sudo systemctl status fid.paymentservice.service
+
+sudo systemctl enable fid.paymentinterfaceservice.service
+sudo systemctl stop fid.paymentinterfaceservice.service
+sudo systemctl start fid.paymentinterfaceservice.service
+sudo systemctl restart fid.paymentinterfaceservice.service
+sudo systemctl status fid.paymentinterfaceservice.service
+
+
+
+sudo systemctl enable fid.PolicePortalservice.service
+sudo systemctl stop fid.PolicePortalservice.service
+sudo systemctl start fid.PolicePortalservice.service
+sudo systemctl restart fid.PolicePortalservice.service
+sudo systemctl status fid.PolicePortalservice.service
+
+
+
+
+sudo systemctl enable fid.policeportaluploaddocumentbatch.service
+sudo systemctl stop fid.policeportaluploaddocumentbatch.service
+sudo systemctl start fid.policeportaluploaddocumentbatch.service
+sudo systemctl restart fid.policeportaluploaddocumentbatch.service
+sudo systemctl status fid.policeportaluploaddocumentbatch.service
+
+
+
+sudo systemctl enable fid.ResidentPermitbatch.service
+sudo systemctl stop fid.ResidentPermitbatch.service
+sudo systemctl start fid.ResidentPermitbatch.service
+sudo systemctl restart fid.ResidentPermitbatch.service
+sudo systemctl status fid.ResidentPermitbatch.service

@@ -1,0 +1,24 @@
+<Email>
+<Subject>
+Immi Hub - Submitted Embassy Registration - Application No ({1})
+</Subject>
+<Body>
+
+Dear {0},
+
+    This is to inform you that your request for registering as an Embassy in Fiji Immigration has been submitted successfully and your Application No is {1}.
+
+    Notes :-
+    1. Please make a note of the Application reference number for future reference to check your application status.
+    2. Once registration is approved, confirmation will be sent to the provided contact email address.
+    3. For any further inquiries, please contact us via email at fidqueries@gmail.com or call us at +679 331 2622.
+
+    Immi Hub Link : {2}
+    
+Thank you.
+Regards,
+Fiji Immigration Team
+
+Note: This is an auto-generated email. Please do not reply.
+</Body>
+</Email>

@@ -1,0 +1,24 @@
+<Email>
+<Subject>
+Resident permit Application - Approved | {0} | {1}
+</Subject>
+<Body>
+
+
+Dear {3}, 
+
+Resident permit application Submitted by you has been approved and details are given below.
+
+Applicant Name: {0}
+Permit No: {1}
+Application No: {2}
+
+Permit letter has been attached for your reference. Applicant should have a copy of the permit letter during travel to produce on request. The permit letter can also be printed from your ImmiHub Account.
+
+Thank you. 
+Regards, 
+Fiji Immigration Team 
+
+Note: This is an auto-generated email. Please do not reply.
+</Body>
+</Email>

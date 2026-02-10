@@ -1,0 +1,17 @@
+<Email>
+<Subject>
+Approval of {0} - {1}
+</Subject>
+<Body>
+
+Dear {2}, 
+
+This is to inform you that your application for a {0} to work as an {3} has been approved until {4}.  Attached is your permit letter. Please ensure you carry a hard copy of this permit whenever you travel in and out of Fiji during its validity period.
+
+Thank you. 
+Regards, 
+Fiji Immigration Team 
+
+Note: This is an auto-generated email. Please do not reply.
+</Body>
+</Email>

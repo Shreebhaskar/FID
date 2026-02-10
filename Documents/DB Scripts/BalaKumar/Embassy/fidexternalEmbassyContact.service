@@ -1,0 +1,15 @@
+[Unit]
+Description=FIDExternalEmbassyContact
+After=network.target
+
+[Service]
+Type=simple
+User=admin123
+WorkingDirectory=/usr/share/dotnet/Project/FID/External/EmbassyContact
+ExecStart=/usr/share/dotnet/Project/FID/External/EmbassyContact/EmbassyContactService
+Restart=on-failure
+RestartSec=10
+Environment=ASPNETCORE_ENVIRONMENT=UAT
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,23 @@
+<Email>
+<Subject>
+Resend 2 Factor Authentication for Agent Account Verification
+</Subject>
+<Body>
+
+Hi {0},
+
+    Thank you for using our services. We have received your request to resend the one-time passcode (OTP) for account verification. 
+    Please find your new OTP below:
+    OTP: {1}
+    Please use this OTP within the next 5 minutes to complete your verification process.
+    If you have any questions or concerns, please feel free to contact our support team.
+
+
+
+Thank you.
+
+Fiji Immigration Team
+
+       “This is an auto-generated email. Please do not reply to this email”
+</Body>
+</Email>

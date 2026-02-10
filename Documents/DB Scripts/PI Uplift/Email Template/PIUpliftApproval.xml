@@ -1,0 +1,28 @@
+<Email>
+<Subject>
+PI Uplift Application - Approved | {1}| {2} </Subject>
+<Body>
+
+Dear {0},
+
+
+PI Uplift application Submitted by you has been approved and details are given below.
+ 
+
+Applicant Name : {1}
+PI Uplift No: {2}
+Application No: {3}
+
+PI Uplift letter has been attached for your reference. Applicant should have a copy of the PI Uplift letter during travel to produce on request.
+ The PI Uplift letter can also be printed from your ImmiHub Account.  
+
+    
+Thank you.
+Regards,
+Fiji Immigration Team
+
+
+  Note : “This is an auto-generated email. Please do not reply to this email”
+
+</Body>
+</Email>

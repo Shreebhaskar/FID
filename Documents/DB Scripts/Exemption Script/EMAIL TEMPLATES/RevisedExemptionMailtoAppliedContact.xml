@@ -1,0 +1,23 @@
+<Email>
+<Subject>
+{0} Exemption – Revised - {1} - {2}
+</Subject>
+<Body>
+
+Dear {5},  
+
+{0} exemption has been revised for the following detail
+
+Applicant Name         : {1}
+Exemption No           : {3}
+Application No         : {4}
+
+
+Revised Exemption letter has been attached for your reference. Applicant should have a copy of the Exemption letter during travel to produce on request. The exemption letter can also be printed from your ImmiHub Account.
+ 
+Thank you.
+Regards,
+Fiji Immigration Team
+ 
+Note: This is an auto-generated email. Please do not reply.</Body>
+</Email>

@@ -1,0 +1,23 @@
+<Email>
+<Subject>
+Immi Hub - Rejection of Embassy Registration
+</Subject>
+<Body>
+
+Dear {0},
+
+    This is to inform you that your request for registering as an Embassy in Fiji Immigration has been rejected.You can reapply for the Embassy Registration and submit it again.
+Rejection Reason :-
+{1}
+Documents Rejection Reason :-
+{2}
+
+Immi Hub Link : {3}
+    
+Thank you.
+Regards,
+Fiji Immigration Team
+
+Note: This is an auto-generated email. Please do not reply.
+</Body>
+</Email>

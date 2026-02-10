@@ -1,0 +1,26 @@
+<Email>
+<Subject>
+Successful Submission of Exemption Application – Exemption Application Category {0}
+</Subject>
+<Body>
+
+Hi {1},
+
+    Your application for the {0} has been successfully submitted. Below are the details of your application:
+
+ Application Ref No                   :  {2}                     
+ Individual Name                      :  {3}                             
+ Date                                 :  {4}                     
+ Applicant’s Name           :  {5}                     
+ Applicant’s Passport No    :  {6}                     
+             
+
+
+    
+Thank You,
+Fiji Immigration Team
+
+           “This is an auto-generated email. Please do not reply to this email”
+
+</Body>
+</Email>

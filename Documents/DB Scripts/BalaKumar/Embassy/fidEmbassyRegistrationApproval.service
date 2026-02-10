@@ -1,0 +1,15 @@
+[Unit]
+Description=FIDEmbassyRegistrationApproval
+After=network.target
+
+[Service]
+Type=simple
+User=admin123
+WorkingDirectory=/usr/share/dotnet/Project/FID/Internal/EmbassyRegistrationApproval
+ExecStart=/usr/share/dotnet/Project/FID/Internal/EmbassyRegistrationApproval/EmbassyRegistrationApprovalService
+Restart=on-failure
+RestartSec=10
+Environment=ASPNETCORE_ENVIRONMENT=UAT
+
+[Install]
+WantedBy=multi-user.target

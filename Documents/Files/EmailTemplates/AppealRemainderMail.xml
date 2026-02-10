@@ -1,0 +1,18 @@
+<Email>
+<Subject>
+Reminder to Appeal decision -  {0} Application:{1}
+</Subject>
+<Body>
+
+Hi {2},
+
+    This is a friendly reminder that you have {3} days remaining to file an appeal.
+If you have any questions, please feel free to contact the Fiji Immigration Department.
+    
+Thank you.
+Regards,
+Fiji Immigration Team
+
+Note: This is an auto-generated email. Please do not reply.
+</Body>
+</Email>

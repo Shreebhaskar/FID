@@ -1,0 +1,21 @@
+<Email>
+<Subject>
+Immi Hub - {0} Login Two Factor Authentication
+</Subject>
+<Body>
+
+Dear {1},
+
+    Please use the below OTP for Two Factor Authentication and logging in.
+
+    OTP   :  {2}
+    
+    Immi Hub Link : {3}
+    
+Thank you.
+Regards,
+Fiji Immigration Team
+
+Note: This is an auto-generated email. Please do not reply.
+</Body>
+</Email>

@@ -1,0 +1,25 @@
+<Email>
+<Subject>
+Subject: Exemption Application - Approved  {0}  {1}
+</Subject>
+<Body>
+
+
+Dear {3},
+ 
+Exemption application Submitted by you has been approved and details are given below.
+ 
+Applicant Name: {0}
+Exemption No: {1}
+Application No: {2}
+ 
+Exemption letter has been attached for your reference. Applicant should have a copy of the exemption letter during travel to produce on request. The exemption letter can also be printed from your ImmiHub Account.
+
+
+Thank you. 
+Regards, 
+Fiji Immigration Team 
+
+Note: This is an auto-generated email. Please do not reply.
+</Body>
+</Email>

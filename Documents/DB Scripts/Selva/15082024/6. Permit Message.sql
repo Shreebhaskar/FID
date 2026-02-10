@@ -1,0 +1,25 @@
+
+IF NOT Exists (select * from ITG_MESSAGE where MESSAGE_NO=3525 )
+BEGIN
+INSERT INTO [dbo].[ITG_MESSAGE]([MESSAGE_NO],[MESSAGE],[MESSAGE_TYPE_ID],[MESSAGE_TYPE_VALUE]
+,[CREATED_BY],[CREATED_DATE],[MODIFIED_BY],[MODIFIED_DATE],[DELETED_FLAG],[UPDATE_SEQ],
+[REFERENCE_ID]) 
+VALUES 
+( 3525, 'The Permit Application was Already assigned to the selected user.',3,'ERROR', 'Admin', GETDATE() ,'Admin', GETDATE(),'N', 0 ,0)    END
+
+
+IF NOT Exists (select * from ITG_MESSAGE where MESSAGE_NO=3526 )
+BEGIN
+INSERT INTO [dbo].[ITG_MESSAGE]([MESSAGE_NO],[MESSAGE],[MESSAGE_TYPE_ID],[MESSAGE_TYPE_VALUE]
+,[CREATED_BY],[CREATED_DATE],[MODIFIED_BY],[MODIFIED_DATE],[DELETED_FLAG],[UPDATE_SEQ],
+[REFERENCE_ID]) 
+VALUES 
+( 3526, 'Work Permit One Year or Less start date and end date need to be less than or equal to one year.',3,'ERROR', 'Admin', GETDATE() ,'Admin', GETDATE(),'N', 0 ,0)    END
+
+IF NOT Exists (select * from ITG_MESSAGE where MESSAGE_NO=3527 )
+BEGIN
+INSERT INTO [dbo].[ITG_MESSAGE]([MESSAGE_NO],[MESSAGE],[MESSAGE_TYPE_ID],[MESSAGE_TYPE_VALUE]
+,[CREATED_BY],[CREATED_DATE],[MODIFIED_BY],[MODIFIED_DATE],[DELETED_FLAG],[UPDATE_SEQ],
+[REFERENCE_ID]) 
+VALUES 
+( 3527, 'Please Approve or Reject all the Documents.',3,'ERROR', 'Admin', GETDATE() ,'Admin', GETDATE(),'N', 0 ,0)    END

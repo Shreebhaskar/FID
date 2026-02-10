@@ -1,0 +1,22 @@
+<Email>
+<Subject>
+Immi Hub - Approval of Embassy Registration - {1}
+</Subject>
+<Body>
+
+Dear {0},
+
+    This is to inform you that your request for registering as an Embassy in Fiji Immigration has been approved successfully and your Primary Contact will get a notification through Email for login credential.
+
+    Organization Name   : {0}
+    Embassy  Ref No     : {1}
+
+    Immi Hub Link : {2}
+    
+Thank you.
+Regards,
+Fiji Immigration Team
+
+Note: This is an auto-generated email. Please do not reply.
+</Body>
+</Email>

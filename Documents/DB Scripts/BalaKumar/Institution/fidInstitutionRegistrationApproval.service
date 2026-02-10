@@ -1,0 +1,15 @@
+[Unit]
+Description=FIDInstitutionRegistrationApproval
+After=network.target
+
+[Service]
+Type=simple
+User=admin123
+WorkingDirectory=/usr/share/dotnet/Project/FID/Internal/InstitutionRegistrationApproval
+ExecStart=/usr/share/dotnet/Project/FID/Internal/InstitutionRegistrationApproval/InstitutionRegistrationApprovalService
+Restart=on-failure
+RestartSec=10
+Environment=ASPNETCORE_ENVIRONMENT=UAT
+
+[Install]
+WantedBy=multi-user.target

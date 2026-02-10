@@ -1,0 +1,23 @@
+<Email>
+<Subject>
+Visa Application - On Hold | {0} | {1}
+</Subject>
+<Body>
+
+Dear {5}, 
+
+The Visa Application {1} is on hold for the following reason
+{2}
+
+Kindly login into ImmiHub portal and provide the required information and supporting document in the application within {3} from this email notification.
+Failing to provide the details within the given time will lead to Visa application refusal. 
+On Hold Reason :{2}
+
+
+Thank you. 
+Regards, 
+Fiji Immigration Team 
+
+Note: This is an auto-generated email. Please do not reply.
+</Body>
+</Email>

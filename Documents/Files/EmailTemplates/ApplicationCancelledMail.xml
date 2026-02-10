@@ -1,0 +1,21 @@
+<Email>
+<Subject>
+Cancellation of {3} Application - {1}
+</Subject>
+<Body>
+
+Dear {7}, 
+
+This is to inform you that your application for a {3} lodged in respect of the {0}, {6} has been cancelled. 
+
+Reason for Cancellation:
+{2}
+
+    
+Thank you.
+Regards,
+Fiji Immigration Team
+
+Note: This is an auto-generated email. Please do not reply.
+</Body>
+</Email>

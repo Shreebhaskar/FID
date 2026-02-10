@@ -1,0 +1,22 @@
+<Email>
+<Subject>
+ Fiji Immigration - Rejection of Institution Registration
+</Subject>
+<Body>
+
+Dear {0}, 
+
+This is to inform you that, request for registering your company as an Institution with Fiji Immigration has been rejected due to the following reason.
+
+Reason for Rejection:
+{1}
+
+You are welcome to visit our website to register again addressing the above reason, if you still wish to have an Institution account with immigration. 
+
+Thank you. 
+Regards, 
+Fiji Immigration Team 
+
+Note: This is an auto-generated email. Please do not reply. 
+</Body>
+</Email>

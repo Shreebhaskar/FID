@@ -1,0 +1,32 @@
+<Email>
+<Subject>
+ Employer Registration – Application Ref No {1}
+</Subject>
+<Body>
+
+Hi {0},
+
+    Thank you for registering as an Employer with Fiji Immigration Immi hub Portal.
+     
+    You will be notified once the registration has been verified and approved via email.
+
+    The following are the registration Detail
+
+
+    Application Ref No        : {1}
+
+    Employer Name             : {2}
+
+    Employer Registration No  : {3} 
+
+    Applied Date              : {4}
+
+    Need to check if we need to mention the turnaround time for approval.
+
+Thank you.
+
+Fiji Immigration Team
+
+       “This is an auto-generated email. Please do not reply to this email”
+</Body>
+</Email>
