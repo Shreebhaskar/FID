@@ -1,0 +1,22 @@
+<Email>
+<Subject>
+{0} Application – {1} – {2} </Subject>
+<Body>
+
+Dear {5}, 
+
+{0}  application decision for the below mentioned has been reviewed and now varied to Refusal. 
+
+Applicant Name: {1} 
+Exemption No: {3} 
+Application No: {4} 
+
+Exemption decision letter has been attached for your reference. The Exemption decision letter can also be printed from your ImmiHub Account. 
+
+    
+Thank You,
+Fiji Immigration Team
+
+Note: This is an auto-generated email. Please do not reply. 
+</Body>
+</Email>

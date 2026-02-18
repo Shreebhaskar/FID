@@ -1,0 +1,19 @@
+<Email>
+<Subject>
+Rejection of {0} - {1}
+</Subject>
+<Body>
+
+Dear {2}, 
+
+This is to inform you that your application for a {0} to work as an {3} has been rejected.  Attached is a document outlining the reasons for the rejection and providing steps for appealing this decision.
+If you have any questions, please feel free to contact the Fiji Immigration Department.
+Rejection Reason :-
+{5}
+Thank you. 
+Regards, 
+Fiji Immigration Team 
+
+Note: This is an auto-generated email. Please do not reply.
+</Body>
+</Email>

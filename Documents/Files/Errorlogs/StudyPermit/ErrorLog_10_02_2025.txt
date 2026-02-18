@@ -1,0 +1,114 @@
+===========================================================
+Datetime Stamp : 10-02-2025 13:20:08
+Assigned Officer History
+===========================================================
+Datetime Stamp : 10-02-2025 13:20:08
+Status History
+===========================================================
+Datetime Stamp : 10-02-2025 13:20:09
+visiitor visa application
+===========================================================
+Datetime Stamp : 10-02-2025 13:20:09
+busStudyPermitApplicationDocuments
+===========================================================
+Datetime Stamp : 10-02-2025 13:20:09
+busStudyPermitApplicationDocumentsDetail
+===========================================================
+Datetime Stamp : 10-02-2025 13:20:09
+ibusStudyPermitApplicationPrimaryApplicantDetail
+===========================================================
+Datetime Stamp : 10-02-2025 13:20:19
+Assigned Officer History
+===========================================================
+Datetime Stamp : 10-02-2025 13:20:19
+Status History
+===========================================================
+Datetime Stamp : 10-02-2025 13:20:19
+visiitor visa application
+===========================================================
+Datetime Stamp : 10-02-2025 13:20:19
+busStudyPermitApplicationDocuments
+===========================================================
+Datetime Stamp : 10-02-2025 13:20:19
+busStudyPermitApplicationDocumentsDetail
+===========================================================
+Datetime Stamp : 10-02-2025 13:20:19
+ibusStudyPermitApplicationPrimaryApplicantDetail
+===========================================================
+Datetime Stamp : 10-02-2025 13:20:51
+Grpc.Core.RpcException: Status(StatusCode="Unavailable", Detail="Error starting gRPC call. HttpRequestException: No connection could be made because the target machine actively refused it. (localhost:2620) SocketException: No connection could be made because the target machine actively refused it.", DebugException="System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (localhost:2620)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp2ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.DiagnosticsHandler.SendAsyncCore(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at Grpc.Net.Client.Internal.GrpcCall`2.RunCall(HttpRequestMessage request, Nullable`1 timeout)")
+   at Grpc.Net.Client.Internal.HttpClientCallInvoker.BlockingUnaryCall[TRequest,TResponse](Method`2 method, String host, CallOptions options, TRequest request)
+   at Grpc.Core.Interceptors.InterceptingCallInvoker.<BlockingUnaryCall>b__3_0[TRequest,TResponse](TRequest req, ClientInterceptorContext`2 ctx)
+   at Grpc.Core.ClientBase.ClientBaseConfiguration.ClientBaseConfigurationInterceptor.BlockingUnaryCall[TRequest,TResponse](TRequest request, ClientInterceptorContext`2 context, BlockingUnaryCallContinuation`2 continuation)
+   at Grpc.Core.Interceptors.InterceptingCallInvoker.BlockingUnaryCall[TRequest,TResponse](Method`2 method, String host, CallOptions options, TRequest request)
+   at IBMSIntegrationEntity.IBMSIntegrationService.IBMSIntegrationServiceClient.GetTravelHistory(entTravelhistoryInput request, CallOptions options) in D:\GitHub\FID\FID_Application\SourceCode\Work\Code\IBMS\IBMSIntegrationEntityService\obj\Debug\net8.0\IBMSIntegrationServiceGrpc.cs:line 356
+   at IBMSIntegrationEntity.IBMSIntegrationService.IBMSIntegrationServiceClient.GetTravelHistory(entTravelhistoryInput request, Metadata headers, Nullable`1 deadline, CancellationToken cancellationToken) in D:\GitHub\FID\FID_Application\SourceCode\Work\Code\IBMS\IBMSIntegrationEntityService\obj\Debug\net8.0\IBMSIntegrationServiceGrpc.cs:line 351
+   at IBMSServiceUtility.IBMSServiceUtility.GetTravelHistory(entTravelhistoryInput aentTravelhistoryInput) in D:\GitHub\FID\FID_Application\SourceCode\Work\Code\IBMS\IBMSServiceUtility\IBMSServiceUtility.cs:line 57
+===========================================================
+Datetime Stamp : 10-02-2025 13:20:51
+System.Exception: Status(StatusCode="Unavailable", Detail="Error starting gRPC call. HttpRequestException: No connection could be made because the target machine actively refused it. (localhost:2620) SocketException: No connection could be made because the target machine actively refused it.", DebugException="System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (localhost:2620)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp2ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.DiagnosticsHandler.SendAsyncCore(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at Grpc.Net.Client.Internal.GrpcCall`2.RunCall(HttpRequestMessage request, Nullable`1 timeout)")
+   at IBMSServiceUtility.IBMSServiceUtility.GetTravelHistory(entTravelhistoryInput aentTravelhistoryInput) in D:\GitHub\FID\FID_Application\SourceCode\Work\Code\IBMS\IBMSServiceUtility\IBMSServiceUtility.cs:line 64
+   at ExternalBusinessLogics.blStudyPermitApplication.ValidateStudyPermitNationality(String passportNo, String nationality) in D:\GitHub\FID\FID_Application\SourceCode\Work\Code\ExternalPortal\ExternalBusinessLogics\Permit Application\Study Permit\blStudyPermitApplication.cs:line 429
+===========================================================
+Datetime Stamp : 10-02-2025 13:20:51
+System.Exception: Border Management service is down.Please Contact Adminstrator
+   at ExternalBusinessLogics.blStudyPermitApplication.ValidateStudyPermitNationality(String passportNo, String nationality) in D:\GitHub\FID\FID_Application\SourceCode\Work\Code\ExternalPortal\ExternalBusinessLogics\Permit Application\Study Permit\blStudyPermitApplication.cs:line 444
+   at ExternalBusinessLogics.blStudyPermitApplication.ValidateDatawithIBMS() in D:\GitHub\FID\FID_Application\SourceCode\Work\Code\ExternalPortal\ExternalBusinessLogics\Permit Application\Study Permit\blStudyPermitApplication.cs:line 408
+===========================================================
+Datetime Stamp : 10-02-2025 13:20:51
+System.Exception: Border Management service is down.Please Contact Adminstrator
+   at ExternalBusinessLogics.blStudyPermitApplication.ValidateDatawithIBMS() in D:\GitHub\FID\FID_Application\SourceCode\Work\Code\ExternalPortal\ExternalBusinessLogics\Permit Application\Study Permit\blStudyPermitApplication.cs:line 415
+   at ExternalBusinessLogics.blStudyPermitApplication.SavePrimaryApplicantpassportDetail() in D:\GitHub\FID\FID_Application\SourceCode\Work\Code\ExternalPortal\ExternalBusinessLogics\Permit Application\Study Permit\blStudyPermitApplication.cs:line 343
+===========================================================
+Datetime Stamp : 10-02-2025 13:20:51
+System.Exception: Border Management service is down.Please Contact Adminstrator
+   at ExternalBusinessLogics.blStudyPermitApplication.SavePrimaryApplicantpassportDetail() in D:\GitHub\FID\FID_Application\SourceCode\Work\Code\ExternalPortal\ExternalBusinessLogics\Permit Application\Study Permit\blStudyPermitApplication.cs:line 357
+   at ExternalBusinessLogics.blStudyPermitApplication.SavePermitApplication() in D:\GitHub\FID\FID_Application\SourceCode\Work\Code\ExternalPortal\ExternalBusinessLogics\Permit Application\Study Permit\blStudyPermitApplication.cs:line 108
+===========================================================
+Datetime Stamp : 10-02-2025 13:21:34
+Assigned Officer History
+===========================================================
+Datetime Stamp : 10-02-2025 13:21:34
+Status History
+===========================================================
+Datetime Stamp : 10-02-2025 13:21:34
+visiitor visa application
+===========================================================
+Datetime Stamp : 10-02-2025 13:21:34
+busStudyPermitApplicationDocuments
+===========================================================
+Datetime Stamp : 10-02-2025 13:21:34
+busStudyPermitApplicationDocumentsDetail
+===========================================================
+Datetime Stamp : 10-02-2025 13:21:34
+ibusStudyPermitApplicationPrimaryApplicantDetail

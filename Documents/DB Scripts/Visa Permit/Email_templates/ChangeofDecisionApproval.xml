@@ -1,0 +1,22 @@
+<Email>
+<Subject>
+Subject: {0} Application – {1} – {2} </Subject>
+<Body>
+
+Dear {5}, 
+
+    {0}  application decision for the below mentioned has been reviewed and now varied to Approval. 
+
+Applicant Name: {1} 
+Permit No: {3} 
+Application No: {4} 
+
+Permit decision letter has been attached for your reference. The permit decision letter can also be printed from your ImmiHub Account. 
+
+    
+Thank You,
+Fiji Immigration Team
+
+          Note: This is an auto-generated email. Please do not reply. 
+</Body>
+</Email>

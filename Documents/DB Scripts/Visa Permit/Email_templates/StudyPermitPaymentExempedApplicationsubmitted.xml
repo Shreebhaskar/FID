@@ -1,0 +1,23 @@
+<Email>
+<Subject>
+Successful Submission of Study Permit â€“ Study Permit Category {0}
+</Subject>
+<Body>
+
+Hi {3},
+
+    Your application for the {0} has been successfully submitted. Below are the details of your application:
+
+ Application Ref No                   :  {2}                                                
+ Date                                 :  {4}                     
+ Applicantâ€™s Name                   :  {1}                     
+ Applicantâ€™s Passport No            :  {6}                     
+            
+    
+Thank You,
+Fiji Immigration Team
+
+           â€œThis is an auto-generated email. Please do not reply to this emailâ€
+
+</Body>
+</Email>

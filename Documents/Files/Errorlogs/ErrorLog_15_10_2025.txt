@@ -1,0 +1,65 @@
+===========================================================
+Datetime Stamp : 15-10-2025 10:30:22
+System.IO.DirectoryNotFoundException: Could not find a part of the path 'E:\usr\share\dotnet\Project\FID\Files\EmailTemplates\MailForSucessfullyLogin.xml'.
+   at Microsoft.Win32.SafeHandles.SafeFileHandle.CreateFile(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options)
+   at Microsoft.Win32.SafeHandles.SafeFileHandle.Open(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.Strategies.OSFileStreamStrategy..ctor(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.Strategies.FileStreamHelpers.ChooseStrategyCore(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.StreamReader.ValidateArgsAndOpenPath(String path, Encoding encoding, Int32 bufferSize)
+   at System.IO.StreamReader..ctor(String path)
+   at Galaxy.BaseObjectLogics.ITGEmailInfoUtility.GetFileContent()
+   at Galaxy.BaseObjectLogics.ITGEmailInfoUtility.GetSubject()
+   at Galaxy.BaseObjectLogics.ITGEmailCommunication.InsertCommunicationTracking(ITGEmailInfo info)
+   at Galaxy.BaseObjectLogics.ITGEmailCommunication.SendEmail(ITGEmailInfo info)
+===========================================================
+Datetime Stamp : 15-10-2025 12:46:19
+System.IO.DirectoryNotFoundException: Could not find a part of the path 'E:\usr\share\dotnet\Project\FID\Files\EmailTemplates\MailForSucessfullyLogin.xml'.
+   at Microsoft.Win32.SafeHandles.SafeFileHandle.CreateFile(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options)
+   at Microsoft.Win32.SafeHandles.SafeFileHandle.Open(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.Strategies.OSFileStreamStrategy..ctor(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.Strategies.FileStreamHelpers.ChooseStrategyCore(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.StreamReader.ValidateArgsAndOpenPath(String path, Encoding encoding, Int32 bufferSize)
+   at System.IO.StreamReader..ctor(String path)
+   at Galaxy.BaseObjectLogics.ITGEmailInfoUtility.GetFileContent()
+   at Galaxy.BaseObjectLogics.ITGEmailInfoUtility.GetSubject()
+   at Galaxy.BaseObjectLogics.ITGEmailCommunication.InsertCommunicationTracking(ITGEmailInfo info)
+   at Galaxy.BaseObjectLogics.ITGEmailCommunication.SendEmail(ITGEmailInfo info)
+===========================================================
+Datetime Stamp : 15-10-2025 17:39:14
+System.IO.DirectoryNotFoundException: Could not find a part of the path 'E:\usr\share\dotnet\Project\FID\Files\EmailTemplates\MailForSucessfullyLogin.xml'.
+   at Microsoft.Win32.SafeHandles.SafeFileHandle.CreateFile(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options)
+   at Microsoft.Win32.SafeHandles.SafeFileHandle.Open(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.Strategies.OSFileStreamStrategy..ctor(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.Strategies.FileStreamHelpers.ChooseStrategyCore(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.StreamReader.ValidateArgsAndOpenPath(String path, Encoding encoding, Int32 bufferSize)
+   at System.IO.StreamReader..ctor(String path)
+   at Galaxy.BaseObjectLogics.ITGEmailInfoUtility.GetFileContent()
+   at Galaxy.BaseObjectLogics.ITGEmailInfoUtility.GetSubject()
+   at Galaxy.BaseObjectLogics.ITGEmailCommunication.InsertCommunicationTracking(ITGEmailInfo info)
+   at Galaxy.BaseObjectLogics.ITGEmailCommunication.SendEmail(ITGEmailInfo info)
+===========================================================
+Datetime Stamp : 15-10-2025 17:44:11
+System.IO.DirectoryNotFoundException: Could not find a part of the path 'E:\usr\share\dotnet\Project\FID\Files\EmailTemplates\MailForSucessfullyLogin.xml'.
+   at Microsoft.Win32.SafeHandles.SafeFileHandle.CreateFile(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options)
+   at Microsoft.Win32.SafeHandles.SafeFileHandle.Open(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.Strategies.OSFileStreamStrategy..ctor(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.Strategies.FileStreamHelpers.ChooseStrategyCore(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.StreamReader.ValidateArgsAndOpenPath(String path, Encoding encoding, Int32 bufferSize)
+   at System.IO.StreamReader..ctor(String path)
+   at Galaxy.BaseObjectLogics.ITGEmailInfoUtility.GetFileContent()
+   at Galaxy.BaseObjectLogics.ITGEmailInfoUtility.GetSubject()
+   at Galaxy.BaseObjectLogics.ITGEmailCommunication.InsertCommunicationTracking(ITGEmailInfo info)
+   at Galaxy.BaseObjectLogics.ITGEmailCommunication.SendEmail(ITGEmailInfo info)
+===========================================================
+Datetime Stamp : 15-10-2025 18:03:41
+System.IO.DirectoryNotFoundException: Could not find a part of the path 'E:\usr\share\dotnet\Project\FID\Files\EmailTemplates\MailForSucessfullyLogin.xml'.
+   at Microsoft.Win32.SafeHandles.SafeFileHandle.CreateFile(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options)
+   at Microsoft.Win32.SafeHandles.SafeFileHandle.Open(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.Strategies.OSFileStreamStrategy..ctor(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.Strategies.FileStreamHelpers.ChooseStrategyCore(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.StreamReader.ValidateArgsAndOpenPath(String path, Encoding encoding, Int32 bufferSize)
+   at System.IO.StreamReader..ctor(String path)
+   at Galaxy.BaseObjectLogics.ITGEmailInfoUtility.GetFileContent()
+   at Galaxy.BaseObjectLogics.ITGEmailInfoUtility.GetSubject()
+   at Galaxy.BaseObjectLogics.ITGEmailCommunication.InsertCommunicationTracking(ITGEmailInfo info)
+   at Galaxy.BaseObjectLogics.ITGEmailCommunication.SendEmail(ITGEmailInfo info)

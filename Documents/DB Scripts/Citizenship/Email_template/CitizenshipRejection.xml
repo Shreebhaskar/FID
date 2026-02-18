@@ -1,0 +1,26 @@
+<Email>
+<Subject>
+ Citizenship Application  - Rejected |{0}|{1}	
+</Subject>
+<Body>
+
+Dear {4},
+     
+
+ This email refers to your application for Citizenship {2}. A thorough assessment of your application including all supporting documents 
+submitted to the Ministry of Immigration was undertaken and careful consideration made, however we regret to inform you that your application
+ is not successful as you do not meet the mandatory requirement. Reason For Rejection No further assessment of this citizenship 
+application will be considered by the Ministry of Immigration. However, if you are aggrieved with this decision you may appeal. 
+For proof of citizenship application rejection you have been issued with a refusal letter that can be collected by sending a request email to
+ "fidcitizenship@gmail.com"
+
+Reason :{3}     
+ 
+Thank you.
+Regards,
+Fiji Immigration Team
+ 
+Note: This is an auto-generated email. Please do not reply.
+
+</Body>
+</Email>

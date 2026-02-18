@@ -1,0 +1,24 @@
+USE [FIJI_IMMI_DB]
+GO
+
+INSERT INTO [dbo].[APP_EMPLOYER_CONTACT_PERMIT_TYPE]
+           ([EMPLOYER_CONTACT_ID]
+           ,[CONTACT_PERMIT_TYPE_ID]
+           ,[CONTACT_PERMIT_TYPE_VALUE]
+           ,[IS_CHECKED]
+           ,[CREATED_BY]
+           ,[CREATED_DATE]
+           ,[MODIFIED_BY]
+           ,[MODIFIED_DATE]
+           ,[DELETED_FLAG]
+           ,[UPDATE_SEQ]
+           ,[REFERENCE_ID])
+     select
+           pa.EMPLOYER_CONTACT_ID as EMPLOYER_CONTACT_ID,2014 as [CONTACT_PERMIT_TYPE_ID],'WRKPR' as [CONTACT_PERMIT_TYPE_VALUE],
+		   'Y' as [IS_CHECKED],'ADMIN' as CREATED_BY ,
+		   getdate() as [CREATED_DATE],'ADMIN' as [MODIFIED_BY],getdate() as [MODIFIED_DATE],'N' as [DELETED_FLAG],0 as [UPDATE_SEQ],0  as [REFERENCE_ID]
+		   from APP_EMPLOYER_CONTACTS pa
+		   where EMPLOYER_CONTACT_ID not in(select EMPLOYER_CONTACT_ID from APP_EMPLOYER_CONTACT_PERMIT_TYPE)
+GO
+
+

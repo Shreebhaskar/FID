@@ -1,0 +1,44 @@
+IF NOT Exists (select * from ITG_MESSAGE where MESSAGE_NO=3540 )
+BEGIN
+INSERT INTO [dbo].[ITG_MESSAGE]([MESSAGE_NO],[MESSAGE],[MESSAGE_TYPE_ID],[MESSAGE_TYPE_VALUE]
+,[CREATED_BY],[CREATED_DATE],[MODIFIED_BY],[MODIFIED_DATE],[DELETED_FLAG],[UPDATE_SEQ],
+[REFERENCE_ID]) 
+VALUES 
+( 3540, 'Invalid Group Number; please provide the correct one.',3,'ERROR', 'Admin', GETDATE() ,'Admin', GETDATE(),'N', 0 ,0) end
+
+IF NOT Exists (select * from ITG_MESSAGE where MESSAGE_NO=3541 )
+BEGIN
+INSERT INTO [dbo].[ITG_MESSAGE]([MESSAGE_NO],[MESSAGE],[MESSAGE_TYPE_ID],[MESSAGE_TYPE_VALUE]
+,[CREATED_BY],[CREATED_DATE],[MODIFIED_BY],[MODIFIED_DATE],[DELETED_FLAG],[UPDATE_SEQ],
+[REFERENCE_ID]) 
+VALUES 
+( 3541, 'You cannot proceed futher with the application process as your nationality is from a Exempted Country.',3,'ERROR', 'Admin', GETDATE() ,'Admin', GETDATE(),'N', 0 ,0) end
+
+
+
+IF NOT Exists (select * from ITG_MESSAGE where MESSAGE_NO=3542 )
+BEGIN
+INSERT INTO [dbo].[ITG_MESSAGE]([MESSAGE_NO],[MESSAGE],[MESSAGE_TYPE_ID],[MESSAGE_TYPE_VALUE]
+,[CREATED_BY],[CREATED_DATE],[MODIFIED_BY],[MODIFIED_DATE],[DELETED_FLAG],[UPDATE_SEQ],
+[REFERENCE_ID]) 
+VALUES 
+( 3542, 'Not a valid Permit No for Visitor Permit Extension.',3,'ERROR', 'Admin', GETDATE() ,'Admin', GETDATE(),'N', 0 ,0) end
+
+
+IF NOT Exists (select * from ITG_MESSAGE where MESSAGE_NO=3543 )
+BEGIN
+INSERT INTO [dbo].[ITG_MESSAGE]([MESSAGE_NO],[MESSAGE],[MESSAGE_TYPE_ID],[MESSAGE_TYPE_VALUE]
+,[CREATED_BY],[CREATED_DATE],[MODIFIED_BY],[MODIFIED_DATE],[DELETED_FLAG],[UPDATE_SEQ],
+[REFERENCE_ID]) 
+VALUES 
+( 3543, 'Visa Permit Extension Validity Days Should be Below {0} days.',3,'ERROR', 'Admin', GETDATE() ,'Admin', GETDATE(),'N', 0 ,0) end
+
+
+
+IF NOT Exists (select * from ITG_MESSAGE where MESSAGE_NO=3556 )
+BEGIN
+INSERT INTO [dbo].[ITG_MESSAGE]([MESSAGE_NO],[MESSAGE],[MESSAGE_TYPE_ID],[MESSAGE_TYPE_VALUE]
+,[CREATED_BY],[CREATED_DATE],[MODIFIED_BY],[MODIFIED_DATE],[DELETED_FLAG],[UPDATE_SEQ],
+[REFERENCE_ID]) 
+VALUES 
+( 3556, 'Another Visa application is in progress for this passport number.',3,'ERROR', 'Admin', GETDATE() ,'Admin', GETDATE(),'N', 0 ,0) end

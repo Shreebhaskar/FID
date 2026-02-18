@@ -1,0 +1,30 @@
+<Email>
+<Subject>
+Confirmation of Payment for (Name of Work Permit Category) Application: (Application Reference #)
+</Subject>
+<Body>
+
+Hi {0},
+
+     Your payment has been successfully processed. Attached is your receipt of payment for your records.
+     Please note that the Fiji Immigration Department will require approximately 21 days to review your application and provide a decision.
+     The Fiji Immigration Department will contact you if additional information is required regarding this application.
+     You may track the status of your application by logging in as an Employer and search using the provided Application Reference Number.
+
+
+     Application Ref No         : {Application Ref No}
+
+     Work Permit Category       : {Work Permit Category}
+
+     Application Reference #    : {Application Reference  No}
+
+     Date                       : {Date}
+
+   
+Thank you.
+
+Fiji Immigration Team
+
+       “This is an auto-generated email. Please do not reply to this email”
+</Body>
+</Email>

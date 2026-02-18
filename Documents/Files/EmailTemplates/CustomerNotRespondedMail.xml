@@ -1,0 +1,21 @@
+<Email>
+<Subject>
+Customer Not Responded to OnHold Application | {1} | {2}
+</Subject>
+<Body>
+
+Dear {0}, 
+
+The following application has not received responce from the Customer and it has been assigned to you.
+So, Please proceed with the given documents.
+Application No :- {1}
+Applicant Name :- {2}
+
+    
+Thank you.
+Regards,
+Fiji Immigration Team
+
+Note: This is an auto-generated email. Please do not reply.
+</Body>
+</Email>

@@ -1,0 +1,28 @@
+<Email>
+<Subject>
+ Agent Registration – Application Ref No {1}
+</Subject>
+<Body>
+
+Hi {0},
+
+    Thank you for registering as an Agent with Fiji Immigration Immi hub Portal.
+    You will be notified once the registration has been verified and approved via email.
+    The following are the registration Detail
+
+    Application Ref No       : {0}
+     
+    Agent Name               : {2}
+
+    Agent Registration No    : {3}
+
+    Date of Application      : {4}
+
+
+Thank you.
+
+Fiji Immigration Team
+
+       “This is an auto-generated email. Please do not reply to this email”
+</Body>
+</Email>

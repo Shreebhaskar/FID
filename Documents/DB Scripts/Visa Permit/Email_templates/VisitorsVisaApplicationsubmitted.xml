@@ -1,0 +1,26 @@
+<Email>
+<Subject>
+Successful Submission of Visitors Visa – Visitors Visa Category {0}
+</Subject>
+<Body>
+
+Hi {1},
+
+    Your application for the {0} has been successfully submitted. Below are the details of your application:
+
+ Application Ref No                   :  {2}                     
+ Individual Name                      :  {3}                             
+ Date                                 :  {4}                     
+ Applicant’s Name           :  {5}                     
+ Applicant’s Passport No    :  {6}                     
+             
+
+Please be informed that processing of your application will commence upon receipt of payment. You have 72 hours to make payment for your application. Failure to do so within this time frame will require restarting the application process.
+    
+Thank You,
+Fiji Immigration Team
+
+           “This is an auto-generated email. Please do not reply to this email”
+
+</Body>
+</Email>

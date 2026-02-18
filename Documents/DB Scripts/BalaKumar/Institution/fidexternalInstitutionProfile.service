@@ -1,0 +1,15 @@
+[Unit]
+Description=FIDExternalInstitutionProfile
+After=network.target
+
+[Service]
+Type=simple
+User=admin123
+WorkingDirectory=/usr/share/dotnet/Project/FID/External/MyProfile/Institution
+ExecStart=/usr/share/dotnet/Project/FID/External/MyProfile/Institution/InstitutionExternalProfileService
+Restart=on-failure
+RestartSec=10
+Environment=ASPNETCORE_ENVIRONMENT=UAT
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,22 @@
+
+CREATE OR ALTER   FUNCTION App_FN_GetConfigMetaDataValueByConfigIDAndConstantAndMetaName
+(
+@configId bigint,
+@configConstant  varchar(5),
+@metaDataName VARCHAR(300)
+)
+
+RETURNS VARCHAR(300)
+ AS  
+BEGIN
+
+	DECLARE @METADATAVALUE VARCHAR(MAX);
+
+	SET @METADATAVALUE = ( SELECT TOP 1 ICM.META_DATA_VALUE FROM ITG_CONFIG_VALUE ICV WITH(NOLOCK)
+LEFT JOIN ITG_CONFIG_META_DATA ICM WITH(NOLOCK) ON ICV.CONFIG_VALUE_SERIAL_ID = ICM.CONFIG_VALUE_SERIAL_ID
+WHERE ICV.CONFIG_ID = @configId AND ICV.CONFIG_CONSTANT = @configConstant AND ICM.META_DATA_NAME = @metaDataName );
+
+	RETURN @METADATAVALUE;
+END
+
+-------------------------------------------------  GetUserFullNameByUserLoginId -------------------------

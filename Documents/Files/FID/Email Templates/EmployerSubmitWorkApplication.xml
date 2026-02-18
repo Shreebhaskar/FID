@@ -1,0 +1,37 @@
+<Email>
+<Subject>
+Successful Submission of Work Permit  – Work Permit Category {Work Permit Category}
+</Subject>
+<Body>
+
+Hi {0},
+
+    Your application for the (Name of Work Permit Category) has been successfully submitted.
+    Below are the details of your application:
+
+    Application Ref No                   : {Application Ref No}
+ 
+    Employer Name                        : { Employer Name}
+
+    Employer Reference No                : {Employer Reference No}
+
+    Date                                 : {Date}
+
+    Primary Applicant’s Name             : {Primary Applicant’s Name}
+
+    Primary Applicant’s Passport Number  : {Primary Applicant’s Passport Number}
+
+    Dependant(s)  Name/No of Dependants. : {Dependant’s Name/No. Of Dependants}
+   (Optional if any Dependant)
+
+   Please be informed that processing of your application will commence upon receipt of payment.
+   You have 72 hours to make payment for your application.
+   Failure to do so within this time frame will require restarting the application process.
+
+Thank you.
+
+Fiji Immigration Team
+
+       “This is an auto-generated email. Please do not reply to this email”
+</Body>
+</Email>

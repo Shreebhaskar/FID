@@ -587,6 +587,10 @@ namespace ApplicationConstants
             public const string CitizenshipManagerReviewSeniorOfficerReview = "CitizenshipManagerReviewSeniorOfficerReview";
             public const string CitizenshipVerificaionReview = "CitizenshipVerificaionReview";
 
+            public const int CitizenshipteamApprovalEmailID = 4098;
+            public const string CitizenshipteamApprovalEmailValue = "CITEM";
+            public const string CitzenshipApprovalEmail = "CitzenshipApprovalEmail";
+            public const string CitzenshipApprovalCCEmail = "CitzenshipApprovalCCEmail";
             public static class PI_Uplift
             {
                 public const int permit_category_id = 4087;

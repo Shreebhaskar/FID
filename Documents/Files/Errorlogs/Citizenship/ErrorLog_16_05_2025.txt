@@ -1,0 +1,208 @@
+===========================================================
+Datetime Stamp : 16-05-2025 14:43:06
+System.IO.DirectoryNotFoundException: Could not find a part of the path 'E:\usr\share\dotnet\Project\FID\Files\EmailTemplates\AssignedWorkflowToUser.xml'.
+   at Microsoft.Win32.SafeHandles.SafeFileHandle.CreateFile(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options)
+   at Microsoft.Win32.SafeHandles.SafeFileHandle.Open(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.Strategies.OSFileStreamStrategy..ctor(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.Strategies.FileStreamHelpers.ChooseStrategyCore(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.StreamReader.ValidateArgsAndOpenPath(String path, Encoding encoding, Int32 bufferSize)
+   at System.IO.StreamReader..ctor(String path)
+   at Galaxy.BaseObjectLogics.ITGEmailInfoUtility.GetFileContent()
+   at Galaxy.BaseObjectLogics.ITGEmailInfoUtility.GetSubject()
+   at Galaxy.BaseObjectLogics.ITGEmailCommunication.InsertCommunicationTracking(ITGEmailInfo info)
+   at Galaxy.BaseObjectLogics.ITGEmailCommunication.SendEmail(ITGEmailInfo info)
+===========================================================
+Datetime Stamp : 16-05-2025 15:16:11
+System.IO.DirectoryNotFoundException: Could not find a part of the path 'E:\usr\share\dotnet\Project\FID\Files\EmailTemplates\AssignedWorkflowToUser.xml'.
+   at Microsoft.Win32.SafeHandles.SafeFileHandle.CreateFile(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options)
+   at Microsoft.Win32.SafeHandles.SafeFileHandle.Open(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.Strategies.OSFileStreamStrategy..ctor(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.Strategies.FileStreamHelpers.ChooseStrategyCore(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.StreamReader.ValidateArgsAndOpenPath(String path, Encoding encoding, Int32 bufferSize)
+   at System.IO.StreamReader..ctor(String path)
+   at Galaxy.BaseObjectLogics.ITGEmailInfoUtility.GetFileContent()
+   at Galaxy.BaseObjectLogics.ITGEmailInfoUtility.GetSubject()
+   at Galaxy.BaseObjectLogics.ITGEmailCommunication.InsertCommunicationTracking(ITGEmailInfo info)
+   at Galaxy.BaseObjectLogics.ITGEmailCommunication.SendEmail(ITGEmailInfo info)
+===========================================================
+Datetime Stamp : 16-05-2025 15:18:36
+System.IO.DirectoryNotFoundException: Could not find a part of the path 'E:\usr\share\dotnet\Project\FID\Files\EmailTemplates\AssignedWorkflowToUser.xml'.
+   at Microsoft.Win32.SafeHandles.SafeFileHandle.CreateFile(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options)
+   at Microsoft.Win32.SafeHandles.SafeFileHandle.Open(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.Strategies.OSFileStreamStrategy..ctor(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.Strategies.FileStreamHelpers.ChooseStrategyCore(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.StreamReader.ValidateArgsAndOpenPath(String path, Encoding encoding, Int32 bufferSize)
+   at System.IO.StreamReader..ctor(String path)
+   at Galaxy.BaseObjectLogics.ITGEmailInfoUtility.GetFileContent()
+   at Galaxy.BaseObjectLogics.ITGEmailInfoUtility.GetSubject()
+   at Galaxy.BaseObjectLogics.ITGEmailCommunication.InsertCommunicationTracking(ITGEmailInfo info)
+   at Galaxy.BaseObjectLogics.ITGEmailCommunication.SendEmail(ITGEmailInfo info)
+===========================================================
+Datetime Stamp : 16-05-2025 15:20:56
+System.IO.DirectoryNotFoundException: Could not find a part of the path 'E:\usr\share\dotnet\Project\FID\Files\EmailTemplates\AssignedWorkflowToUser.xml'.
+   at Microsoft.Win32.SafeHandles.SafeFileHandle.CreateFile(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options)
+   at Microsoft.Win32.SafeHandles.SafeFileHandle.Open(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.Strategies.OSFileStreamStrategy..ctor(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.Strategies.FileStreamHelpers.ChooseStrategyCore(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.StreamReader.ValidateArgsAndOpenPath(String path, Encoding encoding, Int32 bufferSize)
+   at System.IO.StreamReader..ctor(String path)
+   at Galaxy.BaseObjectLogics.ITGEmailInfoUtility.GetFileContent()
+   at Galaxy.BaseObjectLogics.ITGEmailInfoUtility.GetSubject()
+   at Galaxy.BaseObjectLogics.ITGEmailCommunication.InsertCommunicationTracking(ITGEmailInfo info)
+   at Galaxy.BaseObjectLogics.ITGEmailCommunication.SendEmail(ITGEmailInfo info)
+===========================================================
+Datetime Stamp : 16-05-2025 15:22:05
+System.IO.DirectoryNotFoundException: Could not find a part of the path 'E:\usr\share\dotnet\Project\FID\Files\EmailTemplates\AssignedWorkflowToUser.xml'.
+   at Microsoft.Win32.SafeHandles.SafeFileHandle.CreateFile(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options)
+   at Microsoft.Win32.SafeHandles.SafeFileHandle.Open(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.Strategies.OSFileStreamStrategy..ctor(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.Strategies.FileStreamHelpers.ChooseStrategyCore(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.StreamReader.ValidateArgsAndOpenPath(String path, Encoding encoding, Int32 bufferSize)
+   at System.IO.StreamReader..ctor(String path)
+   at Galaxy.BaseObjectLogics.ITGEmailInfoUtility.GetFileContent()
+   at Galaxy.BaseObjectLogics.ITGEmailInfoUtility.GetSubject()
+   at Galaxy.BaseObjectLogics.ITGEmailCommunication.InsertCommunicationTracking(ITGEmailInfo info)
+   at Galaxy.BaseObjectLogics.ITGEmailCommunication.SendEmail(ITGEmailInfo info)
+===========================================================
+Datetime Stamp : 16-05-2025 15:23:31
+System.IO.DirectoryNotFoundException: Could not find a part of the path 'E:\usr\share\dotnet\Project\FID\Files\EmailTemplates\AssignedWorkflowToUser.xml'.
+   at Microsoft.Win32.SafeHandles.SafeFileHandle.CreateFile(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options)
+   at Microsoft.Win32.SafeHandles.SafeFileHandle.Open(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.Strategies.OSFileStreamStrategy..ctor(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.Strategies.FileStreamHelpers.ChooseStrategyCore(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.StreamReader.ValidateArgsAndOpenPath(String path, Encoding encoding, Int32 bufferSize)
+   at System.IO.StreamReader..ctor(String path)
+   at Galaxy.BaseObjectLogics.ITGEmailInfoUtility.GetFileContent()
+   at Galaxy.BaseObjectLogics.ITGEmailInfoUtility.GetSubject()
+   at Galaxy.BaseObjectLogics.ITGEmailCommunication.InsertCommunicationTracking(ITGEmailInfo info)
+   at Galaxy.BaseObjectLogics.ITGEmailCommunication.SendEmail(ITGEmailInfo info)
+===========================================================
+Datetime Stamp : 16-05-2025 15:24:39
+System.IO.DirectoryNotFoundException: Could not find a part of the path 'E:\usr\share\dotnet\Project\FID\Files\EmailTemplates\AssignedWorkflowToUser.xml'.
+   at Microsoft.Win32.SafeHandles.SafeFileHandle.CreateFile(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options)
+   at Microsoft.Win32.SafeHandles.SafeFileHandle.Open(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.Strategies.OSFileStreamStrategy..ctor(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.Strategies.FileStreamHelpers.ChooseStrategyCore(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.StreamReader.ValidateArgsAndOpenPath(String path, Encoding encoding, Int32 bufferSize)
+   at System.IO.StreamReader..ctor(String path)
+   at Galaxy.BaseObjectLogics.ITGEmailInfoUtility.GetFileContent()
+   at Galaxy.BaseObjectLogics.ITGEmailInfoUtility.GetSubject()
+   at Galaxy.BaseObjectLogics.ITGEmailCommunication.InsertCommunicationTracking(ITGEmailInfo info)
+   at Galaxy.BaseObjectLogics.ITGEmailCommunication.SendEmail(ITGEmailInfo info)
+===========================================================
+Datetime Stamp : 16-05-2025 15:26:16
+System.IO.DirectoryNotFoundException: Could not find a part of the path 'E:\usr\share\dotnet\Project\FID\Files\EmailTemplates\CitizenshipApplicationsubmitted.xml'.
+   at Microsoft.Win32.SafeHandles.SafeFileHandle.CreateFile(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options)
+   at Microsoft.Win32.SafeHandles.SafeFileHandle.Open(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.Strategies.OSFileStreamStrategy..ctor(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.Strategies.FileStreamHelpers.ChooseStrategyCore(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.StreamReader.ValidateArgsAndOpenPath(String path, Encoding encoding, Int32 bufferSize)
+   at System.IO.StreamReader..ctor(String path)
+   at Galaxy.BaseObjectLogics.ITGEmailInfoUtility.GetFileContent()
+   at Galaxy.BaseObjectLogics.ITGEmailInfoUtility.GetSubject()
+   at Galaxy.BaseObjectLogics.ITGEmailCommunication.InsertCommunicationTracking(ITGEmailInfo info)
+   at Galaxy.BaseObjectLogics.ITGEmailCommunication.SendEmail(ITGEmailInfo info)
+===========================================================
+Datetime Stamp : 16-05-2025 16:31:52
+System.IO.DirectoryNotFoundException: Could not find a part of the path 'E:\usr\share\dotnet\Project\FID\Files\EmailTemplates\AssignedWorkflowToUser.xml'.
+   at Microsoft.Win32.SafeHandles.SafeFileHandle.CreateFile(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options)
+   at Microsoft.Win32.SafeHandles.SafeFileHandle.Open(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.Strategies.OSFileStreamStrategy..ctor(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.Strategies.FileStreamHelpers.ChooseStrategyCore(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.StreamReader.ValidateArgsAndOpenPath(String path, Encoding encoding, Int32 bufferSize)
+   at System.IO.StreamReader..ctor(String path)
+   at Galaxy.BaseObjectLogics.ITGEmailInfoUtility.GetFileContent()
+   at Galaxy.BaseObjectLogics.ITGEmailInfoUtility.GetSubject()
+   at Galaxy.BaseObjectLogics.ITGEmailCommunication.InsertCommunicationTracking(ITGEmailInfo info)
+   at Galaxy.BaseObjectLogics.ITGEmailCommunication.SendEmail(ITGEmailInfo info)
+===========================================================
+Datetime Stamp : 16-05-2025 16:32:55
+System.IO.DirectoryNotFoundException: Could not find a part of the path 'E:\usr\share\dotnet\Project\FID\Files\EmailTemplates\AssignedWorkflowToUser.xml'.
+   at Microsoft.Win32.SafeHandles.SafeFileHandle.CreateFile(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options)
+   at Microsoft.Win32.SafeHandles.SafeFileHandle.Open(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.Strategies.OSFileStreamStrategy..ctor(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.Strategies.FileStreamHelpers.ChooseStrategyCore(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.StreamReader.ValidateArgsAndOpenPath(String path, Encoding encoding, Int32 bufferSize)
+   at System.IO.StreamReader..ctor(String path)
+   at Galaxy.BaseObjectLogics.ITGEmailInfoUtility.GetFileContent()
+   at Galaxy.BaseObjectLogics.ITGEmailInfoUtility.GetSubject()
+   at Galaxy.BaseObjectLogics.ITGEmailCommunication.InsertCommunicationTracking(ITGEmailInfo info)
+   at Galaxy.BaseObjectLogics.ITGEmailCommunication.SendEmail(ITGEmailInfo info)
+===========================================================
+Datetime Stamp : 16-05-2025 16:34:13
+System.IO.DirectoryNotFoundException: Could not find a part of the path 'E:\usr\share\dotnet\Project\FID\Files\EmailTemplates\AssignedWorkflowToUser.xml'.
+   at Microsoft.Win32.SafeHandles.SafeFileHandle.CreateFile(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options)
+   at Microsoft.Win32.SafeHandles.SafeFileHandle.Open(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.Strategies.OSFileStreamStrategy..ctor(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.Strategies.FileStreamHelpers.ChooseStrategyCore(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.StreamReader.ValidateArgsAndOpenPath(String path, Encoding encoding, Int32 bufferSize)
+   at System.IO.StreamReader..ctor(String path)
+   at Galaxy.BaseObjectLogics.ITGEmailInfoUtility.GetFileContent()
+   at Galaxy.BaseObjectLogics.ITGEmailInfoUtility.GetSubject()
+   at Galaxy.BaseObjectLogics.ITGEmailCommunication.InsertCommunicationTracking(ITGEmailInfo info)
+   at Galaxy.BaseObjectLogics.ITGEmailCommunication.SendEmail(ITGEmailInfo info)
+===========================================================
+Datetime Stamp : 16-05-2025 17:17:55
+System.IO.DirectoryNotFoundException: Could not find a part of the path 'E:\usr\share\dotnet\Project\FID\Files\EmailTemplates\AssignedWorkflowToUser.xml'.
+   at Microsoft.Win32.SafeHandles.SafeFileHandle.CreateFile(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options)
+   at Microsoft.Win32.SafeHandles.SafeFileHandle.Open(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.Strategies.OSFileStreamStrategy..ctor(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.Strategies.FileStreamHelpers.ChooseStrategyCore(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.StreamReader.ValidateArgsAndOpenPath(String path, Encoding encoding, Int32 bufferSize)
+   at System.IO.StreamReader..ctor(String path)
+   at Galaxy.BaseObjectLogics.ITGEmailInfoUtility.GetFileContent()
+   at Galaxy.BaseObjectLogics.ITGEmailInfoUtility.GetSubject()
+   at Galaxy.BaseObjectLogics.ITGEmailCommunication.InsertCommunicationTracking(ITGEmailInfo info)
+   at Galaxy.BaseObjectLogics.ITGEmailCommunication.SendEmail(ITGEmailInfo info)
+===========================================================
+Datetime Stamp : 16-05-2025 17:19:12
+System.IO.DirectoryNotFoundException: Could not find a part of the path 'E:\usr\share\dotnet\Project\FID\Files\EmailTemplates\AssignedWorkflowToUser.xml'.
+   at Microsoft.Win32.SafeHandles.SafeFileHandle.CreateFile(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options)
+   at Microsoft.Win32.SafeHandles.SafeFileHandle.Open(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.Strategies.OSFileStreamStrategy..ctor(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.Strategies.FileStreamHelpers.ChooseStrategyCore(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.StreamReader.ValidateArgsAndOpenPath(String path, Encoding encoding, Int32 bufferSize)
+   at System.IO.StreamReader..ctor(String path)
+   at Galaxy.BaseObjectLogics.ITGEmailInfoUtility.GetFileContent()
+   at Galaxy.BaseObjectLogics.ITGEmailInfoUtility.GetSubject()
+   at Galaxy.BaseObjectLogics.ITGEmailCommunication.InsertCommunicationTracking(ITGEmailInfo info)
+   at Galaxy.BaseObjectLogics.ITGEmailCommunication.SendEmail(ITGEmailInfo info)
+===========================================================
+Datetime Stamp : 16-05-2025 17:58:31
+System.IO.DirectoryNotFoundException: Could not find a part of the path 'E:\usr\share\dotnet\Project\FID\Files\EmailTemplates\AssignedWorkflowToUser.xml'.
+   at Microsoft.Win32.SafeHandles.SafeFileHandle.CreateFile(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options)
+   at Microsoft.Win32.SafeHandles.SafeFileHandle.Open(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.Strategies.OSFileStreamStrategy..ctor(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.Strategies.FileStreamHelpers.ChooseStrategyCore(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.StreamReader.ValidateArgsAndOpenPath(String path, Encoding encoding, Int32 bufferSize)
+   at System.IO.StreamReader..ctor(String path)
+   at Galaxy.BaseObjectLogics.ITGEmailInfoUtility.GetFileContent()
+   at Galaxy.BaseObjectLogics.ITGEmailInfoUtility.GetSubject()
+   at Galaxy.BaseObjectLogics.ITGEmailCommunication.InsertCommunicationTracking(ITGEmailInfo info)
+   at Galaxy.BaseObjectLogics.ITGEmailCommunication.SendEmail(ITGEmailInfo info)
+===========================================================
+Datetime Stamp : 16-05-2025 18:11:03
+System.IO.DirectoryNotFoundException: Could not find a part of the path 'E:\usr\share\dotnet\Project\FID\Files\EmailTemplates\AssignedWorkflowToUser.xml'.
+   at Microsoft.Win32.SafeHandles.SafeFileHandle.CreateFile(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options)
+   at Microsoft.Win32.SafeHandles.SafeFileHandle.Open(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.Strategies.OSFileStreamStrategy..ctor(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.Strategies.FileStreamHelpers.ChooseStrategyCore(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.StreamReader.ValidateArgsAndOpenPath(String path, Encoding encoding, Int32 bufferSize)
+   at System.IO.StreamReader..ctor(String path)
+   at Galaxy.BaseObjectLogics.ITGEmailInfoUtility.GetFileContent()
+   at Galaxy.BaseObjectLogics.ITGEmailInfoUtility.GetSubject()
+   at Galaxy.BaseObjectLogics.ITGEmailCommunication.InsertCommunicationTracking(ITGEmailInfo info)
+   at Galaxy.BaseObjectLogics.ITGEmailCommunication.SendEmail(ITGEmailInfo info)
+===========================================================
+Datetime Stamp : 16-05-2025 18:21:06
+System.IO.DirectoryNotFoundException: Could not find a part of the path 'E:\usr\share\dotnet\Project\FID\Files\EmailTemplates\AssignedWorkflowToUser.xml'.
+   at Microsoft.Win32.SafeHandles.SafeFileHandle.CreateFile(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options)
+   at Microsoft.Win32.SafeHandles.SafeFileHandle.Open(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.Strategies.OSFileStreamStrategy..ctor(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.Strategies.FileStreamHelpers.ChooseStrategyCore(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.StreamReader.ValidateArgsAndOpenPath(String path, Encoding encoding, Int32 bufferSize)
+   at System.IO.StreamReader..ctor(String path)
+   at Galaxy.BaseObjectLogics.ITGEmailInfoUtility.GetFileContent()
+   at Galaxy.BaseObjectLogics.ITGEmailInfoUtility.GetSubject()
+   at Galaxy.BaseObjectLogics.ITGEmailCommunication.InsertCommunicationTracking(ITGEmailInfo info)
+   at Galaxy.BaseObjectLogics.ITGEmailCommunication.SendEmail(ITGEmailInfo info)

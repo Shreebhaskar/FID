@@ -1,0 +1,22 @@
+<Email>
+<Subject>
+Immi Hub - Login Activity
+</Subject>
+<Body>
+
+Dear {0},
+
+    You have Successfully logged into the ImmiHub Services.
+
+    Date and Time                     : {1}
+   
+    
+    Immi Hub Link : {2}
+    
+Thank you.
+Regards,
+Fiji Immigration Team
+
+Note: This is an auto-generated email. Please do not reply.
+</Body>
+</Email>

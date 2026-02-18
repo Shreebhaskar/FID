@@ -1,0 +1,34 @@
+<Email>
+<Subject>
+Fiji Immigration - Embassy Registration Approved. 
+</Subject>
+<Body>
+
+
+Dear {0}, 
+
+This is to inform that the Embassy Registration with Fiji Immigration has been approved with the following details.
+
+Embassy Name: {1}
+Embassy Ref No: {2}. (Keep note of the reference no to login)
+
+You are registered as the primary contact. Please click on the below link and enter the below OTP to set your Password for logging in. 
+
+Password Creation Link: {4}
+
+OTP: {3} 
+
+Do not share this OTP with anyone for security Reasons. 
+
+The link and OTP will be valid for {5} mins from the time this email has been sent. You should use them before it expires.
+
+If the link has expired then click on the expired link and click on Resent Link button to get an active link.
+
+Thank you. 
+Regards, 
+Fiji Immigration Team 
+
+Note: This is an auto-generated email. Please do not reply.
+
+</Body>
+</Email>

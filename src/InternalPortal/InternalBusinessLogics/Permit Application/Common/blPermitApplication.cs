@@ -23394,6 +23394,7 @@ cast(EPAD.DATE_OF_BIRTH as date) = cast(@DATE_OF_BIRTH as date))";
         {
             try
             {
+
                 List<string> paramerters = new List<string>();
                 busIndividualUser lbusIndividualUser = new busIndividualUser();
                 string email_template_constants = string.Empty;
@@ -23402,10 +23403,12 @@ cast(EPAD.DATE_OF_BIRTH as date) = cast(@DATE_OF_BIRTH as date))";
 
                 string to_email_id = string.Empty;
 
+                to_email_id = AdminWrapper.GetMetadataValueUsingConfigIdAndConfigConstandMetaDataName(PermitApplicationConstants.PermitApplication.CitizenshipteamApprovalEmailID, PermitApplicationConstants.PermitApplication.CitizenshipteamApprovalEmailValue, PermitApplicationConstants.PermitApplication.CitzenshipApprovalEmail);
 
-                CC_EMAIL = ibusPermitApplication.ibusCitizenshipApplication.ibusCitizenshipApplicationPrimaryApplicantDetail.idoBase.email_id;
+                CC_EMAIL = AdminWrapper.GetMetadataValueUsingConfigIdAndConfigConstandMetaDataName(PermitApplicationConstants.PermitApplication.CitizenshipteamApprovalEmailID, PermitApplicationConstants.PermitApplication.CitizenshipteamApprovalEmailValue, PermitApplicationConstants.PermitApplication.CitzenshipApprovalCCEmail);
+                // CC_EMAIL = ibusPermitApplication.ibusCitizenshipApplication.ibusCitizenshipApplicationPrimaryApplicantDetail.idoBase.email_id;
 
-                CC_EMAIL2 = ibusPermitApplication.ibusCitizenshipApplication.ibusCitizenshipApplicationPrimaryApplicantDetail.ibusCitizenshipApplicationAuthorizedRecipientsInformation.idoBase.email_id;
+                //CC_EMAIL2 = ibusPermitApplication.ibusCitizenshipApplication.ibusCitizenshipApplicationPrimaryApplicantDetail.ibusCitizenshipApplicationAuthorizedRecipientsInformation.idoBase.email_id;
 
                 AddDelimiter(ref CC_EMAIL, CC_EMAIL2);
 
@@ -23423,11 +23426,11 @@ cast(EPAD.DATE_OF_BIRTH as date) = cast(@DATE_OF_BIRTH as date))";
 
                         new blIndividualUser(lbusIndividualUser).Refresh();
 
-                        to_email_id = lbusIndividualUser.idoBase.verified_email_id;
-                        if (!string.IsNullOrEmpty(lbusIndividualUser.idoBase.middle_name))
-                            paramerters.Add(lbusIndividualUser.idoBase.first_name + " " + lbusIndividualUser.idoBase.middle_name + " " + lbusIndividualUser.idoBase.last_name);
-                        else
-                            paramerters.Add(lbusIndividualUser.idoBase.first_name + " " + lbusIndividualUser.idoBase.last_name);
+                        ////to_email_id = lbusIndividualUser.idoBase.verified_email_id;
+                        ////if (!string.IsNullOrEmpty(lbusIndividualUser.idoBase.middle_name))
+                        ////    paramerters.Add(lbusIndividualUser.idoBase.first_name + " " + lbusIndividualUser.idoBase.middle_name + " " + lbusIndividualUser.idoBase.last_name);
+                        ////else
+                        ////    paramerters.Add(lbusIndividualUser.idoBase.first_name + " " + lbusIndividualUser.idoBase.last_name);
                     }
 
                 }
@@ -23495,23 +23498,26 @@ cast(EPAD.DATE_OF_BIRTH as date) = cast(@DATE_OF_BIRTH as date))";
 
                         new blIndividualUser(lbusIndividualUser).Refresh();
 
-                        to_email_id = lbusIndividualUser.idoBase.verified_email_id;
-                        if (!string.IsNullOrEmpty(lbusIndividualUser.idoBase.middle_name))
-                            paramerters.Add(lbusIndividualUser.idoBase.first_name + " " + lbusIndividualUser.idoBase.middle_name + " " + lbusIndividualUser.idoBase.last_name);
-                        else
-                            paramerters.Add(lbusIndividualUser.idoBase.first_name + " " + lbusIndividualUser.idoBase.last_name);
+                        //to_email_id = lbusIndividualUser.idoBase.verified_email_id;
+                        //if (!string.IsNullOrEmpty(lbusIndividualUser.idoBase.middle_name))
+                        //    paramerters.Add(lbusIndividualUser.idoBase.first_name + " " + lbusIndividualUser.idoBase.middle_name + " " + lbusIndividualUser.idoBase.last_name);
+                        //else
+                        //    paramerters.Add(lbusIndividualUser.idoBase.first_name + " " + lbusIndividualUser.idoBase.last_name);
                     }
                 }
+                to_email_id = AdminWrapper.GetMetadataValueUsingConfigIdAndConfigConstandMetaDataName(PermitApplicationConstants.PermitApplication.CitizenshipteamApprovalEmailID, PermitApplicationConstants.PermitApplication.CitizenshipteamApprovalEmailValue, PermitApplicationConstants.PermitApplication.CitzenshipApprovalEmail);
 
-                if (!string.IsNullOrWhiteSpace(ibusPermitApplication.ibusCitizenshipApplication.ibusCitizenshipApplicationPrimaryApplicantDetail.idoBase.email_id))
-                {
-                    cc_email = ibusPermitApplication.ibusCitizenshipApplication.ibusCitizenshipApplicationPrimaryApplicantDetail.idoBase.email_id;
-                }
+                cc_email = AdminWrapper.GetMetadataValueUsingConfigIdAndConfigConstandMetaDataName(PermitApplicationConstants.PermitApplication.CitizenshipteamApprovalEmailID, PermitApplicationConstants.PermitApplication.CitizenshipteamApprovalEmailValue, PermitApplicationConstants.PermitApplication.CitzenshipApprovalCCEmail);
 
-                if (!string.IsNullOrWhiteSpace(ibusPermitApplication.ibusCitizenshipApplication.ibusCitizenshipApplicationPrimaryApplicantDetail.ibusCitizenshipApplicationAuthorizedRecipientsInformation.idoBase.email_id))
-                {
-                    cc_email2 = ibusPermitApplication.ibusCitizenshipApplication.ibusCitizenshipApplicationPrimaryApplicantDetail.ibusCitizenshipApplicationAuthorizedRecipientsInformation.idoBase.email_id;
-                }
+                //if (!string.IsNullOrWhiteSpace(ibusPermitApplication.ibusCitizenshipApplication.ibusCitizenshipApplicationPrimaryApplicantDetail.idoBase.email_id))
+                //{
+                //    cc_email = ibusPermitApplication.ibusCitizenshipApplication.ibusCitizenshipApplicationPrimaryApplicantDetail.idoBase.email_id;
+                //}
+
+                //if (!string.IsNullOrWhiteSpace(ibusPermitApplication.ibusCitizenshipApplication.ibusCitizenshipApplicationPrimaryApplicantDetail.ibusCitizenshipApplicationAuthorizedRecipientsInformation.idoBase.email_id))
+                //{
+                //    cc_email2 = ibusPermitApplication.ibusCitizenshipApplication.ibusCitizenshipApplicationPrimaryApplicantDetail.ibusCitizenshipApplicationAuthorizedRecipientsInformation.idoBase.email_id;
+                //}
 
                 AddDelimiter(ref cc_email, cc_email2);
 

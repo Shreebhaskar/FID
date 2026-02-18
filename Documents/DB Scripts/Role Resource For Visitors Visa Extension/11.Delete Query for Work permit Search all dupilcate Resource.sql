@@ -1,0 +1,5 @@
+
+--Delete from itg_resource
+--where VIEW_NAME_VALUE ='WPSAS' and
+--RESOURCE_NAME in ('SAETE','SAFBT','SOBT','SAPBT','SADSC','SAMPB','SAOAT','SAPSB'
+--,'SADSB','SADVB','SADAB','SADRB','SAWHT','SAATB','SASAB','SARTB','SARCS')

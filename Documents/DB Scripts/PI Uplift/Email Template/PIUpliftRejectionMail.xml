@@ -1,0 +1,26 @@
+<Email>
+<Subject>
+PI Uplift Application - Rejected | {0}| {1} </Subject>
+<Body>
+
+Dear {3},
+
+
+We regret to inform that your PI Uplift Application {1} has been rejected due to following reason
+
+Reason
+{2}
+
+
+Attached is the PI Uplift Application rejection letter for your reference. 
+
+    
+Thank you.
+Regards,
+Fiji Immigration Team
+
+
+  Note : “This is an auto-generated email. Please do not reply to this email”
+
+</Body>
+</Email>

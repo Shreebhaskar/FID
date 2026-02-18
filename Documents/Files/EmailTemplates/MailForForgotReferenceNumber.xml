@@ -1,0 +1,22 @@
+<Email>
+<Subject>
+Immi Hub - Retrieve Employer Reference Number.
+</Subject>
+<Body>
+
+Dear {0},
+
+    Please use below Reference Number for Login 
+
+    Reference Number                     : {1}
+   
+    
+    Immi Hub Link : {2}
+    
+Thank you.
+Regards,
+Fiji Immigration Team
+
+Note: This is an auto-generated email. Please do not reply.
+</Body>
+</Email>

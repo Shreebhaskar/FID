@@ -1,0 +1,2 @@
+alter table APP_PERMIT_APPLICATION_RECOMMENDATION 
+add CANCEL_COMMENTS nvarchar(max) null;

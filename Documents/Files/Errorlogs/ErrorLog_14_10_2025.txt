@@ -1,0 +1,118 @@
+===========================================================
+Datetime Stamp : 14-10-2025 15:20:59
+System.IO.DirectoryNotFoundException: Could not find a part of the path 'E:\usr\share\dotnet\Project\FID\Files\EmailTemplates\MailForSucessfullyLogin.xml'.
+   at Microsoft.Win32.SafeHandles.SafeFileHandle.CreateFile(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options)
+   at Microsoft.Win32.SafeHandles.SafeFileHandle.Open(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.Strategies.OSFileStreamStrategy..ctor(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.Strategies.FileStreamHelpers.ChooseStrategyCore(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.StreamReader.ValidateArgsAndOpenPath(String path, Encoding encoding, Int32 bufferSize)
+   at System.IO.StreamReader..ctor(String path)
+   at Galaxy.BaseObjectLogics.ITGEmailInfoUtility.GetFileContent()
+   at Galaxy.BaseObjectLogics.ITGEmailInfoUtility.GetSubject()
+   at Galaxy.BaseObjectLogics.ITGEmailCommunication.InsertCommunicationTracking(ITGEmailInfo info)
+   at Galaxy.BaseObjectLogics.ITGEmailCommunication.SendEmail(ITGEmailInfo info)
+===========================================================
+Datetime Stamp : 14-10-2025 15:28:20
+System.IO.DirectoryNotFoundException: Could not find a part of the path 'E:\usr\share\dotnet\Project\FID\Files\EmailTemplates\AssignedWorkflowToUser.xml'.
+   at Microsoft.Win32.SafeHandles.SafeFileHandle.CreateFile(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options)
+   at Microsoft.Win32.SafeHandles.SafeFileHandle.Open(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.Strategies.OSFileStreamStrategy..ctor(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.Strategies.FileStreamHelpers.ChooseStrategyCore(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.StreamReader.ValidateArgsAndOpenPath(String path, Encoding encoding, Int32 bufferSize)
+   at System.IO.StreamReader..ctor(String path)
+   at Galaxy.BaseObjectLogics.ITGEmailInfoUtility.GetFileContent()
+   at Galaxy.BaseObjectLogics.ITGEmailInfoUtility.GetSubject()
+   at Galaxy.BaseObjectLogics.ITGEmailCommunication.InsertCommunicationTracking(ITGEmailInfo info)
+   at Galaxy.BaseObjectLogics.ITGEmailCommunication.SendEmail(ITGEmailInfo info)
+===========================================================
+Datetime Stamp : 14-10-2025 15:28:27
+System.IO.DirectoryNotFoundException: Could not find a part of the path 'E:\usr\share\dotnet\Project\FID\Files\EmailTemplates\SubmissionoftheEmployerRegistrationfortheportal.xml'.
+   at Microsoft.Win32.SafeHandles.SafeFileHandle.CreateFile(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options)
+   at Microsoft.Win32.SafeHandles.SafeFileHandle.Open(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.Strategies.OSFileStreamStrategy..ctor(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.Strategies.FileStreamHelpers.ChooseStrategyCore(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.StreamReader.ValidateArgsAndOpenPath(String path, Encoding encoding, Int32 bufferSize)
+   at System.IO.StreamReader..ctor(String path)
+   at Galaxy.BaseObjectLogics.ITGEmailInfoUtility.GetFileContent()
+   at Galaxy.BaseObjectLogics.ITGEmailInfoUtility.GetSubject()
+   at Galaxy.BaseObjectLogics.ITGEmailCommunication.InsertCommunicationTracking(ITGEmailInfo info)
+   at Galaxy.BaseObjectLogics.ITGEmailCommunication.SendEmail(ITGEmailInfo info)
+===========================================================
+Datetime Stamp : 14-10-2025 17:02:56
+Grpc.Core.RpcException: Status(StatusCode="Unauthenticated", Detail="Bad gRPC response. HTTP status code: 401")
+   at Grpc.Net.Client.Internal.HttpClientCallInvoker.BlockingUnaryCall[TRequest,TResponse](Method`2 method, String host, CallOptions options, TRequest request)
+   at Grpc.Core.Interceptors.InterceptingCallInvoker.<BlockingUnaryCall>b__3_0[TRequest,TResponse](TRequest req, ClientInterceptorContext`2 ctx)
+   at Grpc.Core.ClientBase.ClientBaseConfiguration.ClientBaseConfigurationInterceptor.BlockingUnaryCall[TRequest,TResponse](TRequest request, ClientInterceptorContext`2 context, BlockingUnaryCallContinuation`2 continuation)
+   at Grpc.Core.Interceptors.InterceptingCallInvoker.BlockingUnaryCall[TRequest,TResponse](Method`2 method, String host, CallOptions options, TRequest request)
+   at ITGAdminServiceContract.AdminService.AdminServiceClient.OpenUserbyLoginIDWithoutChilds(entStringData request, CallOptions options)
+   at ITGAdminServiceContract.AdminService.AdminServiceClient.OpenUserbyLoginIDWithoutChilds(entStringData request, Metadata headers, Nullable`1 deadline, CancellationToken cancellationToken)
+   at AdminUtility.srvAdminServiceUtility.GetUserFullName(String userloginid) in E:\GitHub\FID\FID_Application\SourceCode\QA\Code\AdminUtility\srvAdminServiceUtility.cs:line 374
+===========================================================
+Datetime Stamp : 14-10-2025 17:03:18
+Grpc.Core.RpcException: Status(StatusCode="Unauthenticated", Detail="Bad gRPC response. HTTP status code: 401")
+   at Grpc.Net.Client.Internal.HttpClientCallInvoker.BlockingUnaryCall[TRequest,TResponse](Method`2 method, String host, CallOptions options, TRequest request)
+   at Grpc.Core.Interceptors.InterceptingCallInvoker.<BlockingUnaryCall>b__3_0[TRequest,TResponse](TRequest req, ClientInterceptorContext`2 ctx)
+   at Grpc.Core.ClientBase.ClientBaseConfiguration.ClientBaseConfigurationInterceptor.BlockingUnaryCall[TRequest,TResponse](TRequest request, ClientInterceptorContext`2 context, BlockingUnaryCallContinuation`2 continuation)
+   at Grpc.Core.Interceptors.InterceptingCallInvoker.BlockingUnaryCall[TRequest,TResponse](Method`2 method, String host, CallOptions options, TRequest request)
+   at ITGAdminServiceContract.AdminService.AdminServiceClient.OpenUserbyLoginIDWithoutChilds(entStringData request, CallOptions options)
+   at ITGAdminServiceContract.AdminService.AdminServiceClient.OpenUserbyLoginIDWithoutChilds(entStringData request, Metadata headers, Nullable`1 deadline, CancellationToken cancellationToken)
+   at AdminUtility.srvAdminServiceUtility.GetUserFullName(String userloginid) in E:\GitHub\FID\FID_Application\SourceCode\QA\Code\AdminUtility\srvAdminServiceUtility.cs:line 374
+===========================================================
+Datetime Stamp : 14-10-2025 17:03:21
+System.IO.DirectoryNotFoundException: Could not find a part of the path 'E:\usr\share\dotnet\Project\FID\Files\EmailTemplates\AssignedWorkflowToUser.xml'.
+   at Microsoft.Win32.SafeHandles.SafeFileHandle.CreateFile(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options)
+   at Microsoft.Win32.SafeHandles.SafeFileHandle.Open(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.Strategies.OSFileStreamStrategy..ctor(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.Strategies.FileStreamHelpers.ChooseStrategyCore(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.StreamReader.ValidateArgsAndOpenPath(String path, Encoding encoding, Int32 bufferSize)
+   at System.IO.StreamReader..ctor(String path)
+   at Galaxy.BaseObjectLogics.ITGEmailInfoUtility.GetFileContent()
+   at Galaxy.BaseObjectLogics.ITGEmailInfoUtility.GetSubject()
+   at Galaxy.BaseObjectLogics.ITGEmailCommunication.InsertCommunicationTracking(ITGEmailInfo info)
+   at Galaxy.BaseObjectLogics.ITGEmailCommunication.SendEmail(ITGEmailInfo info)
+===========================================================
+Datetime Stamp : 14-10-2025 17:03:25
+Grpc.Core.RpcException: Status(StatusCode="Unauthenticated", Detail="Bad gRPC response. HTTP status code: 401")
+   at Grpc.Net.Client.Internal.HttpClientCallInvoker.BlockingUnaryCall[TRequest,TResponse](Method`2 method, String host, CallOptions options, TRequest request)
+   at Grpc.Core.Interceptors.InterceptingCallInvoker.<BlockingUnaryCall>b__3_0[TRequest,TResponse](TRequest req, ClientInterceptorContext`2 ctx)
+   at Grpc.Core.ClientBase.ClientBaseConfiguration.ClientBaseConfigurationInterceptor.BlockingUnaryCall[TRequest,TResponse](TRequest request, ClientInterceptorContext`2 context, BlockingUnaryCallContinuation`2 continuation)
+   at Grpc.Core.Interceptors.InterceptingCallInvoker.BlockingUnaryCall[TRequest,TResponse](Method`2 method, String host, CallOptions options, TRequest request)
+   at ITGAdminServiceContract.AdminService.AdminServiceClient.OpenUserbyLoginIDWithoutChilds(entStringData request, CallOptions options)
+   at ITGAdminServiceContract.AdminService.AdminServiceClient.OpenUserbyLoginIDWithoutChilds(entStringData request, Metadata headers, Nullable`1 deadline, CancellationToken cancellationToken)
+   at AdminUtility.srvAdminServiceUtility.GetUserFullName(String userloginid) in E:\GitHub\FID\FID_Application\SourceCode\QA\Code\AdminUtility\srvAdminServiceUtility.cs:line 374
+===========================================================
+Datetime Stamp : 14-10-2025 17:03:25
+Grpc.Core.RpcException: Status(StatusCode="Unauthenticated", Detail="Bad gRPC response. HTTP status code: 401")
+   at Grpc.Net.Client.Internal.HttpClientCallInvoker.BlockingUnaryCall[TRequest,TResponse](Method`2 method, String host, CallOptions options, TRequest request)
+   at Grpc.Core.Interceptors.InterceptingCallInvoker.<BlockingUnaryCall>b__3_0[TRequest,TResponse](TRequest req, ClientInterceptorContext`2 ctx)
+   at Grpc.Core.ClientBase.ClientBaseConfiguration.ClientBaseConfigurationInterceptor.BlockingUnaryCall[TRequest,TResponse](TRequest request, ClientInterceptorContext`2 context, BlockingUnaryCallContinuation`2 continuation)
+   at Grpc.Core.Interceptors.InterceptingCallInvoker.BlockingUnaryCall[TRequest,TResponse](Method`2 method, String host, CallOptions options, TRequest request)
+   at ITGAdminServiceContract.AdminService.AdminServiceClient.OpenUserbyLoginIDWithoutChilds(entStringData request, CallOptions options)
+   at ITGAdminServiceContract.AdminService.AdminServiceClient.OpenUserbyLoginIDWithoutChilds(entStringData request, Metadata headers, Nullable`1 deadline, CancellationToken cancellationToken)
+   at AdminUtility.srvAdminServiceUtility.GetUserFullName(String userloginid) in E:\GitHub\FID\FID_Application\SourceCode\QA\Code\AdminUtility\srvAdminServiceUtility.cs:line 374
+===========================================================
+Datetime Stamp : 14-10-2025 17:03:26
+System.IO.DirectoryNotFoundException: Could not find a part of the path 'E:\usr\share\dotnet\Project\FID\Files\EmailTemplates\SubmissionoftheEmployerRegistrationfortheportal.xml'.
+   at Microsoft.Win32.SafeHandles.SafeFileHandle.CreateFile(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options)
+   at Microsoft.Win32.SafeHandles.SafeFileHandle.Open(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.Strategies.OSFileStreamStrategy..ctor(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.Strategies.FileStreamHelpers.ChooseStrategyCore(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.StreamReader.ValidateArgsAndOpenPath(String path, Encoding encoding, Int32 bufferSize)
+   at System.IO.StreamReader..ctor(String path)
+   at Galaxy.BaseObjectLogics.ITGEmailInfoUtility.GetFileContent()
+   at Galaxy.BaseObjectLogics.ITGEmailInfoUtility.GetSubject()
+   at Galaxy.BaseObjectLogics.ITGEmailCommunication.InsertCommunicationTracking(ITGEmailInfo info)
+   at Galaxy.BaseObjectLogics.ITGEmailCommunication.SendEmail(ITGEmailInfo info)
+===========================================================
+Datetime Stamp : 14-10-2025 17:38:11
+System.IO.DirectoryNotFoundException: Could not find a part of the path 'E:\usr\share\dotnet\Project\FID\Files\EmailTemplates\MailForSucessfullyLogin.xml'.
+   at Microsoft.Win32.SafeHandles.SafeFileHandle.CreateFile(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options)
+   at Microsoft.Win32.SafeHandles.SafeFileHandle.Open(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.Strategies.OSFileStreamStrategy..ctor(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.Strategies.FileStreamHelpers.ChooseStrategyCore(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.StreamReader.ValidateArgsAndOpenPath(String path, Encoding encoding, Int32 bufferSize)
+   at System.IO.StreamReader..ctor(String path)
+   at Galaxy.BaseObjectLogics.ITGEmailInfoUtility.GetFileContent()
+   at Galaxy.BaseObjectLogics.ITGEmailInfoUtility.GetSubject()
+   at Galaxy.BaseObjectLogics.ITGEmailCommunication.InsertCommunicationTracking(ITGEmailInfo info)
+   at Galaxy.BaseObjectLogics.ITGEmailCommunication.SendEmail(ITGEmailInfo info)

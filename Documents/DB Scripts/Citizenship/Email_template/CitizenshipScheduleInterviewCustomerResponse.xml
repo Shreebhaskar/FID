@@ -1,0 +1,21 @@
+<Email>
+<Subject>
+ Scheduled Interview Response for {0} | {2}  
+</Subject>
+<Body>
+
+Dear {5},
+
+The following application's customer response has been submitted from the ImmiHub portal and it has been assigned to you.
+
+Applicant Name : {1}
+Application No : {2}
+Responded Date : {3}
+Response :{4}
+
+Thank you.
+
+  Note : “This is an auto-generated email. Please do not reply to this email”
+
+</Body>
+</Email>
