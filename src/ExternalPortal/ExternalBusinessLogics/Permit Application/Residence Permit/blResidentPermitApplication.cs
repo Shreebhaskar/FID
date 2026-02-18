@@ -1741,6 +1741,31 @@ namespace ExternalBusinessLogics
                         lbusResidentPermitApplicationDocuments.idoBase.document_type_value = string.Empty;
                         lbusResidentPermitApplicationDocuments.idoBase.document_type_description = string.Empty;
                     }
+
+                    // ✅ NEW COEXT DEPENDENT RULE
+                    if (ibusPermitApplication.idoBase.permit_type_value == "COEXT" && ibusPermitApplication.idoBase.Reference_Type == PermitApplicationConstants.PermitApplication.document_for_dependent_value)
+                    {
+                        DateTime? dob = ibusPermitApplication.ibusResidentPermitApplication.ibusResidentPermitApplicationPrimaryApplicantDetail
+                                .ibusResidentPermitApplicationPrimaryApplicantDependentDetails.idoBase.date_of_birth;
+
+                        if (dob.HasValue)
+                        {
+                            int age = DateTime.Today.Year - dob.Value.Year;
+                            if (dob.Value.Date > DateTime.Today.AddYears(-age))
+                                age--;
+
+                            if (age >= 18)
+                            {
+                                lbusResidentPermitApplicationDocuments.idoBase.is_mandatory = "Y";
+                            }
+                            else
+                            {
+                                lbusResidentPermitApplicationDocuments.idoBase.is_mandatory = "N";
+                                lbusResidentPermitApplicationDocuments.idoBase.document_type_value = string.Empty;
+                                lbusResidentPermitApplicationDocuments.idoBase.document_type_description = string.Empty;
+                            }
+                        }
+                    }
                 }
                 if (lbusResidentPermitApplicationDocuments.idoBase.document_type_value == "CPAPL")
                 {
@@ -1812,7 +1837,6 @@ namespace ExternalBusinessLogics
                         //lbusResidentPermitApplicationDocuments.idoBase.document_type_description = string.Empty;
                     }
                 }
-
             }
             catch (Exception ex)
             {

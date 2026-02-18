@@ -6739,7 +6739,7 @@ namespace InternalBusinessLogics
                 }
                 else
                 {
-                    //2 Application Permit No
+                    //2 Permit No
                     parammeters.Add(AddIBMSPermitNo(abusPermitApplication));
                     //parammeters.Add(abusPermitApplication.idoBase.permit_number);
 
@@ -16322,6 +16322,11 @@ cast(EPAD.DATE_OF_BIRTH as date) = cast(@DATE_OF_BIRTH as date))";
                 }
 
                 paramerters.Add(abusPermitApplication.idoBase.application_category_value == PermitApplicationConstants.PermitApplication.appeal_application_category ? abusPermitApplication.idoBase.application_category_description : " ");
+
+                //8 Conditional Approved Till Date
+                 paramerters.Add(abusPermitApplicationRecommendation.ilstbusPermitApplicationRecommendationConditionalApprove
+                        .OrderByDescending(x => x.idoBase.permit_application_recommendation_conditional_approve_id)
+                        .FirstOrDefault()?.idoBase.conditional_approved_till_date is DateTime dt ? dt.ToString("dd/MM/yyyy") : "");
 
                 cdoCommunicationTracking lcdoCommunicationTracking = EmailWrapper.SendEmail(to_mail, paramerters, EmailTemplatesConstants.ApprovedOnConditionMailToAppliedContact, aUserInfo, atteachment_paths, cc_email);
                 InsertPermitApplicaitonEmailHistoryByCommunicationTracking(lcdoCommunicationTracking, aUserInfo, abusPermitApplication);

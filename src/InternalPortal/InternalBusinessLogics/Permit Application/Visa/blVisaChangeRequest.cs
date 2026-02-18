@@ -296,7 +296,9 @@ namespace InternalBusinessLogics
                 string.Equals(ibusVisaChangeRequest.idoBase.nationality_value, lcdoVisa.nationality_value) &&
                 string.Equals(ibusVisaChangeRequest.idoBase.valid_from_date, lcdoVisa.valid_from_date) &&
                 string.Equals(ibusVisaChangeRequest.idoBase.valid_to_date, lcdoVisa.valid_to_date) &&
-                string.Equals(ibusVisaChangeRequest.idoBase.permit_status_value, lcdoVisa.permit_status_value))
+                string.Equals(ibusVisaChangeRequest.idoBase.permit_status_value, lcdoVisa.permit_status_value)&&
+                //Added ....
+                string.Equals(ibusVisaChangeRequest.idoBase.gender_value, lcdoVisa.gender_value))
             {
                 return false;
             }
@@ -446,6 +448,10 @@ namespace InternalBusinessLogics
                     lbusVisa.idoBase.is_status_updated = PermitApplicationConstants.Permit.Permit_Change_Request.Y;
                     lbusVisa.idoBase.permit_number = ibusVisaChangeRequest.idoBase.permit_number;
                     lbusVisa.idoBase.letter_remarks = ibusVisaChangeRequest.idoBase.letter_remarks;
+                    ///added new
+                    lbusVisa.idoBase.gender_value = ibusVisaChangeRequest.idoBase.gender_value;
+
+
 
                     new blVisa(lbusVisa).SaveVisa();
 
@@ -482,6 +488,7 @@ namespace InternalBusinessLogics
                         lbusPermitApplication.idoBase.no_of_days_valid = abusVisa.idoBase.no_of_days_valid;
                         lbusPermitApplication.idoBase.permit_number = abusVisa.idoBase.permit_number;
                         lbusPermitApplication.idoBase.letter_remarks = abusVisa.idoBase.letter_remarks;
+
                     }
                     lblPermitApplication.SavePermitApplication();
 

@@ -430,7 +430,9 @@ namespace InternalBusinessLogics
                 string.Equals(ibusExemptionChangeRequest.idoBase.employed_as, lcdoExemption.employed_as) &&
                 string.Equals(ibusExemptionChangeRequest.idoBase.organization, lcdoExemption.organization)&&
                 string.Equals(ibusExemptionChangeRequest.idoBase.is_remark_to_be_in_letter, lcdoExemption.is_remark_to_be_in_letter)&&
-                string.Equals(ibusExemptionChangeRequest.idoBase.letter_remarks, lcdoExemption.letter_remarks))
+                string.Equals(ibusExemptionChangeRequest.idoBase.letter_remarks, lcdoExemption.letter_remarks) &&
+                //Added...s
+                string.Equals(ibusExemptionChangeRequest.idoBase.gender_value, lcdoExemption.gender_value))
             {
                 return false;
             }
@@ -480,6 +482,9 @@ namespace InternalBusinessLogics
                 ibusExemptionChangeRequest.AddErrorMsg(mandatory, "Valid To Date");
             if (string.IsNullOrWhiteSpace(ibusExemptionChangeRequest.idoBase.exemption_status_value))
                 ibusExemptionChangeRequest.AddErrorMsg(mandatory, "Exemption Status Value");
+            //Added....S
+            if (string.IsNullOrWhiteSpace(ibusExemptionChangeRequest.idoBase.gender_value))
+                ibusExemptionChangeRequest.AddErrorMsg(mandatory, "Gender Value");
 
             if (ibusExemptionChangeRequest.errorMsgList != null && ibusExemptionChangeRequest.errorMsgList.Count == 0)
                 return true;
@@ -579,6 +584,9 @@ namespace InternalBusinessLogics
                     lbusExemption.idoBase.is_remark_to_be_in_letter = ibusExemptionChangeRequest.idoBase.is_remark_to_be_in_letter;
                     lbusExemption.idoBase.letter_remarks = ibusExemptionChangeRequest.idoBase.letter_remarks;
                     lbusExemption.idoBase.issued_date =DateTime.Now;
+                    //Added....s
+                    lbusExemption.idoBase.gender_value = ibusExemptionChangeRequest.idoBase.gender_value;
+
                     new blExemption(lbusExemption).SaveExemption();
 
                     

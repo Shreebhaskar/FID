@@ -17,11 +17,11 @@ namespace ResidentPermitBatchService
         {
             try
             {
-                MovedToApplicationInProgressAfterPaymentSuccess();
-                InsertIntoPermitTabaleForMissingRecords();
-                ChangeStatusBasedonPrincipleApplicantNo();
+                //MovedToApplicationInProgressAfterPaymentSuccess();
+                //InsertIntoPermitTabaleForMissingRecords();
+                //ChangeStatusBasedonPrincipleApplicantNo();
 
-                //ChangeStatusBasedonPrincipleApplicantNoByapplicationNo();
+                ChangeStatusBasedonPrincipleApplicantNoByapplicationNo();
                 //ChangeStatusforstudyPermit();
             }
             catch (Exception ex)
@@ -116,7 +116,7 @@ namespace ResidentPermitBatchService
                 //ints.Add(38980);
                  //ints.Add(6640);
                 // ints.Add(6935);
-                ints.Add(38068);
+                ints.Add(54252);
 
 
                 //ints.Add(38241);
@@ -128,10 +128,10 @@ namespace ResidentPermitBatchService
                     InternalBusinessLogics.blPermitApplication lblPermitApplication = new InternalBusinessLogics.blPermitApplication(lbusPermitApplication);
                     //InternalBusinessLogics.blStudyPermitApplication lblStudyPermitApplication = new InternalBusinessLogics.blStudyPermitApplication(lbusPermitApplication);
                      //lblStudyPermitApplication.OpenStudyPermitApplication();
-                     //InternalBusinessLogics.blVisitorsVisaApplication lblVisitorsVisaApplication = new InternalBusinessLogics.blVisitorsVisaApplication(lbusPermitApplication);
-                   // lblVisitorsVisaApplication.OpenVisitorVisaApplication();
-                     InternalBusinessLogics.blResidentPermitApplication lblResidentPermitApplication = new InternalBusinessLogics.blResidentPermitApplication(lbusPermitApplication);
-                    lblResidentPermitApplication.OpenResidentPermitApplication();
+                     InternalBusinessLogics.blVisitorsVisaApplication lblVisitorsVisaApplication = new InternalBusinessLogics.blVisitorsVisaApplication(lbusPermitApplication);
+                   lblVisitorsVisaApplication.OpenVisitorVisaApplication();
+                    // InternalBusinessLogics.blResidentPermitApplication lblResidentPermitApplication = new InternalBusinessLogics.blResidentPermitApplication(lbusPermitApplication);
+                    //lblResidentPermitApplication.OpenResidentPermitApplication();
                     //InternalBusinessLogics.blWorkPermitApplication lblWorkPermitApplication = new InternalBusinessLogics.blWorkPermitApplication(lbusPermitApplication);
                   //  lblPermitApplication.Open();
                   //  lblWorkPermitApplication.LoadAllPermitApplicationChilds();

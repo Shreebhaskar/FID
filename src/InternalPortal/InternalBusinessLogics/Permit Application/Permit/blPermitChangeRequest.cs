@@ -575,7 +575,9 @@ namespace InternalBusinessLogics
                 string.Equals(ibusPermitChangeRequest.idoBase.permit_status_value, lcdoPermit.permit_status_value) &&
                 string.Equals(ibusPermitChangeRequest.idoBase.employed_as, lcdoPermit.employed_as) &&
                 string.Equals(ibusPermitChangeRequest.idoBase.organization, lcdoPermit.organization) &&
-                string.Equals(ibusPermitChangeRequest.idoBase.is_remark_to_be_in_letter, lcdoPermit.is_remark_to_be_in_letter) 
+                string.Equals(ibusPermitChangeRequest.idoBase.is_remark_to_be_in_letter, lcdoPermit.is_remark_to_be_in_letter) &&
+                string.Equals(ibusPermitChangeRequest.idoBase.gender_value, lcdoPermit.GENDER_VALUE)
+
                 )
             {
                 return false;
@@ -626,6 +628,8 @@ namespace InternalBusinessLogics
                 ibusPermitChangeRequest.AddErrorMsg(mandatory, "Valid To Date");
             if (string.IsNullOrWhiteSpace(ibusPermitChangeRequest.idoBase.permit_status_value))
                 ibusPermitChangeRequest.AddErrorMsg(mandatory, "Permit Status Value");
+            if (string.IsNullOrWhiteSpace(ibusPermitChangeRequest.idoBase.gender_value))
+                ibusPermitChangeRequest.AddErrorMsg(mandatory, "Gender Value");
 
             if (ibusPermitChangeRequest.errorMsgList != null && ibusPermitChangeRequest.errorMsgList.Count == 0)
                 return true;
@@ -723,6 +727,8 @@ namespace InternalBusinessLogics
                     lbusPermit.idoBase.is_remark_to_be_in_letter = ibusPermitChangeRequest.idoBase.is_remark_to_be_in_letter;                  
                     lbusPermit.idoBase.letter_remarks = ibusPermitChangeRequest.idoBase.letter_remarks;
                     lbusPermit.idoBase.issued_date = DateTime.Now;
+                    lbusPermit.idoBase.GENDER_VALUE = ibusPermitChangeRequest.idoBase.gender_value;
+
                     new blPermit(lbusPermit).SavePermit();
 
 
