@@ -2443,6 +2443,40 @@ namespace InternalBusinessLogics
                                 //Permit End date should be with in ibusPermitApplication.idoBase.start_date and lcdoPermit.approved_to_date
                                 ibusPermitApplication.errorMsgList.Add(new uMessage() { errorMsgType = messageType.Error, errorMsg = string.Format(AdminWrapper.GetMessageBasedOnMessageNo(3563), ibusPermitApplication.idoBase.start_date.Value.ToString("dd/MMM/yyyy"), ibusPermitApplication.idoBase.approved_to_date.Value.ToString("dd/MMM/yyyy")) });
                             }
+
+                            //Newly Added...s StudyPermit Passport Expiry
+                            if (ibusPermitApplication.idoBase.permit_category_value == PermitApplicationConstants.PermitApplication.Study_permit_category)
+                            {
+                                if (ibusPermitApplication.ibusStudyPermitApplication?.ibusStudyPermitApplicationPrimaryApplicantDetail.idoBase?.date_of_expiry != null && ibusPermitApplication.idoBase.end_date > ibusPermitApplication.ibusStudyPermitApplication.ibusStudyPermitApplicationPrimaryApplicantDetail.idoBase.date_of_expiry)
+                                {
+                                    ibusPermitApplication.errorMsgList.Add(new uMessage() { errorMsgType = messageType.Error, errorMsg = string.Format(AdminWrapper.GetMessageBasedOnMessageNo(6002), ibusPermitApplication.ibusStudyPermitApplication.ibusStudyPermitApplicationPrimaryApplicantDetail.idoBase.date_of_expiry.Value.ToString("dd/MMM/yyyy")) });
+                                }
+                            }
+                            //Newly Added...s for ResidentPermit Passport Expiry
+                            if (ibusPermitApplication.idoBase.permit_category_value == PermitApplicationConstants.PermitApplication.resident_permit_category)
+                            {
+                                if (ibusPermitApplication.ibusResidentPermitApplication?.ibusResidentPermitApplicationPrimaryApplicantDetail.idoBase?.date_of_expiry != null && ibusPermitApplication.idoBase.end_date > ibusPermitApplication.ibusResidentPermitApplication?.ibusResidentPermitApplicationPrimaryApplicantDetail.idoBase?.date_of_expiry)
+                                {
+                                    ibusPermitApplication.errorMsgList.Add(new uMessage() { errorMsgType = messageType.Error, errorMsg = string.Format(AdminWrapper.GetMessageBasedOnMessageNo(6002), ibusPermitApplication.ibusResidentPermitApplication.ibusResidentPermitApplicationPrimaryApplicantDetail.idoBase.date_of_expiry.Value.ToString("dd/MMM/yyyy")) });
+                                }
+                            }
+                            //Newly Added...s WorkPermit Passport Expiry
+                            if (ibusPermitApplication.idoBase.permit_category_value == PermitApplicationConstants.PermitApplication.work_permit_category)
+                            {
+                                if (ibusPermitApplication.ibusWorkPermitApplication?.ibusWorkPermitApplicationPrimaryApplicantDetail.idoBase?.date_of_expiry != null && ibusPermitApplication.idoBase.end_date > ibusPermitApplication.ibusWorkPermitApplication?.ibusWorkPermitApplicationPrimaryApplicantDetail.idoBase?.date_of_expiry)
+                                {
+                                    ibusPermitApplication.errorMsgList.Add(new uMessage() { errorMsgType = messageType.Error, errorMsg = string.Format(AdminWrapper.GetMessageBasedOnMessageNo(6002), ibusPermitApplication.ibusWorkPermitApplication?.ibusWorkPermitApplicationPrimaryApplicantDetail.idoBase?.date_of_expiry.Value.ToString("dd/MMM/yyyy")) });
+                                }
+                            }
+                            ////Newly Added...s WorkPermit Passport Expiry
+                            //if (ibusPermitApplication.idoBase.permit_category_value == PermitApplicationConstants.PermitApplication.citizenship_category)
+                            //{
+                            //    if (ibusPermitApplication.ibusWorkPermitApplication?.ibusWorkPermitApplicationPrimaryApplicantDetail.idoBase?.date_of_expiry != null && ibusPermitApplication.idoBase.end_date > ibusPermitApplication.ibusWorkPermitApplication?.ibusWorkPermitApplicationPrimaryApplicantDetail.idoBase?.date_of_expiry)
+                            //    {
+                            //        ibusPermitApplication.errorMsgList.Add(new uMessage() { errorMsgType = messageType.Error, errorMsg = string.Format(AdminWrapper.GetMessageBasedOnMessageNo(6002), ibusPermitApplication.ibusWorkPermitApplication?.ibusWorkPermitApplicationPrimaryApplicantDetail.idoBase?.date_of_expiry.Value.ToString("dd/MMM/yyyy")) });
+                            //    }
+                            //}
+
                         }
 
                     }
@@ -2484,6 +2518,11 @@ namespace InternalBusinessLogics
                             {
                                 //Permit End date should be with in ibusPermitApplication.idoBase.start_date and lcdoPermit.approved_to_date
                                 ibusPermitApplication.errorMsgList.Add(new uMessage() { errorMsgType = messageType.Error, errorMsg = string.Format(AdminWrapper.GetMessageBasedOnMessageNo(3563), ibusPermitApplication.idoBase.start_date.Value.ToString("dd/MMM/yyyy"), ibusPermitApplication.idoBase.approved_to_date.Value.ToString("dd/MMM/yyyy")) });
+                            }
+                            //Newly Added....s for Exemption
+                            else if (ibusPermitApplication.ibusExemptionApplication?.ibusExemptionApplicationPrimaryApplicantDetail.idoBase?.date_of_expiry != null && ibusPermitApplication.idoBase.end_date > ibusPermitApplication.ibusExemptionApplication?.ibusExemptionApplicationPrimaryApplicantDetail.idoBase?.date_of_expiry)
+                            {
+                                ibusPermitApplication.errorMsgList.Add(new uMessage() { errorMsgType = messageType.Error, errorMsg = string.Format(AdminWrapper.GetMessageBasedOnMessageNo(6002), ibusPermitApplication.ibusExemptionApplication?.ibusExemptionApplicationPrimaryApplicantDetail.idoBase?.date_of_expiry.Value.ToString("dd/MMM/yyyy")) });
                             }
                         }
 
