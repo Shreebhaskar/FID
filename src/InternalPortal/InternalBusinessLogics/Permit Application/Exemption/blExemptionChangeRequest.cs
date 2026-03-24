@@ -1,19 +1,20 @@
-﻿using ApplicationObjects;
+﻿using AdminUtility;
+using ApplicationConstants;
+using ApplicationEntity;
+using ApplicationObjects;
+using ApplicationUtility;
+using DocumentFormat.OpenXml.Spreadsheet;
+using Galaxy.BaseModules;
 using Galaxy.BaseObjectLogics;
 using Galaxy.BaseObjects;
 using Galaxy.Common;
 using Galaxy.DBUtility;
 using Galaxy.SecurityServices;
-using ApplicationUtility;
-using ApplicationConstants;
 using Galaxy.Workflow.Template;
-using AdminUtility;
 using ITGAdminServiceContract;
-using Galaxy.BaseModules;
-using ApplicationEntity;
-using static ApplicationConstants.PermitApplicationConstants;
 using ITGCommonServiceContract;
-using DocumentFormat.OpenXml.Spreadsheet;
+using System.Data;
+using static ApplicationConstants.PermitApplicationConstants;
 using UserInfo = Galaxy.Common.UserInfo;
 
 namespace InternalBusinessLogics
@@ -410,6 +411,12 @@ namespace InternalBusinessLogics
                     ibusExemptionChangeRequest.AddErrorMsg("Please update any exemption details to initiate a change request.");
                     return false;
                 }
+                //newly added....s
+                if (ibusExemptionChangeRequest.idoBase.valid_to_date > ibusExemptionChangeRequest.idoBase.passport_expiry_date)
+                {
+                    ibusExemptionChangeRequest.errorMsgList.Add(new uMessage() { errorMsgType = messageType.Error, errorMsg = string.Format(AdminWrapper.GetMessageBasedOnMessageNo(6002), ibusExemptionChangeRequest.idoBase.passport_expiry_date.Value.ToString("dd/MMM/yyyy")) });
+                    return false;
+                }
             }
             return true;
         }
@@ -432,7 +439,8 @@ namespace InternalBusinessLogics
                 string.Equals(ibusExemptionChangeRequest.idoBase.is_remark_to_be_in_letter, lcdoExemption.is_remark_to_be_in_letter)&&
                 string.Equals(ibusExemptionChangeRequest.idoBase.letter_remarks, lcdoExemption.letter_remarks) &&
                 //Added...s
-                string.Equals(ibusExemptionChangeRequest.idoBase.gender_value, lcdoExemption.gender_value))
+                string.Equals(ibusExemptionChangeRequest.idoBase.gender_value, lcdoExemption.gender_value) &&
+                string.Equals(ibusExemptionChangeRequest.idoBase.passport_expiry_date, lcdoExemption.passport_expiry_date))
             {
                 return false;
             }
@@ -471,7 +479,6 @@ namespace InternalBusinessLogics
                 ibusExemptionChangeRequest.AddErrorMsg(mandatory, "Last Name");
             if (ibusExemptionChangeRequest.idoBase.date_of_birth == null)
                 ibusExemptionChangeRequest.AddErrorMsg(mandatory, "Date of birth");
-
             if (string.IsNullOrWhiteSpace(ibusExemptionChangeRequest.idoBase.passport_no))
                 ibusExemptionChangeRequest.AddErrorMsg(mandatory, "Passport No");
             if (string.IsNullOrWhiteSpace(ibusExemptionChangeRequest.idoBase.nationality_value))
@@ -485,6 +492,8 @@ namespace InternalBusinessLogics
             //Added....S
             if (string.IsNullOrWhiteSpace(ibusExemptionChangeRequest.idoBase.gender_value))
                 ibusExemptionChangeRequest.AddErrorMsg(mandatory, "Gender Value");
+            if(string.IsNullOrEmpty(ibusExemptionChangeRequest.idoBase.passport_expiry_date.ToString()))
+                ibusExemptionChangeRequest.AddErrorMsg(mandatory, "Passport Expiry Date");
 
             if (ibusExemptionChangeRequest.errorMsgList != null && ibusExemptionChangeRequest.errorMsgList.Count == 0)
                 return true;
@@ -586,6 +595,7 @@ namespace InternalBusinessLogics
                     lbusExemption.idoBase.issued_date =DateTime.Now;
                     //Added....s
                     lbusExemption.idoBase.gender_value = ibusExemptionChangeRequest.idoBase.gender_value;
+                    lbusExemption.idoBase.passport_expiry_date = ibusExemptionChangeRequest.idoBase.passport_expiry_date;
 
                     new blExemption(lbusExemption).SaveExemption();
 
@@ -606,13 +616,13 @@ namespace InternalBusinessLogics
             {
                 if (abusExemption != null)
                 {
+                    List<busExemption> lstdependentpermit = GetDependentExemptionList(abusExemption.idoBase.permit_application_id);
+
                     if (abusExemption.idoBase.applicant_type_value == PermitApplicationConstants.PermitApplication.document_for_primary_applicant_value && (abusExemption.idoBase.exemption_status_value == PermitApplicationConstants.PermitApplication.InActiveStatusForpermit || abusExemption.idoBase.exemption_status_value == PermitApplicationConstants.PermitApplication.RejectedStatusForpermit))
                     {
                         busPermitApplication lbusPermitApplication = new busPermitApplication();
                         lbusPermitApplication = LoadPermitApplicationDetail();
                         blPermitApplication lblPermitApplication = new blPermitApplication(lbusPermitApplication);
-
-                        List<busExemption> lstdependentpermit = GetDependentExemptionList(abusExemption.idoBase.permit_application_id);
 
                         if (lstdependentpermit != null && lstdependentpermit.Count > 0)
                         {
@@ -625,6 +635,55 @@ namespace InternalBusinessLogics
                                 new blExemption(dependentpermit).SaveExemption();
                             }
                         }
+                    }
+
+                    else if (abusExemption.idoBase.applicant_type_value == PermitApplicationConstants.PermitApplication.document_for_primary_applicant_value && lstdependentpermit.Count > 0)
+                    {
+                        DataSet ldtset = dlBase.SelectSP("APP_SP_LoadAllPermitApplicantDependentDetails", new string[] { "@PERMIT_APPLICATION_ID" }, new object[] { abusExemption.idoBase.permit_application_id });
+                        foreach (var dependentpermit in lstdependentpermit)
+                        {
+                            var table = ldtset.Tables[0];
+                            string passportColumn = table.Columns.Contains("PASSPORT_NO") ? "PASSPORT_NO" : "PASSPORT_NUMBER";
+                            var matchingRow = table.AsEnumerable().FirstOrDefault(r =>
+                                r[passportColumn] != DBNull.Value &&
+                                r[passportColumn].ToString() == dependentpermit.idoBase.passport_no);
+
+                            if (matchingRow == null)
+                                continue;
+                            string dependentRelationshipValue = matchingRow["RELATIONSHIP_VALUE"]?.ToString();
+
+                            DateTime dob = dependentpermit.idoBase.date_of_birth.Value;
+                            DateTime passportExpiryDate = dependentpermit.idoBase.passport_expiry_date.Value;
+                            DateTime permitValidityTo = ibusExemptionChangeRequest.idoBase.valid_to_date.Value;
+                            DateTime permitValidityFrom = ibusExemptionChangeRequest.idoBase.valid_from_date.Value;
+                            DateTime updatedValidityTo;
+
+                            if (dependentRelationshipValue == "SPOSE")
+                            {
+                                updatedValidityTo = permitValidityTo < passportExpiryDate ? permitValidityTo : passportExpiryDate;
+                            }
+                            else
+                            {
+                                DateTime eighteenthBirthday = dob.AddYears(18);
+
+                                updatedValidityTo = permitValidityTo;
+
+                                if (passportExpiryDate < updatedValidityTo)
+                                {
+                                    updatedValidityTo = passportExpiryDate;
+                                }
+
+                                if (eighteenthBirthday < updatedValidityTo)
+                                {
+                                    updatedValidityTo = eighteenthBirthday;
+                                }
+                            }
+                            dependentpermit.idoBase.is_status_updated = PermitApplicationConstants.Permit.Permit_Change_Request.Y;
+                            dependentpermit.idoBase.valid_from_date = permitValidityFrom;
+                            dependentpermit.idoBase.valid_to_date = updatedValidityTo;
+                            new blExemption(dependentpermit).SaveExemption();
+                        }
+
                     }
                 }
             }

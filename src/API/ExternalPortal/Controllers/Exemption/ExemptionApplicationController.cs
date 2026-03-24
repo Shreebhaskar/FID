@@ -389,7 +389,7 @@ namespace ExternalPortalAPI
                     var client1 = new ExemptionApplicationService.ExemptionApplicationServiceClient(channel1);
                     Empty empty = new Empty();
                     entPermitApplication lentPermitApplication = new entPermitApplication();
-                   lentPermitApplication = await client1.OpenExemptionApplicationAsync(aentLongData, gRPCMetadata.metadata);
+                    lentPermitApplication = await client1.OpenExemptionApplicationAsync(aentLongData, gRPCMetadata.metadata);
                     return await Task.FromResult(this.GetResponse(lentPermitApplication));
                 }
             }
@@ -445,7 +445,7 @@ namespace ExternalPortalAPI
                 {
                     var client1 = new ExemptionApplicationService.ExemptionApplicationServiceClient(channel1);
                     Empty empty = new Empty();
-                    entExemptionApplicationPrimaryApplicantOtherPassports lentExemptionApplicationPrimaryApplicantOtherPassports = new entExemptionApplicationPrimaryApplicantOtherPassports();                  
+                    entExemptionApplicationPrimaryApplicantOtherPassports lentExemptionApplicationPrimaryApplicantOtherPassports = new entExemptionApplicationPrimaryApplicantOtherPassports();
                     return await Task.FromResult(this.GetResponse(lentExemptionApplicationPrimaryApplicantOtherPassports));
                 }
             }
@@ -476,7 +476,7 @@ namespace ExternalPortalAPI
                 {
                     var client1 = new ExemptionApplicationService.ExemptionApplicationServiceClient(channel1);
                     Empty empty = new Empty();
-                    entExemptionApplicationPrimaryApplicantPreviousPassports lentExemptionApplicationPrimaryApplicantPreviousPassports = new entExemptionApplicationPrimaryApplicantPreviousPassports();                    
+                    entExemptionApplicationPrimaryApplicantPreviousPassports lentExemptionApplicationPrimaryApplicantPreviousPassports = new entExemptionApplicationPrimaryApplicantPreviousPassports();
                     return await Task.FromResult(this.GetResponse(lentExemptionApplicationPrimaryApplicantPreviousPassports));
                 }
             }
@@ -507,8 +507,8 @@ namespace ExternalPortalAPI
                 {
                     var client1 = new ExemptionApplicationService.ExemptionApplicationServiceClient(channel1);
                     Empty empty = new Empty();
-                  //  entExemptionApplicationPrimaryApplicantSpouseResidentialDetail lentExemptionApplicationPrimaryApplicantSpouseResidentialDetail = new entExemptionApplicationPrimaryApplicantSpouseResidentialDetail();
-                   entExemptionApplicationPrimaryApplicantSpouseResidentialDetail lentExemptionApplicationPrimaryApplicantSpouseResidentialDetail = await client1.CreateNewExemptionApplicationPrimaryApplicantSpouseResidentialDetailAsync(empty, gRPCMetadata.metadata);
+                    //  entExemptionApplicationPrimaryApplicantSpouseResidentialDetail lentExemptionApplicationPrimaryApplicantSpouseResidentialDetail = new entExemptionApplicationPrimaryApplicantSpouseResidentialDetail();
+                    entExemptionApplicationPrimaryApplicantSpouseResidentialDetail lentExemptionApplicationPrimaryApplicantSpouseResidentialDetail = await client1.CreateNewExemptionApplicationPrimaryApplicantSpouseResidentialDetailAsync(empty, gRPCMetadata.metadata);
                     return await Task.FromResult(this.GetResponse(lentExemptionApplicationPrimaryApplicantSpouseResidentialDetail));
                 }
             }
@@ -535,7 +535,7 @@ namespace ExternalPortalAPI
                 {
                     var client1 = new ExemptionApplicationService.ExemptionApplicationServiceClient(channel1);
                     Empty empty = new Empty();
-                  //  entExemptionApplicationPrimaryApplicantSpouseResidentialDetail lentExemptionApplicationPrimaryApplicantSpouseResidentialDetail = new entExemptionApplicationPrimaryApplicantSpouseResidentialDetail();
+                    //  entExemptionApplicationPrimaryApplicantSpouseResidentialDetail lentExemptionApplicationPrimaryApplicantSpouseResidentialDetail = new entExemptionApplicationPrimaryApplicantSpouseResidentialDetail();
                     entExemptionApplicationPrimaryApplicantSpouseResidentialDetail lentExemptionApplicationPrimaryApplicantSpouseResidentialDetail = await client1.SaveExemptionApplicationPrimaryApplicantSpouseResidentialDetailAsync(aentExemptionApplicationPrimaryApplicantSpouseResidentialDetail, gRPCMetadata.metadata);
                     return await Task.FromResult(this.GetResponse(lentExemptionApplicationPrimaryApplicantSpouseResidentialDetail));
                 }
@@ -563,7 +563,7 @@ namespace ExternalPortalAPI
                 {
                     var client1 = new ExemptionApplicationService.ExemptionApplicationServiceClient(channel1);
                     Empty empty = new Empty();
-                   // entExemptionApplicationPrimaryApplicantSpouseResidentialDetailList lentExemptionApplicationPrimaryApplicantSpouseResidentialDetailList = new entExemptionApplicationPrimaryApplicantSpouseResidentialDetailList();
+                    // entExemptionApplicationPrimaryApplicantSpouseResidentialDetailList lentExemptionApplicationPrimaryApplicantSpouseResidentialDetailList = new entExemptionApplicationPrimaryApplicantSpouseResidentialDetailList();
                     entExemptionApplicationPrimaryApplicantSpouseResidentialDetailList lentExemptionApplicationPrimaryApplicantSpouseResidentialDetailList = await client1.DeleteExemptionApplicationPrimaryApplicantSpouseResidentialDetailAsync(aentLongData, gRPCMetadata.metadata);
                     return await Task.FromResult(this.GetResponse(lentExemptionApplicationPrimaryApplicantSpouseResidentialDetailList));
                 }
@@ -594,8 +594,8 @@ namespace ExternalPortalAPI
                 {
                     var client1 = new ExemptionApplicationService.ExemptionApplicationServiceClient(channel1);
                     Empty empty = new Empty();
-                  //  entExemptionApplicationDocumentsList lentExemptionApplicationDocumentsList = new entExemptionApplicationDocumentsList()
-;                    entExemptionApplicationDocumentsList lentExemptionApplicationDocumentsList = await client1.DeleteApplicationDocumentBasedOnParameterAsync(aentLongData, gRPCMetadata.metadata);
+                    //  entExemptionApplicationDocumentsList lentExemptionApplicationDocumentsList = new entExemptionApplicationDocumentsList()
+                    ; entExemptionApplicationDocumentsList lentExemptionApplicationDocumentsList = await client1.DeleteApplicationDocumentBasedOnParameterAsync(aentLongData, gRPCMetadata.metadata);
                     return await Task.FromResult(this.GetResponse(lentExemptionApplicationDocumentsList));
                 }
             }
@@ -648,7 +648,7 @@ namespace ExternalPortalAPI
                 {
                     var client1 = new ExemptionApplicationService.ExemptionApplicationServiceClient(channel1);
                     Empty empty = new Empty();
-                   // entExemptionApplicationCharactorDeclarationList lentExemptionApplicationCharactorDeclarationList = new entExemptionApplicationCharactorDeclarationList();
+                    // entExemptionApplicationCharactorDeclarationList lentExemptionApplicationCharactorDeclarationList = new entExemptionApplicationCharactorDeclarationList();
                     entExemptionApplicationCharactorDeclarationList lentExemptionApplicationCharactorDeclarationList = await client1.LoadCharactorDeclarationBasedonReferenceTypeAsync(aentPermitApplication, gRPCMetadata.metadata);
                     return await Task.FromResult(this.GetResponse(lentExemptionApplicationCharactorDeclarationList));
                 }
@@ -676,8 +676,8 @@ namespace ExternalPortalAPI
                 {
                     var client1 = new ExemptionApplicationService.ExemptionApplicationServiceClient(channel1);
                     Empty empty = new Empty();
-                   // entPermitApplication lentPermitApplication=new entPermitApplication();  
-                   entPermitApplication lentPermitApplication = await client1.SaveCharactorDeclarationWithCommentsAsync(aentPermitApplication, gRPCMetadata.metadata);
+                    // entPermitApplication lentPermitApplication=new entPermitApplication();  
+                    entPermitApplication lentPermitApplication = await client1.SaveCharactorDeclarationWithCommentsAsync(aentPermitApplication, gRPCMetadata.metadata);
                     return await Task.FromResult(this.GetResponse(lentPermitApplication));
                 }
             }
@@ -704,8 +704,8 @@ namespace ExternalPortalAPI
                 {
                     var client1 = new ExemptionApplicationService.ExemptionApplicationServiceClient(channel1);
                     Empty empty = new Empty();
-                 //  entExemptionApplicationDeclarationList lentExemptionApplicationDeclarationList=new entExemptionApplicationDeclarationList();    
-                   entExemptionApplicationDeclarationList lentExemptionApplicationDeclarationList = await client1.LoadApplicationDeclarationBasedonReferenceTypeAsync(aentPermitApplication, gRPCMetadata.metadata);
+                    //  entExemptionApplicationDeclarationList lentExemptionApplicationDeclarationList=new entExemptionApplicationDeclarationList();    
+                    entExemptionApplicationDeclarationList lentExemptionApplicationDeclarationList = await client1.LoadApplicationDeclarationBasedonReferenceTypeAsync(aentPermitApplication, gRPCMetadata.metadata);
                     return await Task.FromResult(this.GetResponse(lentExemptionApplicationDeclarationList));
                 }
             }
@@ -732,8 +732,8 @@ namespace ExternalPortalAPI
                 {
                     var client1 = new ExemptionApplicationService.ExemptionApplicationServiceClient(channel1);
                     Empty empty = new Empty();
-                  //  entPermitApplication lentPermitApplication = new entPermitApplication();
-                   entPermitApplication lentPermitApplication = await client1.SaveApplicationDeclarationWithCommentsAsync(aentPermitApplication, gRPCMetadata.metadata);
+                    //  entPermitApplication lentPermitApplication = new entPermitApplication();
+                    entPermitApplication lentPermitApplication = await client1.SaveApplicationDeclarationWithCommentsAsync(aentPermitApplication, gRPCMetadata.metadata);
                     return await Task.FromResult(this.GetResponse(lentPermitApplication));
                 }
             }
@@ -761,8 +761,8 @@ namespace ExternalPortalAPI
                     var client1 = new ExemptionApplicationService.ExemptionApplicationServiceClient(channel1);
                     Empty empty = new Empty();
                     //entPermitApplication lentPermitApplication = await client1.LoadPermitApplicationforReviewAsync(aentLongData, gRPCMetadata.metadata);
-                 entPermitApplication lentPermitApplication=new entPermitApplication();
-                 //entPermitApplication lentPermitApplication = await client1.LoadPermitApplicationforPreviewAsync(aentLongData, this.gRPCMetadata.metadata);
+                    entPermitApplication lentPermitApplication = new entPermitApplication();
+                    //entPermitApplication lentPermitApplication = await client1.LoadPermitApplicationforPreviewAsync(aentLongData, this.gRPCMetadata.metadata);
                     return await Task.FromResult(this.GetResponse(lentPermitApplication));
                 }
             }
@@ -790,8 +790,8 @@ namespace ExternalPortalAPI
                 {
                     var client1 = new ExemptionApplicationService.ExemptionApplicationServiceClient(channel1);
                     Empty lempty = new Empty();
-                   //entExemptionApplicationParentsDetailsInFiji lentExemptionApplicationParentsDetailsInFiji = new entExemptionApplicationParentsDetailsInFiji();
-                   entExemptionApplicationParentsDetailsInFiji lentExemptionApplicationParentsDetailsInFiji = await client1.CreateExemptionApplicationParentsDetailsInFijiAsync(lempty, gRPCMetadata.metadata);
+                    //entExemptionApplicationParentsDetailsInFiji lentExemptionApplicationParentsDetailsInFiji = new entExemptionApplicationParentsDetailsInFiji();
+                    entExemptionApplicationParentsDetailsInFiji lentExemptionApplicationParentsDetailsInFiji = await client1.CreateExemptionApplicationParentsDetailsInFijiAsync(lempty, gRPCMetadata.metadata);
                     return await Task.FromResult(this.GetResponse(lentExemptionApplicationParentsDetailsInFiji));
                 }
             }
@@ -816,7 +816,7 @@ namespace ExternalPortalAPI
                 {
                     var client1 = new ExemptionApplicationService.ExemptionApplicationServiceClient(channel1);
                     Empty lempty = new Empty();
-                   // entExemptionApplicationParentsDetailsInFijiList lentExemptionApplicationParentsDetailsInFijiList = new entExemptionApplicationParentsDetailsInFijiList();
+                    // entExemptionApplicationParentsDetailsInFijiList lentExemptionApplicationParentsDetailsInFijiList = new entExemptionApplicationParentsDetailsInFijiList();
                     entExemptionApplicationParentsDetailsInFijiList lentExemptionApplicationParentsDetailsInFijiList = await client1.SaveExemptionApplicationParentsDetailsInFijiAsync(aentExemptionApplicationParentsDetailsInFiji, gRPCMetadata.metadata);
                     return await Task.FromResult(this.GetResponse(lentExemptionApplicationParentsDetailsInFijiList));
                 }
@@ -843,7 +843,7 @@ namespace ExternalPortalAPI
                 {
                     var client1 = new ExemptionApplicationService.ExemptionApplicationServiceClient(channel1);
                     Empty lempty = new Empty();
-                  //  entExemptionApplicationParentsDetailsInFiji lentExemptionApplicationParentsDetailsInFiji = new entExemptionApplicationParentsDetailsInFiji();
+                    //  entExemptionApplicationParentsDetailsInFiji lentExemptionApplicationParentsDetailsInFiji = new entExemptionApplicationParentsDetailsInFiji();
                     entExemptionApplicationParentsDetailsInFiji lentExemptionApplicationParentsDetailsInFiji = await client1.OpenExemptionApplicationParentsDetailsInFijiAsync(aentLongData, gRPCMetadata.metadata);
                     return await Task.FromResult(this.GetResponse(lentExemptionApplicationParentsDetailsInFiji));
                 }
@@ -869,7 +869,7 @@ namespace ExternalPortalAPI
                 {
                     var client1 = new ExemptionApplicationService.ExemptionApplicationServiceClient(channel1);
                     Empty lempty = new Empty();
-                   // entExemptionApplicationParentsDetailsInFijiList lentExemptionApplicationParentsDetailsInFijiList = new entExemptionApplicationParentsDetailsInFijiList();
+                    // entExemptionApplicationParentsDetailsInFijiList lentExemptionApplicationParentsDetailsInFijiList = new entExemptionApplicationParentsDetailsInFijiList();
                     entExemptionApplicationParentsDetailsInFijiList lentExemptionApplicationParentsDetailsInFijiList = await client1.DeleteExemptionApplicationParentsDetailsInFijiAsync(aentLongData, gRPCMetadata.metadata);
                     return await Task.FromResult(this.GetResponse(lentExemptionApplicationParentsDetailsInFijiList));
                 }
@@ -953,8 +953,8 @@ namespace ExternalPortalAPI
                 {
                     var client1 = new ExemptionApplicationService.ExemptionApplicationServiceClient(channel1);
                     Empty lempty = new Empty();
-                   // entExemptionApplicationGuardianDetailsInFiji lentExemptionApplicationGuardianDetailsInFiji = new entExemptionApplicationGuardianDetailsInFiji();
-                     entExemptionApplicationGuardianDetailsInFiji lentExemptionApplicationGuardianDetailsInFiji = await client1.OpenExemptionApplicationGuardianDetailsInFijiAsync(aentLongData, gRPCMetadata.metadata);
+                    // entExemptionApplicationGuardianDetailsInFiji lentExemptionApplicationGuardianDetailsInFiji = new entExemptionApplicationGuardianDetailsInFiji();
+                    entExemptionApplicationGuardianDetailsInFiji lentExemptionApplicationGuardianDetailsInFiji = await client1.OpenExemptionApplicationGuardianDetailsInFijiAsync(aentLongData, gRPCMetadata.metadata);
                     return await Task.FromResult(this.GetResponse(lentExemptionApplicationGuardianDetailsInFiji));
                 }
             }
@@ -980,7 +980,7 @@ namespace ExternalPortalAPI
                 {
                     var client1 = new ExemptionApplicationService.ExemptionApplicationServiceClient(channel1);
                     Empty lempty = new Empty();
-                   // entExemptionApplicationParentsDetailsInFijiList lentExemptionApplicationParentsDetailsInFijiList = new entExemptionApplicationParentsDetailsInFijiList();
+                    // entExemptionApplicationParentsDetailsInFijiList lentExemptionApplicationParentsDetailsInFijiList = new entExemptionApplicationParentsDetailsInFijiList();
                     entExemptionApplicationGuardianDetailsInFijiList lentExemptionApplicationGuardianDetailsInFijiList = await client1.DeleteExemptionApplicationGuardianDetailsInFijiAsync(aentLongData, gRPCMetadata.metadata);
                     return await Task.FromResult(this.GetResponse(lentExemptionApplicationGuardianDetailsInFijiList));
                 }
@@ -992,7 +992,7 @@ namespace ExternalPortalAPI
         }
         #endregion
 
-    
+
 
 
         #region  LoadExemptionPrimaryApplicantGuardianDetails
@@ -1010,7 +1010,7 @@ namespace ExternalPortalAPI
                 {
                     var client1 = new ExemptionApplicationService.ExemptionApplicationServiceClient(channel1);
                     Empty lempty = new Empty();
-                  //  entExemptionApplicationGuardianDetailsInFijiList lentExemptionApplicationGuardianDetailsInFijiList = new entExemptionApplicationGuardianDetailsInFijiList();
+                    //  entExemptionApplicationGuardianDetailsInFijiList lentExemptionApplicationGuardianDetailsInFijiList = new entExemptionApplicationGuardianDetailsInFijiList();
                     entExemptionApplicationGuardianDetailsInFijiList LentExemptionApplicationGuardianDetailsInFijiList = await client1.LoadPrimaryApplicantGuardianDetailsAsync(aentPermitApplication, gRPCMetadata.metadata);
                     return await Task.FromResult(this.GetResponse(LentExemptionApplicationGuardianDetailsInFijiList));
                 }
@@ -1169,7 +1169,7 @@ namespace ExternalPortalAPI
                 {
                     var client1 = new ExemptionApplicationService.ExemptionApplicationServiceClient(channel1);
                     Empty lempty = new Empty();
-                   // entExemptionApplicationPrimaryApplicantOtherPassports lentExemptionApplicationPrimaryApplicantOtherPassports = new entExemptionApplicationPrimaryApplicantOtherPassports();
+                    // entExemptionApplicationPrimaryApplicantOtherPassports lentExemptionApplicationPrimaryApplicantOtherPassports = new entExemptionApplicationPrimaryApplicantOtherPassports();
                     entExemptionApplicationPrimaryApplicantOtherPassports lentExemptionApplicationPrimaryApplicantOtherPassports = await client1.createExemptionApplicationPrimaryApplicantOtherPassportsAsync(lempty, gRPCMetadata.metadata);
                     return await Task.FromResult(this.GetResponse(lentExemptionApplicationPrimaryApplicantOtherPassports));
                 }

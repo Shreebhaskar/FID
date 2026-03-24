@@ -83,7 +83,7 @@ namespace ImmigrationSearchExternalService
                                 + "," + PermitApplicationConstants.PI_Uplift.PIUpliftcurrentlocation
                                 + "," + PermitApplicationConstants.PI_Uplift.PIUpliftPurpose
                                 + "," + PermitApplicationConstants.PI_Uplift.PIUpliftPermitCategory
-                                + ","+ PermitApplicationConstants.ImmigrationSearch.ImmigrationSearchType
+                                + "," + PermitApplicationConstants.ImmigrationSearch.ImmigrationSearchType
                      + "," + PermitApplicationConstants.ResidentPermit.Special_purpose;
 
                 entconfigValueList lentconfigValueList = AdminWrapper.GetAllConfigValueByConfigIDs(config_ids);
@@ -289,7 +289,7 @@ namespace ImmigrationSearchExternalService
                 lbusImmigrationStatusSearchApplication.start_date_from = ApplicationWrapper.setFromDate(lbusImmigrationStatusSearchApplication.start_date_from);
                 lbusImmigrationStatusSearchApplication.start_date_to = ApplicationWrapper.SetToDate(lbusImmigrationStatusSearchApplication.start_date_to);
 
-                result = blBase.SearchResultSetByPage<busImmigrationApplicationSearchSet,busImmigrationStatusSearchApplication>(lbusImmigrationStatusSearchApplication);
+                result = blBase.SearchResultSetByPage<busImmigrationApplicationSearchSet, busImmigrationStatusSearchApplication>(lbusImmigrationStatusSearchApplication);
 
                 if (result.SearchResult != null && result.SearchResult.Count > 0)
                 {
@@ -448,7 +448,7 @@ namespace ImmigrationSearchExternalService
             {
                 lbusPermitApplication.GetBus(request);
                 blImmigrationSearchApplication lblImmigrationSearchApplication = new blImmigrationSearchApplication(lbusPermitApplication);
-                lentDDLData=lblImmigrationSearchApplication.LoadImmigrationSearchDiclaimerDocumentList();
+                lentDDLData = lblImmigrationSearchApplication.LoadImmigrationSearchDiclaimerDocumentList();
             }
             catch (Exception ex)
             {
@@ -466,7 +466,7 @@ namespace ImmigrationSearchExternalService
             {
                 lbusPermitApplication.GetBus(request);
                 blImmigrationSearchApplication lblImmigrationSearchApplication = new blImmigrationSearchApplication(lbusPermitApplication);
-                lentImmigrationSearchApplicationDocumentslist=lblImmigrationSearchApplication.LoadDocumentBasedonReferenceType(lbusPermitApplication.ibusImmigrationSearchApplication.idoBase.immigration_search_application_id);
+                lentImmigrationSearchApplicationDocumentslist = lblImmigrationSearchApplication.LoadDocumentBasedonReferenceType(lbusPermitApplication.ibusImmigrationSearchApplication.idoBase.immigration_search_application_id);
             }
             catch (Exception ex)
             {
@@ -484,7 +484,7 @@ namespace ImmigrationSearchExternalService
             {
                 lbusPermitApplication.GetBus(request);
                 blImmigrationSearchApplication lblImmigrationSearchApplication = new blImmigrationSearchApplication(lbusPermitApplication);
-                lentImmigrationSearchApplicationDeclarationlist=lblImmigrationSearchApplication.LoadApplicationDeclarationBasedonReferenceType();
+                lentImmigrationSearchApplicationDeclarationlist = lblImmigrationSearchApplication.LoadApplicationDeclarationBasedonReferenceType();
             }
             catch (Exception ex)
             {
@@ -638,7 +638,7 @@ namespace ImmigrationSearchExternalService
                 DBInfo.iDBInfo.BeginTransaction();
                 lbusImmigrationSearchApplicationProofOfCitizenshipDetails.GetBus(request);
                 blImmigrationSearchApplicationProofOfCitizenshipDetails lblImmigrationSearchApplicationProofOfCitizenshipDetails = new blImmigrationSearchApplicationProofOfCitizenshipDetails(lbusImmigrationSearchApplicationProofOfCitizenshipDetails);
-                lstbusImmigrationSearchApplicationProofOfCitizenshipDetails=lblImmigrationSearchApplicationProofOfCitizenshipDetails.SavePrimaryApplicantProofOfCitizenshipDetails();
+                lstbusImmigrationSearchApplicationProofOfCitizenshipDetails = lblImmigrationSearchApplicationProofOfCitizenshipDetails.SavePrimaryApplicantProofOfCitizenshipDetails();
                 DBInfo.iDBInfo.EndTransaction();
             }
             catch (Exception ex)
@@ -679,7 +679,7 @@ namespace ImmigrationSearchExternalService
                     DBInfo.iDBInfo.BeginTransaction();
                     lbusImmigrationSearchApplicationProofOfCitizenshipDetails.idoBase.immigration_search_application_proof_of_citizenship_details_id = request.Data;
                     blImmigrationSearchApplicationProofOfCitizenshipDetails lblImmigrationSearchApplicationProofOfCitizenshipDetails = new blImmigrationSearchApplicationProofOfCitizenshipDetails(lbusImmigrationSearchApplicationProofOfCitizenshipDetails);
-                    lstbusImmigrationSearchApplicationProofOfCitizenshipDetails=lblImmigrationSearchApplicationProofOfCitizenshipDetails.DeleteImmigrationSearchApplicationProofOfCitizenshipDetails();
+                    lstbusImmigrationSearchApplicationProofOfCitizenshipDetails = lblImmigrationSearchApplicationProofOfCitizenshipDetails.DeleteImmigrationSearchApplicationProofOfCitizenshipDetails();
                     DBInfo.iDBInfo.EndTransaction();
                 }
             }
@@ -712,3 +712,5 @@ namespace ImmigrationSearchExternalService
         }
     }
 }
+
+        

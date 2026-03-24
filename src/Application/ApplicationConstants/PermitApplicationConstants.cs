@@ -1080,5 +1080,9 @@ namespace ApplicationConstants
             public const string AuthorizedLogionUserGroupConst = "PPLOH";
 
         }
+        public class GroupConstants
+        {
+            public const string Minister_Designation_Value = "MINTR";
+        }
     }
 }

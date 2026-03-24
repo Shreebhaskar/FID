@@ -5426,6 +5426,7 @@ namespace ExternalBusinessLogics
                         }
 
                     }
+                    CheckPermitStatusValue();
                 }
             }
             catch (Exception ex)
@@ -6072,6 +6073,9 @@ namespace ExternalBusinessLogics
             ibusPermitApplication.idoBase.permit_application_id = alngPermitApplicationId;
             blPermitApplication lblPermitApplication = new blPermitApplication(ibusPermitApplication);
             lblPermitApplication.Open();
+
+            blBase lblBase = new blBase(ibusPermitApplication);
+            lblBase.Open();
 
             if (ibusPermitApplication.idoBase.permit_category_value == "RESPR")
             {
@@ -15870,6 +15874,44 @@ new string[] { "=", "=" }, new object[] { ibusPermitApplication.idoBase.principa
                 throw ex;
             }
             return byteResult;
+        }
+
+        private void CheckPermitStatusValue()
+        {
+            var category = ibusPermitApplication.idoBase.permit_category_value;
+            var permitApplicationId = ibusPermitApplication.idoBase.permit_application_id;
+
+            if (category == PermitApplicationConstants.PermitApplication.Visitors_Visa_category)
+            {
+                var visa = dlBase.Select<busVisa>(new string[] { "PERMIT_APPLICATION_ID" }, new string[] { "=" }, new object[] { permitApplicationId }).OrderBy(x => x.idoBase.visa_id).FirstOrDefault();
+
+                if (visa?.idoBase?.visa_id > 0) SetPermitStatus(visa.idoBase.permit_status_value, visa.idoBase.ibms_permit_ref_no, visa.idoBase.permit_number);
+            }
+            else if (category == PermitApplicationConstants.PermitApplication.exemption_category)
+            {
+                var exemption = dlBase.Select<busExemption>(new string[] { "PERMIT_APPLICATION_ID" }, new string[] { "=" }, new object[] { permitApplicationId }).OrderBy(x => x.idoBase.exemption_id).FirstOrDefault();
+
+                if (exemption?.idoBase?.exemption_id > 0) SetPermitStatus(exemption.idoBase.exemption_status_value, exemption.idoBase.ibms_exemption_ref_no, exemption.idoBase.exemption_number);
+            }
+            else if (category == PermitApplicationConstants.PermitApplication.citizenship_category)
+            {
+                var citizenship = dlBase.Select<busCitizenship>(new string[] { "PERMIT_APPLICATION_ID" }, new string[] { "=" }, new object[] { permitApplicationId }).OrderBy(x => x.idoBase.citizenship_id).FirstOrDefault();
+
+                if (citizenship?.idoBase?.citizenship_id > 0) SetPermitStatus(citizenship.idoBase.permit_status_value, citizenship.idoBase.ibms_permit_ref_no, citizenship.idoBase.permit_number);
+            }
+            else
+            {
+                var permit = dlBase.Select<busPermit>(new string[] { "PERMIT_APPLICATION_ID" }, new string[] { "=" }, new object[] { permitApplicationId }).OrderBy(x => x.idoBase.permit_id).FirstOrDefault();
+
+                if (permit?.idoBase?.permit_id > 0) SetPermitStatus(permit.idoBase.permit_status_value, permit.idoBase.ibms_permit_ref_no, permit.idoBase.permit_number);
+            }
+        }
+
+        private void SetPermitStatus(string status, string refNo, string permitNumber)
+        {
+            ibusPermitApplication.idoBase.permit_status_value = status;
+
+            ibusPermitApplication.idoBase.is_permit_active = (status == PermitApplicationConstants.PermitApplication.ActiveStatusForpermit && !string.IsNullOrEmpty(refNo) && !string.IsNullOrEmpty(permitNumber)) ? "Y" : "N";
         }
     }
 }
