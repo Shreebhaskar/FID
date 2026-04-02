@@ -5651,7 +5651,7 @@ namespace ExternalBusinessLogics
             }
         }
 
-        public byte[] PrintPermitLetter()
+        public byte[] PrintPermitLetter()//external
         {
             byte[] byteResult = null;
             try
@@ -5753,6 +5753,10 @@ namespace ExternalBusinessLogics
                                 if (rw["LETTER_REMARKS"] != DBNull.Value)
                                 {
                                     lbusPrintPermit.LETTER_REMARKS = Convert.ToString(rw["LETTER_REMARKS"]);
+                                }
+                                if (rw["PERMIT_TYPE_VALUE"] != DBNull.Value)
+                                {
+                                    lbusPrintPermit.PERMIT_TYPE_VALUE = Convert.ToString(rw["PERMIT_TYPE_VALUE"]);
                                 }
                             }
 

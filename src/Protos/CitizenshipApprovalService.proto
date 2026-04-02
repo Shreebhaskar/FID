@@ -40,7 +40,7 @@ service CitizenshipApprovalService{
    rpc PrintcitizenshipRejectionLetter(CommonTypes.entLongData) returns(CommonTypes.entByteData);
    rpc LoadInterviewSlotTimeBasedOnDate(CommonTypes.entStringData) returns (CommonTypes.entDDLData);
 
-
+   rpc UploadCitizenshipCertificate (CitizenshipApplication.entCitizenshipCertificate) returns (CitizenshipApplication.entCitizenshipCertificate);
 }
 
 

@@ -31,6 +31,8 @@ namespace ApplicationUtility
             {
                 string Err;
 
+                var obj = JsonConvert.SerializeObject(abusPrintPermit);
+
                 RestRequest request = new RestRequest("PRINT_PERMIT", Method.POST);
                 request.AddJsonBody(abusPrintPermit);
                 var response = request.ExecuteTemplateServiceAsync(_client, out Err);

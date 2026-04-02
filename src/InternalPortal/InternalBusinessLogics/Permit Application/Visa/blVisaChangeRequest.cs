@@ -145,7 +145,7 @@ namespace InternalBusinessLogics
             if (ibusVisaChangeRequest.errorMsgList == null)
                 ibusVisaChangeRequest.errorMsgList = new List<uMessage>();
 
-            if (!CheckChangeRequestAlreadyExists())
+            if (ValidatePermitChangeRequestMandatoryFields() && !CheckChangeRequestAlreadyExists())
             {
                 if (CheckDataModificationIsDoneOrNot())
                 {
@@ -158,6 +158,45 @@ namespace InternalBusinessLogics
 
             return false;
 
+        }
+
+        private bool ValidatePermitChangeRequestMandatoryFields()
+        {
+            if (ibusVisaChangeRequest.errorMsgList == null)
+                ibusVisaChangeRequest.errorMsgList = new List<uMessage>();
+            string mandatory = "{0} is mandatory.";
+
+            if (string.IsNullOrWhiteSpace(ibusVisaChangeRequest.idoBase.comments))
+                ibusVisaChangeRequest.AddErrorMsg(mandatory, "Comments");
+            if (string.IsNullOrWhiteSpace(ibusVisaChangeRequest.idoBase.request_status_value))
+                ibusVisaChangeRequest.AddErrorMsg(mandatory, "Request status");
+            if (ibusVisaChangeRequest.idoBase.visa_id <= 0)
+                ibusVisaChangeRequest.AddErrorMsg(mandatory, "Permit Id");
+            if (string.IsNullOrWhiteSpace(ibusVisaChangeRequest.idoBase.first_name))
+                ibusVisaChangeRequest.AddErrorMsg(mandatory, "First Name");
+            if (string.IsNullOrWhiteSpace(ibusVisaChangeRequest.idoBase.last_name))
+                ibusVisaChangeRequest.AddErrorMsg(mandatory, "Last Name");
+            if (ibusVisaChangeRequest.idoBase.date_of_birth == null)
+                ibusVisaChangeRequest.AddErrorMsg(mandatory, "Date of birth");
+            if (string.IsNullOrWhiteSpace(ibusVisaChangeRequest.idoBase.passport_no))
+                ibusVisaChangeRequest.AddErrorMsg(mandatory, "Passport No");
+            if (string.IsNullOrWhiteSpace(ibusVisaChangeRequest.idoBase.nationality_value))
+                ibusVisaChangeRequest.AddErrorMsg(mandatory, "Nationality");
+            if (ibusVisaChangeRequest.idoBase.valid_from_date == null)
+                ibusVisaChangeRequest.AddErrorMsg(mandatory, "Valid From Date");
+            if (ibusVisaChangeRequest.idoBase.valid_to_date == null)
+                ibusVisaChangeRequest.AddErrorMsg(mandatory, "Valid To Date");
+            if (string.IsNullOrWhiteSpace(ibusVisaChangeRequest.idoBase.permit_status_value))
+                ibusVisaChangeRequest.AddErrorMsg(mandatory, "Permit Status Value");
+            if (string.IsNullOrWhiteSpace(ibusVisaChangeRequest.idoBase.gender_value))
+                ibusVisaChangeRequest.AddErrorMsg(mandatory, "Gender Value");
+            if (string.IsNullOrWhiteSpace(ibusVisaChangeRequest.idoBase.passport_expiry_date.ToString()))
+                ibusVisaChangeRequest.AddErrorMsg(mandatory, "Passport Expiry Date");
+
+            if (ibusVisaChangeRequest.errorMsgList != null && ibusVisaChangeRequest.errorMsgList.Count == 0)
+                return true;
+
+            return false;
         }
 
         private void ValidateLoggedUserIsValid()

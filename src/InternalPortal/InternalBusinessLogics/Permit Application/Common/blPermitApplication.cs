@@ -198,7 +198,7 @@ namespace InternalBusinessLogics
             }
         }
 
-        public byte[] PrintPermitLetter(bool is_mail = false, long permit_application_id = 0)
+        public byte[] PrintPermitLetter(bool is_mail = false, long permit_application_id = 0)////internal
         {
             byte[] byteResult = null;
             try

@@ -405,6 +405,7 @@ message entPermitApplicationSearchResultset{
     string color_code=39;   
     
     int64 permit_id = 40;
+    string permit_status_value =41;
 } 
 message entPermitApplicationRecommendation { 
         int64 permit_application_recommendation_id = 1 ;
