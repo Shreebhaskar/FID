@@ -151,7 +151,10 @@ namespace ApplicationObjects
  
         [DataMember] 
         [ITGColumn(ColumnName = "APPROVED_TO_DATE")]
-        public DateTime? approved_to_date  {get;set;} 
- 
+        public DateTime? approved_to_date  {get;set;}
+
+        [DataMember]
+        [ITGColumn(ColumnName = "IS_BANNED_PERMANENTLY")]
+        public string is_banned_permanently { get; set; }
     } 
 } 

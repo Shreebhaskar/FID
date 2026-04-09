@@ -570,10 +570,10 @@ namespace ImmigrationStatusService
                 }
                 else
                 {
-                   lentByteData.Msg = ApplicationWrapper.Messages.SetentErrorMessages(2461);
+                    lentByteData.Msg = ApplicationWrapper.Messages.SetentErrorMessages(2461);
                 }
                 return Task.FromResult(lentByteData);
-                }
+            }
             catch (Exception ex)
             {
                 throw ex.ReThrowException();

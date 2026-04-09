@@ -171,5 +171,9 @@ namespace ApplicationObjects
         [DataMember]
         [ITGColumn(ColumnName = "LETTER_REMARKS")]
         public string letter_remarks { get; set; }
+
+        [DataMember]
+        [ITGColumn(ColumnName = "IS_BANNED_PERMANENTLY")]
+        public string is_banned_permanently { get; set; }
     }
 }

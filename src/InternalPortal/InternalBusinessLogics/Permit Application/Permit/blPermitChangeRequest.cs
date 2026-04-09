@@ -1,19 +1,20 @@
-﻿using ApplicationObjects;
+﻿using AdminUtility;
+using ApplicationConstants;
+using ApplicationEntity;
+using ApplicationObjects;
+using ApplicationUtility;
+using DocumentFormat.OpenXml.Spreadsheet;
+using Galaxy.BaseModules;
 using Galaxy.BaseObjectLogics;
 using Galaxy.BaseObjects;
 using Galaxy.Common;
 using Galaxy.DBUtility;
 using Galaxy.SecurityServices;
-using ApplicationUtility;
-using ApplicationConstants;
 using Galaxy.Workflow.Template;
-using AdminUtility;
 using ITGAdminServiceContract;
-using Galaxy.BaseModules;
-using ApplicationEntity;
-using static ApplicationConstants.PermitApplicationConstants;
 using ITGCommonServiceContract;
-using DocumentFormat.OpenXml.Spreadsheet;
+using System.Data;
+using static ApplicationConstants.PermitApplicationConstants;
 using UserInfo = Galaxy.Common.UserInfo;
 
 namespace InternalBusinessLogics
@@ -153,7 +154,7 @@ namespace InternalBusinessLogics
                         }
                     }
 
-                    
+
                 }
                 Save();
                 SaveRemarktoChangeIndetails();
@@ -234,12 +235,12 @@ namespace InternalBusinessLogics
             {
                 string query = "select * from APP_PERMIT_APPLICATION_RECOMMENDATION_REMARK with(nolock) where IS_REMARKS_ON_CHANGE_IN_DETAILS ='Y'and PERMIT_APPLICATION_RECOMMENDATION_ID in(select PERMIT_APPLICATION_RECOMMENDATION_ID from APP_PERMIT_APPLICATION_RECOMMENDATION with(nolock)where PERMIT_APPLICATION_ID = @PERMIT_APPLICATION_ID) ";
 
-                 lscdoPermitApplicationRecommendationRemark = dlBase.Select<cdoPermitApplicationRecommendationRemark>(query, new string[] { "@PERMIT_APPLICATION_ID" }, new object[] { ibusPermitChangeRequest.idoBase.permit_application_id }).ToList();
-                
-                
+                lscdoPermitApplicationRecommendationRemark = dlBase.Select<cdoPermitApplicationRecommendationRemark>(query, new string[] { "@PERMIT_APPLICATION_ID" }, new object[] { ibusPermitChangeRequest.idoBase.permit_application_id }).ToList();
+
+
                 if (lscdoPermitApplicationRecommendationRemark != null && lscdoPermitApplicationRecommendationRemark.Count > 0)
                 {
-                    foreach(var obj in lscdoPermitApplicationRecommendationRemark)
+                    foreach (var obj in lscdoPermitApplicationRecommendationRemark)
                     {
                         busPermitApplicationRecommendationRemark lbusPermitApplicationRecommendationRemark = new busPermitApplicationRecommendationRemark();
                         lbusPermitApplicationRecommendationRemark.idoBase = obj;
@@ -342,7 +343,6 @@ namespace InternalBusinessLogics
                         lbusPermitApplication.idoBase.recommendation_value = PermitApplicationConstants.PermitApplication.approved_recommendation_value;
                         lbusPermitApplication.idoBase.start_date = abusPermit.idoBase.valid_from_date;
                         lbusPermitApplication.idoBase.end_date = abusPermit.idoBase.valid_to_date;
-
                         lbusPermitApplication.idoBase.permit_number = abusPermit.idoBase.permit_number;
                     }
                     lblPermitApplication.SavePermitApplication();
@@ -474,7 +474,7 @@ namespace InternalBusinessLogics
 
                 if (currentStatus == previousStatus)
                 {
-                    metaDataName = PermitApplicationConstants.Permit.Permit_Change_Request.PERMIT_CHANGE_REQUEST_OFFICER_META 
+                    metaDataName = PermitApplicationConstants.Permit.Permit_Change_Request.PERMIT_CHANGE_REQUEST_OFFICER_META
                         + "," + PermitApplicationConstants.Permit.Permit_Change_Request.PERMIT_CHANGE_REQUEST_MANAGER_META
                         + "," + PermitApplicationConstants.Permit.Permit_Change_Request.PERMIT_CHANGE_REQUEST_DIRECTOR_META
                         + "," + PermitApplicationConstants.Permit.Permit_Change_Request.PERMIT_CHANGE_REQUEST_PS_META
@@ -484,7 +484,7 @@ namespace InternalBusinessLogics
                     (currentStatus == PermitApplicationConstants.PermitApplication.InActiveStatusForpermit ||
                     currentStatus == PermitApplicationConstants.PermitApplication.RejectedStatusForpermit))
                 {
-                    metaDataName = PermitApplicationConstants.Permit.Permit_Change_Request.PERMIT_CHANGE_REQUEST_OFFICER_META 
+                    metaDataName = PermitApplicationConstants.Permit.Permit_Change_Request.PERMIT_CHANGE_REQUEST_OFFICER_META
                         + "," + PermitApplicationConstants.Permit.Permit_Change_Request.PERMIT_CHANGE_REQUEST_MANAGER_META
                             + "," + PermitApplicationConstants.Permit.Permit_Change_Request.PERMIT_CHANGE_REQUEST_DIRECTOR_META
                         + "," + PermitApplicationConstants.Permit.Permit_Change_Request.PERMIT_CHANGE_REQUEST_PS_META
@@ -503,7 +503,7 @@ namespace InternalBusinessLogics
                 }
 
                 entUserList lentUserList = AdminWrapper.GetUsersBasedOnConfiguredMetaData(
-                    PermitApplicationConstants.PermitApplication.permit_application_group_config_id, 
+                    PermitApplicationConstants.PermitApplication.permit_application_group_config_id,
                     PermitApplicationConstants.Permit.Permit_Change_Request.PERMIT_CHANGE_REQUEST_OFFICER_CONST, metaDataName, "");
 
                 if (lentUserList is not null && lentUserList.IlstUser.Count > 0)
@@ -556,6 +556,12 @@ namespace InternalBusinessLogics
                     ibusPermitChangeRequest.AddErrorMsg("Please update any permit details to initiate a change request.");
                     return false;
                 }
+                //newly added....s
+                if (ibusPermitChangeRequest.idoBase.valid_to_date > ibusPermitChangeRequest.idoBase.passport_expiry_date)
+                {
+                    ibusPermitChangeRequest.errorMsgList.Add(new uMessage() { errorMsgType = messageType.Error, errorMsg = string.Format(AdminWrapper.GetMessageBasedOnMessageNo(6002), ibusPermitChangeRequest.idoBase.passport_expiry_date.Value.ToString("dd/MMM/yyyy")) });
+                    return false;
+                }
             }
             return true;
         }
@@ -575,8 +581,9 @@ namespace InternalBusinessLogics
                 string.Equals(ibusPermitChangeRequest.idoBase.permit_status_value, lcdoPermit.permit_status_value) &&
                 string.Equals(ibusPermitChangeRequest.idoBase.employed_as, lcdoPermit.employed_as) &&
                 string.Equals(ibusPermitChangeRequest.idoBase.organization, lcdoPermit.organization) &&
-                string.Equals(ibusPermitChangeRequest.idoBase.is_remark_to_be_in_letter, lcdoPermit.is_remark_to_be_in_letter) 
-                )
+                string.Equals(ibusPermitChangeRequest.idoBase.is_remark_to_be_in_letter, lcdoPermit.is_remark_to_be_in_letter) &&
+                string.Equals(ibusPermitChangeRequest.idoBase.gender_value, lcdoPermit.GENDER_VALUE) &&
+                string.Equals(ibusPermitChangeRequest.idoBase.passport_expiry_date, lcdoPermit.passport_expiry_date))
             {
                 return false;
             }
@@ -615,7 +622,6 @@ namespace InternalBusinessLogics
                 ibusPermitChangeRequest.AddErrorMsg(mandatory, "Last Name");
             if (ibusPermitChangeRequest.idoBase.date_of_birth == null)
                 ibusPermitChangeRequest.AddErrorMsg(mandatory, "Date of birth");
-
             if (string.IsNullOrWhiteSpace(ibusPermitChangeRequest.idoBase.passport_no))
                 ibusPermitChangeRequest.AddErrorMsg(mandatory, "Passport No");
             if (string.IsNullOrWhiteSpace(ibusPermitChangeRequest.idoBase.nationality_value))
@@ -626,6 +632,10 @@ namespace InternalBusinessLogics
                 ibusPermitChangeRequest.AddErrorMsg(mandatory, "Valid To Date");
             if (string.IsNullOrWhiteSpace(ibusPermitChangeRequest.idoBase.permit_status_value))
                 ibusPermitChangeRequest.AddErrorMsg(mandatory, "Permit Status Value");
+            if (string.IsNullOrWhiteSpace(ibusPermitChangeRequest.idoBase.gender_value))
+                ibusPermitChangeRequest.AddErrorMsg(mandatory, "Gender Value");
+            if(string.IsNullOrWhiteSpace(ibusPermitChangeRequest.idoBase.passport_expiry_date.ToString()))
+                ibusPermitChangeRequest.AddErrorMsg(mandatory, "Passport Expiry Date");
 
             if (ibusPermitChangeRequest.errorMsgList != null && ibusPermitChangeRequest.errorMsgList.Count == 0)
                 return true;
@@ -720,9 +730,12 @@ namespace InternalBusinessLogics
                     lbusPermit.idoBase.employed_as = ibusPermitChangeRequest.idoBase.employed_as;
                     lbusPermit.idoBase.organization = ibusPermitChangeRequest.idoBase.organization;
                     lbusPermit.idoBase.permit_number = ibusPermitChangeRequest.idoBase.permit_number;
-                    lbusPermit.idoBase.is_remark_to_be_in_letter = ibusPermitChangeRequest.idoBase.is_remark_to_be_in_letter;                  
+                    lbusPermit.idoBase.is_remark_to_be_in_letter = ibusPermitChangeRequest.idoBase.is_remark_to_be_in_letter;
                     lbusPermit.idoBase.letter_remarks = ibusPermitChangeRequest.idoBase.letter_remarks;
                     lbusPermit.idoBase.issued_date = DateTime.Now;
+                    lbusPermit.idoBase.GENDER_VALUE = ibusPermitChangeRequest.idoBase.gender_value;
+                    lbusPermit.idoBase.passport_expiry_date = ibusPermitChangeRequest.idoBase.passport_expiry_date;
+
                     new blPermit(lbusPermit).SavePermit();
 
 
@@ -742,13 +755,13 @@ namespace InternalBusinessLogics
             {
                 if (abusPermit != null)
                 {
+                    List<busPermit> lstdependentpermit = GetDependentPermitList(abusPermit.idoBase.permit_application_id);
+
                     if (abusPermit.idoBase.applicant_type_value == PermitApplicationConstants.PermitApplication.document_for_primary_applicant_value && (abusPermit.idoBase.permit_status_value == PermitApplicationConstants.PermitApplication.InActiveStatusForpermit || abusPermit.idoBase.permit_status_value == PermitApplicationConstants.PermitApplication.RejectedStatusForpermit))
                     {
                         busPermitApplication lbusPermitApplication = new busPermitApplication();
                         lbusPermitApplication = LoadPermitApplicationDetail();
                         blPermitApplication lblPermitApplication = new blPermitApplication(lbusPermitApplication);
-
-                        List<busPermit> lstdependentpermit = GetDependentPermitList(abusPermit.idoBase.permit_application_id);
 
                         if (lstdependentpermit != null && lstdependentpermit.Count > 0)
                         {
@@ -762,6 +775,55 @@ namespace InternalBusinessLogics
                             }
                         }
                     }
+
+                    else if (abusPermit.idoBase.applicant_type_value == PermitApplicationConstants.PermitApplication.document_for_primary_applicant_value && lstdependentpermit.Count > 0 && abusPermit.idoBase.permit_status_value == PermitApplicationConstants.PermitApplication.ActiveStatusForpermit)
+                    {
+                        DataSet ldtset = dlBase.SelectSP("APP_SP_LoadAllPermitApplicantDependentDetails", new string[] { "@PERMIT_APPLICATION_ID" }, new object[] { abusPermit.idoBase.permit_application_id });
+                        foreach (var dependentpermit in lstdependentpermit)
+                        {
+                            var table = ldtset.Tables[0];
+                            string passportColumn = table.Columns.Contains("PASSPORT_NO") ? "PASSPORT_NO" : "PASSPORT_NUMBER";
+                            var matchingRow = table.AsEnumerable().FirstOrDefault(r =>
+                                r[passportColumn] != DBNull.Value &&
+                                r[passportColumn].ToString() == dependentpermit.idoBase.passport_no);
+
+                            if (matchingRow == null)
+                                continue;
+                            string dependentRelationshipValue = matchingRow["RELATIONSHIP_VALUE"]?.ToString();
+
+                            DateTime dob = dependentpermit.idoBase.date_of_birth.Value;
+                            DateTime passportExpiryDate = dependentpermit.idoBase.passport_expiry_date.Value;
+                            DateTime permitValidityTo = ibusPermitChangeRequest.idoBase.valid_to_date.Value;
+                            DateTime permitValidityFrom = ibusPermitChangeRequest.idoBase.valid_from_date.Value;
+                            DateTime updatedValidityTo;
+
+                            if (dependentRelationshipValue == "SPOSE")
+                            {
+                                updatedValidityTo = permitValidityTo < passportExpiryDate ? permitValidityTo : passportExpiryDate;
+                            }
+                            else
+                            {
+                                DateTime eighteenthBirthday = dob.AddYears(18);
+
+                                updatedValidityTo = permitValidityTo;
+
+                                if (passportExpiryDate < updatedValidityTo)
+                                {
+                                    updatedValidityTo = passportExpiryDate;
+                                }
+
+                                if (eighteenthBirthday < updatedValidityTo)
+                                {
+                                    updatedValidityTo = eighteenthBirthday;
+                                }
+                            }
+                            dependentpermit.idoBase.is_status_updated = PermitApplicationConstants.Permit.Permit_Change_Request.Y;
+                            dependentpermit.idoBase.valid_from_date = permitValidityFrom;
+                            dependentpermit.idoBase.valid_to_date = updatedValidityTo;
+                            new blPermit(dependentpermit).SavePermit();
+                        }
+
+                    }
                 }
             }
             catch (Exception ex)
@@ -769,6 +831,7 @@ namespace InternalBusinessLogics
                 throw ex;
             }
         }
+
 
         private void SetPermitApplicationNo()
         {
@@ -1887,7 +1950,7 @@ namespace InternalBusinessLogics
                     {
                         if (lcdoPermit.applicant_type_value == PermitApplicationConstants.PermitApplication.document_for_primary_applicant_value)
                         {
-                            if(isPopupMessageShow==MasterConstants.YesConst)
+                            if (isPopupMessageShow == MasterConstants.YesConst)
                             {
                                 if (ibusPermitChangeRequest.idoBase.permit_status_value == PermitApplicationConstants.PermitApplication.ActiveStatusForpermit)
                                 {
@@ -1928,7 +1991,7 @@ namespace InternalBusinessLogics
 
                                 }
                             }
-                            
+
                             else if (ibusPermitChangeRequest.idoBase.permit_status_value == PermitApplicationConstants.PermitApplication.InActiveStatusForpermit ||
                                 ibusPermitChangeRequest.idoBase.permit_status_value == PermitApplicationConstants.PermitApplication.RejectedStatusForpermit)
                             {

@@ -59,6 +59,7 @@ message entInvestorPermitApplicationSearch
     string recommended_for_value=40;
     int64 applied_for_embassy_id=42;
     int64 applied_for_institution_id=43;
+    string permit_status_value=44;
 
     
 }
@@ -164,6 +165,7 @@ message entInvestorPermitApplicationSearchResultset{
     string student_permit_status_description=42;
 
     int64 permit_id = 43;
+    string permit_status_value=44;
     
     
 } 

@@ -157,6 +157,10 @@ namespace ApplicationObjects
         [ITGSearchColumn(ColumnName = "PA.APPLIED_FOR_INSTITUTION_ID", Operator = "=")]
         public long applied_for_institution_id { get; set; }
 
+        //[DataMember]
+        //[ITGSearchColumn(ColumnName = "AP.PERMIT_STATUS_VALUE", Operator = "=")]
+        //public string permit_status_value { get; set; }
+
         public void SetSourceId()
         {
             if (!string.IsNullOrWhiteSpace(applied_by_value) && applied_by_value == PermitApplicationConstants.PermitApplication.applied_by_embassy_value)
@@ -180,9 +184,9 @@ namespace ApplicationObjects
             SearchWrapper.GetListofPermitCategoryBasedonAppliedby(applied_by_value, applied_by_source_id);
 
             string str = string.Empty;
-            
-                str = @"select PA.WORK_FLOW_ID,
-PA.PERMIT_APPLICATION_ID, PA.PERMIT_APPLICATION_NO, PA.PERMIT_NUMBER,PA.END_DATE,PA.START_DATE,
+
+            str = @"select PA.WORK_FLOW_ID,
+PA.PERMIT_APPLICATION_ID, PA.PERMIT_APPLICATION_NO, PA.PERMIT_NUMBER,PA.END_DATE,PA.START_DATE,PER.PERMIT_STATUS_VALUE,
 CASE 
     WHEN PRAP.PASSPORT_NUMBER IS NULL 
     THEN 
@@ -440,6 +444,10 @@ order by PERMIT_APPLICATION_ASSIGNED_OFFICER_HISTORY_ID desc) ASSOFF";
         [DataMember]
         [ITGResultSetColumn(ColumnName = "PERMIT_ID")]
         public long permit_id { get; set; }
+
+        [DataMember]
+        [ITGResultSetColumn(ColumnName = "PERMIT_STATUS_VALUE")]
+        public string permit_status_value { get; set; }
 
     }
 }

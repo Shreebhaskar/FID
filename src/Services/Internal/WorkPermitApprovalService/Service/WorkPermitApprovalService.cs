@@ -764,6 +764,7 @@ namespace WorkPermitApprovalService
                 if (lbusPermitApplication.errorMsgList == null || lbusPermitApplication.errorMsgList.Count == 0)
                 {
                     DBInfo.iDBInfo.EndTransaction();
+                    lblPermitApplication.SendEmailAfterTransact(lbusPermitApplication, lbusPermitApplicationRecommendation, lblPermitApplication);
                 }
                 else
                 {

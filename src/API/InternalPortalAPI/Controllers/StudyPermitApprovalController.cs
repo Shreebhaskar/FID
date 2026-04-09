@@ -573,5 +573,17 @@ namespace InternalPortalAPI
                 return await Task.FromResult(this.GetResponse(ex.Message));
             }
         }
+
+
+        ///New mwthod for Summary tab
+        ///24-02-2026 by Shreebhaskar
+        //[HttpGet]
+        //[Route("LoadAllRecommendationSummaryDetails")]
+        //[SwaggerOperation(Tags = new string[] { "StudyPermit" }, Summary = "LoadAllRecommendationSummaryDetails")]
+        //[ProducesResponseType(StatusCodes.Status200OK, Type = typeof(entPermitApplication))]
+        //[ProducesResponseType(StatusCodes.Status400BadRequest, Type = typeof(entIEMessage))]
+        //public async Task<IActionResult> LoadAllRecommendationSummaryDetails
+
+
     }
 }

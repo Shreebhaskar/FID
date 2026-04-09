@@ -526,7 +526,7 @@ namespace InternalPortalAPI
                 using (var channel1 = gRPCChannel.GetChannel("ExemptionApprovalEndPoint"))
                 {
                     Empty lempty = new Empty();
-                    var client = new ExemptionApprovalService.ExemptionApprovalServiceClient (channel1);
+                    var client = new ExemptionApprovalService.ExemptionApprovalServiceClient(channel1);
                     entByteData lentByteData = await client.DownloadExemptionApplicationSearchAsync(aentExemptionApplicationSearch, gRPCMetadata.metadata);
                     if ((lentByteData?.Msg?.ErrorMessage == null || lentByteData?.Msg?.ErrorMessage?.Count == 0) && lentByteData.ByteData.Length > 0)
                     {
@@ -611,7 +611,7 @@ namespace InternalPortalAPI
             {
                 using (var channel1 = gRPCChannel.GetChannel("ExemptionApprovalEndPoint"))
                 {
-                    var client1 = new  ExemptionApprovalService.ExemptionApprovalServiceClient(channel1);
+                    var client1 = new ExemptionApprovalService.ExemptionApprovalServiceClient(channel1);
                     Empty empty = new Empty();
                     entByteData lentByteData = await client1.PrintExemptionLetterForExemptionAsync(aentLongData, this.gRPCMetadata.metadata);
                     if (lentByteData.ByteData != null)
@@ -639,7 +639,7 @@ namespace InternalPortalAPI
             {
                 using (var channel1 = gRPCChannel.GetChannel("ExemptionApprovalEndPoint"))
                 {
-                    var client1 = new  ExemptionApprovalService.ExemptionApprovalServiceClient(channel1);
+                    var client1 = new ExemptionApprovalService.ExemptionApprovalServiceClient(channel1);
                     Empty empty = new Empty();
                     entByteData lentByteData = await client1.PrintRejectionExemptionAsync(aentLongData, this.gRPCMetadata.metadata);
                     if (lentByteData.ByteData != null)
@@ -672,7 +672,7 @@ namespace InternalPortalAPI
                 using (var channel1 = gRPCChannel.GetChannel("ExemptionApprovalEndPoint"))
                 {
                     Empty lempty = new Empty();
-                    var client = new ExemptionApprovalService.ExemptionApprovalServiceClient (channel1);
+                    var client = new ExemptionApprovalService.ExemptionApprovalServiceClient(channel1);
                     entPermitApplicationAssignedOfficerHistory response = await client.CheckWhetherLoggedinUserisHigherOfficerforExemptionAsync(aentLongData, gRPCMetadata.metadata);
                     return await Task.FromResult(this.GetResponse(response));
                 }
@@ -697,7 +697,7 @@ namespace InternalPortalAPI
                 using (var channel1 = gRPCChannel.GetChannel("ExemptionApprovalEndPoint"))
                 {
                     Empty lempty = new Empty();
-                    var client = new ExemptionApprovalService.ExemptionApprovalServiceClient (channel1);
+                    var client = new ExemptionApprovalService.ExemptionApprovalServiceClient(channel1);
                     entPassingParam response = await client.LoadNextActionAndOfficerByRecommendationValueAsync(aentStringData, gRPCMetadata.metadata);
                     return await Task.FromResult(this.GetResponse(response));
                 }
@@ -722,7 +722,7 @@ namespace InternalPortalAPI
                 using (var channel1 = gRPCChannel.GetChannel("ExemptionApprovalEndPoint"))
                 {
                     Empty lempty = new Empty();
-                    var client = new ExemptionApprovalService.ExemptionApprovalServiceClient (channel1);
+                    var client = new ExemptionApprovalService.ExemptionApprovalServiceClient(channel1);
                     entPermitApplication response = await client.SaveExemptionApplicationAssignedOfficerSelfAssignAsync(aentPermitApplicationAssignedOfficerHistory, gRPCMetadata.metadata);
                     return await Task.FromResult(this.GetResponse(response));
                 }
@@ -747,7 +747,7 @@ namespace InternalPortalAPI
                 using (var channel1 = gRPCChannel.GetChannel("ExemptionApprovalEndPoint"))
                 {
                     Empty lempty = new Empty();
-                    var client = new ExemptionApprovalService.ExemptionApprovalServiceClient (channel1);
+                    var client = new ExemptionApprovalService.ExemptionApprovalServiceClient(channel1);
                     entPermitApplication response = await client.SaveExemptionApplicationHigherOfficerManualAssignAsync(aentPermitApplicationAssignedOfficerHistory, gRPCMetadata.metadata);
                     return await Task.FromResult(this.GetResponse(response));
                 }
@@ -773,7 +773,7 @@ namespace InternalPortalAPI
                 using (var channel1 = gRPCChannel.GetChannel("ExemptionApprovalEndPoint"))
                 {
                     Empty lempty = new Empty();
-                    var client = new ExemptionApprovalService.ExemptionApprovalServiceClient (channel1);
+                    var client = new ExemptionApprovalService.ExemptionApprovalServiceClient(channel1);
                     entPermitApplication response = await client.SaveExemptionApplicationRecommendationAsync(aentPermitApplicationRecommendation, gRPCMetadata.metadata);
                     return await Task.FromResult(this.GetResponse(response));
                 }

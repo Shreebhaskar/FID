@@ -1,0 +1,111 @@
+[
+  {
+    "Name": "New Profile",
+    "Projects": [
+      {
+        "Path": "API\\InternalPortalAPI\\InternalPortalAPI.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "Services\\Internal\\PermitService\\PermitService.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "API\\ExternalPortal\\ExternalPortalAPI.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "Services\\MasterService\\MasterService.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "Services\\Internal\\VisitorPermitApprovalService\\VisitorVisaApprovalService.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "ExemptionService\\ExemptionService.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "Services\\Internal\\ResidencePermitApprovalService\\ResidencePermitApprovalService.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "Services\\Internal\\WorkPermitApprovalService\\WorkPermitApprovalService.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "ResidencyPermitService\\ResidentPermitService.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "Services\\IndividualApplicationService\\IndividualApplicationService.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "Services\\IndividualRegistraionLoginService\\IndividualRegistraionLoginService.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "Services\\IndividualPermitService\\IndividualPermitService.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "Services\\Internal\\CitizenshipApprovalService\\CitizenshipApprovalService.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "Services\\Internal\\ExemptionApprovalService\\ExemptionApprovalService.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "Services\\Internal\\StudyPermitApprovalService\\StudyPermitApprovalService.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "InvestorPermitApprovalService\\InvestorPermitApprovalService.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "StudyApplicationService\\StudyApplicationService.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "Services\\VisitorsVisaService\\VisitorsVisaService.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "ExemptionApplicationService\\ExemptionApplicationService.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "CitizenshipApplicationService\\CitizenshipApplicationService.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "Services\\IndividualProfileService\\IndividualProfileService.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "IndividualProfileService\\InternalIndividualProfileService.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "InstitutionRegistrationLoginService\\InstitutionRegistrationLoginService.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "Services\\EmployerAgentApplicationService\\EmployerAgentApplicationService.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "Services\\Internal\\UpliftPIService\\UpliftPIService.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "Services\\PIUpliftService\\PIUpliftService.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]

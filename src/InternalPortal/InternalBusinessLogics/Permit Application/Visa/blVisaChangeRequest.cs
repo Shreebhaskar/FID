@@ -90,11 +90,11 @@ namespace InternalBusinessLogics
                 ibusVisaChangeRequest.idoBase.is_remark_to_be_in_letter = lcdoVisa.is_remark_to_be_in_letter;
                 ibusVisaChangeRequest.idoBase.letter_remarks = lcdoVisa.letter_remarks;
 
-                cdoPermitApplication lcdoPermitApplication =blVisa.GetPermitapplicationDetails(lcdoVisa.permit_application_id);
-                if(lcdoPermitApplication != null)
+                cdoPermitApplication lcdoPermitApplication = blVisa.GetPermitapplicationDetails(lcdoVisa.permit_application_id);
+                if (lcdoPermitApplication != null)
                 {
                     ibusVisaChangeRequest.idoBase.permit_application_no = lcdoPermitApplication.permit_application_no;
-                }   
+                }
                 ibusVisaChangeRequest.idoBase.previous_permit = JsonUtility.SerializeObject(lcdoVisa);
             }
         }
@@ -115,11 +115,11 @@ namespace InternalBusinessLogics
                 Open();
 
                 cdoVisa lcdoVisa = blVisa.GetCdoVisaById(ibusVisaChangeRequest.idoBase.visa_id);
-                if(lcdoVisa != null)
+                if (lcdoVisa != null)
                 {
                     cdoPermitApplication lcdoPermitApplication = blVisa.GetPermitapplicationDetails(lcdoVisa.permit_application_id);
                     {
-                        if(lcdoPermitApplication != null)
+                        if (lcdoPermitApplication != null)
                         {
                             ibusVisaChangeRequest.idoBase.permit_application_no = lcdoPermitApplication.permit_application_no;
                         }
@@ -145,7 +145,7 @@ namespace InternalBusinessLogics
             if (ibusVisaChangeRequest.errorMsgList == null)
                 ibusVisaChangeRequest.errorMsgList = new List<uMessage>();
 
-            if (!CheckChangeRequestAlreadyExists())
+            if (ValidatePermitChangeRequestMandatoryFields() && !CheckChangeRequestAlreadyExists())
             {
                 if (CheckDataModificationIsDoneOrNot())
                 {
@@ -158,6 +158,45 @@ namespace InternalBusinessLogics
 
             return false;
 
+        }
+
+        private bool ValidatePermitChangeRequestMandatoryFields()
+        {
+            if (ibusVisaChangeRequest.errorMsgList == null)
+                ibusVisaChangeRequest.errorMsgList = new List<uMessage>();
+            string mandatory = "{0} is mandatory.";
+
+            if (string.IsNullOrWhiteSpace(ibusVisaChangeRequest.idoBase.comments))
+                ibusVisaChangeRequest.AddErrorMsg(mandatory, "Comments");
+            if (string.IsNullOrWhiteSpace(ibusVisaChangeRequest.idoBase.request_status_value))
+                ibusVisaChangeRequest.AddErrorMsg(mandatory, "Request status");
+            if (ibusVisaChangeRequest.idoBase.visa_id <= 0)
+                ibusVisaChangeRequest.AddErrorMsg(mandatory, "Permit Id");
+            if (string.IsNullOrWhiteSpace(ibusVisaChangeRequest.idoBase.first_name))
+                ibusVisaChangeRequest.AddErrorMsg(mandatory, "First Name");
+            if (string.IsNullOrWhiteSpace(ibusVisaChangeRequest.idoBase.last_name))
+                ibusVisaChangeRequest.AddErrorMsg(mandatory, "Last Name");
+            if (ibusVisaChangeRequest.idoBase.date_of_birth == null)
+                ibusVisaChangeRequest.AddErrorMsg(mandatory, "Date of birth");
+            if (string.IsNullOrWhiteSpace(ibusVisaChangeRequest.idoBase.passport_no))
+                ibusVisaChangeRequest.AddErrorMsg(mandatory, "Passport No");
+            if (string.IsNullOrWhiteSpace(ibusVisaChangeRequest.idoBase.nationality_value))
+                ibusVisaChangeRequest.AddErrorMsg(mandatory, "Nationality");
+            if (ibusVisaChangeRequest.idoBase.valid_from_date == null)
+                ibusVisaChangeRequest.AddErrorMsg(mandatory, "Valid From Date");
+            if (ibusVisaChangeRequest.idoBase.valid_to_date == null)
+                ibusVisaChangeRequest.AddErrorMsg(mandatory, "Valid To Date");
+            if (string.IsNullOrWhiteSpace(ibusVisaChangeRequest.idoBase.permit_status_value))
+                ibusVisaChangeRequest.AddErrorMsg(mandatory, "Permit Status Value");
+            if (string.IsNullOrWhiteSpace(ibusVisaChangeRequest.idoBase.gender_value))
+                ibusVisaChangeRequest.AddErrorMsg(mandatory, "Gender Value");
+            if (string.IsNullOrWhiteSpace(ibusVisaChangeRequest.idoBase.passport_expiry_date.ToString()))
+                ibusVisaChangeRequest.AddErrorMsg(mandatory, "Passport Expiry Date");
+
+            if (ibusVisaChangeRequest.errorMsgList != null && ibusVisaChangeRequest.errorMsgList.Count == 0)
+                return true;
+
+            return false;
         }
 
         private void ValidateLoggedUserIsValid()
@@ -257,6 +296,12 @@ namespace InternalBusinessLogics
                     AddVisaChangeRequestSetErrorMsg("Please update any permit details to initiate a change request..");
                     return false;
                 }
+                //newly added....s
+                if (ibusVisaChangeRequest.idoBase.valid_to_date > ibusVisaChangeRequest.idoBase.passport_expiry_date)
+                {
+                    ibusVisaChangeRequest.errorMsgList.Add(new uMessage() { errorMsgType = messageType.Error, errorMsg = string.Format(AdminWrapper.GetMessageBasedOnMessageNo(6002), ibusVisaChangeRequest.idoBase.passport_expiry_date.Value.ToString("dd/MMM/yyyy")) });
+                    return false;
+                }
             }
             return true;
         }
@@ -296,7 +341,10 @@ namespace InternalBusinessLogics
                 string.Equals(ibusVisaChangeRequest.idoBase.nationality_value, lcdoVisa.nationality_value) &&
                 string.Equals(ibusVisaChangeRequest.idoBase.valid_from_date, lcdoVisa.valid_from_date) &&
                 string.Equals(ibusVisaChangeRequest.idoBase.valid_to_date, lcdoVisa.valid_to_date) &&
-                string.Equals(ibusVisaChangeRequest.idoBase.permit_status_value, lcdoVisa.permit_status_value))
+                string.Equals(ibusVisaChangeRequest.idoBase.permit_status_value, lcdoVisa.permit_status_value) &&
+                //Added ....
+                string.Equals(ibusVisaChangeRequest.idoBase.gender_value, lcdoVisa.gender_value) &&
+                string.Equals(ibusVisaChangeRequest.idoBase.passport_expiry_date, lcdoVisa.passport_expiry_date))
             {
                 return false;
             }
@@ -446,6 +494,11 @@ namespace InternalBusinessLogics
                     lbusVisa.idoBase.is_status_updated = PermitApplicationConstants.Permit.Permit_Change_Request.Y;
                     lbusVisa.idoBase.permit_number = ibusVisaChangeRequest.idoBase.permit_number;
                     lbusVisa.idoBase.letter_remarks = ibusVisaChangeRequest.idoBase.letter_remarks;
+                    ///added new
+                    lbusVisa.idoBase.gender_value = ibusVisaChangeRequest.idoBase.gender_value;
+                    lbusVisa.idoBase.passport_expiry_date = ibusVisaChangeRequest.idoBase.passport_expiry_date;
+
+
 
                     new blVisa(lbusVisa).SaveVisa();
 
@@ -482,6 +535,7 @@ namespace InternalBusinessLogics
                         lbusPermitApplication.idoBase.no_of_days_valid = abusVisa.idoBase.no_of_days_valid;
                         lbusPermitApplication.idoBase.permit_number = abusVisa.idoBase.permit_number;
                         lbusPermitApplication.idoBase.letter_remarks = abusVisa.idoBase.letter_remarks;
+
                     }
                     lblPermitApplication.SavePermitApplication();
 
@@ -493,7 +547,7 @@ namespace InternalBusinessLogics
             }
         }
 
-        private void SendMailNotification(busVisa abusVisa,string previous_status_value)
+        private void SendMailNotification(busVisa abusVisa, string previous_status_value)
         {
             try
             {
@@ -531,7 +585,7 @@ namespace InternalBusinessLogics
                         blVisitorsVisaApplication lblVisitorsVisaApplication = new blVisitorsVisaApplication(lbusPermitApplication);
                         lblVisitorsVisaApplication.OpenVisitorVisaApplication();
                     }
-                    
+
 
                     if (previous_status_value != ibusVisaChangeRequest.idoBase.permit_status_value)
                     {
@@ -544,7 +598,7 @@ namespace InternalBusinessLogics
                             {
                                 file_path = lblPermitApplication.SavePDFandReturnSavedFilePath(lbytes, "VisaLetter", lbusPermitApplication.idoBase.permit_application_no);
                             }
-                             SendApprovedMail(iUserInfo, lbusPermitApplication, file_path, abusPermit.idoBase.ibms_permit_ref_no);
+                            SendApprovedMail(iUserInfo, lbusPermitApplication, file_path, abusPermit.idoBase.ibms_permit_ref_no);
                         }
                         else if (abusPermit.idoBase.permit_status_value == PermitApplicationConstants.PermitApplication.RejectedStatusForpermit)
                         {
@@ -730,7 +784,7 @@ namespace InternalBusinessLogics
                 parammeters.Add("Visa");
                 parammeters.Add(abusPermitApplication.ibusVisitorsVisaApplication.ibusVisitorsVisaApplicationPrimaryApplicantDetail.idoBase.given_names + " " + abusPermitApplication.ibusVisitorsVisaApplication.ibusVisitorsVisaApplicationPrimaryApplicantDetail.idoBase.surname);
                 parammeters.Add(abusPermitApplication.idoBase.permit_number);
-               // parammeters.Add(IBMS_Permit_no);// ApplicantDesignation
+                // parammeters.Add(IBMS_Permit_no);// ApplicantDesignation
                 parammeters.Add(abusPermitApplication.idoBase.permit_application_no);
 
             }
@@ -1143,5 +1197,5 @@ namespace InternalBusinessLogics
             }
         }
     }
-    
+
 }

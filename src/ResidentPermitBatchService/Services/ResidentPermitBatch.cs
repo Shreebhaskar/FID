@@ -18,8 +18,8 @@ namespace ResidentPermitBatchService
             try
             {
                 MovedToApplicationInProgressAfterPaymentSuccess();
-                InsertIntoPermitTabaleForMissingRecords();
-                ChangeStatusBasedonPrincipleApplicantNo();
+                //InsertIntoPermitTabaleForMissingRecords();
+                //ChangeStatusBasedonPrincipleApplicantNo();
 
                 //ChangeStatusBasedonPrincipleApplicantNoByapplicationNo();
                 //ChangeStatusforstudyPermit();
@@ -116,7 +116,7 @@ namespace ResidentPermitBatchService
                 //ints.Add(38980);
                  //ints.Add(6640);
                 // ints.Add(6935);
-                ints.Add(38068);
+                ints.Add(47165);
 
 
                 //ints.Add(38241);
@@ -126,15 +126,16 @@ namespace ResidentPermitBatchService
                 {
                     lbusPermitApplication.idoBase.permit_application_id = item;
                     InternalBusinessLogics.blPermitApplication lblPermitApplication = new InternalBusinessLogics.blPermitApplication(lbusPermitApplication);
+                    lblPermitApplication.Open();
                     //InternalBusinessLogics.blStudyPermitApplication lblStudyPermitApplication = new InternalBusinessLogics.blStudyPermitApplication(lbusPermitApplication);
-                     //lblStudyPermitApplication.OpenStudyPermitApplication();
-                     //InternalBusinessLogics.blVisitorsVisaApplication lblVisitorsVisaApplication = new InternalBusinessLogics.blVisitorsVisaApplication(lbusPermitApplication);
-                   // lblVisitorsVisaApplication.OpenVisitorVisaApplication();
-                     InternalBusinessLogics.blResidentPermitApplication lblResidentPermitApplication = new InternalBusinessLogics.blResidentPermitApplication(lbusPermitApplication);
-                    lblResidentPermitApplication.OpenResidentPermitApplication();
+                    // lblStudyPermitApplication.OpenStudyPermitApplication();
+                    //  InternalBusinessLogics.blVisitorsVisaApplication lblVisitorsVisaApplication = new InternalBusinessLogics.blVisitorsVisaApplication(lbusPermitApplication);
+                    //lblVisitorsVisaApplication.OpenVisitorVisaApplication();
+                    //InternalBusinessLogics.blResidentPermitApplication lblResidentPermitApplication = new InternalBusinessLogics.blResidentPermitApplication(lbusPermitApplication);
+                    //lblResidentPermitApplication.OpenResidentPermitApplication();
                     //InternalBusinessLogics.blWorkPermitApplication lblWorkPermitApplication = new InternalBusinessLogics.blWorkPermitApplication(lbusPermitApplication);
-                  //  lblPermitApplication.Open();
-                  //  lblWorkPermitApplication.LoadAllPermitApplicationChilds();
+                    //  lblPermitApplication.Open();
+                    //  lblWorkPermitApplication.LoadAllPermitApplicationChilds();
 
                     lbusPermitApplication.idoBase.status_value = ApplicationConstants.PermitApplicationConstants.PermitApplication.application_in_progress_status_value;
                     lbusPermitApplication.idoBase.recommendation_value = PermitApplicationConstants.PermitApplication.verification_recommendation_value;

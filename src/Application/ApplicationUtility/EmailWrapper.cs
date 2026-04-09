@@ -86,5 +86,12 @@ namespace ApplicationUtility
                 ErrorLog.Instance.WriteErrorLog(ex);
             }
         }
+        public static void AddDelimiter(ref string str1, string str2)
+        {
+            if (!string.IsNullOrWhiteSpace(str2))
+            {
+                str1 += (!string.IsNullOrWhiteSpace(str1) ? ";" : "") + str2;
+            }
+        }
     }
 }

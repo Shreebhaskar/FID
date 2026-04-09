@@ -264,15 +264,9 @@ order by PERMIT_APPLICATION_ASSIGNED_OFFICER_HISTORY_ID desc) ASSOFF";
         [ITGResultSetColumn(ColumnName = "APPLICATION_CATEGORY_DESCRIPTION")]
         public string application_category_description { get; set; }
 
-
-
-
-
         [DataMember]
         [ITGResultSetColumn(ColumnName = "ASSIGNED_TO_FULL_NAME")]
         public string assigned_to_full_name { get; set; }
-
-
 
 
         [DataMember]

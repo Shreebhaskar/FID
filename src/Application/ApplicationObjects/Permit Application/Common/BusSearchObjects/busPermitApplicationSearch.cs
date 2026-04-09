@@ -163,6 +163,10 @@ namespace ApplicationObjects
         [ITGSearchColumn(ColumnName = "PA.APPLIED_FOR_INSTITUTION_ID", Operator = "=")]
         public long applied_for_institution_id { get; set; }
 
+        [DataMember]
+        [ITGSearchColumn(ColumnName = "AP.PERMIT_STATUS_VALUE", Operator = "=")]
+        public string permit_status_value { get; set; }
+
 
         public override string SearchQueryBase()
         {
@@ -192,7 +196,7 @@ namespace ApplicationObjects
 PA.PERMIT_APPLICATION_ID, PA.PERMIT_APPLICATION_NO, PA.PERMIT_NUMBER,PA.END_DATE,PA.START_DATE,
  CONCAT(PRAP.GIVEN_NAMES, ' ', PRAP.SURNAME)as APPLICANT_NAME, PRAP.PASSPORT_NUMBER as PASSPORT_NUMBER,
  dbo.GetConfigDescriptionValues(PA.APPLICATION_TYPE_ID,PA.APPLICATION_TYPE_VALUE) APPLICATION_TYPE_DESCRIPTION,
-PA.PERMIT_CATEGORY_VALUE,
+PA.PERMIT_CATEGORY_VALUE,AP.PERMIT_STATUS_VALUE,
 dbo.GetConfigDescriptionValues(PA.PERMIT_TYPE_ID,PA.PERMIT_TYPE_VALUE) PERMIT_TYPE_DESCRIPTION,
 dbo.GetConfigDescriptionValues(PA.PERMIT_CATEGORY_ID,PA.PERMIT_CATEGORY_VALUE) PERMIT_CATEGORY_DESCRIPTION,
 dbo.GetConfigDescriptionValues(PA.APPLICATION_CATEGORY_ID,PA.APPLICATION_CATEGORY_VALUE) APPLICATION_CATEGORY_DESCRIPTION,
@@ -221,7 +225,8 @@ LEFT JOIN APP_PERMIT_MASTER_FEES_DETAIL PMFD WITH(NOLOCK)   ON PMFD.PERMIT_MASTE
 WHERE PMFD.FEES_TYPE_VALUE = 'ISSFE')ISFEE  ON ISFEE.WORK_PERMIT_APPLICATION_ID = WPAI.WORK_PERMIT_APPLICATION_ID		
 LEFT JOIN  APP_PERMIT PER with(nolock) on PER.PERMIT_APPLICATION_ID = PA.PERMIT_APPLICATION_ID and APPLICANT_TYPE_VALUE='PRIAP'
 outer apply (select top 1 *, dbo.GetUserFullNameByUserLoginId(ASSIGNED_TO) as ASSIGNED_TO_FULL_NAME from APP_PERMIT_APPLICATION_ASSIGNED_OFFICER_HISTORY with(nolock) where PERMIT_APPLICATION_ID = PA.PERMIT_APPLICATION_ID
-order by PERMIT_APPLICATION_ASSIGNED_OFFICER_HISTORY_ID desc) ASSOFF";
+order by PERMIT_APPLICATION_ASSIGNED_OFFICER_HISTORY_ID desc) ASSOFF 
+outer apply ( select top 1 PERMIT_STATUS_VALUE from APP_PERMIT AP with(nolock) where AP.PERMIT_APPLICATION_ID = PA.PERMIT_APPLICATION_ID order by AP.PERMIT_ID) AP";
             return query;
         }
     }
@@ -364,6 +369,10 @@ order by PERMIT_APPLICATION_ASSIGNED_OFFICER_HISTORY_ID desc) ASSOFF";
         [DataMember]
         [ITGResultSetColumn(ColumnName = "PERMIT_ID")]
         public long permit_id { get; set; }
+
+        [DataMember]
+        [ITGResultSetColumn(ColumnName = "PERMIT_STATUS_VALUE")]
+        public string permit_status_value { get; set; }
     }
 }
 
