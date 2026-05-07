@@ -138,10 +138,10 @@ namespace PaymentInterface.BusinessLogics
         {
             string formcontentdata = $"" +
                     $"?url={ibusImmigrationPaymentTransaction.idoBase.provider_return_url}" +
-                    $"&&tID={ibusImmigrationPaymentTransaction.idoBase.payment_transaction_no}" +
-                    $"&&amt={ibusImmigrationPaymentTransaction.idoBase.TotalPayableAmount}" +
-                    $"&&cID={ibusImmigrationPaymentTransaction.idoBase.merchant_id}" +
-                    $"&&iDet={ibusImmigrationPaymentTransaction.idoBase.narration}";
+                    $"&tID={ibusImmigrationPaymentTransaction.idoBase.payment_transaction_no}" +
+                    $"&amt={ibusImmigrationPaymentTransaction.idoBase.TotalPayableAmount}" +
+                    $"&cID={ibusImmigrationPaymentTransaction.idoBase.merchant_id}" +
+                    $"&iDet={ibusImmigrationPaymentTransaction.idoBase.narration}";
             return formcontentdata;
         }
 
@@ -154,9 +154,11 @@ namespace PaymentInterface.BusinessLogics
                 LoadImmiPaymentTranasction(request.idoBase.payment_immigration_transaction_id);
 
                 cdoMPaisaTransaction responsedata = null;
+                ErrorLog.Instance.WriteErrorLog(request.idoBase.provider_response_data);
                 responsedata = GetMpaisaResponse(request.idoBase.provider_response_data);
+                responsedata.destinationurl = blProviderMaster.GetProviderUrl(ibusImmigrationPaymentTransaction.idoBase.provider_type_value);
+                responsedata.token = request.idoBase.token;
 
-                
                 if (responsedata != null && responsedata.requestID > 0 && !string.IsNullOrWhiteSpace(responsedata.destinationurl) &&
                     responsedata.response == 101)
                 {
@@ -166,6 +168,7 @@ namespace PaymentInterface.BusinessLogics
                     ibusMPaisaTransaction.mpaisaidoBase.destinationurl = responsedata.destinationurl;
                     ibusMPaisaTransaction.mpaisaidoBase.token = responsedata.token;
                     ibusImmigrationPaymentTransaction.idoBase.provider_response_data = request.idoBase.provider_response_data;
+                    ibusMPaisaTransaction.mpaisaidoBase.authdigestv2 = responsedata.authdigestv2;
 
                     LoadProviderMaster(ibusImmigrationPaymentTransaction.idoBase.provider_type_value);
                     SetAccountDetails();
@@ -174,6 +177,7 @@ namespace PaymentInterface.BusinessLogics
                     if (IsValidToken())
                     {
                         ibusImmigrationPaymentTransaction.idoBase.provider_request_data = CreateProviderUrl();
+                        ErrorLog.Instance.WriteErrorLog(ibusImmigrationPaymentTransaction.idoBase.provider_request_data);
                         ibusMPaisaTransaction.idoBase.transaction_status_value = PaymentInterfaceConstants.Payment_Transaction.TransactionStatus.TRANSACTION_STATUS_REQUEST_INITIATED;
                     }
                     else
@@ -212,21 +216,21 @@ namespace PaymentInterface.BusinessLogics
             {
                 provider_url = $"{ibusMPaisaTransaction.mpaisaidoBase.destinationurl}" +
                         $"?url={ibusImmigrationPaymentTransaction.idoBase.provider_return_url}" +
-                        $"&&tID={ibusImmigrationPaymentTransaction.idoBase.payment_transaction_no}" +
-                        $"&&amt={ibusImmigrationPaymentTransaction.idoBase.TotalPayableAmount}" +
-                        $"&&cID={ibusImmigrationPaymentTransaction.idoBase.merchant_id}" +
-                        $"&&iDet={ibusImmigrationPaymentTransaction.idoBase.narration}" +
-                        $"&&rID={ibusImmigrationPaymentTransaction.idoBase.request_id}";
+                        $"&tID={ibusImmigrationPaymentTransaction.idoBase.payment_transaction_no}" +
+                        $"&amt={ibusImmigrationPaymentTransaction.idoBase.TotalPayableAmount}" +
+                        $"&cID={ibusImmigrationPaymentTransaction.idoBase.merchant_id}" +
+                        $"&iDet={ibusImmigrationPaymentTransaction.idoBase.narration}" +
+                        $"&rID={ibusImmigrationPaymentTransaction.idoBase.request_id}";
             }
             return provider_url;
         }
 
         private bool IsValidToken()
         {
-            string plainData = ibusImmigrationPaymentTransaction.idoBase.payment_transaction_no + "" + ibusImmigrationPaymentTransaction.idoBase.TotalPayableAmount + "" + ibusImmigrationPaymentTransaction.idoBase.narration + "" + ibusImmigrationPaymentTransaction.idoBase.secretKey;
+            string plainData = ibusImmigrationPaymentTransaction.idoBase.payment_transaction_no+ibusImmigrationPaymentTransaction.idoBase.TotalPayableAmount+ibusImmigrationPaymentTransaction.idoBase.narration+ibusImmigrationPaymentTransaction.idoBase.secretKey+101;
 
-            string generatedToken = GenerateTokenBasedonMD5(plainData).ToUpper();
-            string receivedToken = ibusMPaisaTransaction.mpaisaidoBase.token.ToUpper();
+            string generatedToken = GenerateTokenBasedOnSHA256(plainData).ToUpper();
+            string receivedToken = ibusMPaisaTransaction.mpaisaidoBase.authdigestv2.ToUpper();
 
             if (generatedToken == receivedToken)
             {
@@ -250,6 +254,27 @@ namespace PaymentInterface.BusinessLogics
                     sb.Append(hash[i].ToString("X2"));
                 }
                 return sb.ToString();
+            }
+            return string.Empty;
+        }
+
+        private string GenerateTokenBasedOnSHA256(string input)
+        {
+            if (!string.IsNullOrEmpty(input))
+            {
+                using (SHA256 sha256 = SHA256.Create())
+                {
+                    byte[] inputBytes = Encoding.ASCII.GetBytes(input);
+                    byte[] hashBytes = sha256.ComputeHash(inputBytes);
+
+                    StringBuilder sb = new StringBuilder();
+                    for (int i = 0; i < hashBytes.Length; i++)
+                    {
+                        sb.Append(hashBytes[i].ToString("X2")); // Uppercase hex
+                    }
+
+                    return sb.ToString();
+                }
             }
             return string.Empty;
         }
@@ -346,8 +371,8 @@ namespace PaymentInterface.BusinessLogics
 
                             ibusImmigrationPaymentTransaction.idoBase.provider_request_data =
                                 $"?rID={ibusImmigrationPaymentTransaction.idoBase.request_id}" +
-                                $"&&tID={ibusImmigrationPaymentTransaction.idoBase.payment_transaction_no}" +
-                                $"&&cID={ibusImmigrationPaymentTransaction.idoBase.merchant_id}";
+                                $"&tID={ibusImmigrationPaymentTransaction.idoBase.payment_transaction_no}" +
+                                $"&cID={ibusImmigrationPaymentTransaction.idoBase.merchant_id}";
                         }
                         else
                         {
