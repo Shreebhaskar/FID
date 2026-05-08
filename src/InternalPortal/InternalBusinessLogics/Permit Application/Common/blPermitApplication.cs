@@ -19141,6 +19141,16 @@ cast(EPAD.DATE_OF_BIRTH as date) = cast(@DATE_OF_BIRTH as date))";
                     lblPIUpliftApplication.OpenPIUpliftApplication();
                 }
 
+        private void SavePIupliftApplicationIntoPermit(UserInfo aUserInfo, busPermitApplication aibusPermitApplication)
+        {
+            try
+            {
+                if (aibusPermitApplication != null && aibusPermitApplication.idoBase != null && aibusPermitApplication.idoBase.permit_application_id > 0)
+                {
+                    blPIUpliftApplication lblPIUpliftApplication = new blPIUpliftApplication(aibusPermitApplication);
+                    lblPIUpliftApplication.OpenPIUpliftApplication();
+                }
+
                 busPiUplift lbusPiUplift = new busPiUplift();
 
                 if (aibusPermitApplication.idoBase.permit_category_value == PermitApplicationConstants.PermitApplication.resident_permit_category && (aibusPermitApplication.idoBase.application_type_value == PermitApplicationConstants.PermitApplication.Application_Balance || aibusPermitApplication.idoBase.application_type_value == PermitApplicationConstants.PermitApplication.Application_Extention))

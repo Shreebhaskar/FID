@@ -43,6 +43,14 @@
         "Action": "Start"
       },
       {
+        "Path": "Services\\IndividualRegistraionLoginService\\IndividualRegistraionLoginService.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "Services\\IndividualPermitService\\IndividualPermitService.csproj",
+        "Action": "Start"
+      },
+      {
         "Path": "Services\\Internal\\CitizenshipApprovalService\\CitizenshipApprovalService.csproj",
         "Action": "Start"
       },

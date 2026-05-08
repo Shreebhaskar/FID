@@ -66,9 +66,6 @@
 		<Reference Include="Galaxy.Workflow.Template">
 		  <HintPath>..\..\..\Dependencies\ITGAdmin\ITGAdmin\Service\Galaxy.Workflow.Template.dll</HintPath>
 		</Reference>
-		<Reference Include="ImmigrationSearchExternalEntityService">
-		  <HintPath>..\..\Application\EntityService\ImmigrationSearchExternalEntityService\bin\Debug\net8.0\ImmigrationSearchExternalEntityService.dll</HintPath>
-		</Reference>
 		<Reference Include="ITGAdminServiceContract">
 			<HintPath>..\..\..\Dependencies\ITGAdmin\ITGAdmin\Service\ITGAdminServiceContract.dll</HintPath>
 		</Reference>
