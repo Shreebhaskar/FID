@@ -758,5 +758,50 @@ namespace CitizenshipApprovalService
             }
             return Task.FromResult(lentDDLData);
         }
+
+        public override Task<entPermitApplication> UploadCitizenshipCertificate(entPermitApplication request, ServerCallContext context)
+        {
+            busPermitApplication lbusPermitApplication = new busPermitApplication();
+            try
+            {
+                DBInfo.iDBInfo.BeginTransaction();
+                lbusPermitApplication.GetBus(request);
+                lbusPermitApplication.userInfo = ApplicationWrapper.SetDefalutPortalRegistrationUserInfo();
+                InternalBusinessLogics.blCitizenshipApplication lblCitizenshipApplication = new InternalBusinessLogics.blCitizenshipApplication(lbusPermitApplication);
+                lblCitizenshipApplication.UploadCitizenshipCertificate();
+                DBInfo.iDBInfo.EndTransaction();
+            }
+            catch (Exception ex)
+            {
+                DBInfo.iDBInfo.RollbackTransaction();
+                ex.ReThrowException();
+            }
+            return Task.FromResult(lbusPermitApplication.GetProto());
+        }
+
+        public override Task<entPermitApplication> DeleteCitizenshipCertificate(entCitizenshipCertificateDelete request, ServerCallContext context)
+        {
+            busPermitApplication lbusPermitApplication = new busPermitApplication();
+            try
+            {
+                if (request != null && request.CertificateDocumentId > 0)
+                {
+                    DBInfo.iDBInfo.BeginTransaction();
+                    lbusPermitApplication.userInfo = ApplicationWrapper.SetDefalutPortalRegistrationUserInfo();
+                    lbusPermitApplication.idoBase.permit_application_id = request.PermitApplicationId;
+                    InternalBusinessLogics.blCitizenshipApplication lblCitizenshipApplication = new InternalBusinessLogics.blCitizenshipApplication(lbusPermitApplication);
+                    lblCitizenshipApplication.OpenCitizenshipPermitApplication();
+                    lblCitizenshipApplication.DeleteCitizenshipCertificate();
+                    lblCitizenshipApplication.OpenCitizenshipPermitApplication();
+                    DBInfo.iDBInfo.EndTransaction();
+                }
+            }
+            catch (Exception ex)
+            {
+                DBInfo.iDBInfo.RollbackTransaction();
+                ex.ReThrowException();
+            }
+            return Task.FromResult(lbusPermitApplication.GetProto());
+        }
     }
 }

@@ -76,7 +76,7 @@ namespace UpliftPIService
                                 + "," + PermitApplicationConstants.PI_Uplift.ReasonforapplyingPIUplift
                                 + "," + PermitApplicationConstants.PI_Uplift.PIUpliftcurrentlocation
                                 + "," + PermitApplicationConstants.PI_Uplift.PIUpliftPurpose
-                                + ","+ PermitApplicationConstants.PI_Uplift.PIUpliftPermitCategory
+                                + "," + PermitApplicationConstants.PI_Uplift.PIUpliftPermitCategory
                                 + "," + PermitApplicationConstants.PermitApplication.Payment_Status
                      + "," + PermitApplicationConstants.ResidentPermit.Special_purpose;
 
@@ -392,9 +392,9 @@ namespace UpliftPIService
             return Task.FromResult(lbusPermitApplication.GetProto());
         }
 
-        
 
-        
+
+
 
         [AllowAnonymous]
         public override Task<entByteData> PrintPIUpliftApplication(entLongData request, ServerCallContext context)
@@ -511,7 +511,7 @@ namespace UpliftPIService
                         lblPiUpliftApplicationDocuments.MailSentToPloicePortalIfDocumentIsRejected();
                     }
                     blPiUpliftApplicationDocumentDetail lblPiUpliftApplicationDocumentDetail = new blPiUpliftApplicationDocumentDetail(lbusPiUpliftApplicationDocumentDetail);
-                    lstbusPiUpliftApplicationDocumentDetail=lblPiUpliftApplicationDocumentDetail.SavePiUpliftApplicationDocumentDetail();
+                    lstbusPiUpliftApplicationDocumentDetail = lblPiUpliftApplicationDocumentDetail.SavePiUpliftApplicationDocumentDetail();
 
                     if (lbusPiUpliftApplicationDocumentDetail.errorMsgList == null || lbusPiUpliftApplicationDocumentDetail.errorMsgList.Count == 0)
                     {
@@ -733,7 +733,7 @@ namespace UpliftPIService
                 ApplicationWrapper.SetUserInfo();
                 busPermitApplicationAssignedOfficerHistory lbusPermitApplicationAssignedOfficerHistory = new busPermitApplicationAssignedOfficerHistory();
                 lbusPermitApplicationAssignedOfficerHistory.GetBus(request);
-                lbusPermitApplication.idoBase.permit_application_id = lbusPermitApplicationAssignedOfficerHistory.idoBase.permit_application_id;      
+                lbusPermitApplication.idoBase.permit_application_id = lbusPermitApplicationAssignedOfficerHistory.idoBase.permit_application_id;
                 blPIUpliftApplication lblPIUpliftApplication = new blPIUpliftApplication(lbusPermitApplication);
                 lblPIUpliftApplication.OpenPIUpliftApplication();
                 blPermitApplication lblPermitApplication = new blPermitApplication(lbusPermitApplication);
@@ -753,7 +753,7 @@ namespace UpliftPIService
             {
                 ex.ReThrowException();
             }
-            return  Task.FromResult(lbusPermitApplication.GetProto());
+            return Task.FromResult(lbusPermitApplication.GetProto());
         }
 
         public override Task<entPermitApplicationRecommendationCustomerResponseDocumentDetail> OpenPIUpliftRecommendationCustomerResponseDocumentDetail(entLongData request, ServerCallContext context)
@@ -808,6 +808,6 @@ namespace UpliftPIService
         }
     }
 
-   
+
 
 }

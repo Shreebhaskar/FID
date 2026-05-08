@@ -156,7 +156,7 @@ namespace ApplicationObjects
         public string recommended_for_value { get; set; }
 
         [DataMember]
-        [ITGSearchColumn(ColumnName = "APV.IBMS_PERMIT_REF_NO", Operator = "LIKE")]
+        [ITGSearchColumn(ColumnName = "APV.IBMS_EXEMPTION_REF_NO", Operator = "LIKE")]
         public string ibms_permit_ref_no { get; set; }
 
 

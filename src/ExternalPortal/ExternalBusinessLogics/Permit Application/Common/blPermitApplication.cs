@@ -2934,6 +2934,7 @@ namespace ExternalBusinessLogics
                                         llbusPermitApplication.idoBase.original_permit_application_id = reject_application_id;
                                         llbusPermitApplication.idoBase.permit_application_id = 0;
                                         llbusPermitApplication.idoBase.applied_date = DateAndTime.Now;
+                                        llbusPermitApplication.idoBase.work_flow_id = 0;
                                         blPermitApplication lbl = new blPermitApplication(llbusPermitApplication);
                                         lbl.Save();
                                         ibusPermitApplication = llbusPermitApplication;
@@ -2975,6 +2976,7 @@ namespace ExternalBusinessLogics
                                         llbusPermitApplication.idoBase.original_permit_application_id = reject_application_id;
                                         llbusPermitApplication.idoBase.permit_application_id = 0;
                                         llbusPermitApplication.idoBase.applied_date = DateAndTime.Now;
+                                        llbusPermitApplication.idoBase.work_flow_id = 0;
                                         blPermitApplication lbl = new blPermitApplication(llbusPermitApplication);
                                         lbl.Save();
                                         ibusPermitApplication = llbusPermitApplication;
@@ -3018,6 +3020,7 @@ namespace ExternalBusinessLogics
                                         llbusPermitApplication.idoBase.original_permit_application_id = reject_application_id;
                                         llbusPermitApplication.idoBase.permit_application_id = 0;
                                         llbusPermitApplication.idoBase.applied_date = DateAndTime.Now;
+                                        llbusPermitApplication.idoBase.work_flow_id = 0;
                                         blPermitApplication lbl = new blPermitApplication(llbusPermitApplication);
                                         lbl.Save();
                                         ibusPermitApplication = llbusPermitApplication;
@@ -3061,6 +3064,7 @@ namespace ExternalBusinessLogics
                                         llbusPermitApplication.idoBase.original_permit_application_id = reject_application_id;
                                         llbusPermitApplication.idoBase.permit_application_id = 0;
                                         llbusPermitApplication.idoBase.applied_date = DateAndTime.Now;
+                                        llbusPermitApplication.idoBase.work_flow_id = 0;
                                         blPermitApplication lbl = new blPermitApplication(llbusPermitApplication);
                                         lbl.Save();
                                         ibusPermitApplication = llbusPermitApplication;
@@ -3104,6 +3108,7 @@ namespace ExternalBusinessLogics
                                         llbusPermitApplication.idoBase.original_permit_application_id = reject_application_id;
                                         llbusPermitApplication.idoBase.permit_application_id = 0;
                                         llbusPermitApplication.idoBase.applied_date = DateAndTime.Now;
+                                        llbusPermitApplication.idoBase.work_flow_id = 0;
                                         blPermitApplication lbl = new blPermitApplication(llbusPermitApplication);
                                         lbl.Save();
                                         ibusPermitApplication = llbusPermitApplication;

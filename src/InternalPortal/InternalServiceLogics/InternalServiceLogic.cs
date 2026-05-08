@@ -154,6 +154,21 @@ namespace InternalServiceLogics
             }
         }
 
+        public entDocumentFile DeleteDocumentFile(long adocfileid)
+        {
+            try
+            {
+                entDocumentFile lentDocumentFile = new entDocumentFile();
+                lentDocumentFile = new srvMasterServiceUtility().DeleteDocumentFile(adocfileid);
+                return lentDocumentFile;
+            }
+            catch (Exception ex)
+            {
+                ErrorLog.Instance.WriteErrorLog(ex);
+                throw new Exception(ex.Message);
+            }
+        }
+
         #endregion
 
         #region PhotoFile

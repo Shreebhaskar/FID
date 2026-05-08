@@ -1,5 +1,6 @@
 ﻿using ApplicationEntity;
 using Galaxy.Common;
+using Master.Entity;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -41,6 +42,12 @@ namespace ApplicationObjects
             {
                 this.ibusCitizenshipApplicationRequiredInfoDocuments.GetBus(aentCitizenshipApplication.PentCitizenshipApplicationRequiredInfoDocuments);
             }
+
+            this.ientCitizenshipDocumentFile = new entDocumentFile();
+            if (aentCitizenshipApplication.PentCitizenshipDocumentFile != null)
+            {
+                this.ientCitizenshipDocumentFile = aentCitizenshipApplication.PentCitizenshipDocumentFile;
+            }
         }
 
         public entCitizenshipApplication GetProto()
@@ -74,6 +81,13 @@ namespace ApplicationObjects
             if (this.ibusCitizenshipApplicationRequiredInfoDocuments != null)
             {
                 lentCitizenshipApplication.PentCitizenshipApplicationRequiredInfoDocuments = this.ibusCitizenshipApplicationRequiredInfoDocuments.GetProto();
+            }
+
+            lentCitizenshipApplication.PentCitizenshipDocumentFile = new entDocumentFile();
+            if (this.ientCitizenshipDocumentFile != null)
+            {
+                lentCitizenshipApplication.PentCitizenshipDocumentFile = this.ientCitizenshipDocumentFile;
+                lentCitizenshipApplication.PentCitizenshipDocumentFile.FileContent = string.Empty;
             }
 
             CommonMapper.SetMessages(this, lentCitizenshipApplication);

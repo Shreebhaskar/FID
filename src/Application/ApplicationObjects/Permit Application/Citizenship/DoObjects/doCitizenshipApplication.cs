@@ -72,5 +72,17 @@ namespace ApplicationObjects
         [DataMember]
         [ITGColumn(ColumnName = "IS_ADDITIONAL_INFO_INCLUDE")]
         public string is_additional_info_include { get; set; }
-    } 
-} 
+
+        [DataMember]
+        [ITGColumn(ColumnName = "UPLOADED_BY")]
+        public string uploaded_by { get; set; }
+
+        [DataMember]
+        [ITGColumn(ColumnName = "UPLOADED_DATE")]
+        public DateTime? uploaded_date { get; set; }
+
+        [DataMember]
+        [ITGColumn(ColumnName = "CERTIFICATE_DOCUMENT_ID")]
+        public long certificate_document_id { get; set; }
+    }
+}

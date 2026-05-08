@@ -1679,6 +1679,8 @@ message entPermitApplicationPaymentDetails
      string permit_app_no=32;
      string cheque_no=33;
      string organization_name=34;
+     string transaction_fees=35;
+     string total_payment=36;
 }
 
 

@@ -111,8 +111,11 @@ namespace ApplicationObjects
         [DataMember]
         public string permit_catagory_value { get; set; }
 
+        [DataMember]
+        public decimal transaction_fees { get; set; }
 
-
+        [DataMember]
+        public decimal total_payment { get; set; }
 
     }
 }
