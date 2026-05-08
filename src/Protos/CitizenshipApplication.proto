@@ -812,3 +812,14 @@ message entCitizenshipApplicationPrimaryApplicantCitizenshipbyRegistration {
         string idoObjState=96;
         int64 update_seq=97;
 }
+
+message entCitizenshipCertificate{
+        int64 citizenship_application_id =1;
+        int64 permit_application_id =2;
+        string entered_by=3;
+        string entered_date=4;
+        Master.entDocumentFile pentDocumentFile=5;
+        CommonTypes.entIEMessage Msg=6;
+        string idoObjState=7;
+        int64 update_seq=8;
+}

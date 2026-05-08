@@ -42,6 +42,8 @@ namespace PaymentInterface.BusinessObjects
 
         [DataMember]
         public string mobile_no { get; set; }
-       
+
+        [DataMember]
+        public string authdigestv2 { get; set; }
     }
 }

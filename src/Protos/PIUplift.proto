@@ -449,6 +449,7 @@ message entPiUplift {
                 CommonTypes.entIEMessage Msg=95;
         string idoObjState=96;
         int64 update_seq=97;
+        string is_banned_permanently =98;
 }
 message entPiUpliftApplicationFees { 
         int64 pi_uplift_application_fees_id = 1 ;

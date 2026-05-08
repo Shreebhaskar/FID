@@ -247,6 +247,10 @@ message entPermitApplication {
         string appeal_submit_extended_date =135;
         string appeal_submit_extended_by_full_name =136;
         string appeal_comments =137;
+        string is_banned_permanently =138;
+        string in_minister_group =139;
+        string permit_status_value =140;
+        string is_permit_active =141;
 }
 
 message entPermitApplicationSearch
@@ -401,6 +405,7 @@ message entPermitApplicationSearchResultset{
     string color_code=39;   
     
     int64 permit_id = 40;
+    string permit_status_value =41;
 } 
 message entPermitApplicationRecommendation { 
         int64 permit_application_recommendation_id = 1 ;
@@ -472,6 +477,7 @@ message entPermitApplicationRecommendation {
         ImmigrationSearch.entImmigrationSearchApplication pentImmigrationSearchApplication=67;
         string visa_valid_duration=68;
         string letter_remarks =69;
+        string is_banned_permanently =70;
 }
 
 

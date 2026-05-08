@@ -583,14 +583,14 @@ namespace ExternalBusinessLogics
                         MoveEmployerDocumentstoPermitApplicationDocumentsThread(ibusPermitApplication.idoBase.permit_application_id);
 
                     }
-
-                    if (ibusPermitApplication.idoBase.Reference_Type == PermitApplicationConstants.PermitApplication.document_for_employer_value)
-                    {
-                        if (ibusPermitApplication.ibusWorkPermitApplication.idoBase.applying_period_value == PermitApplicationConstants.PermitApplicationQuestionaries.One_year_of_less)
-                        {
-                            lstbusWorkPermitApplicationDocuments.RemoveAll(x => x.idoBase.document_type_value == "TRIPT");
-                        }
-                    }
+                    ////Added newly...s to remove Documents if TRIPT and D0002
+                    //if (ibusPermitApplication.idoBase.Reference_Type == PermitApplicationConstants.PermitApplication.document_for_employer_value)
+                    //{
+                    //    if (ibusPermitApplication.ibusWorkPermitApplication.idoBase.applying_period_value == PermitApplicationConstants.PermitApplicationQuestionaries.One_year_of_less || (ibusPermitApplication.ibusWorkPermitApplication.idoBase.applying_period_value == PermitApplicationConstants.PermitApplicationQuestionaries.Three_years && ibusPermitApplication.ibusWorkPermitApplication.idoBase.applicant_employed_with_organiaztion_questioner_value == "BROFJ"))
+                    //    {
+                    //        lstbusWorkPermitApplicationDocuments.RemoveAll(x => x.idoBase.document_type_value == "TRIPT" || x.idoBase.document_type_value == "D0002");
+                    //    }
+                    //}
                 }
             }
             catch (Exception ex)

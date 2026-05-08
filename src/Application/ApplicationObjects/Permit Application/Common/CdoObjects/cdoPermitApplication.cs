@@ -192,5 +192,14 @@ namespace ApplicationObjects
         [DataMember]
         public string appeal_submit_extended_by_full_name { get; set; }
 
+        [DataMember]
+        public string in_minister_group { get; set; }
+
+        [DataMember]
+        public string permit_status_value { get; set; }
+
+        [DataMember]
+        public string is_permit_active { get; set; }
+
     }
 }

@@ -1733,15 +1733,108 @@ namespace ExternalBusinessLogics
                     }
                 }
 
-                if (lbusResidentPermitApplicationDocuments.idoBase.document_type_value == "PRCOI")
+                //if (lbusResidentPermitApplicationDocuments.idoBase.document_type_value == "PRCOI")
+                //{
+                //    if (ibusPermitApplication.ibusResidentPermitApplication.ibusResidentPermitApplicationPrimaryApplicantDetail.idoBase.is_major_applicant == "N")
+                //    {
+                //        lbusResidentPermitApplicationDocuments.idoBase.is_mandatory = "N";
+                //        lbusResidentPermitApplicationDocuments.idoBase.document_type_value = string.Empty;
+                //        lbusResidentPermitApplicationDocuments.idoBase.document_type_description = string.Empty;
+                //    }
+                //}
+
+                //// NEW COEXT DEPENDENT RULE
+                //if (lbusResidentPermitApplicationDocuments.idoBase.document_type_value == "PRCOI" && ibusPermitApplication.idoBase.permit_type_value == "COEXT" && ibusPermitApplication.ibusResidentPermitApplication.ibusResidentPermitApplicationPrimaryApplicantDetail.idoBase.is_major_applicant == "N")
+                //{
+                //    DateTime? dob = ibusPermitApplication.ibusResidentPermitApplication.ibusResidentPermitApplicationPrimaryApplicantDetail
+                //            .ibusResidentPermitApplicationPrimaryApplicantDependentDetails.idoBase.date_of_birth;
+
+                //    if (dob.HasValue)
+                //    {
+                //        int age = DateTime.Today.Year - dob.Value.Year;
+                //        if (dob.Value.Date > DateTime.Today.AddYears(-age))
+                //            age--;
+
+                //        if (age >= 18)
+                //        {
+                //            lbusResidentPermitApplicationDocuments.idoBase.is_mandatory = "Y";
+                //        }
+                //        else
+                //        {
+                //            lbusResidentPermitApplicationDocuments.idoBase.is_mandatory = "N";
+                //            lbusResidentPermitApplicationDocuments.idoBase.document_type_value = string.Empty;
+                //            lbusResidentPermitApplicationDocuments.idoBase.document_type_description = string.Empty;
+                //        }
+                //    }
+                //}
+                //// NEW COEXT DEPENDENT RULE
+                //if (lbusResidentPermitApplicationDocuments.idoBase.document_type_value == "PRCOI" && ibusPermitApplication.idoBase.permit_type_value == "RPASI" && ibusPermitApplication.ibusResidentPermitApplication.ibusResidentPermitApplicationPrimaryApplicantDetail.idoBase.is_major_applicant == "N")
+                //{
+                //    DateTime? dob = ibusPermitApplication.ibusResidentPermitApplication.ibusResidentPermitApplicationPrimaryApplicantDetail
+                //            .ibusResidentPermitApplicationPrimaryApplicantDependentDetails.idoBase.date_of_birth;
+
+                //    if (dob.HasValue)
+                //    {
+                //        int age = DateTime.Today.Year - dob.Value.Year;
+                //        if (dob.Value.Date > DateTime.Today.AddYears(-age))
+                //            age--;
+
+                //        if (age >= 18)
+                //        {
+                //            lbusResidentPermitApplicationDocuments.idoBase.is_mandatory = "Y";
+                //        }
+                //        else
+                //        {
+                //            lbusResidentPermitApplicationDocuments.idoBase.is_mandatory = "N";
+                //            lbusResidentPermitApplicationDocuments.idoBase.document_type_value = string.Empty;
+                //            lbusResidentPermitApplicationDocuments.idoBase.document_type_description = string.Empty;
+                //        }
+                //    }
+                //}
+                // PRIMARY APPLICANT CHECK
+                if (lbusResidentPermitApplicationDocuments.idoBase.document_type_value == "PRCOI"
+                    && ibusPermitApplication.idoBase.Reference_Type == "PRIAP")
                 {
-                    if (ibusPermitApplication.ibusResidentPermitApplication.ibusResidentPermitApplicationPrimaryApplicantDetail.idoBase.is_major_applicant == "N")
+                    if (ibusPermitApplication.ibusResidentPermitApplication
+                            .ibusResidentPermitApplicationPrimaryApplicantDetail.idoBase.is_major_applicant == "N")
                     {
                         lbusResidentPermitApplicationDocuments.idoBase.is_mandatory = "N";
                         lbusResidentPermitApplicationDocuments.idoBase.document_type_value = string.Empty;
                         lbusResidentPermitApplicationDocuments.idoBase.document_type_description = string.Empty;
                     }
                 }
+
+                // DEPENDENT CHECK - COEXT or RPASI
+                if (lbusResidentPermitApplicationDocuments.idoBase.document_type_value == "PRCOI"
+                    && (ibusPermitApplication.idoBase.permit_type_value == "COEXT" || ibusPermitApplication.idoBase.permit_type_value == "RPASI")
+                    && ibusPermitApplication.idoBase.Reference_Type == "DEPEN")
+                {
+                    DateTime? dob = ibusPermitApplication.ibusResidentPermitApplication
+                                        .ibusResidentPermitApplicationPrimaryApplicantDetail
+                                        .ibusResidentPermitApplicationPrimaryApplicantDependentDetails?.idoBase?.date_of_birth;
+
+                    if (dob.HasValue)
+                    {
+                        int age = DateTime.Today.Year - dob.Value.Year;
+                        if (dob.Value.Date > DateTime.Today.AddYears(-age))
+                            age--;
+
+                        if (age >= 18)
+                        {
+                            lbusResidentPermitApplicationDocuments.idoBase.is_mandatory = "Y";
+                        }
+                        else
+                        {
+                            lbusResidentPermitApplicationDocuments.idoBase.is_mandatory = "N";
+                        }
+                    }
+                    else
+                    {
+                        // No DOB available, consider not mandatory
+                        lbusResidentPermitApplicationDocuments.idoBase.is_mandatory = "N";
+                    }
+                }
+
                 if (lbusResidentPermitApplicationDocuments.idoBase.document_type_value == "CPAPL")
                 {
                     if (string.IsNullOrWhiteSpace(ibusPermitApplication.idoBase.principal_applicant_permit_number) || ibusPermitApplication.ibusResidentPermitApplication.idoBase.is_current_citizen_of_fiji == "Y")
@@ -1812,7 +1905,6 @@ namespace ExternalBusinessLogics
                         //lbusResidentPermitApplicationDocuments.idoBase.document_type_description = string.Empty;
                     }
                 }
-
             }
             catch (Exception ex)
             {
@@ -2469,6 +2561,7 @@ namespace ExternalBusinessLogics
                                 }
                             }
                         }
+                        CheckPermitStatusValue();
                     }
                 }
             }
@@ -2478,7 +2571,6 @@ namespace ExternalBusinessLogics
                 throw ex;
             }
         }
-
 
         static string ReplaceFirstOccurrence(string text, string oldValue, string newValue)
         {
@@ -2848,6 +2940,43 @@ namespace ExternalBusinessLogics
                 throw;
             }
 
+        }
+        private void CheckPermitStatusValue()
+        {
+            var category = ibusPermitApplication.idoBase.permit_category_value;
+            var permitApplicationId = ibusPermitApplication.idoBase.permit_application_id;
+
+            if (category == PermitApplicationConstants.PermitApplication.Visitors_Visa_category)
+            {
+                var visa = dlBase.Select<busVisa>(new string[] { "PERMIT_APPLICATION_ID" }, new string[] { "=" }, new object[] { permitApplicationId }).OrderBy(x => x.idoBase.visa_id).FirstOrDefault();
+
+                if (visa?.idoBase?.visa_id > 0) SetPermitStatus(visa.idoBase.permit_status_value, visa.idoBase.ibms_permit_ref_no, visa.idoBase.permit_number);
+            }
+            else if (category == PermitApplicationConstants.PermitApplication.exemption_category)
+            {
+                var exemption = dlBase.Select<busExemption>(new string[] { "PERMIT_APPLICATION_ID" }, new string[] { "=" }, new object[] { permitApplicationId }).OrderBy(x => x.idoBase.exemption_id).FirstOrDefault();
+
+                if (exemption?.idoBase?.exemption_id > 0) SetPermitStatus(exemption.idoBase.exemption_status_value, exemption.idoBase.ibms_exemption_ref_no, exemption.idoBase.exemption_number);
+            }
+            else if (category == PermitApplicationConstants.PermitApplication.citizenship_category)
+            {
+                var citizenship = dlBase.Select<busCitizenship>(new string[] { "PERMIT_APPLICATION_ID" }, new string[] { "=" }, new object[] { permitApplicationId }).OrderBy(x => x.idoBase.citizenship_id).FirstOrDefault();
+
+                if (citizenship?.idoBase?.citizenship_id > 0) SetPermitStatus(citizenship.idoBase.permit_status_value, citizenship.idoBase.ibms_permit_ref_no, citizenship.idoBase.permit_number);
+            }
+            else
+            {
+                var permit = dlBase.Select<busPermit>(new string[] { "PERMIT_APPLICATION_ID" }, new string[] { "=" }, new object[] { permitApplicationId }).OrderBy(x => x.idoBase.permit_id).FirstOrDefault();
+
+                if (permit?.idoBase?.permit_id > 0) SetPermitStatus(permit.idoBase.permit_status_value, permit.idoBase.ibms_permit_ref_no, permit.idoBase.permit_number);
+            }
+        }
+
+        private void SetPermitStatus(string status, string refNo, string permitNumber)
+        {
+            ibusPermitApplication.idoBase.permit_status_value = status;
+
+            ibusPermitApplication.idoBase.is_permit_active = (status == PermitApplicationConstants.PermitApplication.ActiveStatusForpermit && !string.IsNullOrEmpty(refNo) && !string.IsNullOrEmpty(permitNumber)) ? "Y" : "N";
         }
     }
 }

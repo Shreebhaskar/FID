@@ -534,6 +534,7 @@ message entExemptionApplicationSearchResultset{
     string student_permit_status_description=42;
 
     int64 permit_id = 43;
+    string permit_status_value=44;
     
     
 }

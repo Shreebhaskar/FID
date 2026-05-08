@@ -72,8 +72,8 @@ namespace ExemptionService
                 lentDDL = new entDDL().GetConfigValuesfromlist("DDLApplicationStatus", PermitApplicationConstants.PermitApplication.permit_application_status_id, lentconfigValueList);
                 lentDDLData.Data.Add(lentDDL);
 
-                lentDDL = new entDDL().GetConfigValuesfromlist("DDLPermitStatus",PermitApplicationConstants.PermitApplication.exemption_application_status_id, lentconfigValueList);
-               // lentDDL = lentDDL.RemovePermitStatus("DDLPermitStatus");
+                lentDDL = new entDDL().GetConfigValuesfromlist("DDLPermitStatus", PermitApplicationConstants.PermitApplication.exemption_application_status_id, lentconfigValueList);
+                // lentDDL = lentDDL.RemovePermitStatus("DDLPermitStatus");
                 lentDDLData.Data.Add(lentDDL);
 
                 lentDDL = new entDDL().GetConfigValuesfromlist("DDLPermitChangeRequestStatus", PermitApplicationConstants.Permit.Permit_Change_Request.PERMIT_CHANGE_REQUEST_ID, lentconfigValueList);
@@ -95,17 +95,17 @@ namespace ExemptionService
             busExemptionSearchInternal lbusExemptionSearchInternal = new busExemptionSearchInternal();
             busSearchResultSet<busExemptionSearchInternalResultSet> SearchResult = new busSearchResultSet<busExemptionSearchInternalResultSet>();
             try
-            {             
-                lbusExemptionSearchInternal.GetBus(request);         
-                SearchResult = blBase.SearchResultSetByPage<busExemptionSearchInternalResultSet, busExemptionSearchInternal>(lbusExemptionSearchInternal);            
+            {
+                lbusExemptionSearchInternal.GetBus(request);
+                SearchResult = blBase.SearchResultSetByPage<busExemptionSearchInternalResultSet, busExemptionSearchInternal>(lbusExemptionSearchInternal);
                 if (SearchResult.SearchResult != null && SearchResult.SearchResult.Count > 0)
                 {
                     foreach (var obj in SearchResult.SearchResult)
-                    {                       
+                    {
                         if (obj != null &&
                             obj.already_having_permit == "Y" &&
                             obj.permit_status_value == "INACT")
-                        {                           
+                        {
                             obj.exemption_status = "Inactive";
                         }
                     }
@@ -222,7 +222,7 @@ namespace ExemptionService
         public override Task<entStringData> AlertPopupForExemptionStatusChanged(entLongStringData request, ServerCallContext context)
         {
             ApplicationWrapper.SetUserInfo();
-            entStringData lentstringdata=new entStringData();
+            entStringData lentstringdata = new entStringData();
             busExemptionChangeRequest lbusExemptionChangeRequest = new busExemptionChangeRequest();
             try
             {

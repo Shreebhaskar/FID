@@ -67,7 +67,9 @@ namespace PaymentInterface.Api
             {
                 if (request.PaymentResponseCodeValue == PaymentTransactionConstant.PaymentResponseStatus.IN_PROGRESS)
                 {
-                    await MPaisaTransaction.SubmitMpaisaTransaction(request);
+                    await MPaisaTransaction.StatusCheckMpaisaTransaction(request);
+
+
                     request = await client.UpdateMPaisaProviderTransactionStatusAsync(request, metaData);
                     if (request.PaymentResponseCodeValue == PaymentTransactionConstant.PaymentResponseStatus.SUCCESS)
                     {

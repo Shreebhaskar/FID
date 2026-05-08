@@ -3,6 +3,7 @@ using Galaxy.Common;
 using Galaxy.SecurityServices;
 using Galaxy.UserSession;
 using Galaxy.Workflow.Template;
+using ImmigrationSearchEntityService;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 
@@ -93,7 +94,7 @@ app.UseMiddleware<UserThreadSession>();
 app.UseMiddleware<UserSessionGrpcSecurity>();
 
 // Configure the HTTP request pipeline.
-app.MapGrpcService<ImmigrationSearchExternalService.ImmigrationSearchExternalService>();
+//app.MapGrpcService<ImmigrationSearchExternalService.ImmigrationSearchExternalService>();
 
 
 app.MapGet("/", () => "Communication with gRPC endpoints must be made through a gRPC client. To learn how to create a client, visit: https://go.microsoft.com/fwlink/?linkid=2086909");

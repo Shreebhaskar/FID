@@ -535,7 +535,7 @@ namespace VisitorPermitApprovalService
             return Task.FromResult(lentByteData);
         }
 
-        public override Task<entByteData> PrintRejectionVisitorsVisa(entLongData request, ServerCallContext context)
+        public override Task<entByteData> PrintRejectionVisitorsVisa(entLongData request, ServerCallContext context) //inter
         {
             entByteData lentByteData = new entByteData();
             try
