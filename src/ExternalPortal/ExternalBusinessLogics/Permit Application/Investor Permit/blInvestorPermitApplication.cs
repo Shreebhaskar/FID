@@ -2150,6 +2150,7 @@ namespace ExternalBusinessLogics
                         JWTUserData lJWTUserData = ApplicationWrapper.GetDesrializedJWTUserData();
                         ibusPermitApplication.idoBase.submitted_by_source_value = lJWTUserData.Login_Type;
                         ibusPermitApplication.idoBase.submitted_by_source_primary_key = lJWTUserData.user_serial_id;
+                        //ibusPermitApplication.idoBase.work_flow_id = PermitApplicationConstants.PermitApplication.InitialWorkFlowId;
                         Save();
 
                         LoadandSaveApplicationFees();

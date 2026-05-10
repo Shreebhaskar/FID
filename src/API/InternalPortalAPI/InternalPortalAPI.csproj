@@ -70,8 +70,8 @@
 		<Reference Include="Galaxy.Common">
 		  <HintPath>..\..\..\Platform\Galaxy.Common.dll</HintPath>
 		</Reference>
-		<Reference Include="ImmigrationStatusEntityService">
-		  <HintPath>..\..\Services\Internal\ImmigrationStatusEntityService\bin\Debug\net8.0\ImmigrationStatusEntityService.dll</HintPath>
+		<Reference Include="ImmigrationSearchExternalEntityService">
+		  <HintPath>..\..\Application\EntityService\ImmigrationSearchExternalEntityService\bin\Debug\net8.0\ImmigrationSearchExternalEntityService.dll</HintPath>
 		</Reference>
 		<Reference Include="ITGAdminServiceContract">
 		  <HintPath>..\..\..\Dependencies\ITGAdmin\ITGAdmin\Service\ITGAdminServiceContract.dll</HintPath>

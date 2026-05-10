@@ -645,6 +645,13 @@ namespace InternalBusinessLogics
                             if (ldtset.Tables[4] != null && ldtset.Tables[4].Rows.Count > 0)
                             {
                                 ibusPermitApplication.ibusCitizenshipApplication = blBase.GetList<busCitizenshipApplication>(ldtset.Tables[4]).FirstOrDefault();
+                                ibusPermitApplication.ibusCitizenshipApplication.idoBase.uploaded_by_full_name = AdminWrapper.GetUserFullNameByUserLoginId(ibusPermitApplication.ibusCitizenshipApplication.idoBase.uploaded_by);
+                                if (ibusPermitApplication.ibusCitizenshipApplication.idoBase.certificate_document_id > 0)
+                                {
+                                    if (ibusPermitApplication.ibusCitizenshipApplication.ientCitizenshipDocumentFile == null)
+                                        ibusPermitApplication.ibusCitizenshipApplication.ientCitizenshipDocumentFile = new entDocumentFile();
+                                    ibusPermitApplication.ibusCitizenshipApplication.ientCitizenshipDocumentFile = new srvMasterServiceUtility().OpenDocumentFile(ibusPermitApplication.ibusCitizenshipApplication.idoBase.certificate_document_id);
+                                }
                             }
 
 
@@ -2125,6 +2132,73 @@ namespace InternalBusinessLogics
             ibusPermitApplication.idoBase.permit_status_value = status;
 
             ibusPermitApplication.idoBase.is_permit_active = (status == PermitApplicationConstants.PermitApplication.ActiveStatusForpermit && !string.IsNullOrEmpty(refNo) && !string.IsNullOrEmpty(permitNumber)) ? "Y" : "N";
+        }
+
+        public void UploadCitizenshipCertificate()
+        {
+            try
+            {
+                if (ibusPermitApplication.ibusCitizenshipApplication == null || ibusPermitApplication.ibusCitizenshipApplication.idoBase == null || ibusPermitApplication.ibusCitizenshipApplication.ientCitizenshipDocumentFile == null)
+                    return;
+
+                ibusPermitApplication.ibusCitizenshipApplication.ientCitizenshipDocumentFile.ReferenceTypeId = MasterConstants.DMS.ReferenceType.ReferenceType_id;
+                if (!string.IsNullOrEmpty(ibusPermitApplication.ibusCitizenshipApplication.ientCitizenshipDocumentFile.FileContent))
+                {
+                    InternalServiceLogic lInternalServiceLogic = new InternalServiceLogic();
+                    ibusPermitApplication.ibusCitizenshipApplication.ientCitizenshipDocumentFile =
+                        lInternalServiceLogic.SaveDocumentFile(ibusPermitApplication.ibusCitizenshipApplication.ientCitizenshipDocumentFile);
+                }
+
+                if (ibusPermitApplication.ibusCitizenshipApplication.ientCitizenshipDocumentFile != null
+                    && ibusPermitApplication.ibusCitizenshipApplication.ientCitizenshipDocumentFile.DocumentFileId > 0)
+                {
+
+                    ibusPermitApplication.ibusCitizenshipApplication.idoBase.certificate_document_id =
+                        ibusPermitApplication.ibusCitizenshipApplication.ientCitizenshipDocumentFile.DocumentFileId;
+
+                    ibusPermitApplication.ibusCitizenshipApplication.idoBase.uploaded_by = ibusPermitApplication.userInfo.userLoginID;
+                    ibusPermitApplication.ibusCitizenshipApplication.idoBase.uploaded_date = DateTime.Now;
+
+                    ibusPermitApplication.ibusCitizenshipApplication.idoBase.uploaded_by_full_name = AdminWrapper.GetUserFullNameByUserLoginId(ibusPermitApplication.ibusCitizenshipApplication.idoBase.uploaded_by);
+
+                    blCitizenshipApplicationInformation lblCitizenshipApplicationInformation = new blCitizenshipApplicationInformation(ibusPermitApplication.ibusCitizenshipApplication);
+                    lblCitizenshipApplicationInformation.SaveCitizenshipApplication();
+                }
+            }
+
+            catch (Exception ex)
+            {
+                ErrorLog.Instance.WriteErrorLog(ex);
+                throw ex;
+            }
+        }
+
+        public void DeleteCitizenshipCertificate()
+        {
+            try
+            {
+                if (ibusPermitApplication.ibusCitizenshipApplication == null || ibusPermitApplication.ibusCitizenshipApplication.idoBase == null || ibusPermitApplication.ibusCitizenshipApplication.ientCitizenshipDocumentFile == null || ibusPermitApplication.ibusCitizenshipApplication.idoBase.certificate_document_id <= 0)
+                    return;
+
+                if (ibusPermitApplication.ibusCitizenshipApplication.ientCitizenshipDocumentFile != null && ibusPermitApplication.ibusCitizenshipApplication.ientCitizenshipDocumentFile.DocumentFileId > 0)
+                {
+
+                    InternalServiceLogic lInternalServiceLogic = new InternalServiceLogic();
+                    ibusPermitApplication.ibusCitizenshipApplication.ientCitizenshipDocumentFile =
+                        lInternalServiceLogic.DeleteDocumentFile(ibusPermitApplication.ibusCitizenshipApplication.idoBase.certificate_document_id);
+                    if(ibusPermitApplication.ibusCitizenshipApplication.ientCitizenshipDocumentFile.IdoObjState.Equals ("Deleted"))
+                    {
+                        ibusPermitApplication.ibusCitizenshipApplication.idoBase.certificate_document_id = 0;
+                        blCitizenshipApplicationInformation lblCitizenshipApplicationInformation = new blCitizenshipApplicationInformation(ibusPermitApplication.ibusCitizenshipApplication);
+                        lblCitizenshipApplicationInformation.SaveCitizenshipApplication();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLog.Instance.WriteErrorLog(ex);
+                throw ex;
+            }
         }
     }
 }

@@ -1,4 +1,5 @@
 ﻿using Galaxy.BaseObjects;
+using Master.Entity;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -17,6 +18,7 @@ namespace ApplicationObjects
             ibusCitizenshipApplicationDocuments = new busCitizenshipApplicationDocuments();
             ibusCitizenshipApplicationRequiredInfoDocuments = new busCitizenshipApplicationDocuments();
             ilstbusCitizenshipApplicationDocuments = new List<busCitizenshipApplicationDocuments>();
+            ientCitizenshipDocumentFile = new entDocumentFile();
         }
 
         [DataMember]
@@ -37,5 +39,8 @@ namespace ApplicationObjects
 
         [DataMember]
         public List<busCitizenshipApplicationFees> ilstbusCitizenshipApplicationFees { get; set; }
+
+        [DataMember]
+        public entDocumentFile ientCitizenshipDocumentFile { get; set; }
     }
 }

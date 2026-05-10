@@ -79,9 +79,9 @@ namespace PIUplifttService
                               + "," + PermitApplicationConstants.Citizenship.citizemshipAuthorizedPerson
                               + "," + PermitApplicationConstants.PermitApplication.ExternalApplication.Exemption_Citizenship_Status
                                 + "," + PermitApplicationConstants.PI_Uplift.ReasonforapplyingPIUplift
-                                + ","+ PermitApplicationConstants.PI_Uplift.PIUpliftcurrentlocation
-                                +","+ PermitApplicationConstants.PI_Uplift.PIUpliftPurpose
-                                +","+ PermitApplicationConstants.PI_Uplift.PIUpliftPermitCategory
+                                + "," + PermitApplicationConstants.PI_Uplift.PIUpliftcurrentlocation
+                                + "," + PermitApplicationConstants.PI_Uplift.PIUpliftPurpose
+                                + "," + PermitApplicationConstants.PI_Uplift.PIUpliftPermitCategory
                      + "," + PermitApplicationConstants.ResidentPermit.Special_purpose;
 
                 entconfigValueList lentconfigValueList = AdminWrapper.GetAllConfigValueByConfigIDs(config_ids);
@@ -394,7 +394,7 @@ namespace PIUplifttService
             {
                 lbusPermitApplication.GetBus(request);
                 blPIUpliftApplication lblPIUpliftApplication = new blPIUpliftApplication(lbusPermitApplication);
-                lentDDLData=lblPIUpliftApplication.LoadPIUpliftDiclaimerDocumentsList();
+                lentDDLData = lblPIUpliftApplication.LoadPIUpliftDiclaimerDocumentsList();
             }
             catch (Exception ex)
             {
@@ -481,7 +481,7 @@ namespace PIUplifttService
             {
                 lbusPermitApplication.GetBus(request);
                 blPIUpliftApplication lblPIUpliftApplication = new blPIUpliftApplication(lbusPermitApplication);
-                lentPiUpliftApplicationDeclarationList=lblPIUpliftApplication.LoadApplicationDeclarationBasedonReferenceType();
+                lentPiUpliftApplicationDeclarationList = lblPIUpliftApplication.LoadApplicationDeclarationBasedonReferenceType();
             }
             catch (Exception ex)
             {

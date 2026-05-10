@@ -540,6 +540,55 @@ namespace InternalPortalAPI
                 return await Task.FromResult(this.GetErrorMessage(ex));
             }
         }
+
+        [HttpPost]
+        [Route("UploadCitizenshipCertificate")]
+        [SwaggerOperation(Tags = new[] { "Citizenship" }, Summary = "UploadCitizenshipCertificate")]
+        [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(entPermitApplication))]
+        [ProducesResponseType(StatusCodes.Status400BadRequest, Type = typeof(entIEMessage))]
+        public async Task<IActionResult> UploadCitizenshipCertificate(entPermitApplication aentPermitApplication)
+        {
+            try
+            {
+                using (var channel1 = gRPCChannel.GetChannel("CitizenshipApprovalEndPoint"))
+                {
+                    var client1 = new CitizenshipApprovalService.CitizenshipApprovalServiceClient(channel1);
+                    Empty lempty = new Empty();
+                    entPermitApplication lentPermitApplication = await client1.UploadCitizenshipCertificateAsync(aentPermitApplication, gRPCMetadata.metadata);
+                    return await Task.FromResult(this.GetResponse(lentPermitApplication));
+                }
+
+            }
+            catch (Exception ex)
+            {
+                return await Task.FromResult(this.GetErrorMessage(ex));
+            }
+        }
+
+        [HttpPost]
+        [Route("DeleteCitizenshipCertificate")]
+        [SwaggerOperation(Tags = new[] { "Citizenship" }, Summary = "DeleteCitizenshipCertificate")]
+        [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(entPermitApplication))]
+        [ProducesResponseType(StatusCodes.Status400BadRequest, Type = typeof(entIEMessage))]
+        public async Task<IActionResult> DeleteCitizenshipCertificate(entCitizenshipCertificateDelete aentCitizenshipCertificateDelete)
+        {
+            try
+            {
+                using (var channel1 = gRPCChannel.GetChannel("CitizenshipApprovalEndPoint"))
+                {
+                    var client1 = new CitizenshipApprovalService.CitizenshipApprovalServiceClient(channel1);
+                    Empty lempty = new Empty();
+                    entPermitApplication lentPermitApplication = await client1.DeleteCitizenshipCertificateAsync(aentCitizenshipCertificateDelete, gRPCMetadata.metadata);
+                    return await Task.FromResult(this.GetResponse(lentPermitApplication));
+
+                }
+            }
+            catch (Exception ex)
+            {
+                return await Task.FromResult(this.GetErrorMessage(ex));
+            }
+        }
+
+
     }
 }
-

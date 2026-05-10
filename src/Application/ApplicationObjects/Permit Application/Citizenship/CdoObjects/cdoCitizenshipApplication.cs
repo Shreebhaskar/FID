@@ -21,5 +21,8 @@ namespace ApplicationObjects
         [DataMember]
         [ITGConfigValueDescription]
         public string permit_subtype_description { get; set; }
+
+        [DataMember]
+        public string uploaded_by_full_name { get; set; }
     }
 }

@@ -105,6 +105,12 @@ namespace ExternalBusinessLogics
 
                         if (ldatarow["PERMIT_CATEGORY_VALUE"] != DBNull.Value)
                             lbusPermitApplicationPaymentDetails.permit_catagory_value = Convert.ToString(ldatarow["PERMIT_CATEGORY_VALUE"]);
+
+                        if (ldatarow["TRANSACTION_FEES"] != DBNull.Value)
+                            lbusPermitApplicationPaymentDetails.transaction_fees = Convert.ToDecimal(ldatarow["TRANSACTION_FEES"]);
+
+                        if (ldatarow["TOTAL_PAYMENT"] != DBNull.Value)
+                            lbusPermitApplicationPaymentDetails.total_payment = Convert.ToDecimal(ldatarow["TOTAL_PAYMENT"]);
                     }
 
                     if (ldataset.Tables != null && ldataset.Tables[1].Rows.Count > 0)

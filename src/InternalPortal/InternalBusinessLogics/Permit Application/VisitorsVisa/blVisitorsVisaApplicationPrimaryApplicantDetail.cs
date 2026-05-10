@@ -1,6 +1,8 @@
 ﻿using AdminUtility;
+using ApplicationConstants;
 using ApplicationObjects;
 using ApplicationUtility;
+using ExternalBusinessLogics;
 using Galaxy.BaseObjectLogics;
 using Galaxy.BaseObjects;
 using Galaxy.Common;
@@ -63,7 +65,18 @@ namespace InternalBusinessLogics
 
                         if(ibusVisitorsVisaApplicationPrimaryApplicantDetail.errorMsgList == null || ibusVisitorsVisaApplicationPrimaryApplicantDetail.errorMsgList.Count == 0)
                         {
-                            UpdatePermitAfterApplicationDetailsChange();
+                            string query = "SELECT APA.* FROM APP_PERMIT_APPLICATION APA WITH(NOLOCK) WHERE PERMIT_APPLICATION_ID = (SELECT PERMIT_APPLICATION_ID FROM APP_VISITORS_VISA_APPLICATION WITH(NOLOCK) WHERE VISITORS_VISA_APPLICATION_ID = (SELECT VISITORS_VISA_APPLICATION_ID FROM APP_VISITORS_VISA_APPLICATION_PRIMARY_APPLICANT_DETAIL WITH(NOLOCK) WHERE VISITORS_VISA_APPLICATION_PRIMARY_APPLICANT_DETAIL_ID = @VISITORS_VISA_APPLICATION_PRIMARY_APPLICANT_DETAIL_ID))";
+
+                            var lbusPermitApplication = dlBase.Select<busPermitApplication>( query, new string[] { "@VISITORS_VISA_APPLICATION_PRIMARY_APPLICANT_DETAIL_ID" }, new object[] { ibusVisitorsVisaApplicationPrimaryApplicantDetail.idoBase.visitors_visa_application_primary_applicant_detail_id } ).FirstOrDefault();
+
+                            if (lbusPermitApplication != null && lbusPermitApplication.idoBase.application_type_value == PermitApplicationConstants.PermitApplication.Application_New)
+                            {
+                                UpdateVisaAfterApplicationDetailsChange();
+                            }
+                            else
+                            {
+                                UpdatePermitAfterApplicationDetailsChange();
+                            }
                         }
 
                     }
@@ -75,6 +88,38 @@ namespace InternalBusinessLogics
                 throw ex;
             }
         }
+
+        private void UpdateVisaAfterApplicationDetailsChange()
+        {
+            busVisa lbusVisa = new busVisa();
+            try
+            {
+                string query = "SELECT APT.* FROM\r\nAPP_PERMIT_APPLICATION APA WITH(NOLOCK) \r\nLEFT JOIN APP_VISITORS_VISA_APPLICATION AVP WITH(NOLOCK)  ON AVP.PERMIT_APPLICATION_ID = APA.PERMIT_APPLICATION_ID \r\nLEFT JOIN APP_VISITORS_VISA_APPLICATION_PRIMARY_APPLICANT_DETAIL  AVG WITH(NOLOCK) \r\nON AVG.VISITORS_VISA_APPLICATION_ID = AVP.VISITORS_VISA_APPLICATION_ID \r\nleft join APP_VISA APT with(nolock) ON APT.PERMIT_APPLICATION_ID = APA.PERMIT_APPLICATION_ID \r\nWHERE AVG.VISITORS_VISA_APPLICATION_PRIMARY_APPLICANT_DETAIL_ID=@VISITORS_VISA_APPLICATION_PRIMARY_APPLICANT_DETAIL_ID";
+
+                lbusVisa = dlBase.Select<busVisa>(query, new string[] { "@VISITORS_VISA_APPLICATION_PRIMARY_APPLICANT_DETAIL_ID" }, new object[] { ibusVisitorsVisaApplicationPrimaryApplicantDetail.idoBase.visitors_visa_application_primary_applicant_detail_id }).LastOrDefault();
+
+                if (lbusVisa != null && lbusVisa.idoBase != null)
+                {
+                    lbusVisa.idoBase.first_name = ibusVisitorsVisaApplicationPrimaryApplicantDetail.idoBase.given_names;
+                    lbusVisa.idoBase.last_name = ibusVisitorsVisaApplicationPrimaryApplicantDetail.idoBase.surname;
+                    lbusVisa.idoBase.gender_value = ibusVisitorsVisaApplicationPrimaryApplicantDetail.idoBase.gender_value;
+                    lbusVisa.idoBase.date_of_birth = ibusVisitorsVisaApplicationPrimaryApplicantDetail.idoBase.date_of_birth;
+                    lbusVisa.idoBase.nationality_value = ibusVisitorsVisaApplicationPrimaryApplicantDetail.idoBase.nationality_value;
+
+
+                    blVisa lblVisa = new blVisa(lbusVisa);
+                    lblVisa.Save();
+                }
+
+
+            }
+            catch (Exception ex)
+            {
+                ErrorLog.Instance.WriteErrorLog(ex);
+                throw ex;
+            }
+        }
+
         private void ValidateVisitorsVisaPrimaryApplicantDetailSave()
         {
             try

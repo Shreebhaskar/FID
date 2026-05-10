@@ -61,12 +61,28 @@ namespace InternalBusinessLogics
                 }
                 else
                 {
-                    lentUserList = AdminWrapper.
+                    // New changes
+
+                    if( lbusPermitApplication.idoBase.recommendation_value == PermitApplicationConstants.PermitApplication.verification_recommendation_value)
+                    {
+                        lentUserList = AdminWrapper.
+                        LoadAllUsersByBranchOrDepartmentOrTeamOrConfigGroup(
+                        PermitApplicationConstants.PermitApplication.permit_application_recommondation_id,
+                        lbusPermitApplication.idoBase.recommendation_value,
+                        PermitApplicationConstants.RecommendationGroups.permit_appeal_application_group_config_metadata_name_for_jr, lBranch, lTeam, lDepartment
+                        );
+                    }
+                    else
+                    {
+                        lentUserList = AdminWrapper.
                         LoadAllUsersByBranchOrDepartmentOrTeamOrConfigGroup(
                         PermitApplicationConstants.PermitApplication.permit_application_recommondation_id,
                         lbusPermitApplication.idoBase.recommendation_value,
                         PermitApplicationConstants.RecommendationGroups.permit_appeal_application_group_config_metadata_name, lBranch, lTeam, lDepartment
                         );
+                    }
+
+                    
                 }
                 SetIsHigherOfficerForCurrentStatus(lbusPermitApplication, lBranch, lDepartment, lTeam);
                 ibusPermitApplicationAssignedOfficerHistory.ilstentUserList = new entUserList();
@@ -294,12 +310,26 @@ namespace InternalBusinessLogics
                 }
                 else
                 {
-                    lentUserList = AdminWrapper.
-                               LoadAllUsersByBranchOrDepartmentOrTeamOrConfigGroup(
-                               PermitApplicationConstants.PermitApplication.permit_application_recommondation_id,
-                               lbusPermitApplication.idoBase.recommendation_value,
-                               PermitApplicationConstants.RecommendationGroups.permit_appeal_application_group_config_metadata_name, lBranch, lTeam, lDepartment
-                               );
+                    // New changes
+
+                    if (lbusPermitApplication.idoBase.recommendation_value == "VERIF")
+                    {
+                        lentUserList = AdminWrapper.
+                        LoadAllUsersByBranchOrDepartmentOrTeamOrConfigGroup(
+                        PermitApplicationConstants.PermitApplication.permit_application_recommondation_id,
+                        lbusPermitApplication.idoBase.recommendation_value,
+                        PermitApplicationConstants.RecommendationGroups.permit_appeal_application_group_config_metadata_name_for_jr, lBranch, lTeam, lDepartment
+                        );
+                    }
+                    else
+                    {
+                        lentUserList = AdminWrapper.
+                        LoadAllUsersByBranchOrDepartmentOrTeamOrConfigGroup(
+                        PermitApplicationConstants.PermitApplication.permit_application_recommondation_id,
+                        lbusPermitApplication.idoBase.recommendation_value,
+                        PermitApplicationConstants.RecommendationGroups.permit_appeal_application_group_config_metadata_name, lBranch, lTeam, lDepartment
+                        );
+                    }
                 }
 
                 SetIsHigherOfficerForCurrentStatusVisitorsVisa(lbusPermitApplication, lBranch, lDepartment, lTeam);
@@ -416,12 +446,33 @@ namespace InternalBusinessLogics
                 }
                 else
                 {
-                    lentUserList = AdminWrapper.
-                            LoadAllUsersByBranchOrDepartmentOrTeamOrConfigGroup(
-                            PermitApplicationConstants.PermitApplication.permit_application_recommondation_id,
-                            lbusPermitApplication.idoBase.recommendation_value,
-                            PermitApplicationConstants.RecommendationGroups.permit_appeal_application_group_config_metadata_name, lBranch, lTeam, lDepartment
-                            );
+                    //lentUserList = AdminWrapper.
+                    //        LoadAllUsersByBranchOrDepartmentOrTeamOrConfigGroup(
+                    //        PermitApplicationConstants.PermitApplication.permit_application_recommondation_id,
+                    //        lbusPermitApplication.idoBase.recommendation_value,
+                    //        PermitApplicationConstants.RecommendationGroups.permit_appeal_application_group_config_metadata_name, lBranch, lTeam, lDepartment
+                    //        );
+
+                    // New changes
+
+                    if (lbusPermitApplication.idoBase.recommendation_value == "VERIF")
+                    {
+                        lentUserList = AdminWrapper.
+                        LoadAllUsersByBranchOrDepartmentOrTeamOrConfigGroup(
+                        PermitApplicationConstants.PermitApplication.permit_application_recommondation_id,
+                        lbusPermitApplication.idoBase.recommendation_value,
+                        PermitApplicationConstants.RecommendationGroups.permit_appeal_application_group_config_metadata_name_for_jr, lBranch, lTeam, lDepartment
+                        );
+                    }
+                    else
+                    {
+                        lentUserList = AdminWrapper.
+                        LoadAllUsersByBranchOrDepartmentOrTeamOrConfigGroup(
+                        PermitApplicationConstants.PermitApplication.permit_application_recommondation_id,
+                        lbusPermitApplication.idoBase.recommendation_value,
+                        PermitApplicationConstants.RecommendationGroups.permit_appeal_application_group_config_metadata_name, lBranch, lTeam, lDepartment
+                        );
+                    }
                 }
 
                 SetIsHigherOfficerForCurrentStatusStudyPermit(lbusPermitApplication, lBranch, lDepartment, lTeam);
@@ -619,12 +670,34 @@ namespace InternalBusinessLogics
                 }
                 else
                 {
-                    lentUserList = AdminWrapper.
-                               LoadAllUsersByBranchOrDepartmentOrTeamOrConfigGroup(
-                               PermitApplicationConstants.PermitApplication.permit_application_recommondation_id,
-                               lbusPermitApplication.idoBase.recommendation_value,
-                               PermitApplicationConstants.RecommendationGroups.permit_appeal_application_group_config_metadata_name, lBranch, lTeam, lDepartment
-                               );
+                    //lentUserList = AdminWrapper.
+                    //           LoadAllUsersByBranchOrDepartmentOrTeamOrConfigGroup(
+                    //           PermitApplicationConstants.PermitApplication.permit_application_recommondation_id,
+                    //           lbusPermitApplication.idoBase.recommendation_value,
+                    //           PermitApplicationConstants.RecommendationGroups.permit_appeal_application_group_config_metadata_name, lBranch, lTeam, lDepartment
+                    //           );
+
+
+                    // New changes
+
+                    if (lbusPermitApplication.idoBase.recommendation_value == "VERIF")
+                    {
+                        lentUserList = AdminWrapper.
+                        LoadAllUsersByBranchOrDepartmentOrTeamOrConfigGroup(
+                        PermitApplicationConstants.PermitApplication.permit_application_recommondation_id,
+                        lbusPermitApplication.idoBase.recommendation_value,
+                        PermitApplicationConstants.RecommendationGroups.permit_appeal_application_group_config_metadata_name_for_jr, lBranch, lTeam, lDepartment
+                        );
+                    }
+                    else
+                    {
+                        lentUserList = AdminWrapper.
+                        LoadAllUsersByBranchOrDepartmentOrTeamOrConfigGroup(
+                        PermitApplicationConstants.PermitApplication.permit_application_recommondation_id,
+                        lbusPermitApplication.idoBase.recommendation_value,
+                        PermitApplicationConstants.RecommendationGroups.permit_appeal_application_group_config_metadata_name, lBranch, lTeam, lDepartment
+                        );
+                    }
                 }
 
 
@@ -1054,19 +1127,22 @@ namespace InternalBusinessLogics
                         current_group_name = AdminWrapper.GetMetadataValueBasedonMetadataName(abusPermitApplication.idoBase.recommendation_id, abusPermitApplication.idoBase.recommendation_value, PermitApplicationConstants.PermitApplication.status_flow_metadata_name);
                         higher_officer_group_name = AdminWrapper.GetMetadataValueBasedonMetadataName(PermitApplicationConstants.PermitApplication.permit_application_group_config_id, PermitApplicationConstants.PermitApplication.work_permit_group_config_const, current_group_name);
                     }
-                    else 
+                    else
                     {
                         current_group_name = AdminWrapper.GetMetadataValueBasedonMetadataName(abusPermitApplication.idoBase.recommendation_id, abusPermitApplication.idoBase.recommendation_value, PermitApplicationConstants.RecommendationGroups.PIUpliftProcessingstatusflow);
                         higher_officer_group_name = AdminWrapper.GetMetadataValueBasedonMetadataName(PermitApplicationConstants.PermitApplication.permit_application_group_config_id, PermitApplicationConstants.PermitApplication.PIUplift_group_config_const, current_group_name);
                     }
                     entAdmGroupList lentAdmGroupList = AdminWrapper.GetListOfGroupByUserLoginId(ibusPermitApplicationAssignedOfficerHistory.userInfo.userLoginID);
 
-                    string[] higher_officer_group_nameList = higher_officer_group_name.Split(',');
-                    foreach (string higher_officer in higher_officer_group_nameList)
+                    if (!string.IsNullOrWhiteSpace(higher_officer_group_name))
                     {
-                        if (lentAdmGroupList != null && lentAdmGroupList.IlstentGroup != null && lentAdmGroupList.IlstentGroup.Count > 0 && lentAdmGroupList.IlstentGroup.Any(x => x.GroupName == higher_officer))
+                        string[] higher_officer_group_nameList = higher_officer_group_name.Split(',').Select(x => x.Trim()).ToArray();
+                        foreach (string higher_officer in higher_officer_group_nameList)
                         {
-                            ibusPermitApplicationAssignedOfficerHistory.idoBase.is_higher_officer = MasterConstants.YesConst;
+                            if (lentAdmGroupList != null && lentAdmGroupList.IlstentGroup != null && lentAdmGroupList.IlstentGroup.Count > 0 && lentAdmGroupList.IlstentGroup.Any(x => x.GroupName == higher_officer))
+                            {
+                                ibusPermitApplicationAssignedOfficerHistory.idoBase.is_higher_officer = MasterConstants.YesConst;
+                            }
                         }
                     }
                 }

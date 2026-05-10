@@ -219,6 +219,8 @@ namespace ApplicationConstants
             public const string permit_application_group_config_metadata_name = "statusflow";
             public const string investor_application_group_config_metadata_name = "investorstatusflow";
             public const string permit_appeal_application_group_config_metadata_name = "appealstatusflow";
+            public const string permit_appeal_application_group_config_metadata_name_for_jr = "appealstatusflow2";
+
             public const string permit_visa_application_group_config_metadata_name = "Visastatusflow";
 
             public const string permit_visa_Verfication1_group_config_metadata_name = "Visastatusflow1";
@@ -482,6 +484,8 @@ namespace ApplicationConstants
             public const string status_flow_metadata_name = "statusflow";
             public const string investor_status_flow_metadata_name = "investorstatusflow";
             public const string appeal_status_flow_metadata_name = "appealstatusflow";
+            public const string appeal_status_flow2_metadata_name = "appealstatusflow2";
+
 
             public const int Purpose_of_application_id = 4028;
             public const int Duration_id = 4029;
@@ -577,6 +581,7 @@ namespace ApplicationConstants
 
 
             public const string AppealFlowDDLstatus = "AppealFlowDDLstatus";
+            public const string AppealFlowJuniorOfficerDDLstatus = "AppealFlowJuniorOfficerDDLstatus";
             public const string CitizenshipMinisterReviewForNaturalization = "CitizenshipMinisterReviewForNaturalization";
             public const string CitizenshipMinisterReview = "CitizenshipMinisterReview";
             public const string CitizenshipMinisterReviewForRenenciation = "CitizenshipMinisterReviewForRenenciation";
@@ -619,6 +624,9 @@ namespace ApplicationConstants
                 public const string ComplianceteamConfigurationValue = "COMPN";
                 public const string ComplianceTeamEmailID = "ComplianceTeamEmailID";
                 public const string NoOfDayAterRejectedtobeNotify = "NoOfDayAterRejectedtobeNotify";
+
+                public const string BorderMailForCC = "imm-border@govnet.gov.fj";
+
             }
 
             public static class Immigration_Search
@@ -913,6 +921,7 @@ namespace ApplicationConstants
             public const string APP_SP_SetIsPaymentFlag = "APP_SP_SetIsPaymentFlag";
             public const string APP_SP_UpdatePermitTableWhenPermitDetailsEditedinInternal = "APP_SP_UpdatePermitTableWhenPermitDetailsEditedinInternal";
             public const string APP_SP_UpdateExemptionTableWhenExemptionDetailsEditedinInternal = "APP_SP_UpdateExemptionTableWhenExemptionDetailsEditedinInternal";
+            public const string APP_SP_UpdateExemptionTableWhenExemptionDetailsEditedinInternal2 = "APP_SP_UpdateExemptionTableWhenExemptionDetailsEditedinInternal2";
             public const string APP_SP_SaveVisitorsVisaApplicationDocumentsDetailRejectionReason = "APP_SP_SaveVisitorsVisaApplicationDocumentsDetailRejectionReason";
             public const string APP_SP_LoadAllVisitorsVisaApplicationDocumentsDetails = "APP_SP_LoadAllVisitorsVisaApplicationDocumentsDetails";
             public const string APP_SP_GetPermitApplicationIdByPrimaryApplicantIdForDependent = "APP_SP_GetPermitApplicationIdByPrimaryApplicantIdForDependent";

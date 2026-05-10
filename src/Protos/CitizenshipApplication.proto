@@ -140,7 +140,12 @@ message entCitizenshipApplication {
         repeated entCitizenshipApplicationFees plstentCitizenshipApplicationFees=20;
         string comments=21;
         string is_additional_info_include =22;
-         CommonTypes.entIEMessage Msg=95;
+        int64 certificate_document_id = 23 ; 
+        string uploaded_by = 24 ;              
+        string uploaded_date = 25 ;
+        Master.entDocumentFile pentCitizenshipDocumentFile = 26 ;
+        string uploaded_by_full_name = 27 ; 
+        CommonTypes.entIEMessage Msg=95;
         string idoObjState=96;
         int64 update_seq=97;
 }
@@ -192,7 +197,7 @@ message entCitizenshipApplicationDocumentDetail {
         string changed_by_full_name=15;
         string str_expiry_comment=16;
         string changed_by=17;
-         CommonTypes.entIEMessage Msg=95;
+        CommonTypes.entIEMessage Msg=95;
         string idoObjState=96;
         int64 update_seq=97;
 }
@@ -813,13 +818,7 @@ message entCitizenshipApplicationPrimaryApplicantCitizenshipbyRegistration {
         int64 update_seq=97;
 }
 
-message entCitizenshipCertificate{
-        int64 citizenship_application_id =1;
-        int64 permit_application_id =2;
-        string entered_by=3;
-        string entered_date=4;
-        Master.entDocumentFile pentDocumentFile=5;
-        CommonTypes.entIEMessage Msg=6;
-        string idoObjState=7;
-        int64 update_seq=8;
+message entCitizenshipCertificateDelete{
+    int64 certificate_document_id = 1 ;
+    int64 permit_application_id =2;
 }
