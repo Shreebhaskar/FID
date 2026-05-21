@@ -136,7 +136,8 @@ namespace PaymentService
         public override Task<entOfflinePaymentTransaction> OpenOfflinePaymentTransaction(entLongData request, ServerCallContext context)
         {
             busOfflinePaymentTransaction lbusOfflinePaymentTransaction = new busOfflinePaymentTransaction();
-            try
+            try  
+
             {
                 if (request.Data > 0)
                 {

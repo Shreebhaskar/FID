@@ -210,26 +210,26 @@ namespace InternalApplicationBatch
                     // Example: Application date
                     DateTime applicationDate = Convert.ToDateTime(lbusPermitApplication.idoBase.applied_date); // Change this as needed
 
-                    entStringData TotaldayMetadataname = new srvAdminServiceUtility().GetMetadataValueBasedOnMetadataName(InterAppBatchConstants.AppealApplicationRemainderMailBatchConfiguration.Appeal_Batch_Id,InterAppBatchConstants.AppealApplicationRemainderMailBatchConfiguration.Appeal_Batch_Constant,InterAppBatchConstants.AppealApplicationRemainderMailBatchConfiguration.Total_Day_Meta_Data_Name);
-                    int totalDays =Convert.ToInt32(TotaldayMetadataname.Data);// Total days allowed for the application process
-                   
-                 
+                    entStringData TotaldayMetadataname = new srvAdminServiceUtility().GetMetadataValueBasedOnMetadataName(InterAppBatchConstants.AppealApplicationRemainderMailBatchConfiguration.Appeal_Batch_Id, InterAppBatchConstants.AppealApplicationRemainderMailBatchConfiguration.Appeal_Batch_Constant, InterAppBatchConstants.AppealApplicationRemainderMailBatchConfiguration.Total_Day_Meta_Data_Name);
+                    int totalDays = Convert.ToInt32(TotaldayMetadataname.Data);// Total days allowed for the application process
+
+
 
                     // Calculate reminder dates
-                    entStringData Remainder1 = new srvAdminServiceUtility().GetMetadataValueBasedOnMetadataName(InterAppBatchConstants.AppealApplicationRemainderMailBatchConfiguration.Appeal_Batch_Id, InterAppBatchConstants.AppealApplicationRemainderMailBatchConfiguration.Appeal_Batch_Constant, InterAppBatchConstants.AppealApplicationRemainderMailBatchConfiguration.Remainder1_Meta_Data_Name);                 
-                   DateTime reminder1Date = applicationDate.AddDays(totalDays -Convert.ToInt32(Remainder1.Data));                   
+                    entStringData Remainder1 = new srvAdminServiceUtility().GetMetadataValueBasedOnMetadataName(InterAppBatchConstants.AppealApplicationRemainderMailBatchConfiguration.Appeal_Batch_Id, InterAppBatchConstants.AppealApplicationRemainderMailBatchConfiguration.Appeal_Batch_Constant, InterAppBatchConstants.AppealApplicationRemainderMailBatchConfiguration.Remainder1_Meta_Data_Name);
+                    DateTime reminder1Date = applicationDate.AddDays(totalDays - Convert.ToInt32(Remainder1.Data));
                     entStringData BalanceDaysToMinus = new srvAdminServiceUtility().GetMetadataValueBasedOnMetadataName(InterAppBatchConstants.AppealApplicationRemainderMailBatchConfiguration.Appeal_Batch_Id, InterAppBatchConstants.AppealApplicationRemainderMailBatchConfiguration.Appeal_Batch_Constant, InterAppBatchConstants.AppealApplicationRemainderMailBatchConfiguration.BalanceDays1_Meta_Data_Name);
                     int? BalanceDaysToCompleteAppeal1 = totalDays - Convert.ToInt32(BalanceDaysToMinus.Data);// Reminder at 10 days
 
                     entStringData Remainder2 = new srvAdminServiceUtility().GetMetadataValueBasedOnMetadataName(InterAppBatchConstants.AppealApplicationRemainderMailBatchConfiguration.Appeal_Batch_Id, InterAppBatchConstants.AppealApplicationRemainderMailBatchConfiguration.Appeal_Batch_Constant, InterAppBatchConstants.AppealApplicationRemainderMailBatchConfiguration.Remainder2_Meta_Data_Name);
                     entStringData BalanceDaysToMinus2 = new srvAdminServiceUtility().GetMetadataValueBasedOnMetadataName(InterAppBatchConstants.AppealApplicationRemainderMailBatchConfiguration.Appeal_Batch_Id, InterAppBatchConstants.AppealApplicationRemainderMailBatchConfiguration.Appeal_Batch_Constant, InterAppBatchConstants.AppealApplicationRemainderMailBatchConfiguration.BalanceDays2_Meta_Data_Name);
                     // Reminder at 15 days
-                   DateTime reminder2Date = applicationDate.AddDays(21 - Convert.ToInt32(BalanceDaysToMinus2.Data)); // Reminder at 15 days                  
+                    DateTime reminder2Date = applicationDate.AddDays(21 - Convert.ToInt32(BalanceDaysToMinus2.Data)); // Reminder at 15 days                  
                     int? BalanceDaysToCompleteAppeal2 = totalDays - Convert.ToInt32(Remainder2.Data);
 
 
                     entStringData Remainder3 = new srvAdminServiceUtility().GetMetadataValueBasedOnMetadataName(InterAppBatchConstants.AppealApplicationRemainderMailBatchConfiguration.Appeal_Batch_Id, InterAppBatchConstants.AppealApplicationRemainderMailBatchConfiguration.Appeal_Batch_Constant, InterAppBatchConstants.AppealApplicationRemainderMailBatchConfiguration.Remainder3_Meta_Data_Name);
-                     // Reminder at 18 days
+                    // Reminder at 18 days
                     entStringData BalanceDaysToMinus3 = new srvAdminServiceUtility().GetMetadataValueBasedOnMetadataName(InterAppBatchConstants.AppealApplicationRemainderMailBatchConfiguration.Appeal_Batch_Id, InterAppBatchConstants.AppealApplicationRemainderMailBatchConfiguration.Appeal_Batch_Constant, InterAppBatchConstants.AppealApplicationRemainderMailBatchConfiguration.BalanceDays3_Meta_Data_Name);
                     DateTime reminder3Date = applicationDate.AddDays(21 - Convert.ToInt32(BalanceDaysToMinus3.Data)); // Reminder at 18 days                  
                     int? BalanceDaysToCompleteAppeal3 = totalDays - Convert.ToInt32(Remainder3.Data);

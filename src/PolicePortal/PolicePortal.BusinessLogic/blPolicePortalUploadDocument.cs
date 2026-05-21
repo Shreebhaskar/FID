@@ -79,7 +79,8 @@ namespace PolicePortal.BusinessLogic
             return true;
         }
 
-        private void UpdatePolicePortalUploadHistory()
+        private void 
+            UpdatePolicePortalUploadHistory()
         {
             try
             {

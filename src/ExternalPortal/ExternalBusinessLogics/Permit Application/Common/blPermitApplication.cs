@@ -3983,7 +3983,12 @@ namespace ExternalBusinessLogics
                     blWorkPermitApplication lblWorkPermitApplication = new blWorkPermitApplication(aibusPermitApplication);
                     lblWorkPermitApplication.LoadPermitApplicationforPreview();
                 }
+
+                cdoPermit lcdoExistingPermit = dlBase.Select<cdoPermit>(new string[] { "PERMIT_APPLICATION_ID" }, new string[] { "=" }, new object[] { aibusPermitApplication.idoBase.permit_application_id }).FirstOrDefault();
+                if (lcdoExistingPermit != null) return;
+
                 busPermit lbusPermit = new busPermit();
+
                 lbusPermit.idoBase.permit_application_id = aibusPermitApplication.idoBase.permit_application_id;
                 lbusPermit.idoBase.passport_no = aibusPermitApplication.ibusWorkPermitApplication.ibusWorkPermitApplicationPrimaryApplicantDetail.idoBase.passport_number;
                 lbusPermit.idoBase.permit_category_value = aibusPermitApplication.idoBase.permit_category_value;
@@ -4099,6 +4104,10 @@ namespace ExternalBusinessLogics
                     blInvestorPermitApplication lblInvestorPermitApplication = new blInvestorPermitApplication(aibusPermitApplication);
                     lblInvestorPermitApplication.LoadInvestorPermitApplicationandChilds();
                 }
+
+                cdoPermit lcdoExistingPermit = dlBase.Select<cdoPermit>(new string[] { "PERMIT_APPLICATION_ID" }, new string[] { "=" }, new object[] { aibusPermitApplication.idoBase.permit_application_id }).FirstOrDefault();
+                if (lcdoExistingPermit != null) return;
+
                 busPermit lbusPermit = new busPermit();
 
                 if (aibusPermitApplication.idoBase.permit_category_value == PermitApplicationConstants.PermitApplication.Investor_permit_category && aibusPermitApplication.idoBase.application_type_value == PermitApplicationConstants.PermitApplication.Application_Balance)
@@ -12056,6 +12065,9 @@ namespace ExternalBusinessLogics
 
                 if (aibusPermitApplication.idoBase.application_type_value == PermitApplicationConstants.PermitApplication.Application_Extention)
                 {
+                    cdoPermit lcdoExistingPermit = dlBase.Select<cdoPermit>(new string[] { "PERMIT_APPLICATION_ID" }, new string[] { "=" }, new object[] { aibusPermitApplication.idoBase.permit_application_id }).FirstOrDefault();
+                    if (lcdoExistingPermit != null) return;
+
                     busPermit lbusPermit = new busPermit();
 
                     if (aibusPermitApplication.idoBase.permit_category_value == PermitApplicationConstants.PermitApplication.Visitors_Visa_category)
@@ -12102,10 +12114,9 @@ namespace ExternalBusinessLogics
                 }
                 else
                 {
-                    //busVisa llbusVisa = new busVisa();
-                    // llbusVisa = dlBase.Select<busVisa>(new string[] { "PERMIT_APPLICATION_ID" }, new string[] { "=" }, new object[] { aibusPermitApplication.idoBase.permit_application_id }).FirstOrDefault();
-                    //if (llbusVisa == null && llbusVisa.idoBase == null)
-                    //{
+                    cdoVisa lcdoExistingVisa = dlBase.Select<cdoVisa>(new string[] { "PERMIT_APPLICATION_ID" }, new string[] { "=" }, new object[] { aibusPermitApplication.idoBase.permit_application_id }).FirstOrDefault();
+                    if (lcdoExistingVisa != null) return;
+
                     busVisa lbusVisa = new busVisa();
                     if (aibusPermitApplication.idoBase.permit_category_value == PermitApplicationConstants.PermitApplication.Visitors_Visa_category)
                     {
@@ -12941,6 +12952,10 @@ namespace ExternalBusinessLogics
                     blStudyPermitApplication lblStudyPermitApplication = new blStudyPermitApplication(aibusPermitApplication);
                     lblStudyPermitApplication.OpenStudyPermitApplication();
                 }
+
+                cdoPermit lcdoExistingPermit = dlBase.Select<cdoPermit>(new string[] { "PERMIT_APPLICATION_ID" }, new string[] { "=" }, new object[] { aibusPermitApplication.idoBase.permit_application_id }).FirstOrDefault();
+                if (lcdoExistingPermit != null) return;
+
                 busPermit lbusPermit = new busPermit();
 
                 if (aibusPermitApplication.idoBase.permit_category_value == PermitApplicationConstants.PermitApplication.Study_permit_category && (aibusPermitApplication.idoBase.application_type_value == PermitApplicationConstants.PermitApplication.Application_Balance || aibusPermitApplication.idoBase.application_type_value == PermitApplicationConstants.PermitApplication.Application_Extention))
@@ -13016,11 +13031,12 @@ namespace ExternalBusinessLogics
                     blResidentPermitApplication lblResidentPermitApplication = new blResidentPermitApplication(aibusPermitApplication);
                     lblResidentPermitApplication.OpenResidentPermitApplication();
                 }
+
+                cdoPermit lcdoExistingPermit = dlBase.Select<cdoPermit>(new string[] { "PERMIT_APPLICATION_ID" }, new string[] { "=" }, new object[] { aibusPermitApplication.idoBase.permit_application_id }).FirstOrDefault();
+                if (lcdoExistingPermit != null) return;
+
                 busPermit lbusPermit = new busPermit();
 
-                //lbusPermit = dlBase.Select<busPermit>(new string[] { "PERMIT_APPLICATION_ID" }, new string[] { "=" }, new object[] { aibusPermitApplication.idoBase.permit_application_id }).FirstOrDefault();
-                //if (lbusPermit == null && lbusPermit.idoBase == null)
-                //{
                     if (aibusPermitApplication.idoBase.permit_category_value == PermitApplicationConstants.PermitApplication.resident_permit_category && (aibusPermitApplication.idoBase.application_type_value == PermitApplicationConstants.PermitApplication.Application_Balance || aibusPermitApplication.idoBase.application_type_value == PermitApplicationConstants.PermitApplication.Application_Extention))
                     {
                         if (!string.IsNullOrWhiteSpace(ibusPermitApplication.idoBase.exisiting_permit_number))
@@ -13083,20 +13099,12 @@ namespace ExternalBusinessLogics
                     blExemptionApplication lblExemptionApplication = new blExemptionApplication(aibusPermitApplication);
                     lblExemptionApplication.OpenExemptionApplication();
                 }
+
+                cdoExemption lcdoExistingExemption = dlBase.Select<cdoExemption>(new string[] { "PERMIT_APPLICATION_ID" }, new string[] { "=" }, new object[] { aibusPermitApplication.idoBase.permit_application_id }).FirstOrDefault();
+                if (lcdoExistingExemption != null) return;
+
                 busExemption lbusExemption = new busExemption();
 
-                //if (aibusPermitApplication.idoBase.permit_category_value == PermitApplicationConstants.PermitApplication.Study_permit_category && (aibusPermitApplication.idoBase.application_type_value == PermitApplicationConstants.PermitApplication.Application_Balance || aibusPermitApplication.idoBase.application_type_value == PermitApplicationConstants.PermitApplication.Application_Extention))
-                //{
-                //    if (!string.IsNullOrWhiteSpace(ibusPermitApplication.idoBase.exisiting_permit_number))
-                //    {
-                //        cdoPermit lcdoPermit = dlBase.Select<cdoPermit>(new string[] { "IBMS_PERMIT_REF_NO" }, new string[] { "=" }, new object[] { aibusPermitApplication.idoBase.exisiting_permit_number }).FirstOrDefault();
-                //        if (lcdoPermit != null)
-                //        {
-                //            lbusExemption.idoBase.ibms_permit_ref_no = lcdoPermit.ibms_permit_ref_no;
-                //        }
-                //    }
-                //    lbusExemption.idoBase.is_status_updated = MasterConstants.NoConst;
-                //}
                 if (aibusPermitApplication.idoBase.permit_category_value == PermitApplicationConstants.PermitApplication.exemption_category)
                 {
                     lbusExemption.idoBase.is_status_updated = MasterConstants.YesConst;
@@ -15049,7 +15057,9 @@ new string[] { "=", "=" }, new object[] { ibusPermitApplication.idoBase.principa
                     blCitizenshipApplication lblCitizenshipApplication = new blCitizenshipApplication(aibusPermitApplication);
                     lblCitizenshipApplication.OpenCitizenshipPermitApplication();
                 }
-                //busPermit lbusPermit = new busPermit();
+
+                cdoCitizenship lcdoExistingCitizenship = dlBase.Select<cdoCitizenship>(new string[] { "PERMIT_APPLICATION_ID" }, new string[] { "=" }, new object[] { aibusPermitApplication.idoBase.permit_application_id }).FirstOrDefault();
+                if (lcdoExistingCitizenship != null) return;
 
                 busCitizenship lbusCitizenship = new busCitizenship();
 
@@ -15586,6 +15596,9 @@ new string[] { "=", "=" }, new object[] { ibusPermitApplication.idoBase.principa
                     blPIUpliftApplication lblPIUpliftApplication = new blPIUpliftApplication(aibusPermitApplication);
                     lblPIUpliftApplication.OpenPIUpliftApplication();
                 }
+
+                cdoPiUplift lcdoExistingPiUplift = dlBase.Select<cdoPiUplift>(new string[] { "PERMIT_APPLICATION_ID" }, new string[] { "=" }, new object[] { aibusPermitApplication.idoBase.permit_application_id }).FirstOrDefault();
+                if (lcdoExistingPiUplift != null) return;
 
                 busPiUplift lbusPiUplift = new busPiUplift();
 

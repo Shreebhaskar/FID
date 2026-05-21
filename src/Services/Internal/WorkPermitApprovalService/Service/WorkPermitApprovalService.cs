@@ -67,6 +67,7 @@ namespace WorkPermitApprovalService
         }
         #endregion
 
+
         #region SearchWorkFlowForApplication
         public override Task<entWorkflowSearchResultForApplication> SearchWorkFlow(entWorkflowSearchForApplication aentWorkflowSearchForApplication, ServerCallContext aServerCallContext)
         {

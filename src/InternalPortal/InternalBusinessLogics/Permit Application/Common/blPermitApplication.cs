@@ -1659,7 +1659,7 @@ namespace InternalBusinessLogics
                                             {
                                                 ilistDDLClass.RemoveAll(x => x.Constant != lreassigncdoPermitApplicationRecommendation?.parent_recommendation_value &&
                                             x.Constant != PermitApplicationConstants.PermitApplication.on_hold_for_confirmation_recommendation_value &&
-                                            x.Constant != PermitApplicationConstants.PermitApplication.on_hold_recommendation_value && x.Constant != PermitApplicationConstants.PermitApplication.recommending_for_compliance_check_recommendation_value && x.Constant != PermitApplicationConstants.PermitApplication.recommending_for_inspection_recommendation_value && x.Constant != PermitApplicationConstants.PermitApplication.minister_review_recommendation_value);
+                                            x.Constant != PermitApplicationConstants.PermitApplication.on_hold_recommendation_value && x.Constant != PermitApplicationConstants.PermitApplication.recommending_for_compliance_check_recommendation_value && x.Constant != PermitApplicationConstants.PermitApplication.recommending_for_inspection_recommendation_value && x.Constant != PermitApplicationConstants.PermitApplication.manager_review_recommendation_value);
                                             }
                                             else
                                             {
@@ -1677,7 +1677,7 @@ namespace InternalBusinessLogics
                                                 {
                                                     ilistDDLClass.RemoveAll(x => x.Constant != lreassigncdoPermitApplicationRecommendation?.parent_recommendation_value &&
                                                 x.Constant != PermitApplicationConstants.PermitApplication.on_hold_for_confirmation_recommendation_value &&
-                                                x.Constant != PermitApplicationConstants.PermitApplication.on_hold_recommendation_value && x.Constant != PermitApplicationConstants.PermitApplication.recommending_for_compliance_check_recommendation_value && x.Constant != PermitApplicationConstants.PermitApplication.recommending_for_inspection_recommendation_value && x.Constant != PermitApplicationConstants.PermitApplication.minister_review_recommendation_value);
+                                                x.Constant != PermitApplicationConstants.PermitApplication.on_hold_recommendation_value && x.Constant != PermitApplicationConstants.PermitApplication.recommending_for_compliance_check_recommendation_value && x.Constant != PermitApplicationConstants.PermitApplication.recommending_for_inspection_recommendation_value && x.Constant != PermitApplicationConstants.PermitApplication.manager_review_recommendation_value);
                                                 }
 
                                                 else
@@ -2366,29 +2366,29 @@ namespace InternalBusinessLogics
                         //{
                         //    SendNotificationToEmployerOrAgent(ibusPermitApplication, abusPermitApplicationRecommendation);
 
-                            if (abusPermitApplicationRecommendation.idoBase.recommendation_value == PermitApplicationConstants.PermitApplication.approved_recommendation_value
-                                //Approved On Condition
-                                ||
-                                abusPermitApplicationRecommendation.idoBase.recommendation_value == PermitApplicationConstants.PermitApplication.approved_on_condition_recommendation_value)
-                            {
+                        if (abusPermitApplicationRecommendation.idoBase.recommendation_value == PermitApplicationConstants.PermitApplication.approved_recommendation_value
+                            //Approved On Condition
+                            ||
+                            abusPermitApplicationRecommendation.idoBase.recommendation_value == PermitApplicationConstants.PermitApplication.approved_on_condition_recommendation_value)
+                        {
 
-                                changeStatusBasedonPrincipleApplicantNo();
+                            changeStatusBasedonPrincipleApplicantNo();
 
-                            }
+                        }
 
                         //}
                         //else if (ibusPermitApplication.idoBase.permit_category_value == PermitApplicationConstants.PermitApplication.Investor_permit_category)
                         //{
                         //    SendNotificationToIndividual(ibusPermitApplication, abusPermitApplicationRecommendation);
 
-                            else if (abusPermitApplicationRecommendation.idoBase.recommendation_value == PermitApplicationConstants.PermitApplication.approved_recommendation_value
-                                //Approved On Condition
-                                ||
-                                abusPermitApplicationRecommendation.idoBase.recommendation_value == PermitApplicationConstants.PermitApplication.approved_on_condition_recommendation_value)
-                            {
-                                changeStatusBasedonPrincipleApplicantNo();
+                        else if (abusPermitApplicationRecommendation.idoBase.recommendation_value == PermitApplicationConstants.PermitApplication.approved_recommendation_value
+                            //Approved On Condition
+                            ||
+                            abusPermitApplicationRecommendation.idoBase.recommendation_value == PermitApplicationConstants.PermitApplication.approved_on_condition_recommendation_value)
+                        {
+                            changeStatusBasedonPrincipleApplicantNo();
 
-                            }
+                        }
                         //}
                     }
                 }
@@ -7164,7 +7164,7 @@ namespace InternalBusinessLogics
 
                                 foreach (var metadataName in metadataNames)
                                 {
-                                    group_name = AdminWrapper.GetMetadataValueBasedOnMetadataName( PermitApplicationConstants.PermitApplication.permit_application_recommondation_id, ibusPermitApplication.idoBase.recommendation_value, metadataName);
+                                    group_name = AdminWrapper.GetMetadataValueBasedOnMetadataName(PermitApplicationConstants.PermitApplication.permit_application_recommondation_id, ibusPermitApplication.idoBase.recommendation_value, metadataName);
 
                                     if (!string.IsNullOrEmpty(group_name))
                                     {
@@ -8961,7 +8961,7 @@ namespace InternalBusinessLogics
                 throw ex;
             }
         }
-        
+
 
         //private void LoadAllPermitApplicationChilds()
         //{
@@ -13885,7 +13885,7 @@ namespace InternalBusinessLogics
                                                 {
                                                     ilistDDLClass.RemoveAll(x => x.Constant != lreassigncdoPermitApplicationRecommendation?.parent_recommendation_value &&
                                                 x.Constant != PermitApplicationConstants.PermitApplication.on_hold_for_confirmation_recommendation_value &&
-                                                x.Constant != PermitApplicationConstants.PermitApplication.on_hold_recommendation_value && x.Constant != PermitApplicationConstants.PermitApplication.recommending_for_compliance_check_recommendation_value && x.Constant != PermitApplicationConstants.PermitApplication.recommending_for_inspection_recommendation_value && x.Constant != PermitApplicationConstants.PermitApplication.minister_review_recommendation_value);
+                                                x.Constant != PermitApplicationConstants.PermitApplication.on_hold_recommendation_value && x.Constant != PermitApplicationConstants.PermitApplication.recommending_for_compliance_check_recommendation_value && x.Constant != PermitApplicationConstants.PermitApplication.recommending_for_inspection_recommendation_value && x.Constant != PermitApplicationConstants.PermitApplication.manager_review_recommendation_value);
                                                 }
                                                 else
                                                 {
@@ -13900,7 +13900,7 @@ namespace InternalBusinessLogics
                                                 {
                                                     ilistDDLClass.RemoveAll(x => x.Constant != lreassigncdoPermitApplicationRecommendation?.parent_recommendation_value &&
                                                 x.Constant != PermitApplicationConstants.PermitApplication.on_hold_for_confirmation_recommendation_value &&
-                                                x.Constant != PermitApplicationConstants.PermitApplication.on_hold_recommendation_value && x.Constant != PermitApplicationConstants.PermitApplication.recommending_for_compliance_check_recommendation_value && x.Constant != PermitApplicationConstants.PermitApplication.recommending_for_inspection_recommendation_value && x.Constant != PermitApplicationConstants.PermitApplication.minister_review_recommendation_value);
+                                                x.Constant != PermitApplicationConstants.PermitApplication.on_hold_recommendation_value && x.Constant != PermitApplicationConstants.PermitApplication.recommending_for_compliance_check_recommendation_value && x.Constant != PermitApplicationConstants.PermitApplication.recommending_for_inspection_recommendation_value && x.Constant != PermitApplicationConstants.PermitApplication.manager_review_recommendation_value);
                                                 }
                                                 else
                                                 {
@@ -15430,7 +15430,7 @@ cast(EPAD.DATE_OF_BIRTH as date) = cast(@DATE_OF_BIRTH as date))";
                                             {
                                                 ilistDDLClass.RemoveAll(x => x.Constant != lreassigncdoPermitApplicationRecommendation?.parent_recommendation_value &&
                                             x.Constant != PermitApplicationConstants.PermitApplication.on_hold_for_confirmation_recommendation_value &&
-                                            x.Constant != PermitApplicationConstants.PermitApplication.on_hold_recommendation_value && x.Constant != PermitApplicationConstants.PermitApplication.recommending_for_compliance_check_recommendation_value && x.Constant != PermitApplicationConstants.PermitApplication.recommending_for_inspection_recommendation_value && x.Constant != PermitApplicationConstants.PermitApplication.minister_review_recommendation_value);
+                                            x.Constant != PermitApplicationConstants.PermitApplication.on_hold_recommendation_value && x.Constant != PermitApplicationConstants.PermitApplication.recommending_for_compliance_check_recommendation_value && x.Constant != PermitApplicationConstants.PermitApplication.recommending_for_inspection_recommendation_value && x.Constant != PermitApplicationConstants.PermitApplication.manager_review_recommendation_value);
                                             }
 
                                             else
@@ -15445,7 +15445,7 @@ cast(EPAD.DATE_OF_BIRTH as date) = cast(@DATE_OF_BIRTH as date))";
                                             {
                                                 ilistDDLClass.RemoveAll(x => x.Constant != lreassigncdoPermitApplicationRecommendation?.parent_recommendation_value &&
                                             x.Constant != PermitApplicationConstants.PermitApplication.on_hold_for_confirmation_recommendation_value &&
-                                            x.Constant != PermitApplicationConstants.PermitApplication.on_hold_recommendation_value && x.Constant != PermitApplicationConstants.PermitApplication.recommending_for_compliance_check_recommendation_value && x.Constant != PermitApplicationConstants.PermitApplication.recommending_for_inspection_recommendation_value && x.Constant != PermitApplicationConstants.PermitApplication.minister_review_recommendation_value);
+                                            x.Constant != PermitApplicationConstants.PermitApplication.on_hold_recommendation_value && x.Constant != PermitApplicationConstants.PermitApplication.recommending_for_compliance_check_recommendation_value && x.Constant != PermitApplicationConstants.PermitApplication.recommending_for_inspection_recommendation_value && x.Constant != PermitApplicationConstants.PermitApplication.manager_review_recommendation_value);
                                             }
 
                                             else
@@ -17763,7 +17763,7 @@ cast(EPAD.DATE_OF_BIRTH as date) = cast(@DATE_OF_BIRTH as date))";
                                             {
                                                 ilistDDLClass.RemoveAll(x => x.Constant != lreassigncdoPermitApplicationRecommendation?.parent_recommendation_value &&
                                             x.Constant != PermitApplicationConstants.PermitApplication.on_hold_for_confirmation_recommendation_value &&
-                                            x.Constant != PermitApplicationConstants.PermitApplication.on_hold_recommendation_value && x.Constant != PermitApplicationConstants.PermitApplication.recommending_for_compliance_check_recommendation_value && x.Constant != PermitApplicationConstants.PermitApplication.recommending_for_inspection_recommendation_value && x.Constant != PermitApplicationConstants.PermitApplication.minister_review_recommendation_value);
+                                            x.Constant != PermitApplicationConstants.PermitApplication.on_hold_recommendation_value && x.Constant != PermitApplicationConstants.PermitApplication.recommending_for_compliance_check_recommendation_value && x.Constant != PermitApplicationConstants.PermitApplication.recommending_for_inspection_recommendation_value && x.Constant != PermitApplicationConstants.PermitApplication.manager_review_recommendation_value);
                                             }
 
                                             else
@@ -17789,7 +17789,7 @@ cast(EPAD.DATE_OF_BIRTH as date) = cast(@DATE_OF_BIRTH as date))";
                                                 {
                                                     ilistDDLClass.RemoveAll(x => x.Constant != lreassigncdoPermitApplicationRecommendation?.parent_recommendation_value &&
                                                 x.Constant != PermitApplicationConstants.PermitApplication.on_hold_for_confirmation_recommendation_value &&
-                                                x.Constant != PermitApplicationConstants.PermitApplication.on_hold_recommendation_value && x.Constant != PermitApplicationConstants.PermitApplication.recommending_for_compliance_check_recommendation_value && x.Constant != PermitApplicationConstants.PermitApplication.recommending_for_inspection_recommendation_value && x.Constant != PermitApplicationConstants.PermitApplication.minister_review_recommendation_value);
+                                                x.Constant != PermitApplicationConstants.PermitApplication.on_hold_recommendation_value && x.Constant != PermitApplicationConstants.PermitApplication.recommending_for_compliance_check_recommendation_value && x.Constant != PermitApplicationConstants.PermitApplication.recommending_for_inspection_recommendation_value && x.Constant != PermitApplicationConstants.PermitApplication.manager_review_recommendation_value);
                                                 }
 
                                                 else
@@ -17798,7 +17798,7 @@ cast(EPAD.DATE_OF_BIRTH as date) = cast(@DATE_OF_BIRTH as date))";
                                                     ilistDDLClass.RemoveAll(x => x.Constant != lreassigncdoPermitApplicationRecommendation?.recommendation_value &&
                                                     x.Constant != PermitApplicationConstants.PermitApplication.on_hold_for_confirmation_recommendation_value &&
                                                     x.Constant != PermitApplicationConstants.PermitApplication.on_hold_recommendation_value);
-                                                }                                               
+                                                }
                                             }
 
                                         }
@@ -17923,39 +17923,67 @@ cast(EPAD.DATE_OF_BIRTH as date) = cast(@DATE_OF_BIRTH as date))";
                                     break;
 
                                 case PermitApplicationConstants.PermitApplication.reassign_for_manager_review_recommendation_value:
-                                    cdoPermitApplicationRecommendation lreassignmancdoPermitApplicationRecommendation = null;
-                                    if (lstcdoPermitApplicationRecommendation != null && lstcdoPermitApplicationRecommendation.Count > 0)
+                                    if (ibusPermitApplication.idoBase.application_category_value == PermitApplicationConstants.PermitApplication.regular_application_category)
                                     {
-                                        int length = lstcdoPermitApplicationRecommendation.Count;
-                                        lstcdoPermitApplicationRecommendation.RemoveAt(0);
-                                        if (lstcdoPermitApplicationRecommendation.OrderByDescending(x => x.permit_application_recommendation_id).Any(x => x.recommendation_value == PermitApplicationConstants.PermitApplication.reassign_for_manager_review_recommendation_value))
+                                        cdoPermitApplicationRecommendation lreassignmancdoPermitApplicationRecommendation = null;
+                                        if (lstcdoPermitApplicationRecommendation != null && lstcdoPermitApplicationRecommendation.Count > 0)
                                         {
-                                            lreassignmancdoPermitApplicationRecommendation = lstcdoPermitApplicationRecommendation.OrderByDescending(x => x.permit_application_recommendation_id).Where(x => x.recommendation_value == PermitApplicationConstants.PermitApplication.reassign_for_manager_review_recommendation_value).ToList()[0];
-                                            ilistDDLClass.RemoveAll(x => x.Constant != lreassignmancdoPermitApplicationRecommendation?.parent_recommendation_value &&
-                                           x.Constant != PermitApplicationConstants.PermitApplication.reassign_for_verification_recommendation_value &&
-                                           x.Constant != PermitApplicationConstants.PermitApplication.reassign_for_senior_officer_review_recommendation_value
+                                            int length = lstcdoPermitApplicationRecommendation.Count;
+                                            lstcdoPermitApplicationRecommendation.RemoveAt(0);
+                                            if (lstcdoPermitApplicationRecommendation.OrderByDescending(x => x.permit_application_recommendation_id).Any(x => x.recommendation_value == PermitApplicationConstants.PermitApplication.reassign_for_manager_review_recommendation_value))
+                                            {
+                                                lreassignmancdoPermitApplicationRecommendation = lstcdoPermitApplicationRecommendation.OrderByDescending(x => x.permit_application_recommendation_id).Where(x => x.recommendation_value == PermitApplicationConstants.PermitApplication.reassign_for_manager_review_recommendation_value).ToList()[0];
+                                                ilistDDLClass.RemoveAll(x => x.Constant != lreassignmancdoPermitApplicationRecommendation?.parent_recommendation_value &&
+                                               x.Constant != PermitApplicationConstants.PermitApplication.reassign_for_verification_recommendation_value &&
+                                               x.Constant != PermitApplicationConstants.PermitApplication.reassign_for_senior_officer_review_recommendation_value
 
-                                   //Condition Approve newly added
-                                   && x.Constant != PermitApplicationConstants.PermitApplication.approved_on_condition_action_value
+                                       //Condition Approve newly added
+                                       && x.Constant != PermitApplicationConstants.PermitApplication.approved_on_condition_action_value
 
 
-                                               &&
-                                             x.Constant != PermitApplicationConstants.PermitApplication.on_hold_for_confirmation_recommendation_value &&
-                                            x.Constant != PermitApplicationConstants.PermitApplication.on_hold_recommendation_value);
-                                        }
-                                        else
-                                        {
-                                            ilistDDLClass.RemoveAll(x =>
-                                           x.Constant != PermitApplicationConstants.PermitApplication.reassign_for_verification_recommendation_value &&
-                                           x.Constant != PermitApplicationConstants.PermitApplication.secondary_assessment_recommendation_value &&
-                                       x.Constant != PermitApplicationConstants.PermitApplication.recommending_for_compliance_check_recommendation_value &&
-                                   x.Constant != PermitApplicationConstants.PermitApplication.recommending_for_inspection_recommendation_value &&
-                                            x.Constant != PermitApplicationConstants.PermitApplication.on_hold_for_confirmation_recommendation_value &&
-                                             x.Constant != PermitApplicationConstants.PermitApplication.minister_review_recommendation_value &&
-                                            x.Constant != PermitApplicationConstants.PermitApplication.on_hold_recommendation_value);
+                                                   &&
+                                                 x.Constant != PermitApplicationConstants.PermitApplication.on_hold_for_confirmation_recommendation_value &&
+                                                x.Constant != PermitApplicationConstants.PermitApplication.on_hold_recommendation_value);
+                                            }
+                                            else
+                                            {
+                                                ilistDDLClass.RemoveAll(x =>
+                                               x.Constant != PermitApplicationConstants.PermitApplication.reassign_for_verification_recommendation_value &&
+                                               x.Constant != PermitApplicationConstants.PermitApplication.secondary_assessment_recommendation_value &&
+                                           x.Constant != PermitApplicationConstants.PermitApplication.recommending_for_compliance_check_recommendation_value &&
+                                       x.Constant != PermitApplicationConstants.PermitApplication.recommending_for_inspection_recommendation_value &&
+                                                x.Constant != PermitApplicationConstants.PermitApplication.on_hold_for_confirmation_recommendation_value &&
+                                                 x.Constant != PermitApplicationConstants.PermitApplication.minister_review_recommendation_value &&
+                                                x.Constant != PermitApplicationConstants.PermitApplication.on_hold_recommendation_value);
 
+                                            }
                                         }
                                     }
+                                    else
+                                    {
+                                        cdoPermitApplicationRecommendation lreassignmancdoPermitApplicationRecommendation = null;
+                                        if (lstcdoPermitApplicationRecommendation != null && lstcdoPermitApplicationRecommendation.Count > 0)
+                                        {
+                                            int length = lstcdoPermitApplicationRecommendation.Count;
+                                            lstcdoPermitApplicationRecommendation.RemoveAt(0);
+                                            if (lstcdoPermitApplicationRecommendation.OrderByDescending(x => x.permit_application_recommendation_id).Any(x => x.recommendation_value == PermitApplicationConstants.PermitApplication.reassign_for_manager_review_recommendation_value))
+                                            {
+                                                lreassignmancdoPermitApplicationRecommendation = lstcdoPermitApplicationRecommendation.OrderByDescending(x => x.permit_application_recommendation_id).Where(x => x.recommendation_value == PermitApplicationConstants.PermitApplication.reassign_for_manager_review_recommendation_value).ToList()[0];
+                                                ilistDDLClass.RemoveAll(x => x.Constant != lreassignmancdoPermitApplicationRecommendation?.parent_recommendation_value &&
+                                               x.Constant != PermitApplicationConstants.PermitApplication.reassign_for_verification_recommendation_value &&
+                                                x.Constant != PermitApplicationConstants.PermitApplication.on_hold_recommendation_value &&
+                                       x.Constant != PermitApplicationConstants.PermitApplication.on_hold_for_confirmation_recommendation_value &&
+                                       x.Constant != PermitApplicationConstants.PermitApplication.recommending_for_compliance_check_recommendation_value &&
+                                   x.Constant != PermitApplicationConstants.PermitApplication.recommending_for_inspection_recommendation_value);
+                                            }
+                                            else
+                                            {
+                                                LoadDDLStatusBasedOnConfiguration(ibusPermitApplication.idoBase.recommendation_value, PermitApplicationConstants.PermitApplication.AppealFlowDDLstatus, ref ilistDDLClass);
+                                            }
+                                        }
+                                    }
+
+
                                     break;
 
                                 case PermitApplicationConstants.PermitApplication.minister_review_recommendation_value:
@@ -19130,16 +19158,6 @@ cast(EPAD.DATE_OF_BIRTH as date) = cast(@DATE_OF_BIRTH as date))";
                 ErrorLog.Instance.WriteErrorLog(ex);
             }
         }
-
-        private void SavePIupliftApplicationIntoPermit(UserInfo aUserInfo, busPermitApplication aibusPermitApplication)
-        {
-            try
-            {
-                if (aibusPermitApplication != null && aibusPermitApplication.idoBase != null && aibusPermitApplication.idoBase.permit_application_id > 0)
-                {
-                    blPIUpliftApplication lblPIUpliftApplication = new blPIUpliftApplication(aibusPermitApplication);
-                    lblPIUpliftApplication.OpenPIUpliftApplication();
-                }
 
         private void SavePIupliftApplicationIntoPermit(UserInfo aUserInfo, busPermitApplication aibusPermitApplication)
         {
@@ -23112,19 +23130,19 @@ cast(EPAD.DATE_OF_BIRTH as date) = cast(@DATE_OF_BIRTH as date))";
                                     if (ibusPermitApplication.idoBase.permit_type_value == PermitApplicationConstants.PermitApplication.ReissueofFijiCitizenshipCertificate)
                                     {
 
-                                        ilistDDLClass.RemoveAll(x => x.Constant != PermitApplicationConstants.PermitApplication.manager_review_recommendation_value &&
+                                        ilistDDLClass.RemoveAll(x => x.Constant != PermitApplicationConstants.PermitApplication.senior_officer_review_recommendation_value &&
                                               x.Constant != PermitApplicationConstants.PermitApplication.on_hold_for_confirmation_recommendation_value &&
                                           x.Constant != PermitApplicationConstants.PermitApplication.on_hold_recommendation_value);
                                     }
                                     else if (ibusPermitApplication.idoBase.permit_type_value == PermitApplicationConstants.PermitApplication.RenunciationofCitizenshipofFiji)
                                     {
-                                        ilistDDLClass.RemoveAll(x => x.Constant != PermitApplicationConstants.PermitApplication.manager_review_recommendation_value &&
+                                        ilistDDLClass.RemoveAll(x => x.Constant != PermitApplicationConstants.PermitApplication.senior_officer_review_recommendation_value &&
                                         x.Constant != PermitApplicationConstants.PermitApplication.on_hold_for_confirmation_recommendation_value &&
                                        x.Constant != PermitApplicationConstants.PermitApplication.on_hold_recommendation_value);
                                     }
                                     else if (ibusPermitApplication.idoBase.permit_type_value == PermitApplicationConstants.PermitApplication.Naturalization)
                                     {
-                                        ilistDDLClass.RemoveAll(x => x.Constant != PermitApplicationConstants.PermitApplication.manager_review_recommendation_value &&
+                                        ilistDDLClass.RemoveAll(x => x.Constant != PermitApplicationConstants.PermitApplication.senior_officer_review_recommendation_value &&
                                            x.Constant != PermitApplicationConstants.PermitApplication.on_hold_for_confirmation_recommendation_value &&
                                            x.Constant != PermitApplicationConstants.PermitApplication.recommending_for_compliance_check_recommendation_value &&
                                            x.Constant != PermitApplicationConstants.PermitApplication.recommending_for_inspection_recommendation_value &&
@@ -23186,20 +23204,20 @@ cast(EPAD.DATE_OF_BIRTH as date) = cast(@DATE_OF_BIRTH as date))";
                                             {
 
                                                 ilistDDLClass.RemoveAll(x => x.Constant != lreassigncdoPermitApplicationRecommendation?.recommendation_value &&
-                                                x.Constant != PermitApplicationConstants.PermitApplication.manager_review_recommendation_value &&
+                                                x.Constant != PermitApplicationConstants.PermitApplication.senior_officer_review_recommendation_value &&
                                                       x.Constant != PermitApplicationConstants.PermitApplication.on_hold_for_confirmation_recommendation_value &&
                                                   x.Constant != PermitApplicationConstants.PermitApplication.on_hold_recommendation_value);
                                             }
                                             else if (ibusPermitApplication.idoBase.permit_type_value == PermitApplicationConstants.PermitApplication.RenunciationofCitizenshipofFiji)
                                             {
-                                                ilistDDLClass.RemoveAll(x => x.Constant != PermitApplicationConstants.PermitApplication.manager_review_recommendation_value &&
+                                                ilistDDLClass.RemoveAll(x => x.Constant != PermitApplicationConstants.PermitApplication.senior_officer_review_recommendation_value &&
                                                 x.Constant != PermitApplicationConstants.PermitApplication.on_hold_for_confirmation_recommendation_value &&
                                                x.Constant != PermitApplicationConstants.PermitApplication.on_hold_recommendation_value);
                                             }
                                             else if (ibusPermitApplication.idoBase.permit_type_value == PermitApplicationConstants.PermitApplication.Naturalization)
                                             {
                                                 ilistDDLClass.RemoveAll(x => x.Constant != lreassigncdoPermitApplicationRecommendation?.recommendation_value &&
-                                                x.Constant != PermitApplicationConstants.PermitApplication.manager_review_recommendation_value &&
+                                                x.Constant != PermitApplicationConstants.PermitApplication.senior_officer_review_recommendation_value &&
                                                    x.Constant != PermitApplicationConstants.PermitApplication.on_hold_for_confirmation_recommendation_value &&
                                                    x.Constant != PermitApplicationConstants.PermitApplication.recommending_for_compliance_check_recommendation_value &&
                                                    x.Constant != PermitApplicationConstants.PermitApplication.recommending_for_inspection_recommendation_value &&
@@ -23209,7 +23227,7 @@ cast(EPAD.DATE_OF_BIRTH as date) = cast(@DATE_OF_BIRTH as date))";
                                             else
                                             {
                                                 ilistDDLClass.RemoveAll(x => x.Constant != lreassigncdoPermitApplicationRecommendation?.recommendation_value &&
-                                                x.Constant != PermitApplicationConstants.PermitApplication.manager_review_recommendation_value &&
+                                                x.Constant != PermitApplicationConstants.PermitApplication.senior_officer_review_recommendation_value &&
                                                x.Constant != PermitApplicationConstants.PermitApplication.on_hold_for_confirmation_recommendation_value &&
                                                x.Constant != PermitApplicationConstants.PermitApplication.recommending_for_compliance_check_recommendation_value &&
                                                x.Constant != PermitApplicationConstants.PermitApplication.recommending_for_inspection_recommendation_value &&
@@ -23225,20 +23243,20 @@ cast(EPAD.DATE_OF_BIRTH as date) = cast(@DATE_OF_BIRTH as date))";
                                             {
 
                                                 ilistDDLClass.RemoveAll(x => x.Constant != lreassigncdoPermitApplicationRecommendation?.recommendation_value &&
-                                                x.Constant != PermitApplicationConstants.PermitApplication.manager_review_recommendation_value &&
+                                                x.Constant != PermitApplicationConstants.PermitApplication.senior_officer_review_recommendation_value &&
                                                       x.Constant != PermitApplicationConstants.PermitApplication.on_hold_for_confirmation_recommendation_value &&
                                                   x.Constant != PermitApplicationConstants.PermitApplication.on_hold_recommendation_value);
                                             }
                                             else if (ibusPermitApplication.idoBase.permit_type_value == PermitApplicationConstants.PermitApplication.RenunciationofCitizenshipofFiji)
                                             {
                                                 ilistDDLClass.RemoveAll(x => x.Constant != lreassigncdoPermitApplicationRecommendation?.recommendation_value &&
-                                                x.Constant != PermitApplicationConstants.PermitApplication.manager_review_recommendation_value &&
+                                                x.Constant != PermitApplicationConstants.PermitApplication.senior_officer_review_recommendation_value &&
                                                 x.Constant != PermitApplicationConstants.PermitApplication.on_hold_for_confirmation_recommendation_value &&
                                                x.Constant != PermitApplicationConstants.PermitApplication.on_hold_recommendation_value);
                                             }
                                             else if (ibusPermitApplication.idoBase.permit_type_value == PermitApplicationConstants.PermitApplication.Naturalization)
                                             {
-                                                ilistDDLClass.RemoveAll(x => x.Constant != PermitApplicationConstants.PermitApplication.manager_review_recommendation_value &&
+                                                ilistDDLClass.RemoveAll(x => x.Constant != PermitApplicationConstants.PermitApplication.senior_officer_review_recommendation_value &&
                                                    x.Constant != PermitApplicationConstants.PermitApplication.on_hold_for_confirmation_recommendation_value &&
                                                    x.Constant != PermitApplicationConstants.PermitApplication.recommending_for_compliance_check_recommendation_value &&
                                                    x.Constant != PermitApplicationConstants.PermitApplication.recommending_for_inspection_recommendation_value &&
@@ -23247,7 +23265,7 @@ cast(EPAD.DATE_OF_BIRTH as date) = cast(@DATE_OF_BIRTH as date))";
                                             }
                                             else
                                             {
-                                                ilistDDLClass.RemoveAll(x => x.Constant != PermitApplicationConstants.PermitApplication.manager_review_recommendation_value &&
+                                                ilistDDLClass.RemoveAll(x => x.Constant != PermitApplicationConstants.PermitApplication.senior_officer_review_recommendation_value &&
                                                x.Constant != PermitApplicationConstants.PermitApplication.on_hold_for_confirmation_recommendation_value &&
                                                x.Constant != PermitApplicationConstants.PermitApplication.recommending_for_compliance_check_recommendation_value &&
                                                x.Constant != PermitApplicationConstants.PermitApplication.recommending_for_inspection_recommendation_value &&
@@ -23341,14 +23359,21 @@ cast(EPAD.DATE_OF_BIRTH as date) = cast(@DATE_OF_BIRTH as date))";
                                     {
                                         ilistDDLClass.RemoveAll(x => x.Constant != PermitApplicationConstants.PermitApplication.approved_recommendation_value &&
                                          x.Constant != PermitApplicationConstants.PermitApplication.on_hold_recommendation_value &&
-                                            x.Constant != PermitApplicationConstants.PermitApplication.reassign_for_manager_review_recommendation_value &&
+                                            x.Constant != PermitApplicationConstants.PermitApplication.reassign_for_senior_officer_review_recommendation_value &&
                                           x.Constant != PermitApplicationConstants.PermitApplication.on_hold_for_confirmation_recommendation_value);
                                     }
                                     else if (ibusPermitApplication.idoBase.permit_type_value == PermitApplicationConstants.PermitApplication.RenunciationofCitizenshipofFiji)
                                     {
                                         ilistDDLClass.RemoveAll(x => x.Constant != PermitApplicationConstants.PermitApplication.minister_review_recommendation_value
                                         && x.Constant != PermitApplicationConstants.PermitApplication.on_hold_recommendation_value
-                                       && x.Constant != PermitApplicationConstants.PermitApplication.reassign_for_manager_review_recommendation_value &&
+                                       && x.Constant != PermitApplicationConstants.PermitApplication.reassign_for_senior_officer_review_recommendation_value &&
+                                         x.Constant != PermitApplicationConstants.PermitApplication.on_hold_for_confirmation_recommendation_value);
+                                    }
+                                    else if (ibusPermitApplication.idoBase.permit_type_value == PermitApplicationConstants.PermitApplication.Naturalization)
+                                    {
+                                        ilistDDLClass.RemoveAll(x => x.Constant != PermitApplicationConstants.PermitApplication.ps_approval_recommendation_value
+                                        && x.Constant != PermitApplicationConstants.PermitApplication.on_hold_recommendation_value
+                                       && x.Constant != PermitApplicationConstants.PermitApplication.reassign_for_senior_officer_review_recommendation_value &&
                                          x.Constant != PermitApplicationConstants.PermitApplication.on_hold_for_confirmation_recommendation_value);
                                     }
                                     else
@@ -23362,14 +23387,22 @@ cast(EPAD.DATE_OF_BIRTH as date) = cast(@DATE_OF_BIRTH as date))";
                                     {
                                         ilistDDLClass.RemoveAll(x => x.Constant != PermitApplicationConstants.PermitApplication.approved_recommendation_value &&
                                          x.Constant != PermitApplicationConstants.PermitApplication.on_hold_recommendation_value &&
-                                            x.Constant != PermitApplicationConstants.PermitApplication.reassign_for_manager_review_recommendation_value &&
+                                            x.Constant != PermitApplicationConstants.PermitApplication.reassign_for_senior_officer_review_recommendation_value &&
                                           x.Constant != PermitApplicationConstants.PermitApplication.on_hold_for_confirmation_recommendation_value);
                                     }
                                     else if (ibusPermitApplication.idoBase.permit_type_value == PermitApplicationConstants.PermitApplication.RenunciationofCitizenshipofFiji)
                                     {
                                         ilistDDLClass.RemoveAll(x => x.Constant != PermitApplicationConstants.PermitApplication.minister_review_recommendation_value
                                         && x.Constant != PermitApplicationConstants.PermitApplication.on_hold_recommendation_value
-                                       && x.Constant != PermitApplicationConstants.PermitApplication.reassign_for_manager_review_recommendation_value &&
+                                       && x.Constant != PermitApplicationConstants.PermitApplication.reassign_for_senior_officer_review_recommendation_value &&
+                                         x.Constant != PermitApplicationConstants.PermitApplication.on_hold_for_confirmation_recommendation_value);
+                                    }
+
+                                    else if (ibusPermitApplication.idoBase.permit_type_value == PermitApplicationConstants.PermitApplication.Naturalization)
+                                    {
+                                        ilistDDLClass.RemoveAll(x => x.Constant != PermitApplicationConstants.PermitApplication.ps_approval_recommendation_value
+                                        && x.Constant != PermitApplicationConstants.PermitApplication.on_hold_recommendation_value
+                                       && x.Constant != PermitApplicationConstants.PermitApplication.reassign_for_senior_officer_review_recommendation_value &&
                                          x.Constant != PermitApplicationConstants.PermitApplication.on_hold_for_confirmation_recommendation_value);
                                     }
                                     else
@@ -25118,14 +25151,11 @@ cast(EPAD.DATE_OF_BIRTH as date) = cast(@DATE_OF_BIRTH as date))";
                                     if (ibusPermitApplication.idoBase.application_category_value == PermitApplicationConstants.PermitApplication.regular_application_category)
                                     {
                                         ilistDDLClass.RemoveAll(x => x.Constant != PermitApplicationConstants.PermitApplication.reassign_for_verification_recommendation_value &&
-                                        x.Constant != PermitApplicationConstants.PermitApplication.manager_review_recommendation_value &&
+                                        x.Constant != PermitApplicationConstants.PermitApplication.minister_review_recommendation_value &&
                                          x.Constant != PermitApplicationConstants.PermitApplication.on_hold_for_confirmation_recommendation_value &&
                                           x.Constant != PermitApplicationConstants.PermitApplication.recommending_for_compliance_check_recommendation_value &&
                                      x.Constant != PermitApplicationConstants.PermitApplication.recommending_for_inspection_recommendation_value &&
-                                        x.Constant != PermitApplicationConstants.PermitApplication.on_hold_recommendation_value &&
-                                           x.Constant != PermitApplicationConstants.PermitApplication.approved_recommendation_value
-                                        && x.Constant != PermitApplicationConstants.PermitApplication.rejected_recommendation_value &&
-                                     x.Constant != PermitApplicationConstants.PermitApplication.cancelled_recommendation_value);
+                                        x.Constant != PermitApplicationConstants.PermitApplication.on_hold_recommendation_value);
                                     }
                                     break;
 
@@ -25134,14 +25164,11 @@ cast(EPAD.DATE_OF_BIRTH as date) = cast(@DATE_OF_BIRTH as date))";
                                     if (ibusPermitApplication.idoBase.application_category_value == PermitApplicationConstants.PermitApplication.regular_application_category)
                                     {
                                         ilistDDLClass.RemoveAll(x => x.Constant != PermitApplicationConstants.PermitApplication.reassign_for_verification_recommendation_value &&
-                                        x.Constant != PermitApplicationConstants.PermitApplication.manager_review_recommendation_value &&
+                                        x.Constant != PermitApplicationConstants.PermitApplication.minister_review_recommendation_value &&
                                          x.Constant != PermitApplicationConstants.PermitApplication.on_hold_for_confirmation_recommendation_value &&
                                         x.Constant != PermitApplicationConstants.PermitApplication.recommending_for_compliance_check_recommendation_value &&
                                      x.Constant != PermitApplicationConstants.PermitApplication.recommending_for_inspection_recommendation_value &&
-                                        x.Constant != PermitApplicationConstants.PermitApplication.on_hold_recommendation_value &&
-                                           x.Constant != PermitApplicationConstants.PermitApplication.approved_recommendation_value
-                                        && x.Constant != PermitApplicationConstants.PermitApplication.rejected_recommendation_value &&
-                                     x.Constant != PermitApplicationConstants.PermitApplication.cancelled_recommendation_value);
+                                        x.Constant != PermitApplicationConstants.PermitApplication.on_hold_recommendation_value);
                                     }
                                     break;
 
@@ -25273,7 +25300,7 @@ cast(EPAD.DATE_OF_BIRTH as date) = cast(@DATE_OF_BIRTH as date))";
                                         && x.Constant != PermitApplicationConstants.PermitApplication.rejected_recommendation_value &&
                                      x.Constant != PermitApplicationConstants.PermitApplication.on_hold_recommendation_value &&
                                      x.Constant != PermitApplicationConstants.PermitApplication.cancelled_recommendation_value &&
-                                      x.Constant != PermitApplicationConstants.PermitApplication.reassign_for_manager_review_recommendation_value &&
+                                      x.Constant != PermitApplicationConstants.PermitApplication.reassign_for_senior_officer_review_recommendation_value &&
                                    x.Constant != PermitApplicationConstants.PermitApplication.recommending_for_compliance_check_recommendation_value &&
                                  x.Constant != PermitApplicationConstants.PermitApplication.recommending_for_inspection_recommendation_value &&
                                       x.Constant != PermitApplicationConstants.PermitApplication.on_hold_for_confirmation_recommendation_value);
@@ -25286,7 +25313,7 @@ cast(EPAD.DATE_OF_BIRTH as date) = cast(@DATE_OF_BIRTH as date))";
                                         && x.Constant != PermitApplicationConstants.PermitApplication.rejected_recommendation_value &&
                                      x.Constant != PermitApplicationConstants.PermitApplication.on_hold_recommendation_value &&
                                      x.Constant != PermitApplicationConstants.PermitApplication.cancelled_recommendation_value &&
-                                      x.Constant != PermitApplicationConstants.PermitApplication.reassign_for_manager_review_recommendation_value &&
+                                      x.Constant != PermitApplicationConstants.PermitApplication.reassign_for_senior_officer_review_recommendation_value &&
                                    x.Constant != PermitApplicationConstants.PermitApplication.recommending_for_compliance_check_recommendation_value &&
                                  x.Constant != PermitApplicationConstants.PermitApplication.recommending_for_inspection_recommendation_value &&
                                       x.Constant != PermitApplicationConstants.PermitApplication.on_hold_for_confirmation_recommendation_value);
@@ -25835,7 +25862,7 @@ cast(EPAD.DATE_OF_BIRTH as date) = cast(@DATE_OF_BIRTH as date))";
 
             void AddDelimiter(ref string str1, string str2, string str3)
             {
-                foreach (var str in new[] { str2, str3})
+                foreach (var str in new[] { str2, str3 })
                 {
                     if (!string.IsNullOrWhiteSpace(str))
                     {
@@ -26008,7 +26035,7 @@ cast(EPAD.DATE_OF_BIRTH as date) = cast(@DATE_OF_BIRTH as date))";
                 ||
                 abusPermitApplicationRecommendation.idoBase.recommendation_value == PermitApplicationConstants.PermitApplication.approved_on_condition_recommendation_value)
             {
-                
+
                 if (lbusPiUplift != null)
                 {
                     lbusPiUplift.idoBase.permit_status_value = PermitApplicationConstants.PermitApplication.ActiveStatusForpermit;

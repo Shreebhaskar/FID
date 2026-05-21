@@ -66,6 +66,7 @@ namespace InternalApplicationBatch
                         {
                             entConfigMetaData lentlastrunningtimeConfigMetaData = lentConfigMetaDataList.IlistentConfigMetaData.Where(x => x.MetaDataName == BatchConstants.Common.MetadataNames.batch_last_running_datetime_metadata_name)?.FirstOrDefault();
                             DateTime date = Convert.ToDateTime(lentlastrunningtimeConfigMetaData.MetaDataValue).Date.AddDays(1).AddMinutes(-1);
+
                             if (date <= Convert.ToDateTime(("00:00")))
                             {
                                 lentbatchtorunConfigMetaData.MetaDataValue = MasterConstants.YesConst;
